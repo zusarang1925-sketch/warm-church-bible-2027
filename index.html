@@ -157,6 +157,16 @@ a{color:inherit;text-decoration:none}
 .read-label{margin:0;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
 .chapters{margin:7px 0 0;font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.34;letter-spacing:-.02em;word-break:keep-all}
 .chapcount{margin:7px 0 0;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bib{display:flex;flex-direction:column;gap:6px;margin-top:13px}
+.bib-a{
+  display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;
+  border:1px solid var(--green);background:var(--green-soft);color:var(--green);
+  border-radius:11px;padding:11px 12px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  word-break:keep-all;transition:transform .12s,opacity .15s;
+}
+.bib-a:active{transform:scale(.985);opacity:.9}
+.bib-a.sub{border-color:var(--line);background:var(--paper-2);color:var(--ink-2);font-weight:600}
+.sheet .bib{margin-top:12px}
 
 .stamp{
   position:relative;flex:0 0 auto;width:82px;height:82px;margin-top:2px;border-radius:50%;
@@ -488,6 +498,11 @@ a{color:inherit;text-decoration:none}
           <span class="txt-on">읽음</span>
         </button>
       </div>
+      <div class="bib" id="tBib">
+        <a class="bib-a" id="tBib0" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=gen&amp;chap=1" target="_blank" rel="noopener">📖 개역개정 본문 읽기</a>
+        <a class="bib-a sub" id="tBib1" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=exo&amp;chap=1" target="_blank" rel="noopener" hidden>📖 출애굽기 1~2장</a>
+        <a class="bib-a sub" id="tBib2" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=exo&amp;chap=1" target="_blank" rel="noopener" hidden>📖 요한이서 1장</a>
+      </div>
       <div class="memo">
         <label for="tMemo">오늘의 한 줄 메모</label>
         <textarea id="tMemo" rows="2" placeholder="붙든 한 구절, 마음에 남은 한 문장…"></textarea>
@@ -635,6 +650,11 @@ a{color:inherit;text-decoration:none}
       <button class="sh-x" id="shClose" type="button" aria-label="닫기">✕</button>
     </div>
     <p class="sh-chap" id="shChap">창세기 1~3장</p>
+    <div class="bib" id="shBib">
+      <a class="bib-a" id="shBib0" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=gen&amp;chap=1" target="_blank" rel="noopener">📖 개역개정 본문 읽기</a>
+      <a class="bib-a sub" id="shBib1" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=exo&amp;chap=1" target="_blank" rel="noopener" hidden>📖 출애굽기 1~2장</a>
+      <a class="bib-a sub" id="shBib2" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=exo&amp;chap=1" target="_blank" rel="noopener" hidden>📖 요한이서 1장</a>
+    </div>
     <div class="sh-nav">
       <button id="shPrev" type="button">← 이전</button>
       <span id="shPos">1 / 365</span>
@@ -767,6 +787,26 @@ a{color:inherit;text-decoration:none}
     return t;
   }
 
+  /* ── 대한성서공회 개역개정 본문 바로가기 ── */
+  var BCODE = ['gen','exo','lev','num','deu','jos','jdg','rut','1sa','2sa','1ki','2ki','1ch','2ch','ezr','neh','est','job','psa','pro','ecc','sng','isa','jer','lam','ezk','dan','hos','jol','amo','oba','jnh','mic','nam','hab','zep','hag','zec','mal','mat','mrk','luk','jhn','act','rom','1co','2co','gal','eph','php','col','1th','2th','1ti','2ti','tit','phm','heb','jas','1pe','2pe','1jn','2jn','3jn','jud','rev'];
+  var BIBLE_URL = 'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=';
+
+  function setBibLinks(prefix, i) {
+    var segs = PLAN[i], k;
+    for (k = 0; k < 3; k++) {
+      var a = $(prefix + k);
+      if (!a) { continue; }
+      if (k >= segs.length) { a.hidden = true; continue; }
+      var seg = segs[k], nm = BOOKS[seg[0]][0], c1 = seg[1], c2 = seg[2];
+      var range = c1 === c2 ? c1 + '장' : c1 + '~' + c2 + '장';
+      a.setAttribute('href', BIBLE_URL + BCODE[seg[0]] + '&chap=' + c1);
+      a.textContent = k === 0
+        ? (segs.length > 1 ? '📖 개역개정 본문 읽기 · ' + nm + ' ' + range : '📖 개역개정 본문 읽기')
+        : '📖 ' + nm + ' ' + range;
+      a.hidden = false;
+    }
+  }
+
   /* ── 요소 ───────────────────────────── */
   function $(id) { return document.getElementById(id); }
   var el = {
@@ -822,6 +862,7 @@ a{color:inherit;text-decoration:none}
       : (phase === 'after' ? '마지막 날의 말씀' : '오늘 읽을 말씀');
     el.tChap.textContent = chapterText(i);
     el.tCount.textContent = chapCount(i) + '장 · ' + (i + 1) + '/365일';
+    setBibLinks('tBib', i);
     if (phase === 'before') {
       el.tChip.textContent = '시작까지 D-' + dday;
       el.tChip.className = 'chip';
@@ -964,6 +1005,7 @@ a{color:inherit;text-decoration:none}
     el.shDay.textContent = (i + 1) + '일차' + (i === todayIdx ? ' · 오늘' : '');
     el.shDate.textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 ' + WD[dt.getDay()] + '요일';
     el.shChap.textContent = chapterText(i) + ' (' + chapCount(i) + '장)';
+    setBibLinks('shBib', i);
     el.shPos.textContent = (i + 1) + ' / ' + N;
     el.shPrev.disabled = i === 0;
     el.shNext.disabled = i === N - 1;
