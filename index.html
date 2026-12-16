@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#F6F0E3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131411" media="(prefers-color-scheme: dark)">
 <title>따뜻한 밥상 · 말씀 한 끼 — 따뜻한교회 2027 성경통독</title>
-<meta name="description" content="따뜻한 밥상 · 말씀 한 끼 — 따뜻한교회 2027 성경통독. 2027년 365일 성경 1독 통독표와 속독 따라읽기. 매일 분량을 확인하고 읽음 도장·한 줄 메모를 이 휴대폰에 저장하세요.">
-<meta name="keywords" content="성경통독, 2027 성경통독표, 속독 따라읽기, 말씀 한 끼, 365일 성경일독, 따뜻한교회, 말씀묵상, 통독표">
+<meta name="description" content="따뜻한 밥상 · 말씀 한 끼 — 따뜻한교회 2027 성경통독. 2027년 365일 성경 1독 통독표와 개역개정 본문 연결. 매일 분량을 확인하고 읽음 도장·한 줄 메모를 이 휴대폰에 저장하세요.">
+<meta name="keywords" content="성경통독, 2027 성경통독표, 개역개정, 말씀 한 끼, 365일 성경일독, 따뜻한교회, 말씀묵상, 통독표">
 <meta name="author" content="따뜻한교회">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://zusarang1925-sketch.github.io/warm-church-bible-2027/">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="따뜻한 밥상 · 말씀 한 끼">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="따뜻한 밥상 · 말씀 한 끼 — 따뜻한교회 2027 성경통독">
-<meta property="og:description" content="2027년 365일 성경 1독 · 속독 따라읽기 · 그분을 알고 그분을 알리자">
+<meta property="og:description" content="2027년 365일 성경 1독 · 개역개정 본문 연결 · 그분을 알고 그분을 알리자">
 <meta property="og:url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/">
 <meta property="og:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
 <meta property="og:image:secure_url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="따뜻한 밥상 · 말씀 한 끼 — 따뜻한교회 2027 성경통독">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="따뜻한 밥상 · 말씀 한 끼 — 따뜻한교회 2027 성경통독">
-<meta name="twitter:description" content="2027년 365일 성경 1독 · 속독 따라읽기 · 그분을 알고 그분을 알리자">
+<meta name="twitter:description" content="2027년 365일 성경 1독 · 개역개정 본문 연결 · 그분을 알고 그분을 알리자">
 <meta name="twitter:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
 
 <!-- 휴대폰 홈 화면 · 아이콘 -->
@@ -107,7 +107,7 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--stamp-soft)}
 .page{
   max-width:760px;margin:0 auto;
-  padding:0 var(--pad) calc(104px + env(safe-area-inset-bottom));
+  padding:0 var(--pad) calc(40px + env(safe-area-inset-bottom));
   min-width:0;
 }
 
@@ -288,91 +288,6 @@ a{color:inherit;text-decoration:none}
 .tools-f{margin:10px 2px 0;font-size:10px;line-height:1.7;color:var(--muted)}
 .warn{margin:11px 0 0;border:1px solid var(--stamp);background:var(--stamp-soft);color:var(--stamp);border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.6;word-break:keep-all}
 
-/* ── 화면 탭 ──────────────────────── */
-.tabbar{
-  position:fixed;left:0;right:0;bottom:0;z-index:60;
-  display:flex;gap:7px;justify-content:center;align-items:center;
-  padding:22px 14px calc(10px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg, rgba(246,240,227,0) 0%, rgba(246,240,227,.86) 46%, var(--bg) 100%);
-  pointer-events:none;
-}
-@media (prefers-color-scheme: dark){
-  .tabbar{background:linear-gradient(180deg, rgba(19,20,17,0) 0%, rgba(19,20,17,.86) 46%, var(--bg) 100%)}
-}
-.tabbar .tb{
-  pointer-events:auto;flex:1 1 0;max-width:230px;min-width:0;
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  background:var(--paper);border:1px solid var(--line);border-radius:99px;
-  padding:12px 10px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--muted);
-  box-shadow:var(--shadow);transition:background .18s,color .18s,border-color .18s;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.tabbar .tb.on{background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:700}
-.tabbar .tb:active{transform:scale(.985)}
-
-/* ── 속독 따라읽기 ─────────────────── */
-.sp-head{text-align:center;padding:22px 0 0}
-.sp-kicker{margin:0;font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--gold-2)}
-.sp-title{margin:9px 0 0;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.025em;word-break:keep-all}
-.sp-desc{margin:11px 2px 0;font-size:12.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
-.sp-desc b{color:var(--ink);font-weight:700}
-#spText{
-  display:block;width:100%;min-height:104px;max-height:30vh;
-  border:1px solid var(--line);background:var(--paper);border-radius:14px;
-  padding:13px 14px;font-family:var(--sans);font-size:13.5px;line-height:1.72;color:var(--ink);
-  resize:vertical;outline:none;box-shadow:var(--shadow);
-}
-#spText::placeholder{color:var(--muted);opacity:.8}
-.sp-input-row{display:flex;gap:7px;margin-top:9px}
-.sp-input-row .tbtn{flex:1 1 0;min-width:0;padding:10px 6px;font-size:12px;gap:4px}
-.sp-row{display:flex;align-items:center;gap:9px;margin-top:11px}
-.sp-lab{flex:0 0 30px;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
-.chips{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
-.chips .chip{
-  border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
-  border-radius:9px;padding:7px 9px;font-size:11.5px;font-weight:600;
-  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
-}
-.chips .chip.on{background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:700}
-.chips .chip:active{transform:scale(.97)}
-.sp-note{margin:11px 2px 0;font-size:10px;line-height:1.7;color:var(--muted);word-break:keep-all}
-.sp-bar{height:4px;border-radius:9px;background:var(--bar);overflow:hidden;margin-top:16px}
-.sp-bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .35s ease}
-.sp-rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.sp-state{display:inline-flex;align-items:center;gap:5px}
-.sp-state i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted)}
-.sp-state.on i{background:var(--stamp);animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-.sp-lines{
-  position:relative;
-  margin-top:10px;border:1px solid var(--line);background:var(--paper);border-radius:16px;
-  padding:9px;max-height:56vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  box-shadow:var(--shadow);scroll-behavior:smooth;
-}
-.rd-line{display:block;width:100%;text-align:left;border:0;background:none;border-radius:11px;padding:10px 11px 9px;position:relative;transition:background .18s}
-.rd-line + .rd-line{margin-top:2px}
-.rd-line .rd-txt{display:block;font-family:var(--serif);font-size:20px;line-height:1.62;letter-spacing:-.012em;color:var(--ink-2);word-break:keep-all;transition:font-size .15s,color .18s}
-.rd-line.done .rd-txt{color:var(--muted)}
-.rd-line.on{background:var(--green-soft)}
-.rd-line.on .rd-txt{color:var(--ink);font-weight:700}
-.rd-pace{display:block;height:2px;margin-top:7px;border-radius:9px;background:transparent;overflow:hidden;opacity:0}
-.rd-line.on .rd-pace{opacity:1;background:var(--bar)}
-.rd-pace i{display:block;height:100%;width:0;border-radius:9px;background:var(--stamp)}
-.sp-lines[data-size="s"] .rd-txt{font-size:17px}
-.sp-lines[data-size="l"] .rd-txt{font-size:24px}
-.sp-lines[data-size="xl"] .rd-txt{font-size:29px}
-.sp-empty{
-  margin-top:14px;text-align:center;font-size:12px;line-height:1.7;color:var(--muted);
-  padding:22px 12px;border:1px dashed var(--line-2);border-radius:14px;word-break:keep-all;
-}
-.sp-actions{display:flex;gap:7px;margin-top:12px;align-items:stretch}
-.sp-play{
-  flex:1.5 1 0;background:var(--green);color:var(--on-green);border-radius:12px;
-  padding:15px 10px;font-size:14px;font-weight:700;letter-spacing:-.01em;
-}
-.sp-play:active{opacity:.92}
-.sp-actions .tbtn{flex:1 1 0;padding:15px 8px;font-size:12px}
-
 /* ── 꼬리말 ───────────────────────────── */
 .foot{margin:24px 0 0;text-align:center;font-size:10px;line-height:1.9;color:var(--muted);letter-spacing:.01em}
 
@@ -423,7 +338,7 @@ a{color:inherit;text-decoration:none}
 .tool-actions .tbtn{width:100%}
 .tool-actions .tbtn.primary{grid-column:auto;padding:13px}
 .toast{
-  position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));z-index:70;
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;
   transform:translate(-50%,14px);opacity:0;pointer-events:none;
   max-width:calc(100% - 40px);padding:11px 17px;border-radius:99px;
   background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:600;line-height:1.5;text-align:center;
@@ -439,7 +354,7 @@ a{color:inherit;text-decoration:none}
 
 /* ── 넓은 화면 ────────────────────────── */
 @media (min-width:760px){
-  .page{--pad:26px;padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+  .page{--pad:26px;padding-bottom:calc(52px + env(safe-area-inset-bottom))}
   .brand{font-size:34px;line-height:1.25}
   .chapters{font-size:28px}
   .cal-body{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:start}
@@ -467,8 +382,6 @@ a{color:inherit;text-decoration:none}
     <p class="motto">「그분을 알고, 그분을 알리자」</p>
     <div class="rule"></div>
   </header>
-
-  <div class="view" id="viewPlan">
 
   <section class="prog" aria-label="전체 진행률">
     <div class="prog-top">
@@ -562,81 +475,7 @@ a{color:inherit;text-decoration:none}
   </section>
 
   <p class="foot">따뜻한 밥상 · 말씀 한 끼 · 따뜻한교회 2027 성경통독<br>읽음 도장과 메모는 이 휴대폰에 저장됩니다</p>
-
-  </div><!-- /viewPlan -->
-
-  <div class="view" id="viewSpeed" hidden>
-
-    <div class="sp-head">
-      <p class="sp-kicker">속독 따라읽기</p>
-      <h2 class="sp-title">말씀을 눈과 귀로 한 번에</h2>
-      <p class="sp-desc">읽을 본문을 붙여넣고 <b>재생</b>을 누르면 한 문장씩 화면에 짙어 주며 읽어 줍니다. 아무 줄이나 누르면 그 줄부터 시작합니다.</p>
-    </div>
-
-    <section class="sec">
-      <textarea id="spText" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="여기에 성경 본문을 붙여넣으세요. (예: 시팬 23:1-6)"></textarea>
-      <div class="sp-input-row">
-        <button class="tbtn" type="button" id="spPaste">📋 붙여넣기</button>
-        <button class="tbtn" type="button" id="spSample">✨ 샘플</button>
-        <button class="tbtn" type="button" id="spClear">지우기</button>
-      </div>
-
-      <div class="sp-row">
-        <span class="sp-lab">배속</span>
-        <div class="chips" id="spRates" role="group" aria-label="읽는 배속">
-          <button class="chip" type="button" data-r="1">1.0x</button>
-          <button class="chip on" type="button" data-r="1.25">1.25x</button>
-          <button class="chip" type="button" data-r="1.5">1.5x</button>
-          <button class="chip" type="button" data-r="1.75">1.75x</button>
-          <button class="chip" type="button" data-r="2">2.0x</button>
-          <button class="chip" type="button" data-r="2.5">2.5x</button>
-        </div>
-      </div>
-
-      <div class="sp-row">
-        <span class="sp-lab">글자</span>
-        <div class="chips" id="spSizes" role="group" aria-label="글자 크기">
-          <button class="chip" type="button" data-s="s">작게</button>
-          <button class="chip on" type="button" data-s="m">보통</button>
-          <button class="chip" type="button" data-s="l">크게</button>
-          <button class="chip" type="button" data-s="xl">아주 크게</button>
-        </div>
-      </div>
-
-      <div class="sp-row">
-        <span class="sp-lab">소리</span>
-        <div class="chips" id="spModes" role="group" aria-label="읽는 방식">
-          <button class="chip on" type="button" data-m="speech">🔊 읽어 주기</button>
-          <button class="chip" type="button" data-m="pace">🔇 눈으로만</button>
-        </div>
-      </div>
-      <p class="sp-note" id="spNote"></p>
-    </section>
-
-    <section class="sec">
-      <div class="sp-bar"><i id="spFill"></i></div>
-      <div class="sp-rhead">
-        <span id="spPos">0 / 0 문장</span>
-        <span class="sp-state" id="spState"><i></i><span id="spStateTxt">쉬는 중</span></span>
-      </div>
-      <div class="sp-lines" id="spLines" data-size="m" hidden aria-live="off"></div>
-      <div class="sp-empty" id="spEmpty">본문을 붙여넣으면 여기에 한 문장씩 나타납니다.<br>문장을 누르면 그 줄부터 읽어 줍니다.</div>
-      <div class="sp-actions">
-        <button class="sp-play" type="button" id="spPlay">▶︎ 재생</button>
-        <button class="tbtn" type="button" id="spPrev">← 이전</button>
-        <button class="tbtn" type="button" id="spNext">다음 →</button>
-      </div>
-    </section>
-
-    <p class="foot">읽는 배속·글자 크기·마지막 본문은 이 휴대폰에 저장됩니다<br>본문은 교인 각자의 휴대폰에만 보관되고 어디에도 전송되지 않습니다</p>
-
-  </div><!-- /viewSpeed -->
 </main>
-
-<nav class="tabbar" role="tablist" aria-label="화면 전환">
-  <button class="tb on" type="button" id="tabPlan" role="tab" aria-selected="true">📖 통독표</button>
-  <button class="tb" type="button" id="tabSpeed" role="tab" aria-selected="false">⚡ 속독 따라읽기</button>
-</nav>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
   <div class="scrim" id="scrim"></div>
@@ -1358,382 +1197,6 @@ a{color:inherit;text-decoration:none}
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && !tk.wrap.hidden) { closeTools(); }
   });
-
-  /* ══ 화면 탭 — 통독표 / 속독 따라읽기 ══ */
-  var tabPlan = $('tabPlan'), tabSpeed = $('tabSpeed');
-  var viewPlan = $('viewPlan'), viewSpeed = $('viewSpeed');
-
-  function showView(name) {
-    var isPlan = name !== 'speed';
-    viewPlan.hidden = !isPlan;
-    viewSpeed.hidden = isPlan;
-    tabPlan.classList.toggle('on', isPlan);
-    tabSpeed.classList.toggle('on', !isPlan);
-    tabPlan.setAttribute('aria-selected', isPlan ? 'true' : 'false');
-    tabSpeed.setAttribute('aria-selected', isPlan ? 'false' : 'true');
-    if (isPlan) { spPause(); }
-    else {
-      if (!sp.lines.length && String(spEl.text.value || '').trim()) { spBuild(false); }
-      spMark(false);
-    }
-    try { window.scrollTo(0, 0); } catch (e) { /* 무시 */ }
-  }
-  tabPlan.addEventListener('click', function () { showView('plan'); });
-  tabSpeed.addEventListener('click', function () { showView('speed'); });
-
-  /* ══ 속독 따라읽기 ══ */
-  var SK = { rate: 'speed.rate.v1', size: 'speed.size.v1', mode: 'speed.mode.v1', text: 'speed.text.v1' };
-  var spEl = {
-    text: $('spText'), paste: $('spPaste'), sample: $('spSample'), clear: $('spClear'),
-    rates: $('spRates'), sizes: $('spSizes'), modes: $('spModes'), note: $('spNote'),
-    bar: $('spFill'), pos: $('spPos'), state: $('spState'), stateTxt: $('spStateTxt'),
-    lines: $('spLines'), empty: $('spEmpty'), play: $('spPlay'), prev: $('spPrev'), next: $('spNext')
-  };
-  var SPEECH = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
-  var koVoice = null;
-  var sp = { lines: [], idx: 0, playing: false, rate: 1.25, size: 'm', mode: 'speech', timer: 0, utt: null, speechDead: false };
-  var SAMPLES = [
-    '여호와는 나의 목자시니 내게 부족함이 없으리로다\n' +
-    '그가 나를 푸른 풀밭에 누이시며 쉼 만한 물 가로 인도하시는도다\n' +
-    '내 영혼을 소생시키시고 자기 이름을 위하여 의의 길로 인도하시는도다\n' +
-    '내가 사망의 음침한 골짜기로 다닐지라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시니이다',
-    '하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라',
-    '복 있는 사람은 악인들의 꾀를 따르지 아니하며 죄인들의 길에 서지 아니하며 오만한 자들의 자리에 앉지 아니하고 오직 여호와의 율법을 즐거워하여 그의 율법을 주야로 묵상하는도다'
-  ];
-
-  function spPref(k, d) {
-    var v = store.getItem(k);
-    return (v === null || v === '') ? d : v;
-  }
-  function spSave(k, v) {
-    try { store.setItem(k, String(v)); } catch (e) { /* 무시 */ }
-  }
-
-  function spPickVoice() {
-    if (!SPEECH) { return; }
-    var vs = [];
-    try { vs = speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
-    for (var i = 0; i < vs.length; i++) {
-      var v = vs[i];
-      if (v && v.lang && String(v.lang).toLowerCase().indexOf('ko') === 0) { koVoice = v; return; }
-    }
-  }
-
-  function spEsc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  function spSplit(raw) {
-    var out = [];
-    String(raw == null ? '' : raw).replace(/\r/g, '').split(/\n+/).forEach(function (par) {
-      par = par.replace(/\s+/g, ' ').trim();
-      if (!par) { return; }
-      var parts = par.match(/[^.!?。？！;]+[.!?。？！;]*/g) || [par];
-      parts.forEach(function (s) {
-        s = s.replace(/^[\s·•\-–—]+/, '').trim();
-        if (!s) { return; }
-        if (s.length <= 90) { out.push(s); return; }
-        var pieces = s.split(','), buf = '';
-        for (var q = 0; q < pieces.length; q++) {
-          var piece = pieces[q] + (q < pieces.length - 1 ? ',' : '');
-          if (buf && (buf.length + piece.length) > 80) { out.push(buf.trim()); buf = piece; }
-          else { buf += piece; }
-        }
-        if (buf.trim()) { out.push(buf.trim()); }
-      });
-    });
-    return out;
-  }
-
-  function spSyncUI() {
-    var k, n;
-    var rs = spEl.rates.querySelectorAll('[data-r]');
-    for (k = 0; k < rs.length; k++) {
-      rs[k].classList.toggle('on', parseFloat(rs[k].getAttribute('data-r')) === sp.rate);
-    }
-    var ss = spEl.sizes.querySelectorAll('[data-s]');
-    for (k = 0; k < ss.length; k++) {
-      ss[k].classList.toggle('on', ss[k].getAttribute('data-s') === sp.size);
-    }
-    var ms = spEl.modes.querySelectorAll('[data-m]');
-    for (k = 0; k < ms.length; k++) {
-      ms[k].classList.toggle('on', ms[k].getAttribute('data-m') === sp.mode);
-    }
-    spEl.lines.setAttribute('data-size', sp.size);
-    if (sp.speechDead) {
-      spEl.note.textContent = '이 브라우저에서 음성 읽기가 동작하지 않아, 같은 박자로 한 줄씩 넘기는 시각 페이스메이커로 읽고 있습니다.';
-    } else if (!SPEECH) {
-      spEl.note.textContent = '이 브라우저는 음성 읽기를 지원하지 않아 시각 페이스메이커(정해진 박자로 한 줄씩)로 넘어갑니다.';
-    } else if (sp.mode === 'pace') {
-      spEl.note.textContent = '소리 없이 정해진 박자로 한 줄씩 넘어갑니다. 배속을 올리면 더 빨리 넘어갑니다.';
-    } else if (koVoice) {
-      spEl.note.textContent = '한국어 음성으로 읽어 줍니다 · 한 문장이 끝나면 다음 줄로 넘어갑니다.';
-    } else {
-      spEl.note.textContent = '한국어 음성을 찾는 중입니다. 발음이 어색하면 ‘눈으로만’을 골라 주세요.';
-    }
-    if (!SPEECH) {
-      var spChip = spEl.modes.querySelector('[data-m="speech"]');
-      if (spChip) { spChip.disabled = true; spChip.setAttribute('title', '지원하지 않는 브라우저'); }
-    }
-  }
-
-  function spBuild(keepIdx) {
-    var was = sp.idx;
-    sp.lines = spSplit(spEl.text.value);
-    var html = '', i;
-    for (i = 0; i < sp.lines.length; i++) {
-      html += '<button class="rd-line" type="button" data-i="' + i + '" aria-label="' + (i + 1) + '번째 문장부터 읽기">' +
-              '<span class="rd-txt">' + spEsc(sp.lines[i]) + '</span>' +
-              '<span class="rd-pace"><i></i></span></button>';
-    }
-    spEl.lines.innerHTML = html;
-    spEl.lines.hidden = sp.lines.length === 0;
-    spEl.empty.hidden = sp.lines.length > 0;
-    sp.idx = keepIdx ? Math.max(0, Math.min(was, sp.lines.length - 1)) : 0;
-    spMark(false);
-  }
-
-  function spScrollTo(i) {
-    var el2 = spEl.lines.querySelector('.rd-line[data-i="' + i + '"]');
-    if (!el2) { return; }
-    var box = spEl.lines;
-    var top = el2.offsetTop - (box.clientHeight / 2) + (el2.offsetHeight / 2);
-    if (top < 0) { top = 0; }
-    try { box.scrollTo({ top: top, behavior: 'smooth' }); }
-    catch (e) { box.scrollTop = top; }
-  }
-
-  function spMark(scroll) {
-    var els = spEl.lines.querySelectorAll('.rd-line'), k;
-    for (k = 0; k < els.length; k++) {
-      els[k].classList.toggle('on', k === sp.idx);
-      els[k].classList.toggle('done', k < sp.idx);
-      var bar = els[k].querySelector('.rd-pace i');
-      if (bar && k !== sp.idx) { bar.style.transition = 'none'; bar.style.width = '0%'; }
-    }
-    spEl.pos.textContent = sp.lines.length ? ((sp.idx + 1) + ' / ' + sp.lines.length + ' 문장') : '0 / 0 문장';
-    spEl.bar.style.width = sp.lines.length ? ((sp.idx + (sp.playing ? 0 : 1)) / sp.lines.length * 100) + '%' : '0%';
-    if (scroll) { spScrollTo(sp.idx); }
-  }
-
-  function spSetState(on) {
-    sp.playing = on;
-    spEl.play.textContent = on ? '❚❚ 멈춤' : '▶︎ 재생';
-    spEl.state.classList.toggle('on', on);
-    spEl.stateTxt.textContent = on ? '읽는 중' : '쉬는 중';
-  }
-  function spClearTimer() {
-    if (sp.timer) { clearTimeout(sp.timer); sp.timer = 0; }
-  }
-  function spStopSpeech() {
-    if (!SPEECH) { return; }
-    try { speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
-    sp.utt = null;
-  }
-  function spPause() {
-    spClearTimer();
-    spStopSpeech();
-    if (sp.playing) { spSetState(false); spMark(false); }
-  }
-  function spFinish() {
-    spClearTimer();
-    spStopSpeech();
-    spSetState(false);
-    sp.idx = Math.max(0, sp.lines.length - 1);
-    spMark(true);
-    toast('마지막 문장까지 다 읽었어요.');
-  }
-  function spDuration(line) {
-    var chars = String(line).replace(/\s/g, '').length;
-    var ms = chars / (10 * sp.rate) * 1000;
-    if (ms < 600) { ms = 600; }
-    if (ms > 16000) { ms = 16000; }
-    return Math.round(ms);
-  }
-  function spPaceOne(i, dur) {
-    var el2 = spEl.lines.querySelector('.rd-line[data-i="' + i + '"]');
-    var bar = el2 && el2.querySelector('.rd-pace i');
-    if (bar) {
-      bar.style.transition = 'none';
-      bar.style.width = '0%';
-      void bar.offsetWidth;
-      bar.style.transition = 'width ' + dur + 'ms linear';
-      bar.style.width = '100%';
-    }
-    sp.timer = setTimeout(function () { if (sp.playing) { spRun(sp.idx + 1); } }, dur);
-  }
-  function spSpeak(text, dur) {
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ko-KR';
-    if (koVoice) { u.voice = koVoice; }
-    u.rate = sp.rate;
-    u.pitch = 1;
-    sp.utt = u;
-    var t0 = Date.now();
-    u.onend = function () {
-      if (!sp.playing || sp.utt !== u) { return; }
-      if (Date.now() - t0 < 250 && dur > 1200) { spToPace(); return; }
-      spRun(sp.idx + 1);
-    };
-    u.onerror = function () {
-      if (!sp.playing || sp.utt !== u) { return; }
-      spToPace();
-    };
-    sp.timer = setTimeout(function () {
-      if (sp.playing && sp.utt === u) { spRun(sp.idx + 1); }
-    }, Math.max(5000, dur * 3));
-    try { speechSynthesis.speak(u); }
-    catch (e) { spToPace(); }
-  }
-  /* 음성이 동작하지 않는 브라우저 → 같은 줄부터 시각 페이스메이커로 */
-  function spToPace() {
-    spClearTimer();
-    spStopSpeech();
-    sp.speechDead = true;
-    sp.mode = 'pace';
-    spSyncUI();
-    spPaceOne(sp.idx, spDuration(sp.lines[sp.idx] || ''));
-  }
-  function spRun(i) {
-    spClearTimer();
-    spStopSpeech();
-    if (i >= sp.lines.length) { spFinish(); return; }
-    if (i < 0) { i = 0; }
-    sp.idx = i;
-    spMark(true);
-    var line = sp.lines[i];
-    var dur = spDuration(line);
-    if (sp.mode === 'speech' && SPEECH) { spSpeak(line, dur); }
-    else { spPaceOne(i, dur); }
-  }
-  function spMoveTo(i) {
-    if (!sp.lines.length) { return; }
-    if (i < 0) { i = 0; }
-    if (i > sp.lines.length - 1) { i = sp.lines.length - 1; }
-    if (sp.playing) { spRun(i); } else { sp.idx = i; spMark(true); }
-  }
-  function spSetText(t, rebuild) {
-    spEl.text.value = t;
-    spSave(SK.text, t);
-    if (rebuild) { spPause(); spBuild(false); }
-  }
-
-  spEl.play.addEventListener('click', function () {
-    if (sp.playing) { spPause(); return; }
-    if (!sp.lines.length) {
-      spBuild(false);
-      if (!sp.lines.length) {
-        toast('먼저 본문을 붙여넣어 주세요.');
-        try { spEl.text.focus(); } catch (e) { /* 무시 */ }
-        return;
-      }
-    }
-    spSetState(true);
-    spRun(sp.idx);
-  });
-  spEl.prev.addEventListener('click', function () { spMoveTo(sp.idx - 1); });
-  spEl.next.addEventListener('click', function () { spMoveTo(sp.idx + 1); });
-
-  spEl.lines.addEventListener('click', function (ev) {
-    var b = ev.target.closest('.rd-line');
-    if (!b) { return; }
-    var i = parseInt(b.getAttribute('data-i'), 10);
-    if (isNaN(i)) { return; }
-    if (!sp.playing) { spSetState(true); }
-    spRun(i);
-  });
-
-  var spTextTimer = 0;
-  spEl.text.addEventListener('input', function () {
-    spSave(SK.text, spEl.text.value);
-    if (sp.playing) { spPause(); }
-    if (spTextTimer) { clearTimeout(spTextTimer); }
-    spTextTimer = setTimeout(function () {
-      spTextTimer = 0;
-      spBuild(true);
-    }, 500);
-  });
-
-  spEl.rates.addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-r]');
-    if (!b) { return; }
-    sp.rate = parseFloat(b.getAttribute('data-r')) || 1.25;
-    spSave(SK.rate, sp.rate);
-    spSyncUI();
-    if (sp.playing) { spRun(sp.idx); }
-  });
-  spEl.sizes.addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-s]');
-    if (!b) { return; }
-    sp.size = b.getAttribute('data-s');
-    spSave(SK.size, sp.size);
-    spSyncUI();
-    spScrollTo(sp.idx);
-  });
-  spEl.modes.addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-m]');
-    if (!b) { return; }
-    var m = b.getAttribute('data-m');
-    if (m === 'speech' && !SPEECH) { toast('이 브라우저는 음성 읽기를 지원하지 않아요.'); return; }
-    sp.mode = m;
-    if (m === 'speech') { sp.speechDead = false; }
-    spSave(SK.mode, sp.mode);
-    spSyncUI();
-    if (sp.playing) { spRun(sp.idx); }
-  });
-
-  spEl.paste.addEventListener('click', function () {
-    var nav = window.navigator;
-    if (!nav || !nav.clipboard || !nav.clipboard.readText) {
-      toast('이 브라우저는 자동 붙여넣기가 안 돼요. 입력칸을 길게 눌러 붙여넣어 주세요.');
-      try { spEl.text.focus(); } catch (e) { /* 무시 */ }
-      return;
-    }
-    nav.clipboard.readText().then(function (t) {
-      if (!t) { toast('복사해 둔 내용이 없어요.'); return; }
-      spSetText(t, true);
-      toast('붙여넣었어요 · ' + sp.lines.length + '문장');
-    }, function () {
-      toast('붙여넣기 권한이 없어요. 입력칸을 길게 눌러 붙여넣어 주세요.');
-    });
-  });
-
-  var spSampleI = 0;
-  spEl.sample.addEventListener('click', function () {
-    var t = SAMPLES[spSampleI % SAMPLES.length];
-    spSampleI++;
-    spSetText(t, true);
-    toast('샘플을 넣었어요 · ' + sp.lines.length + '문장, ▶︎ 재생을 눌러 보세요.');
-  });
-
-  spEl.clear.addEventListener('click', function () {
-    spSetText('', true);
-    try { spEl.text.focus(); } catch (e) { /* 무시 */ }
-  });
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { spPause(); }
-  });
-
-  /* ── 속독 초기값 불러오기 ── */
-  (function () {
-    var r = parseFloat(spPref(SK.rate, '1.25'));
-    if (!(r >= 1)) { r = 1.25; }
-    sp.rate = Math.min(2.5, Math.max(1, r));
-    var sz = spPref(SK.size, 'm');
-    sp.size = /^(s|m|l|xl)$/.test(sz) ? sz : 'm';
-    var md = spPref(SK.mode, 'speech');
-    sp.mode = (!SPEECH || md === 'pace') ? 'pace' : 'speech';
-    spEl.text.value = spPref(SK.text, '');
-    spPickVoice();
-    if (SPEECH) {
-      try { speechSynthesis.addEventListener('voiceschanged', spPickVoice); }
-      catch (e) { speechSynthesis.onvoiceschanged = spPickVoice; }
-    }
-    spSyncUI();
-    spBuild(false);
-    showView('plan');
-  })();
 })();
 </script>
 </body>
