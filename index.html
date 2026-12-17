@@ -64,6 +64,7 @@
   --gold:#B08A47;
   --gold-2:#8E6C33;
   --gold-3:#9B8457;
+  --motto:#8A6D3B;
   --stamp:#B3472E;
   --stamp-soft:rgba(179,71,46,.10);
   --shadow:0 1px 2px rgba(35,37,29,.04), 0 18px 34px -26px rgba(35,37,29,.5);
@@ -88,6 +89,7 @@
     --gold:#C7A566;
     --gold-2:#D9BC85;
     --gold-3:#C9AE7C;
+    --motto:#E7CD96;
     --stamp:#DE7C5E;
     --stamp-soft:rgba(222,124,94,.14);
     --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 34px -26px rgba(0,0,0,.9);
@@ -125,14 +127,14 @@ a{color:inherit;text-decoration:none}
 .seal{width:44px;height:44px;margin:0 auto 11px;color:var(--green);opacity:.92}
 .seal svg{display:block;width:100%;height:100%}
 .kicker{
-  display:inline-block;margin:0;padding:5px 15px;border-radius:999px;
-  font-size:calc(13.5px * var(--fsx,1));font-weight:700;letter-spacing:.08em;
+  display:inline-block;margin:0;padding:7px 18px;border-radius:999px;
+  font-size:calc(16px * var(--fsx,1));font-weight:700;letter-spacing:.055em;line-height:1.4;
   background:var(--green);color:var(--on-green);
-  box-shadow:0 2px 10px -4px rgba(62,91,69,.45);
+  box-shadow:0 3px 12px -4px rgba(62,91,69,.5);
 }
-.brand{margin:9px 0 0;font-family:var(--serif);font-weight:700;font-size:calc(26px * var(--fsx,1));line-height:1.3;letter-spacing:-.02em;word-break:keep-all}
-.motto{margin:11px 0 0;font-family:var(--serif);font-size:calc(16px * var(--fsx,1));font-weight:500;line-height:1.5;color:var(--gold-2);letter-spacing:0;word-break:keep-all}
-.rule{height:1px;margin:20px 0 0;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.45}
+.brand{margin:11px 0 0;font-family:var(--serif);font-weight:700;font-size:calc(28px * var(--fsx,1));line-height:1.32;letter-spacing:-.02em;word-break:keep-all}
+.motto{margin:13px 0 0;font-family:var(--serif);font-size:calc(20px * var(--fsx,1));font-weight:700;line-height:1.5;color:var(--motto);letter-spacing:-.01em;word-break:keep-all}
+.rule{height:1px;margin:22px 0 0;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.5}
 
 /* ── 진행률 ───────────────────────────── */
 .prog{padding:17px 0 0}
@@ -532,15 +534,15 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .share-url{margin:12px 0 0;text-align:center;font-size:calc(11px * var(--fsx,1));color:var(--muted);word-break:break-all}
 
 /* ── 사명선언서(명문) · 큐티 · 전도 기도 수첩 ─ */
-.creed-hero{margin:24px auto 0;max-width:620px;text-align:center}
+.creed-hero{margin:26px auto 0;max-width:620px;text-align:center}
 .creed-hr{display:flex;align-items:center;justify-content:center;gap:9px;max-width:220px;margin:0 auto}
 .creed-hr::before,.creed-hr::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent);opacity:.6}
 .creed-hr span{flex:0 0 auto;width:5px;height:5px;background:var(--gold);transform:rotate(45deg);opacity:.9}
-.creed-eyebrow{margin:13px 0 0;font-size:calc(11px * var(--fsx,1));font-weight:700;letter-spacing:.14em;color:var(--gold-3)}
-.creed-statement{margin:8px 0 0;font-family:var(--serif);font-size:calc(18px * var(--fsx,1));font-weight:500;line-height:1.75;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.creed-eyebrow{margin:14px 0 0;font-size:calc(12.5px * var(--fsx,1));font-weight:700;letter-spacing:.13em;color:var(--gold-2)}
+.creed-statement{margin:9px 0 0;font-family:var(--serif);font-size:calc(18.5px * var(--fsx,1));font-weight:500;line-height:1.8;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
 .creed-br-m{display:inline}
 .creed-br-d{display:none}
-.creed-caption{margin:10px 0 0;font-size:calc(11px * var(--fsx,1));font-weight:600;letter-spacing:.1em;color:var(--ink-2)}
+.creed-caption{margin:11px 0 0;font-size:calc(12.5px * var(--fsx,1));font-weight:600;letter-spacing:.09em;color:var(--ink-2)}
 .creed-hero::after{content:"";display:block;height:1px;max-width:220px;margin:13px auto 0;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent);opacity:.28}
 
 .qt-card{padding:17px}
@@ -615,16 +617,17 @@ textarea.ev-in{resize:none;font-family:inherit}
 /* ── 넓은 화면 ────────────────────────── */
 @media (min-width:760px){
   .page{--pad:26px;padding-bottom:calc(52px + env(safe-area-inset-bottom))}
-  .brand{font-size:calc(34px * var(--fsx,1));line-height:1.25}
-  .motto{font-size:calc(17px * var(--fsx,1));margin-top:12px}
-  .creed-hero{margin-top:30px;padding:0 16px;max-width:680px}
+  .kicker{padding:8px 20px;font-size:calc(17px * var(--fsx,1))}
+  .brand{font-size:calc(36px * var(--fsx,1));line-height:1.25}
+  .motto{font-size:calc(22px * var(--fsx,1));margin-top:14px}
+  .creed-hero{margin-top:32px;padding:0 16px;max-width:680px}
   .creed-hr{max-width:300px}
-  .creed-eyebrow{margin-top:15px;font-size:calc(11.5px * var(--fsx,1))}
-  .creed-statement{font-size:calc(20px * var(--fsx,1));line-height:1.72;letter-spacing:-.015em}
+  .creed-eyebrow{margin-top:16px;font-size:calc(13px * var(--fsx,1))}
+  .creed-statement{font-size:calc(21px * var(--fsx,1));line-height:1.75;letter-spacing:-.015em}
   .creed-br-m{display:none}
   .creed-br-d{display:inline}
   .creed-hero::after{max-width:300px;margin-top:15px}
-  .creed-caption{margin-top:12px;font-size:calc(11.5px * var(--fsx,1))}
+  .creed-caption{margin-top:13px;font-size:calc(13px * var(--fsx,1))}
   .chapters{font-size:calc(28px * var(--fsx,1))}
   .cal-body{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:start}
   .cal-body .list{margin-top:0;border-top:0}
