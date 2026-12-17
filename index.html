@@ -3679,7 +3679,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     evSaveData(data);
     closeEv();
     renderEv();
-    toast(p.name + ' 님 기록을 지웠어요. 이미 저장한 백업 파일은 그대로 남아 있습니다.');
+    toast(p.name + ' 님 기록을 지웠어요.');
   }
 
   (function () {
@@ -3702,7 +3702,7 @@ textarea.ev-in{resize:none;font-family:inherit}
         p2.days[tk2] = Math.min(99, (p2.days[tk2] || 0) + 1);
         evSaveData(data2);
         renderEv();
-        toast('오늘 ' + p2.days[tk2] + '번째 기도로 적었어요. 귀한 기도 감사합니다.');
+        toast('오늘 ' + p2.days[tk2] + '번째 기도로 적었어요.');
         return;
       }
       var pb = t.closest ? t.closest('[data-evday]') : null;
@@ -3713,7 +3713,7 @@ textarea.ev-in{resize:none;font-family:inherit}
         if (p.days[tk]) { delete p.days[tk]; } else { p.days[tk] = 1; }
         evSaveData(data);
         renderEv();
-        toast(p.days[tk] ? '귀한 기도 감사합니다. 오늘도 한 영혼을 위해 기도하셨어요.' : '오늘 기도 표시를 풀었어요.');
+        toast(p.days[tk] ? '귀한 기도 감사합니다.' : '오늘 기도 표시를 풀었어요.');
       }
     });
   })();
