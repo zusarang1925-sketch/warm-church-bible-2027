@@ -1,0 +1,536 @@
+{
+ "translation": "성경전서 개역한글판 (Korean Revised Version, 1961)",
+ "copyright": "성경전서 개역한글판 © 대한성서공회 1961",
+ "license": "대한성서공회 저작재산권 보호기간 만료(2011-12-31) — 저작권료 없이 사용 가능, 성명표시권·동일성유지권 준수",
+ "source": "https://github.com/thiagobodruk/bible (json/ko_krv.json, MIT)",
+ "books": [
+  {
+   "b": 0,
+   "name": "창세기",
+   "file": "01.json",
+   "chapters": 50,
+   "verses": 1533,
+   "bytes": 211965
+  },
+  {
+   "b": 1,
+   "name": "출애굽기",
+   "file": "02.json",
+   "chapters": 40,
+   "verses": 1213,
+   "bytes": 167824
+  },
+  {
+   "b": 2,
+   "name": "레위기",
+   "file": "03.json",
+   "chapters": 27,
+   "verses": 859,
+   "bytes": 117967
+  },
+  {
+   "b": 3,
+   "name": "민수기",
+   "file": "04.json",
+   "chapters": 36,
+   "verses": 1288,
+   "bytes": 171973
+  },
+  {
+   "b": 4,
+   "name": "신명기",
+   "file": "05.json",
+   "chapters": 34,
+   "verses": 959,
+   "bytes": 156438
+  },
+  {
+   "b": 5,
+   "name": "여호수아",
+   "file": "06.json",
+   "chapters": 24,
+   "verses": 658,
+   "bytes": 103038
+  },
+  {
+   "b": 6,
+   "name": "사사기",
+   "file": "07.json",
+   "chapters": 21,
+   "verses": 618,
+   "bytes": 107530
+  },
+  {
+   "b": 7,
+   "name": "룻기",
+   "file": "08.json",
+   "chapters": 4,
+   "verses": 85,
+   "bytes": 14759
+  },
+  {
+   "b": 8,
+   "name": "사무엘상",
+   "file": "09.json",
+   "chapters": 31,
+   "verses": 810,
+   "bytes": 142663
+  },
+  {
+   "b": 9,
+   "name": "사무엘하",
+   "file": "10.json",
+   "chapters": 24,
+   "verses": 695,
+   "bytes": 117040
+  },
+  {
+   "b": 10,
+   "name": "열왕기상",
+   "file": "11.json",
+   "chapters": 22,
+   "verses": 816,
+   "bytes": 135815
+  },
+  {
+   "b": 11,
+   "name": "열왕기하",
+   "file": "12.json",
+   "chapters": 25,
+   "verses": 719,
+   "bytes": 127050
+  },
+  {
+   "b": 12,
+   "name": "역대상",
+   "file": "13.json",
+   "chapters": 29,
+   "verses": 942,
+   "bytes": 120517
+  },
+  {
+   "b": 13,
+   "name": "역대하",
+   "file": "14.json",
+   "chapters": 36,
+   "verses": 822,
+   "bytes": 142788
+  },
+  {
+   "b": 14,
+   "name": "에스라",
+   "file": "15.json",
+   "chapters": 10,
+   "verses": 280,
+   "bytes": 40487
+  },
+  {
+   "b": 15,
+   "name": "느헤미야",
+   "file": "16.json",
+   "chapters": 13,
+   "verses": 406,
+   "bytes": 60093
+  },
+  {
+   "b": 16,
+   "name": "에스더",
+   "file": "17.json",
+   "chapters": 10,
+   "verses": 167,
+   "bytes": 28603
+  },
+  {
+   "b": 17,
+   "name": "욥기",
+   "file": "18.json",
+   "chapters": 42,
+   "verses": 1070,
+   "bytes": 111306
+  },
+  {
+   "b": 18,
+   "name": "시편",
+   "file": "19.json",
+   "chapters": 150,
+   "verses": 2461,
+   "bytes": 266130
+  },
+  {
+   "b": 19,
+   "name": "잠언",
+   "file": "20.json",
+   "chapters": 31,
+   "verses": 915,
+   "bytes": 93464
+  },
+  {
+   "b": 20,
+   "name": "전도서",
+   "file": "21.json",
+   "chapters": 12,
+   "verses": 222,
+   "bytes": 31521
+  },
+  {
+   "b": 21,
+   "name": "아가",
+   "file": "22.json",
+   "chapters": 8,
+   "verses": 118,
+   "bytes": 15840
+  },
+  {
+   "b": 22,
+   "name": "이사야",
+   "file": "23.json",
+   "chapters": 66,
+   "verses": 1292,
+   "bytes": 218163
+  },
+  {
+   "b": 23,
+   "name": "예레미야",
+   "file": "24.json",
+   "chapters": 52,
+   "verses": 1364,
+   "bytes": 243673
+  },
+  {
+   "b": 24,
+   "name": "예레미야애가",
+   "file": "25.json",
+   "chapters": 5,
+   "verses": 154,
+   "bytes": 20001
+  },
+  {
+   "b": 25,
+   "name": "에스겔",
+   "file": "26.json",
+   "chapters": 48,
+   "verses": 1273,
+   "bytes": 209625
+  },
+  {
+   "b": 26,
+   "name": "다니엘",
+   "file": "27.json",
+   "chapters": 12,
+   "verses": 357,
+   "bytes": 65928
+  },
+  {
+   "b": 27,
+   "name": "호세아",
+   "file": "28.json",
+   "chapters": 14,
+   "verses": 197,
+   "bytes": 32131
+  },
+  {
+   "b": 28,
+   "name": "요엘",
+   "file": "29.json",
+   "chapters": 3,
+   "verses": 73,
+   "bytes": 11786
+  },
+  {
+   "b": 29,
+   "name": "아모스",
+   "file": "30.json",
+   "chapters": 9,
+   "verses": 146,
+   "bytes": 24605
+  },
+  {
+   "b": 30,
+   "name": "오바댜",
+   "file": "31.json",
+   "chapters": 1,
+   "verses": 21,
+   "bytes": 3959
+  },
+  {
+   "b": 31,
+   "name": "요나",
+   "file": "32.json",
+   "chapters": 4,
+   "verses": 48,
+   "bytes": 7828
+  },
+  {
+   "b": 32,
+   "name": "미가",
+   "file": "33.json",
+   "chapters": 7,
+   "verses": 105,
+   "bytes": 18355
+  },
+  {
+   "b": 33,
+   "name": "나훔",
+   "file": "34.json",
+   "chapters": 3,
+   "verses": 47,
+   "bytes": 7630
+  },
+  {
+   "b": 34,
+   "name": "하박국",
+   "file": "35.json",
+   "chapters": 3,
+   "verses": 56,
+   "bytes": 9028
+  },
+  {
+   "b": 35,
+   "name": "스바냐",
+   "file": "36.json",
+   "chapters": 3,
+   "verses": 53,
+   "bytes": 9488
+  },
+  {
+   "b": 36,
+   "name": "학개",
+   "file": "37.json",
+   "chapters": 2,
+   "verses": 38,
+   "bytes": 6650
+  },
+  {
+   "b": 37,
+   "name": "스가랴",
+   "file": "38.json",
+   "chapters": 14,
+   "verses": 211,
+   "bytes": 35066
+  },
+  {
+   "b": 38,
+   "name": "말라기",
+   "file": "39.json",
+   "chapters": 4,
+   "verses": 55,
+   "bytes": 11909
+  },
+  {
+   "b": 39,
+   "name": "마태복음",
+   "file": "40.json",
+   "chapters": 28,
+   "verses": 1071,
+   "bytes": 135977
+  },
+  {
+   "b": 40,
+   "name": "마가복음",
+   "file": "41.json",
+   "chapters": 16,
+   "verses": 678,
+   "bytes": 85802
+  },
+  {
+   "b": 41,
+   "name": "누가복음",
+   "file": "42.json",
+   "chapters": 24,
+   "verses": 1151,
+   "bytes": 145822
+  },
+  {
+   "b": 42,
+   "name": "요한복음",
+   "file": "43.json",
+   "chapters": 21,
+   "verses": 879,
+   "bytes": 117804
+  },
+  {
+   "b": 43,
+   "name": "사도행전",
+   "file": "44.json",
+   "chapters": 28,
+   "verses": 1007,
+   "bytes": 135565
+  },
+  {
+   "b": 44,
+   "name": "로마서",
+   "file": "45.json",
+   "chapters": 16,
+   "verses": 433,
+   "bytes": 61450
+  },
+  {
+   "b": 45,
+   "name": "고린도전서",
+   "file": "46.json",
+   "chapters": 16,
+   "verses": 437,
+   "bytes": 60007
+  },
+  {
+   "b": 46,
+   "name": "고린도후서",
+   "file": "47.json",
+   "chapters": 13,
+   "verses": 256,
+   "bytes": 39847
+  },
+  {
+   "b": 47,
+   "name": "갈라디아서",
+   "file": "48.json",
+   "chapters": 6,
+   "verses": 149,
+   "bytes": 20287
+  },
+  {
+   "b": 48,
+   "name": "에베소서",
+   "file": "49.json",
+   "chapters": 6,
+   "verses": 155,
+   "bytes": 19280
+  },
+  {
+   "b": 49,
+   "name": "빌립보서",
+   "file": "50.json",
+   "chapters": 4,
+   "verses": 104,
+   "bytes": 14031
+  },
+  {
+   "b": 50,
+   "name": "골로새서",
+   "file": "51.json",
+   "chapters": 4,
+   "verses": 95,
+   "bytes": 12967
+  },
+  {
+   "b": 51,
+   "name": "데살로니가전서",
+   "file": "52.json",
+   "chapters": 5,
+   "verses": 89,
+   "bytes": 12170
+  },
+  {
+   "b": 52,
+   "name": "데살로니가후서",
+   "file": "53.json",
+   "chapters": 3,
+   "verses": 47,
+   "bytes": 6744
+  },
+  {
+   "b": 53,
+   "name": "디모데전서",
+   "file": "54.json",
+   "chapters": 6,
+   "verses": 113,
+   "bytes": 15089
+  },
+  {
+   "b": 54,
+   "name": "디모데후서",
+   "file": "55.json",
+   "chapters": 4,
+   "verses": 83,
+   "bytes": 11154
+  },
+  {
+   "b": 55,
+   "name": "디도서",
+   "file": "56.json",
+   "chapters": 3,
+   "verses": 46,
+   "bytes": 6570
+  },
+  {
+   "b": 56,
+   "name": "빌레몬서",
+   "file": "57.json",
+   "chapters": 1,
+   "verses": 25,
+   "bytes": 2928
+  },
+  {
+   "b": 57,
+   "name": "히브리서",
+   "file": "58.json",
+   "chapters": 13,
+   "verses": 303,
+   "bytes": 43164
+  },
+  {
+   "b": 58,
+   "name": "야고보서",
+   "file": "59.json",
+   "chapters": 5,
+   "verses": 108,
+   "bytes": 14373
+  },
+  {
+   "b": 59,
+   "name": "베드로전서",
+   "file": "60.json",
+   "chapters": 5,
+   "verses": 105,
+   "bytes": 15879
+  },
+  {
+   "b": 60,
+   "name": "베드로후서",
+   "file": "61.json",
+   "chapters": 3,
+   "verses": 61,
+   "bytes": 9542
+  },
+  {
+   "b": 61,
+   "name": "요한일서",
+   "file": "62.json",
+   "chapters": 5,
+   "verses": 105,
+   "bytes": 16423
+  },
+  {
+   "b": 62,
+   "name": "요한이서",
+   "file": "63.json",
+   "chapters": 1,
+   "verses": 13,
+   "bytes": 1917
+  },
+  {
+   "b": 63,
+   "name": "요한삼서",
+   "file": "64.json",
+   "chapters": 1,
+   "verses": 15,
+   "bytes": 2078
+  },
+  {
+   "b": 64,
+   "name": "유다서",
+   "file": "65.json",
+   "chapters": 1,
+   "verses": 25,
+   "bytes": 4329
+  },
+  {
+   "b": 65,
+   "name": "요한계시록",
+   "file": "66.json",
+   "chapters": 22,
+   "verses": 404,
+   "bytes": 64184
+  }
+ ]
+}

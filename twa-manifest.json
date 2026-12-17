@@ -1,0 +1,55 @@
+{
+  "packageId": "kr.warmchurch.bible2027",
+  "host": "zusarang1925-sketch.github.io",
+  "name": "말씀 한 끼 — 따뜻한교회 2027 성경통독",
+  "launcherName": "말씀 한 끼",
+  "display": "standalone",
+  "themeColor": "#3E5B45",
+  "themeColorDark": "#131411",
+  "navigationColor": "#F6F0E3",
+  "navigationColorDark": "#131411",
+  "backgroundColor": "#F6F0E3",
+  "enableNotifications": false,
+  "startUrl": "/warm-church-bible-2027/",
+  "iconUrl": "https://zusarang1925-sketch.github.io/warm-church-bible-2027/icon-512.png",
+  "maskableIconUrl": "https://zusarang1925-sketch.github.io/warm-church-bible-2027/icon-maskable-512.png",
+  "monochromeIconUrl": "https://zusarang1925-sketch.github.io/warm-church-bible-2027/favicon.svg",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "오늘 말씀 바로 듣기",
+      "shortName": "오늘 말씀",
+      "url": "/warm-church-bible-2027/index.html?go=listen",
+      "chosenIconUrl": "https://zusarang1925-sketch.github.io/warm-church-bible-2027/icon-192.png"
+    },
+    {
+      "name": "내 기록 · 백업",
+      "shortName": "내 기록",
+      "url": "/warm-church-bible-2027/index.html#tools",
+      "chosenIconUrl": "https://zusarang1925-sketch.github.io/warm-church-bible-2027/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://zusarang1925-sketch.github.io/warm-church-bible-2027/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://zusarang1925-sketch.github.io/warm-church-bible-2027/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}

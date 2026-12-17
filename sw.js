@@ -1,11 +1,14 @@
 /* 따뜻한 밥상 · 말씀 한 끼 — 서비스워커
    - 한 번 열어 두면 인터넷이 약해도 다시 열립니다(오프라인 캐시).
-   - 화면(index.html)은 '인터넷 먼저'라서 새 글이 올라오면 바로 반영됩니다.
+   - 화면(index.html)은 '인터넷 먼저'라서 새 배포가 바로 반영됩니다.
+   - 성경 본문(bible/krv/*.json)은 '캐시 먼저' — 한 번 받은 권은 인터넷이 없어도 읽고 들을 수 있습니다.
    - 읽음 도장·메모(localStorage)는 서비스워커가 건드리지 않습니다. */
-var CACHE = 'warm-bible-v1.0.0';
+var CACHE = 'warm-bible-v1.1.0';
+var BIBLE = 'warm-bible-bible-v1';
 var ASSETS = [
   './',
   './index.html',
+  './privacy.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -29,7 +32,8 @@ self.addEventListener('install', function (ev) {
 self.addEventListener('activate', function (ev) {
   ev.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== BIBLE; })
+        .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -44,6 +48,25 @@ self.addEventListener('fetch', function (ev) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== location.origin) { return; }   /* 폰트 등 바깥 주소는 그대로 */
+
+  /* 성경 본문: 캐시 먼저(오프라인 확실), 없으면 받아서 저장 */
+  if (url.pathname.indexOf('/bible/krv/') > -1) {
+    ev.respondWith(
+      caches.open(BIBLE).then(function (c) {
+        return c.match(req).then(function (hit) {
+          if (hit) { return hit; }
+          return fetch(req).then(function (res) {
+            if (res && res.ok) {
+              var copy = res.clone();
+              c.put(req, copy).catch(function () { /* 용량 초과 등은 무시 */ });
+            }
+            return res;
+          });
+        });
+      })
+    );
+    return;
+  }
 
   /* 화면 이동: 인터넷 먼저 → 실패하면 캐시 */
   if (req.mode === 'navigate') {
