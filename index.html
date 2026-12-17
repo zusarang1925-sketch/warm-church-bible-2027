@@ -2759,8 +2759,11 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     }).catch(function (err) {
       if (tok !== lp.load) { return; }
       try { console.error('본문 불러오기 실패', err); } catch (e) { /* 무시 */ }
-      lpEl.reader.innerHTML = '<p class="lp-load">본문을 불러오지 못했어요.<br>인터넷 연결을 확인하고 다시 눌러 주세요.<br><br>이미 한 번 들은 날은 인터넷이 없어도 들을 수 있습니다.</p>';
-      lpMsg('본문을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.', true);
+      lpEl.reader.innerHTML = '<p class="lp-load">본문을 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.<br><br>이미 한 번 들은 날은 인터넷이 없어도 들을 수 있습니다.</p>' +
+        '<p class="lp-load" style="margin-top:0"><button class="lp-sub" type="button" id="lpRetry" style="max-width:220px;margin:0 auto">다시 시도</button></p>';
+      var rb = $('lpRetry');
+      if (rb) { rb.addEventListener('click', function () { lpOpenBible(day, false); }); }
+      lpMsg('본문을 불러오지 못했어요. ‘다시 시도’를 눌러 주세요.', true);
       if (lpEl.failAudio) { lpEl.failAudio.hidden = false; }
     });
   }
