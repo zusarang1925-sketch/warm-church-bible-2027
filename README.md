@@ -94,3 +94,9 @@
 
 통독 일정(365일 분량 배분)은 `index.html` 안의 `PLAN` 배열에 있습니다.
 본문 변환 스크립트는 `work/bible2027/build_krv_split.py`, 검증은 `work/bible2027/test_app.py`.
+
+## 채널 연결 (2026-12-17)
+- 하단 ‘따뜻한 밥상 채널’ 카드: 📲 따뜻한 말씀한끼 앱 설치(`install/`) · 📖 티스토리(`https://warmbapsang.tistory.com`) · ✳️ X(`https://x.com/warmbapsang`) · 📷 인스타그램(`https://www.instagram.com/warmbapsang_warmchurch`) · 📺 교회 유튜브
+- `install/index.html` 꼬리말에도 티스토리·X·인스타그램·유튜브 링크
+- 앱 표시 이름: `따뜻한 말씀한끼` (manifest `short_name`, `apple-mobile-web-app-title`, 설치 안내 문구)
+- localStorage 키(`read.v1.*`, `memo.v1.*`, `listen.*`, `ui.*`, `bible.pos.v1`)는 변경하지 않음
