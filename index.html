@@ -340,6 +340,10 @@ a{color:inherit;text-decoration:none}
 .lp-tabs button{flex:1;font-size:calc(12px * var(--fsx,1));font-weight:600;color:var(--muted);padding:8px 4px;border-radius:8px;transition:background .16s,color .16s}
 .lp-tabs button.on{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
 .lp-paste{margin-top:11px}
+.lp-paste-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.lp-paste-h span{font-size:calc(10.5px * var(--fsx,1));color:var(--muted);line-height:1.45}
+.lp-paste-h button{flex:0 0 auto;min-height:34px;padding:7px 11px;border-radius:999px;border:1px solid var(--green);background:var(--green-soft);color:var(--green);font-size:calc(11px * var(--fsx,1));font-weight:700;white-space:nowrap}
+.lp-paste-h button[disabled]{opacity:.55}
 .lp-paste textarea{display:block;width:100%;min-height:104px;max-height:28vh;border:1px solid var(--line);background:var(--paper-2);border-radius:11px;padding:11px 12px;font-family:var(--serif);font-size:calc(14px * var(--fsx,1));line-height:1.7;color:var(--ink);resize:vertical;outline:none}
 .lp-paste textarea::placeholder{color:var(--muted);opacity:.8;font-family:var(--sans);font-size:calc(12px * var(--fsx,1))}
 .lp-prow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:8px}
@@ -909,6 +913,10 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
     <div class="lp-chaps" id="lpChaps" role="group" aria-label="장 이동" hidden></div>
     <div class="lp-paste" id="lpPasteBox" hidden>
+      <div class="lp-paste-h">
+        <span>읽고 싶은 본문을 붙여넣으세요.</span>
+        <button type="button" id="lpFillToday">📖 오늘 본문 담기</button>
+      </div>
       <textarea id="lpText" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="읽을 본문"></textarea>
       <div class="lp-prow">
         <button type="button" id="lpPasteBtn">📋 붙여넣기</button>
@@ -2616,7 +2624,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     open: $('lpOpen'), guide: $('lpGuideBtn'), pasteOpen: $('lpPaste'),
     tabB: $('lpTabBible'), tabG: $('lpTabGuide'), tabP: $('lpTabPaste'), pasteBox: $('lpPasteBox'),
     chaps: $('lpChaps'), here: $('lpHere'),
-    text: $('lpText'), pasteBtn: $('lpPasteBtn'), clear: $('lpClear'), apply: $('lpApply'),
+    text: $('lpText'), pasteBtn: $('lpPasteBtn'), clear: $('lpClear'), apply: $('lpApply'), fillToday: $('lpFillToday'),
     reader: $('lpReader'), msg: $('lpMsg'), failAudio: $('lpFailAudio'), voices: $('lpVoices'),
     play: $('lpPlay'), prev: $('lpPrev'), next: $('lpNext'), pos: $('lpPos'), stat: $('lpStat'),
     fill: $('lpFill'), set: $('lpSet'), rate: $('lpRate'), voiceBtn: $('lpVoiceBtn'), title: $('lpTitle'),
@@ -3321,6 +3329,24 @@ textarea.ev-in{resize:none;font-family:inherit}
     lpSavePos(i);
     if (was) { lpSay(i); } else { lpHL(true); lpUI(); }
   });
+
+  if (lpEl.fillToday) {
+    lpEl.fillToday.addEventListener('click', function () {
+      if (lpEl.fillToday.disabled) { return; }
+      lpEl.fillToday.disabled = true;
+      lpEl.fillToday.textContent = '불러오는 중…';
+      lpBibleData(todayIdx).then(function (res) {
+        lpEl.text.value = bibleBodyText(res, todayIdx);
+        lpEl.fillToday.textContent = '📖 오늘 본문 담기';
+        lpEl.fillToday.disabled = false;
+        lpMsg('오늘 본문 ' + res.total + '절을 담았어요. ‘읽기 시작’을 누르면 읽어 드립니다.');
+      }, function () {
+        lpEl.fillToday.textContent = '📖 오늘 본문 담기';
+        lpEl.fillToday.disabled = false;
+        lpMsg('본문을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true);
+      });
+    });
+  }
 
   lpEl.pasteBtn.addEventListener('click', function () {
     var nav = window.navigator;
