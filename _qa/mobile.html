@@ -24,6 +24,11 @@
   <figure><figcaption>④ 데스크톱 1280px — 말씀 듣기 카드</figcaption><iframe class="wide" id="d" src="../index.html"></iframe></figure>
 </div>
 <script>
+function scrollToEl(doc, el, pad) {
+  var y = 0, n = el;
+  while (n && n !== doc.body) { y += n.offsetTop; n = n.offsetParent; }
+  try { doc.defaultView.scrollTo(0, Math.max(0, y - (pad || 200))); } catch (e) {}
+}
 function ready(fr, cb) {
   var n = 0;
   (function chk() {
@@ -34,7 +39,7 @@ function ready(fr, cb) {
   })();
 }
 var a = document.getElementById('a'), b = document.getElementById('b'), c = document.getElementById('c'), d = document.getElementById('d');
-ready(a, function (doc) { doc.getElementById('listenSec').scrollIntoView({ block: 'center' }); });
+ready(a, function (doc) { scrollToEl(doc, doc.getElementById('listenSec'), 240); });
 ready(b, function (doc) {
   doc.getElementById('lpOpen').click();
   var ps = doc.querySelectorAll('#lpReader p.lp-p');
@@ -47,7 +52,7 @@ ready(c, function (doc) {
   var ps = doc.querySelectorAll('#lpReader p.lp-p');
   if (ps[0]) { ps[0].querySelector('.lp-s').click(); }
 });
-ready(d, function (doc) { doc.getElementById('listenSec').scrollIntoView({ block: 'center' }); });
+ready(d, function (doc) { scrollToEl(doc, doc.getElementById('listenSec'), 240); });
 </script>
 </body>
 </html>
