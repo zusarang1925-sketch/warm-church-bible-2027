@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F6F0E3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131411" media="(prefers-color-scheme: dark)">
 <title>따뜻한 밥상 · 따뜻한 말씀한끼 — 따뜻한교회 2027 성경통독</title>
-<meta name="description" content="따뜻한 밥상 · 따뜻한 말씀한끼 — 따뜻한교회 2027 성경통독. 2027년 365일 성경 1독 통독표와 개역개정 본문 연결. 매일 분량을 확인하고 읽음 도장·한 줄 메모를 이 휴대폰에 저장하세요.">
+<meta name="description" content="따뜻한 밥상 · 따뜻한 말씀한끼 — 따뜻한교회 2027 성경통독. 2027년 365일 성경 1독 통독표와 개역개정 본문 연결, 「날마다 솟는 샘물」 큐티 체크, 전도 대상자 기도 수첩. 매일 분량을 확인하고 읽음 도장·한 줄 메모를 이 휴대폰에 저장하세요.">
 <meta name="keywords" content="성경통독, 2027 성경통독표, 개역개정, 따뜻한 말씀한끼, 365일 성경일독, 따뜻한교회, 말씀묵상, 통독표">
 <meta name="author" content="따뜻한교회">
 <meta name="robots" content="index,follow">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="따뜻한 밥상 · 따뜻한 말씀한끼">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="따뜻한교회 2027 성경통독, 따뜻한 말씀한끼">
-<meta property="og:description" content="하루하루 말씀을 읽고 들으며 하나님을 알아가는 365일 성경통독에 함께해요.">
+<meta property="og:description" content="하루하루 말씀을 읽고 들으며 하나님을 알아가는 365일 성경통독에 함께해요. 큐티 체크와 전도 대상자 기도 수첩도 한 앱에.">
 <meta property="og:url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/">
 <meta property="og:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
 <meta property="og:image:secure_url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
@@ -529,7 +529,83 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .qrbox span{font-size:calc(10.5px * var(--fsx,1));color:var(--muted)}
 .share-url{margin:12px 0 0;text-align:center;font-size:calc(11px * var(--fsx,1));color:var(--muted);word-break:break-all}
 
+/* ── 사명선언서 · 큐티 · 전도 기도 수첩 ─── */
+.creed{
+  position:relative;text-align:center;padding:20px 18px 18px;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;
+}
+.creed::before,.creed::after{content:"";position:absolute;left:16px;right:16px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 22%,var(--gold) 78%,transparent);opacity:.4}
+.creed::before{top:9px}
+.creed::after{bottom:9px}
+.creed-k{margin:0;font-size:calc(10px * var(--fsx,1));font-weight:700;letter-spacing:.16em;color:var(--gold-2)}
+.creed-t{margin:9px 0 0;font-family:var(--serif);font-size:calc(15px * var(--fsx,1));font-weight:700;line-height:1.78;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.creed-f{margin:9px 0 0;font-size:calc(10px * var(--fsx,1));color:var(--muted);letter-spacing:.04em}
+
+.qt-card{padding:17px}
+.qt-day{margin:0;font-family:var(--serif);font-size:calc(13px * var(--fsx,1));font-weight:700;color:var(--green);letter-spacing:.01em}
+.qt-lead{margin:7px 0 0;font-size:calc(12px * var(--fsx,1));line-height:1.7;color:var(--ink-2);word-break:keep-all}
+.qt-big{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:58px;margin-top:13px;
+  border-radius:14px;border:1.5px dashed var(--line-2);background:var(--paper-2);color:var(--ink-2);
+  font-size:calc(15px * var(--fsx,1));font-weight:700;letter-spacing:-.01em;word-break:keep-all;
+  transition:background .18s,border-color .18s,color .18s,transform .12s;
+}
+.qt-big .qt-tick{display:none;font-size:calc(16px * var(--fsx,1))}
+.qt-big.on{background:var(--green);border:1.5px solid var(--green);color:var(--on-green);box-shadow:0 10px 22px -16px rgba(62,91,69,.9)}
+.qt-big.on .qt-tick{display:inline}
+.qt-big:active{transform:scale(.99)}
+.qt-sum{margin:10px 0 0;font-size:calc(11.5px * var(--fsx,1));font-weight:600;color:var(--green);text-align:center;word-break:keep-all}
+.qt-l{display:block;margin:15px 0 6px;font-size:calc(10px * var(--fsx,1));font-weight:700;letter-spacing:.14em;color:var(--muted)}
+#qtMemo{display:block;width:100%;border:1px solid var(--line);background:var(--paper-2);border-radius:11px;padding:10px 12px;resize:none;font-family:var(--pen);font-size:calc(16.5px * var(--fsx,1));line-height:1.6;min-height:64px;outline:none}
+#qtMemo::placeholder{color:var(--muted);opacity:.75}
+.qt-past{margin-top:13px;border-top:1px dashed var(--line);padding-top:9px}
+.qt-past summary{display:flex;align-items:center;min-height:46px;font-size:calc(12px * var(--fsx,1));font-weight:600;color:var(--ink-2);cursor:pointer;list-style:none}
+.qt-past summary::-webkit-details-marker{display:none}
+.qt-past summary::after{content:'▾';margin-left:auto;color:var(--muted)}
+.qt-past[open] summary::after{content:'▴'}
+.qt-list{display:grid;gap:7px;margin-top:4px}
+.qt-row{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);text-align:left}
+.qt-row .qt-rd{min-width:0;font-size:calc(12.5px * var(--fsx,1));font-weight:700;color:var(--ink-2);white-space:nowrap}
+.qt-row .qt-rs{margin-left:auto;font-size:calc(11.5px * var(--fsx,1));color:var(--muted);white-space:nowrap}
+.qt-row.on{border-color:var(--green);background:var(--green-soft)}
+.qt-row.on .qt-rs{color:var(--green);font-weight:700}
+.qt-note{margin:9px 0 0;font-size:calc(10px * var(--fsx,1));line-height:1.7;color:var(--muted);word-break:keep-all}
+.qt-note a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+
+#ev{margin-top:30px}
+#ev .sec-head{margin-bottom:15px}
+.ev-card{padding:17px}
+.ev-list{display:grid;gap:10px;margin-top:12px}
+.ev-item{border:1px solid var(--line);border-radius:13px;background:var(--paper-2);padding:12px 13px}
+.ev-item.on{border-color:var(--green);background:var(--green-soft)}
+.ev-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.ev-name{font-family:var(--serif);font-size:calc(17px * var(--fsx,1));font-weight:700;color:var(--ink);word-break:keep-all}
+.ev-rel{font-size:calc(11.5px * var(--fsx,1));color:var(--muted)}
+.ev-edit{margin-left:auto;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:calc(12px * var(--fsx,1));font-weight:600;color:var(--ink-2)}
+.ev-topic{margin:6px 0 0;font-size:calc(13px * var(--fsx,1));line-height:1.7;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.ev-meta{margin:7px 0 0;font-size:calc(11px * var(--fsx,1));color:var(--muted);font-variant-numeric:tabular-nums}
+.ev-pray{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;border-radius:12px;border:1.5px solid var(--green);background:var(--paper);color:var(--green);font-size:calc(14px * var(--fsx,1));font-weight:700;word-break:keep-all;padding:6px 10px}
+.ev-pray.on{background:var(--green);color:var(--on-green)}
+.ev-again{display:block;width:100%;min-height:44px;margin-top:6px;border-radius:10px;font-size:calc(11.5px * var(--fsx,1));color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.ev-more{display:block;width:100%;min-height:52px;margin-top:10px;border:1px solid var(--line-2);border-radius:12px;background:var(--paper);font-size:calc(13px * var(--fsx,1));font-weight:700;color:var(--ink-2)}
+.ev-add{width:100%;margin-top:10px}
+.ev-empty{margin:0;font-size:calc(12.5px * var(--fsx,1));line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.ev-l{display:block;margin:14px 0 6px;font-size:calc(11px * var(--fsx,1));font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.ev-in{display:block;width:100%;border:1px solid var(--line);background:var(--paper-2);border-radius:11px;padding:12px;font-size:calc(16px * var(--fsx,1));line-height:1.55;outline:none;color:var(--ink)}
+.ev-in::placeholder{color:var(--muted);opacity:.75}
+textarea.ev-in{resize:none;font-family:inherit}
+.ev-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ev-acts .tbtn{width:100%;min-height:52px}
+.ev-acts .tbtn.primary{grid-column:auto;padding:12px 8px}
+.ev-delbox{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line)}
+.ev-delb{display:block;width:100%;min-height:46px;font-size:calc(11.5px * var(--fsx,1));color:var(--stamp);text-decoration:underline;text-underline-offset:3px}
+.ev-delq{margin:0;font-size:calc(12px * var(--fsx,1));line-height:1.7;color:var(--stamp);text-align:center;word-break:keep-all}
+.ev-delrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ev-delrow .tbtn{width:100%;min-height:50px}
+.ev-delrow .tbtn[data-delno]{border-color:var(--line-2);color:var(--ink);font-weight:700}
+.ev-delok{border-color:var(--stamp);color:var(--stamp);font-weight:700}
 @media (max-width:364px){
+  .creed-t{font-size:calc(14px * var(--fsx,1))}
   .chapters{font-size:calc(20px * var(--fsx,1))}
   .stamp{width:70px;height:70px}
   .row-d{min-width:46px}
@@ -625,6 +701,46 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </div>
   </section>
 
+  <section class="sec" id="creed" aria-label="우리 교회 사명선언서">
+    <div class="creed">
+      <p class="creed-k">우리 교회가 함께 품는 마음</p>
+      <p class="creed-t">우리는 말씀과 기도로 회복되어 복음의 증인되어 한 영혼을 구원하는 예배공동체 따뜻한 교회입니다</p>
+      <p class="creed-f">따뜻한교회 사명선언서</p>
+    </div>
+  </section>
+
+  <section class="sec" id="qt">
+    <div class="sec-head"><h2>날마다 솟는 샘물 큐티</h2><span class="legend" id="qtHead">오늘의 묵상</span></div>
+    <div class="card qt-card">
+      <p class="qt-day" id="qtDay">오늘</p>
+      <p class="qt-lead" id="qtLead">오늘도 말씀으로 하루를 시작해요. 다 읽으셨다면 아래 단추를 눌러 주세요.</p>
+      <button class="qt-big" id="qtToday" type="button" aria-pressed="false">
+        <span class="qt-tick" aria-hidden="true">✓</span>
+        <span id="qtTodayTxt">오늘 큐티 마쳤습니다</span>
+      </button>
+      <p class="qt-sum" id="qtSum" role="status" aria-live="polite">이번 달 0번 묵상했어요</p>
+      <label class="qt-l" for="qtMemo">오늘 마음에 남은 한 줄</label>
+      <textarea id="qtMemo" rows="2" placeholder="오늘 묵상에서 남은 한 문장…"></textarea>
+      <details class="qt-past" id="qtPast">
+        <summary>지난 묵상 기록 보기</summary>
+        <div class="qt-list" id="qtList"></div>
+        <p class="qt-note">지난 날을 빠뜨리셨다면 그 날짜를 눌러 표시할 수 있어요. 잘못 눌렀을 때는 한 번 더 누르면 풀립니다.</p>
+      </details>
+      <p class="qt-note">「날마다 솟는 샘물」 본문은 <a href="https://www.365qt.com/" target="_blank" rel="noopener">공식 누리집(365qt.com) ↗</a>에서 보실 수 있어요. 새 창으로 열립니다. 한 줄 묵상은 이 휴대폰에만 저장됩니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="ev">
+    <div class="sec-head"><h2>내가 품은 한 영혼</h2><span class="legend" id="evHead">기도 수첩</span></div>
+    <div class="card ev-card">
+      <p class="qt-lead" id="evLead">오늘도 한 영혼을 위해 기도해요.</p>
+      <div class="ev-list" id="evList"></div>
+      <button class="ev-more" id="evMore" type="button" hidden>전체 기도 대상자 보기</button>
+      <button class="tbtn primary ev-add" id="evAdd" type="button"><i aria-hidden="true">＋</i>새로운 기도 대상자 추가</button>
+      <p class="tools-f">이름과 기도제목은 <b>이 휴대폰에만</b> 저장됩니다. 백업 파일을 다른 분께 보낼 때는 이 내용이 함께 담긴다는 점을 기억해 주세요.</p>
+    </div>
+  </section>
+
   <section class="sec" id="listenSec">
     <div class="card lp-card">
       <div class="lp-h"><h2>말씀 듣기</h2><span>누르면 바로 읽고 들려드려요</span></div>
@@ -683,7 +799,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <section class="sec" id="tools">
     <div class="sec-head"><h2>내 기록</h2><span class="legend" id="saveState">이 휴대폰에 저장</span></div>
     <div class="card tools">
-      <p class="tools-d">읽음 도장과 메모는 <b>이 휴대폰 브라우저에만</b> 저장됩니다. 다른 분의 진도와 섞이지 않아요. 기기를 바꾸거나 인터넷 기록을 지우기 전에는 <b>백업</b>해 두세요.</p>
+      <p class="tools-d">읽음 도장과 메모, 큐티 기록, 전도 대상자 기도 기록은 모두 <b>이 휴대폰 브라우저에만</b> 저장됩니다. 다른 분의 진도와 섞이지 않아요. 기기를 바꾸거나 인터넷 기록을 지우기 전에는 <b>백업</b>해 두세요.</p>
       <div class="tbtns">
         <button class="tbtn primary" type="button" id="copyBtn"><i aria-hidden="true">📋</i>오늘 말씀 복사</button>
         <button class="tbtn" type="button" id="backupBtn">내 기록 백업</button>
@@ -691,7 +807,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <button class="tbtn" type="button" id="dlAll">말씀 전체 저장</button>
       </div>
       <p class="tools-f" id="dlNote">‘말씀 전체 저장’을 누르면 66권 본문(약 4.5MB)을 휴대폰에 받아 두어 <b>인터넷이 없어도</b> 읽고 들을 수 있습니다. 와이파이에서 한 번만 눌러 두세요.</p>
-      <p class="tools-f" id="toolsFoot">새 휴대폰에서는 ‘기록 불러오기’로 그대로 되살릴 수 있어요. 홈 화면에 추가하면 앱처럼 열립니다.</p>
+      <p class="tools-f" id="toolsFoot">새 휴대폰에서는 ‘기록 불러오기’로 그대로 되살릴 수 있어요. 백업에는 성경통독·메모뿐 아니라 큐티와 전도 기도 기록도 함께 담깁니다.</p>
       <p class="warn" id="storeWarn" hidden>이 브라우저에서는 자동 저장이 막혀 있어 창을 닫으면 기록이 사라집니다. ‘내 기록 백업’으로 꼭 보관해 주세요.</p>
     </div>
   </section>
@@ -791,6 +907,34 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <button class="lp-chip" type="button" data-rate="2.5" data-fast="1">2.5x</button>
         <button class="lp-voice" type="button" id="lpVoiceBtn">목소리 고르기</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="evWrap" hidden>
+  <div class="scrim" id="evScrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-top">
+      <div>
+        <span class="sh-day" id="evKicker">새 기도 대상자</span>
+        <span class="sh-date" id="evSub">이름과 기도제목을 적어 주세요</span>
+      </div>
+      <button class="sh-x" id="evClose" type="button" aria-label="닭기">✕</button>
+    </div>
+    <p class="sh-chap" id="evTitle" style="font-size:calc(18px * var(--fsx,1))">새 기도 대상자</p>
+    <label class="ev-l" for="evName">이름</label>
+    <input class="ev-in" id="evName" type="text" maxlength="40" autocomplete="off" placeholder="예: 김은혜">
+    <label class="ev-l" for="evRel">어떤 분인가요 (관계)</label>
+    <input class="ev-in" id="evRel" type="text" maxlength="30" autocomplete="off" placeholder="예: 이웃, 친구, 가족">
+    <label class="ev-l" for="evTopic">기도제목</label>
+    <textarea class="ev-in" id="evTopic" rows="3" maxlength="300" placeholder="예: 예수님을 만나고 믿음 안에 거하게 하소서"></textarea>
+    <div class="ev-acts">
+      <button class="tbtn" id="evCancel" type="button">그만두기</button>
+      <button class="tbtn primary" id="evSave" type="button">저장</button>
+    </div>
+    <div class="ev-delbox" id="evDelBox" hidden>
+      <button class="ev-delb" id="evDel" type="button" data-delask="1">이분 기록 지우기</button>
     </div>
   </div>
 </div>
@@ -1185,6 +1329,8 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     renderMonths();
     renderMonth();
     renderBooks();
+    renderQt();
+    renderEv();
     if (shIdx !== null) { renderSheetStamp(); }
     lpSyncDay();
   }
@@ -1354,9 +1500,11 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       if (v) { memo[String(i + 1)] = v; }
     }
     return {
-      app: 'warmchurch-bible-2027', v: 1,
+      app: 'warmchurch-bible-2027', v: 2, schemaVersion: 2,
       savedAt: new Date().toISOString(),
-      read: read, memo: memo
+      read: read, memo: memo,
+      qt: { days: qtArr(), memo: qtMemos() },
+      evangelism: evLoad()
     };
   }
   function backupCode() { return JSON.stringify(backupObj()); }
@@ -1445,9 +1593,9 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     tk.actRestore.hidden = isB;
     if (isB) {
       tk.kicker.textContent = '내 기록';
-      tk.sub.textContent = '읽음 ' + countRead() + '일 · 메모 ' + countMemo() + '개';
+      tk.sub.textContent = '읽음 ' + countRead() + '일 · 메모 ' + countMemo() + '개 · 큐티 ' + qtArr().length + '일 · 기도 ' + evLoad().people.length + '명';
       tk.title.textContent = '내 기록 백업';
-      tk.help.textContent = '아래 내용이 지금 이 휴대폰에 저장된 진도와 메모 전부입니다. 복사해 두시거나 파일로 저장해 두세요.';
+      tk.help.textContent = '아래 내용이 지금 이 휴대폰에 저장된 진도·메모·큐티·전도 기도 기록 전부입니다. 복사해 두시거나 파일로 저장해 두세요.';
       tk.code.readOnly = true;
       tk.code.removeAttribute('placeholder');
       tk.code.value = backupCode();
@@ -1456,11 +1604,11 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       tk.kicker.textContent = '내 기록';
       tk.sub.textContent = '불러오기';
       tk.title.textContent = '기록 불러오기';
-      tk.help.textContent = '백업해 둔 내용을 아래에 붙여넣거나 파일로 선택하세요. 지금 이 휴대폰에 있는 기록은 지우지 않고 합칩니다.';
+      tk.help.textContent = '백업해 둔 내용을 아래에 붙여넣거나 파일로 선택하세요. 지금 이 휴대폰에 있는 기록은 지우지 않고 합칩니다. 예전 백업 파일도 그대로 불러올 수 있어요.';
       tk.code.readOnly = false;
       tk.code.value = '';
       tk.code.setAttribute('placeholder', '백업 내용을 여기에 붙여넣으세요');
-      tk.toolFoot.textContent = '같은 날 메모가 이미 있으면 이 휴대폰의 내용을 그대로 둡니다.';
+      tk.toolFoot.textContent = '같은 날 메모·묵상이 이미 있으면 이 휴대폰의 내용을 그대로 둡니다.';
     }
   }
 
@@ -1485,13 +1633,14 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     var data;
     try { data = JSON.parse(txt); }
     catch (e) { toast('백업 내용을 읽지 못했어요. 복사한 내용이 잘리지 않았는지 확인해 주세요.'); return; }
-    if (!data || typeof data !== 'object' || Object.prototype.toString.call(data.read) !== '[object Array]') {
-      toast('성경통독 백업 내용이 아니에요.');
-      return;
-    }
-    var read = data.read;
+    if (!data || typeof data !== 'object') { toast('성경통독 백업 내용이 아니에요.'); return; }
+    var hasRead = Object.prototype.toString.call(data.read) === '[object Array]';
+    var qtIn = (data.qt && typeof data.qt === 'object') ? data.qt : null;
+    var evIn = (data.evangelism && typeof data.evangelism === 'object') ? data.evangelism : null;
+    if (!hasRead && !qtIn && !evIn) { toast('성경통독 백업 내용이 아니에요.'); return; }
+    var read = hasRead ? data.read : [];
     var memo = (data.memo && typeof data.memo === 'object') ? data.memo : {};
-    var rAdd = 0, mAdd = 0, i, d, v, key;
+    var rAdd = 0, mAdd = 0, qAdd = 0, qmAdd = 0, eAdd = 0, i, d, v, key, k;
     for (i = 0; i < read.length; i++) {
       d = parseInt(read[i], 10);
       if (!(d >= 1 && d <= N)) { continue; }
@@ -1504,9 +1653,55 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       if (!(d >= 1 && d <= N) || !v) { continue; }
       if (!store.getItem(mk(d - 1))) { put(mk(d - 1), v); mAdd++; }
     }
+    /* ── 큐티: 날짜는 합치고, 같은 날 묵상은 이 휴대폰 것을 둔다 ── */
+    var qDays = qtArr();
+    var inDays = (qtIn && Object.prototype.toString.call(qtIn.days) === '[object Array]') ? qtIn.days : [];
+    for (i = 0; i < inDays.length; i++) {
+      k = String(inDays[i] == null ? '' : inDays[i]);
+      if (isNaN(keyNo(k)) || qDays.indexOf(k) >= 0) { continue; }
+      qDays.push(k); qAdd++;
+    }
+    if (qAdd) { qtSaveDays(qDays); }
+    var qm = qtMemos(), inQm = (qtIn && qtIn.memo && typeof qtIn.memo === 'object') ? qtIn.memo : {};
+    for (key in inQm) {
+      if (!Object.prototype.hasOwnProperty.call(inQm, key) || isNaN(keyNo(key))) { continue; }
+      v = String(inQm[key] == null ? '' : inQm[key]).replace(/[ \t]+$/, '');
+      if (!v || qm[key]) { continue; }
+      qm[key] = v; qmAdd++;
+    }
+    if (qmAdd) { put(QT_MEMO, JSON.stringify(qm)); }
+    /* ── 전도 대상자: 같은 사람은 기록을 합치고, 이름·기도제목은 이 휴대폰 것을 둔다 ── */
+    var inEv = (evIn && Object.prototype.toString.call(evIn.people) === '[object Array]') ? evIn.people : [];
+    if (inEv.length) {
+      var cur = evLoad(), byId = {}, p, src, dd, dk, nm, sid;
+      for (i = 0; i < cur.people.length; i++) { byId[cur.people[i].id] = cur.people[i]; }
+      for (i = 0; i < inEv.length; i++) {
+        src = inEv[i];
+        if (!src || typeof src !== 'object') { continue; }
+        nm = String(src.name == null ? '' : src.name).replace(/\s+$/, '').slice(0, 40);
+        if (!nm) { continue; }
+        sid = String(src.id == null ? '' : src.id);
+        p = sid ? byId[sid] : null;
+        if (!p) {
+          p = {
+            id: sid || ('p' + Date.now().toString(36) + i), name: nm,
+            rel: String(src.rel == null ? '' : src.rel).replace(/\s+$/, '').slice(0, 30),
+            topic: String(src.topic == null ? '' : src.topic).replace(/\s+$/, '').slice(0, 300),
+            days: {}
+          };
+          cur.people.push(p); byId[p.id] = p; eAdd++;
+        }
+        dd = evDays(src.days);
+        for (dk in dd) {
+          if (!Object.prototype.hasOwnProperty.call(dd, dk)) { continue; }
+          if (!(p.days[dk] >= dd[dk])) { p.days[dk] = dd[dk]; }
+        }
+      }
+      evSaveData(cur);
+    }
     refresh();
     closeTools();
-    toast('불러왔어요 · 읽음 ' + rAdd + '일, 메모 ' + mAdd + '개를 더했어요');
+    toast('불러왔어요 · 읽음 ' + rAdd + '일, 메모 ' + mAdd + '개, 큐티 ' + qAdd + '일, 기도 ' + eAdd + '명을 더했어요');
   }
 
   tk.copyBtn.addEventListener('click', function () {
@@ -1583,6 +1778,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   function inviteMessage() {
     return [
       '2027년, 따뜻한교회와 함께 매일 ‘따뜻한 말씀한끼’ 나누어요.',
+      '성경 1독과 함께 「날마다 솟는 샘물」 큐티 체크, 전도 대상자 기도 수첩까지 한 앱에 담았어요.',
       '설치 없이 누르면 바로 열리고, 큰 글씨와 음성 듣기도 되어 편합니다.',
       '올 한 해 저와 함께 성경 1독 걸어가실래요?',
       pageUrl()
@@ -2179,21 +2375,26 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     var max = 180, s = String(t);
     if (s.length <= max) { return [s]; }
     var sents = s.match(/[^.!?。？！]+[.!?。？！]*/g) || [s];
-    var out = [], buf = '', i, k, se, ws, w;
+    var out = [], buf = '', i, k, se, cur, cut, cands;
+    function flush() { var x = buf.replace(/^\s+|\s+$/g, ''); if (x) { out.push(x); } buf = ''; }
     for (i = 0; i < sents.length; i++) {
       se = sents[i];
-      if (buf && (buf + se).length > max) { out.push(buf.replace(/^\s+|\s+$/g, '')); buf = ''; }
+      if (buf && (buf + se).length > max) { flush(); }
       if (se.length > max) {
-        ws = se.split(/\s+/);
-        for (k = 0; k < ws.length; k++) {
-          w = ws[k];
-          if (!w) { continue; }
-          if (buf && (buf + ' ' + w).length > max) { out.push(buf.replace(/^\s+|\s+$/g, '')); buf = w; }
-          else { buf = buf ? buf + ' ' + w : w; }
+        /* 문장이 너무 길면 쉼표·연결어미·어절 순서로 숨 쉴 자리를 찾아 나눈다 */
+        cur = se.replace(/^\s+/, '');
+        while (cur.length > max) {
+          cands = [cur.lastIndexOf(',', max), cur.lastIndexOf('·', max), cur.lastIndexOf('며 ', max), cur.lastIndexOf('고 ', max), cur.lastIndexOf('서 ', max), cur.lastIndexOf(' ', max)];
+          cut = -1;
+          for (k = 0; k < cands.length; k++) { if (cands[k] > 40) { cut = cands[k]; break; } }
+          if (cut < 40) { break; }
+          out.push(cur.slice(0, cut + 1).replace(/^\s+|\s+$/g, ''));
+          cur = cur.slice(cut + 1).replace(/^\s+/, '');
         }
+        buf = cur;
       } else { buf += se; }
     }
-    if (buf.replace(/^\s+|\s+$/g, '')) { out.push(buf.replace(/^\s+|\s+$/g, '')); }
+    flush();
     return out.length ? out : [s];
   }
 
@@ -2277,7 +2478,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
   var lp = {
     mode: 'guide', items: [], idx: 0, playing: false, paused: false, done: false,
-    session: 0, utt: 0, timer: 0, heard: false, startAt: 0, lastEnd: 0,
+    session: 0, utt: 0, timer: 0, watch: 0, heard: false, startAt: 0, lastEnd: 0,
     rate: 1, voiceURI: '', broken: false,
     day: null, chaps: [], total: 0, load: 0
   };
@@ -2361,7 +2562,26 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     var base = (g > 0) ? g : 320;
     var ms = base / r;
     if (r > 1.5) { ms = ms * Math.pow(1.5 / r, 0.45); }
-    return Math.max(45, Math.round(ms));
+    return Math.max(0, Math.round(ms));
+  }
+
+  /* 절에서 절로 — 문장부호와 장 전환에 맞춘 호흡(배속별, Gemini·ChatGPT 검수값)
+     · 마침표·물음표·느낌표 120/100/80ms  · 쉼표 70/55/45ms  · 이어지는 절 50/40/30ms
+     · 장 제목을 읽은 뒤 550/450/400ms  · 새 장으로 넘어가기 전 480/400/350ms */
+  function lpBridgeGap(it, nx) {
+    var r = Math.max(0.8, Math.min(LP_RATE_MAX, lp.rate || 1));
+    var t = r >= 2 ? 2 : (r >= 1.5 ? 1.5 : 1);
+    if (!it) { return 120; }
+    if (it.hd) { return t === 2 ? 400 : (t === 1.5 ? 450 : 550); }
+    if (nx && nx.hd) { return t === 2 ? 350 : (t === 1.5 ? 400 : 480); }
+    var s = String(it.txt || '').replace(/\s+$/, ''), e = s.slice(-1);
+    if (e === '.' || e === '?' || e === '!' || e === '。' || e === '？' || e === '！') {
+      return t === 2 ? 80 : (t === 1.5 ? 100 : 120);
+    }
+    if (e === ',' || e === '·' || e === '，' || e === '、') {
+      return t === 2 ? 45 : (t === 1.5 ? 55 : 70);
+    }
+    return t === 2 ? 30 : (t === 1.5 ? 40 : 50);
   }
 
   function esc(s) {
@@ -2540,7 +2760,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     } catch (e) { /* 무시 */ }
   }
 
-  function lpSay(i) {
+  function lpSay(i, chain) {
     if (!sp) { lpFail('nosupport'); return; }
     if (!lp.items.length) { return; }
     if (i >= lp.items.length) { lpFinish(); return; }
@@ -2553,7 +2773,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     var it = lp.items[lp.idx] || {};
     /* 한 절은 긴 경우 여러 토막으로 읽되, 하이라이트·이어듣기는 절 하나로 묶는다 */
     var parts = (it.parts && it.parts.length) ? it.parts : [it.sp || it.txt || ''];
-    var pi = 0;
+    var pi = 0, started = false, fresh = !chain;
 
     function speakPart() {
       if (sid !== lp.session) { return; }
@@ -2569,14 +2789,22 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       u.rate = lpEffRate();
       u.pitch = 0.97;
       u.volume = 1;
+      started = false;
       u.onstart = function () {
         if (sid !== lp.session || uid !== lp.utt) { return; }
+        started = true;
+        clearTimeout(lp.watch);
         lp.heard = true; lp.playing = true; lp.paused = false; lp.startAt = Date.now(); lpUI();
       };
       u.onend = function () {
         if (sid !== lp.session || uid !== lp.utt) { return; }
+        clearTimeout(lp.watch);
         pi++;
-        speakPart();
+        /* 토막 사이도 엔진이 이벤트를 정리할 틈을 20ms 준다 */
+        lp.timer = setTimeout(function () {
+          if (sid !== lp.session || uid !== lp.utt) { return; }
+          speakPart();
+        }, 20);
       };
       u.onerror = function (ev) {
         if (sid !== lp.session || uid !== lp.utt) { return; }
@@ -2586,31 +2814,62 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       };
       lp.startAt = Date.now();
       if (pi === 0) { lpUI(); lpHL(true); }
+      var firstPush = fresh;
+      fresh = false;
+
+      /* 발화가 시작되지 않으면 2.5초 뒤 조용한 안내만 (저절로 다시 읽지 않는다 — 중복 낭독 방지) */
+      function watch() {
+        clearTimeout(lp.watch);
+        lp.watch = setTimeout(function () {
+          if (sid !== lp.session || uid !== lp.utt || started) { return; }
+          var busy = false;
+          try { busy = !!(sp.speaking || sp.pending); } catch (e) { busy = false; }
+          if (busy) { return; }
+          lpMsg('음성 재생이 잠시 멈춘 것 같아요. 재생 단추를 한 번 더 눌러 주세요.', true);
+        }, 2500);
+      }
+
       var busy = false;
       try { busy = !!(sp.speaking || sp.pending); } catch (e) { busy = false; }
-      if (busy) {
+      if (!busy) {
+        try { sp.speak(u); } catch (e) { lpFail('speak'); return; }
+        watch();
+        return;
+      }
+      if (firstPush) {
+        /* 사용자가 방금 누른 재생: 남아 있던 소리를 정리하고 시작 */
         try { sp.cancel(); } catch (e) { /* 무시 */ }
         lp.timer = setTimeout(function () {
-          if (sid !== lp.session) { return; }
-          try { sp.speak(u); } catch (e) { lpFail('speak'); }
-        }, 130);
-      } else {
-        try { sp.speak(u); } catch (e) { lpFail('speak'); }
+          if (sid !== lp.session || uid !== lp.utt) { return; }
+          try { sp.speak(u); } catch (e) { lpFail('speak'); return; }
+          watch();
+        }, 120);
+        return;
       }
+      /* 절에서 절로 이어 읽기: 엔진을 끊지 않고, 잠깐 뒤 그대로 큐에 넣는다 */
+      lp.timer = setTimeout(function () {
+        if (sid !== lp.session || uid !== lp.utt) { return; }
+        try { sp.speak(u); } catch (e) { lpFail('speak'); return; }
+        watch();
+      }, 30);
     }
+    fresh = !chain;
     speakPart();
   }
 
   function lpAfter(sid) {
     lp.lastEnd = Date.now();
     if (lp.idx >= lp.items.length - 1) { lpFinish(); return; }
-    var it = lp.items[lp.idx];
+    var it = lp.items[lp.idx], nx = lp.items[lp.idx + 1];
     lpSavePos(lp.idx + 1);
+    /* 성경 낭독은 절 단위로 호흡을 계산하고, 안내·붙여넣기 본문은 원래 간격을 따른다 */
+    var bible = it.b != null;
+    var g = bible ? lpBridgeGap(it, nx) : 0;
     lp.timer = setTimeout(function () {
       if (sid !== lp.session) { return; }
       if (!lp.playing || lp.paused) { return; }
-      lpSay(lp.idx + 1);
-    }, lpGapMs(it.gap || 440));
+      lpSay(lp.idx + 1, true);
+    }, bible ? g : lpGapMs(it.gap || 440));
   }
 
   function lpFinish() {
@@ -3109,6 +3368,386 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       note.innerHTML = '말씀 전체를 저장해 두었어요. <b>인터넷이 없어도</b> 66권을 모두 읽고 들을 수 있습니다.';
     }
   })();
+
+  /* ══════════════════════════════════════════════════════════
+     「날마다 솟는 샘물」 큐티 체크 · 전도 대상자 기도 수첩
+     · Gemini·ChatGPT 공동 검수안 반영(오늘 중심·큰 단추·문구로 상태 표시)
+     · 새 기록은 각자 휴대폰에만 — 키: qt.v1.*, evangelism.v1
+     · 기존 read.v1.* · memo.v1.* · listen.* · ui.* 키는 건드리지 않는다
+  ═══════════════════════════════════════════════════════════ */
+  var QT_DAYS = 'qt.v1.days';
+  var QT_MEMO = 'qt.v1.memo';
+  var EV_KEY = 'evangelism.v1';
+
+  function dayKey(d) {
+    var x = d || new Date();
+    return x.getFullYear() + '-' + pad2(x.getMonth() + 1) + '-' + pad2(x.getDate());
+  }
+  function keyNo(k) {
+    var p = String(k).split('-');
+    if (p.length !== 3) { return NaN; }
+    var y = +p[0], m = +p[1], dd = +p[2];
+    if (!(y > 1900 && y < 2200 && m >= 1 && m <= 12 && dd >= 1 && dd <= 31)) { return NaN; }
+    var t = Date.UTC(y, m - 1, dd), c = new Date(t);
+    if (c.getUTCMonth() + 1 !== m || c.getUTCDate() !== dd) { return NaN; }
+    return Math.floor(t / 86400000);
+  }
+  function keyDate(k) { return new Date(keyNo(k) * 86400000); }
+  function shiftKey(k, n) {
+    var no = keyNo(k);
+    if (isNaN(no)) { return ''; }
+    var d = new Date((no + n) * 86400000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  /* ── 큐티 기록 ─────────────────────── */
+  function qtArr() {
+    var v, out = [], i, k;
+    try { v = JSON.parse(store.getItem(QT_DAYS) || '[]'); } catch (e) { v = []; }
+    if (Object.prototype.toString.call(v) !== '[object Array]') { return out; }
+    for (i = 0; i < v.length; i++) {
+      k = String(v[i] == null ? '' : v[i]);
+      if (!isNaN(keyNo(k)) && out.indexOf(k) < 0) { out.push(k); }
+    }
+    out.sort();
+    return out;
+  }
+  function qtSaveDays(a) { put(QT_DAYS, JSON.stringify(a.slice().sort())); }
+  function qtHas(k) { return qtArr().indexOf(k) >= 0; }
+  function qtToggle(k) {
+    var a = qtArr(), i = a.indexOf(k);
+    if (i >= 0) { a.splice(i, 1); } else { a.push(k); }
+    qtSaveDays(a);
+    return i < 0;
+  }
+  function qtMemos() {
+    var v;
+    try { v = JSON.parse(store.getItem(QT_MEMO) || '{}'); } catch (e) { v = {}; }
+    if (!v || typeof v !== 'object' || Object.prototype.toString.call(v) === '[object Array]') { return {}; }
+    return v;
+  }
+  function qtMemoGet(k) { var o = qtMemos(); return o[k] == null ? '' : String(o[k]); }
+  function qtMemoSet(k, t) {
+    var o = qtMemos(), v = String(t == null ? '' : t).replace(/[ \t]+$/, '');
+    if (v) { o[k] = v; } else { delete o[k]; }
+    put(QT_MEMO, JSON.stringify(o));
+  }
+  function qtStreak(today) {
+    var a = qtArr(), cur, n = 1;
+    cur = a.indexOf(today) >= 0 ? today : shiftKey(today, -1);
+    if (a.indexOf(cur) < 0) { return 0; }
+    while (n < 4000 && a.indexOf(shiftKey(cur, -1)) >= 0) { n++; cur = shiftKey(cur, -1); }
+    return n;
+  }
+  function qtMonthCount(ym) {
+    var a = qtArr(), i, n = 0;
+    for (i = 0; i < a.length; i++) { if (a[i].indexOf(ym) === 0) { n++; } }
+    return n;
+  }
+
+  var qtEl = {
+    day: $('qtDay'), lead: $('qtLead'), btn: $('qtToday'), txt: $('qtTodayTxt'),
+    sum: $('qtSum'), head: $('qtHead'), memo: $('qtMemo'), list: $('qtList')
+  };
+  var qtTimer = 0;
+
+  function renderQt() {
+    if (!qtEl || !qtEl.btn) { return; }
+    var tk = dayKey(new Date()), dt = new Date(), done = qtHas(tk);
+    var mc = qtMonthCount(tk.slice(0, 7)), st = qtStreak(tk);
+    if (qtEl.day) {
+      qtEl.day.textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 ' + WD[dt.getDay()] + '요일' + (dt.getDay() === 0 ? ' · 주일' : '');
+    }
+    qtEl.btn.classList.toggle('on', done);
+    qtEl.btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    qtEl.btn.setAttribute('aria-label', done ? '오늘 큐티 완료됨, 다시 누르면 취소' : '오늘 큐티 마쳤습니다로 표시하기');
+    if (qtEl.txt) { qtEl.txt.textContent = done ? '✓ 오늘 큐티 마쳤어요' : '오늘 큐티 마쳤습니다'; }
+    if (qtEl.lead) {
+      qtEl.lead.textContent = done
+        ? '오늘도 말씀 앞에 앉으셨네요. 남은 하루도 말씀과 함께하시길 바랍니다.'
+        : '오늘도 말씀으로 하루를 시작해요. 다 읽으셨다면 아래 단추를 눌러 주세요.';
+    }
+    if (qtEl.sum) {
+      var s = '이번 달 ' + mc + '번 묵상했어요';
+      if (done) { s += ' · 오늘 큐티를 마쳤습니다'; }
+      else if (st >= 2) { s += ' · ' + st + '일째 이어서 묵상 중이에요'; }
+      else if (st === 1) { s += ' · 어제 묵상했어요, 오늘도 이어가 볼까요'; }
+      else { s += ' · 오늘도 말씀과 함께해요'; }
+      qtEl.sum.textContent = s;
+    }
+    if (qtEl.head) { qtEl.head.textContent = done ? '오늘 완료' : '오늘의 묵상'; }
+    if (qtEl.memo && document.activeElement !== qtEl.memo) { qtEl.memo.value = qtMemoGet(tk); }
+    renderQtPast(tk);
+  }
+
+  function renderQtPast(tk) {
+    if (!qtEl || !qtEl.list) { return; }
+    var i, k, d, on, h = '';
+    for (i = 1; i <= 7; i++) {
+      k = shiftKey(tk, -i);
+      if (!k) { continue; }
+      d = keyDate(k);
+      on = qtHas(k);
+      h += '<button class="qt-row' + (on ? ' on' : '') + '" type="button" data-qk="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="qt-rd">' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 ' + WD[d.getUTCDay()] + '</span>' +
+        '<span class="qt-rs">' + (on ? '✓ 묵상했어요' : '묵상 표시하기') + '</span></button>';
+    }
+    qtEl.list.innerHTML = h;
+  }
+
+  (function () {
+    if (!qtEl || !qtEl.btn) { return; }
+    qtEl.btn.addEventListener('click', function () {
+      var on = qtToggle(dayKey(new Date()));
+      renderQt();
+      toast(on ? '오늘 큐티를 마친 것으로 표시했어요. 수고하셨습니다.' : '오늘 큐티 표시를 풀었어요.');
+    });
+    if (qtEl.memo) {
+      qtEl.memo.addEventListener('input', function () {
+        var v = qtEl.memo.value;
+        if (qtTimer) { clearTimeout(qtTimer); }
+        qtTimer = setTimeout(function () { qtTimer = 0; qtMemoSet(dayKey(new Date()), v); }, 400);
+      });
+      qtEl.memo.addEventListener('blur', function () {
+        if (qtTimer) { clearTimeout(qtTimer); qtTimer = 0; }
+        qtMemoSet(dayKey(new Date()), qtEl.memo.value);
+      });
+    }
+    if (qtEl.list) {
+      qtEl.list.addEventListener('click', function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('[data-qk]') : null;
+        if (!b) { return; }
+        var k = b.getAttribute('data-qk'), on = qtToggle(k), d = keyDate(k);
+        renderQt();
+        toast((d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 큐티를 ' + (on ? '한 것으로 표시했어요.' : '표시에서 풀었어요.'));
+      });
+    }
+  })();
+
+  /* ── 전도 대상자 기도 수첩 ────────────── */
+  function evDays(o) {
+    var out = {}, k, n;
+    if (!o || typeof o !== 'object') { return out; }
+    for (k in o) {
+      if (!own(o, k) || isNaN(keyNo(k))) { continue; }
+      n = parseInt(o[k], 10);
+      if (n > 0) { out[k] = Math.min(99, n); }
+    }
+    return out;
+  }
+  function evLoad() {
+    var v, ppl = [], i, p, nm;
+    try { v = JSON.parse(store.getItem(EV_KEY) || 'null'); } catch (e) { v = null; }
+    if (!v || Object.prototype.toString.call(v.people) !== '[object Array]') { return { v: 1, people: [] }; }
+    for (i = 0; i < v.people.length; i++) {
+      p = v.people[i];
+      if (!p || typeof p !== 'object') { continue; }
+      nm = String(p.name == null ? '' : p.name).replace(/\s+$/, '');
+      if (!nm) { continue; }
+      ppl.push({
+        id: String(p.id || ('p' + i)),
+        name: nm.slice(0, 40),
+        rel: String(p.rel == null ? '' : p.rel).replace(/\s+$/, '').slice(0, 30),
+        topic: String(p.topic == null ? '' : p.topic).replace(/\s+$/, '').slice(0, 300),
+        days: evDays(p.days)
+      });
+    }
+    return { v: 1, people: ppl };
+  }
+  function evSaveData(data) { put(EV_KEY, JSON.stringify({ v: 1, people: data.people })); }
+  function evFind(id) {
+    var d = evLoad(), i;
+    for (i = 0; i < d.people.length; i++) { if (d.people[i].id === id) { return d.people[i]; } }
+    return null;
+  }
+  function evDayCount(p) { var n = 0, k; for (k in p.days) { if (own(p.days, k)) { n++; } } return n; }
+  function evTodayCount(p) { return p.days[dayKey(new Date())] || 0; }
+
+  var evShowAll = false, evMoreAt = 0;
+  var evEl = { list: $('evList'), more: $('evMore'), add: $('evAdd'), lead: $('evLead'), head: $('evHead') };
+
+  function evCard(p) {
+    var tk = dayKey(new Date()), done = evTodayCount(p) > 0, dc = evDayCount(p), tc = evTodayCount(p);
+    return '<div class="ev-item' + (done ? ' on' : '') + '" data-id="' + esc(p.id) + '">' +
+      '<div class="ev-top"><span class="ev-name">' + esc(p.name) + '</span>' +
+      (p.rel ? '<span class="ev-rel">(' + esc(p.rel) + ')</span>' : '') +
+      '<button class="ev-edit" type="button" data-evedit="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 님 정보 수정">수정</button></div>' +
+      (p.topic ? '<p class="ev-topic">' + esc(p.topic) + '</p>' : '') +
+      '<p class="ev-meta">함께 기도한 날 ' + dc + '일' + (dc === 0 ? ' · 오늘 첫 기도를 기다려요' : '') + (tc > 1 ? ' · 오늘 ' + tc + '번' : '') + '</p>' +
+      '<button class="ev-pray' + (done ? ' on' : '') + '" type="button" data-evday="' + esc(p.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + esc(p.name) + ' 님 오늘 기도 ' + (done ? '완료됨, 다시 누르면 취소' : '완료로 표시') + '">' +
+      (done ? '✓ 오늘 기도 완료 (내일 또 기도해요)' : '오늘 기도했습니다') + '</button>' +
+      (done ? '<button class="ev-again" type="button" data-evmore="' + esc(p.id) + '">오늘 한 번 더 기도했어요</button>' : '') +
+      '</div>';
+  }
+
+  function renderEv() {
+    if (!evEl || !evEl.list) { return; }
+    var data = evLoad(), ppl = data.people.slice(), i, todo = 0, shown, h = '';
+    ppl.sort(function (a, b) {
+      var at = evTodayCount(a) > 0 ? 1 : 0, bt = evTodayCount(b) > 0 ? 1 : 0;
+      if (at !== bt) { return at - bt; }
+      return evDayCount(b) - evDayCount(a);
+    });
+    for (i = 0; i < ppl.length; i++) { if (evTodayCount(ppl[i]) === 0) { todo++; } }
+    shown = evShowAll ? ppl : ppl.slice(0, 3);
+    for (i = 0; i < shown.length; i++) { h += evCard(shown[i]); }
+    if (!ppl.length) {
+      h = '<p class="ev-empty">마음에 품고 기도하는 분이 계신가요? 아래 단추로 이름을 적어 함께 기도해 보세요.</p>';
+    }
+    evEl.list.innerHTML = h;
+    if (evEl.more) {
+      if (ppl.length > 3) {
+        evEl.more.hidden = false;
+        evEl.more.textContent = evShowAll ? '접어 두기' : '전체 기도 대상자 보기 (' + ppl.length + '명)';
+      } else { evEl.more.hidden = true; }
+    }
+    if (evEl.lead) {
+      evEl.lead.textContent = !ppl.length ? '오늘도 한 영혼을 위해 기도해요.'
+        : (todo ? '오늘도 기도로 품어드릴 한 영혼이 ' + todo + '분 있습니다.' : '오늘 품은 분들을 모두 위해 기도하셨어요. 감사합니다.');
+    }
+    if (evEl.head) {
+      evEl.head.textContent = ppl.length ? '전체 ' + ppl.length + '명 · 오늘 ' + (ppl.length - todo) + '명' : '기도 수첩';
+    }
+  }
+
+  var evSheet = {
+    wrap: $('evWrap'), scrim: $('evScrim'), close: $('evClose'), kicker: $('evKicker'), sub: $('evSub'),
+    title: $('evTitle'), name: $('evName'), rel: $('evRel'), topic: $('evTopic'),
+    save: $('evSave'), cancel: $('evCancel'), delBox: $('evDelBox'), id: null, lastFocus: null
+  };
+  var EV_DEL_HTML = '<button class="ev-delb" id="evDel" type="button" data-delask="1">이분 기록 지우기</button>';
+
+  function evResetDel() { if (evSheet.delBox) { evSheet.delBox.innerHTML = EV_DEL_HTML; } }
+
+  function openEv(id) {
+    if (!evSheet.wrap) { return; }
+    var p = id ? evFind(id) : null;
+    evSheet.id = p ? p.id : null;
+    evSheet.kicker.textContent = p ? '기도 대상자' : '새 기도 대상자';
+    evSheet.sub.textContent = p ? '이름·관계·기도제목을 고칠 수 있어요' : '이름과 기도제목을 적어 주세요';
+    evSheet.title.textContent = p ? p.name + ' 님' : '함께 기도할 분';
+    evSheet.name.value = p ? p.name : '';
+    evSheet.rel.value = p ? p.rel : '';
+    evSheet.topic.value = p ? p.topic : '';
+    evSheet.save.textContent = p ? '고친 내용 저장' : '저장';
+    evSheet.delBox.hidden = !p;
+    evResetDel();
+    evSheet.lastFocus = document.activeElement;
+    evSheet.wrap.hidden = false;
+    document.body.classList.add('locked');
+    setTimeout(function () { try { evSheet.name.focus(); } catch (e) { /* 무시 */ } }, 260);
+  }
+
+  function closeEv() {
+    if (!evSheet.wrap) { return; }
+    evSheet.wrap.hidden = true;
+    document.body.classList.remove('locked');
+    if (evSheet.lastFocus && evSheet.lastFocus.focus) { try { evSheet.lastFocus.focus(); } catch (e) { /* 무시 */ } }
+  }
+
+  function evSavePerson() {
+    var name = String(evSheet.name.value || '').replace(/^\s+|\s+$/g, '');
+    if (!name) { toast('이름을 적어 주세요.'); try { evSheet.name.focus(); } catch (e) { /* 무시 */ } return; }
+    var rel = String(evSheet.rel.value || '').replace(/^\s+|\s+$/g, '').slice(0, 30);
+    var topic = String(evSheet.topic.value || '').replace(/^\s+|\s+$/g, '').slice(0, 300);
+    var data = evLoad(), p = null, isNew = true, i;
+    if (evSheet.id) {
+      for (i = 0; i < data.people.length; i++) {
+        if (data.people[i].id === evSheet.id) { p = data.people[i]; isNew = false; }
+      }
+    }
+    if (!p) {
+      p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '', rel: '', topic: '', days: {} };
+      data.people.push(p);
+      isNew = true;
+    }
+    p.name = name.slice(0, 40); p.rel = rel; p.topic = topic;
+    evSaveData(data);
+    closeEv();
+    renderEv();
+    toast(isNew ? name + ' 님을 기도 수첩에 적었어요.' : '고친 내용을 저장했어요.');
+  }
+
+  function evDelete(id) {
+    var data = evLoad(), p = null, i, keep = [];
+    for (i = 0; i < data.people.length; i++) {
+      if (data.people[i].id === id) { p = data.people[i]; } else { keep.push(data.people[i]); }
+    }
+    if (!p) { closeEv(); renderEv(); return; }
+    data.people = keep;
+    evSaveData(data);
+    closeEv();
+    renderEv();
+    toast(p.name + ' 님 기록을 지웠어요. 이미 저장한 백업 파일은 그대로 남아 있습니다.');
+  }
+
+  (function () {
+    if (!evEl || !evEl.list) { return; }
+    if (evEl.add) { evEl.add.addEventListener('click', function () { openEv(null); }); }
+    if (evEl.more) {
+      evEl.more.addEventListener('click', function () { evShowAll = !evShowAll; renderEv(); });
+    }
+    evEl.list.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var ed = t.closest ? t.closest('[data-evedit]') : null;
+      if (ed) { openEv(ed.getAttribute('data-evedit')); return; }
+      var mp = t.closest ? t.closest('[data-evmore]') : null;
+      if (mp) {
+        if (Date.now() - evMoreAt < 1400) { return; }
+        evMoreAt = Date.now();
+        var id2 = mp.getAttribute('data-evmore'), data2 = evLoad(), p2 = null, i2, tk2 = dayKey(new Date());
+        for (i2 = 0; i2 < data2.people.length; i2++) { if (data2.people[i2].id === id2) { p2 = data2.people[i2]; } }
+        if (!p2) { return; }
+        p2.days[tk2] = Math.min(99, (p2.days[tk2] || 0) + 1);
+        evSaveData(data2);
+        renderEv();
+        toast('오늘 ' + p2.days[tk2] + '번째 기도로 적었어요. 귀한 기도 감사합니다.');
+        return;
+      }
+      var pb = t.closest ? t.closest('[data-evday]') : null;
+      if (pb) {
+        var id = pb.getAttribute('data-evday'), data = evLoad(), p = null, i, tk = dayKey(new Date());
+        for (i = 0; i < data.people.length; i++) { if (data.people[i].id === id) { p = data.people[i]; } }
+        if (!p) { return; }
+        if (p.days[tk]) { delete p.days[tk]; } else { p.days[tk] = 1; }
+        evSaveData(data);
+        renderEv();
+        toast(p.days[tk] ? '귀한 기도 감사합니다. 오늘도 한 영혼을 위해 기도하셨어요.' : '오늘 기도 표시를 풀었어요.');
+      }
+    });
+  })();
+
+  (function () {
+    if (!evSheet || !evSheet.wrap) { return; }
+    evSheet.close.addEventListener('click', closeEv);
+    if (evSheet.cancel) { evSheet.cancel.addEventListener('click', closeEv); }
+    if (evSheet.scrim) { evSheet.scrim.addEventListener('click', closeEv); }
+    if (evSheet.save) { evSheet.save.addEventListener('click', evSavePerson); }
+    if (evSheet.delBox) {
+      evSheet.delBox.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t.closest) { return; }
+        if (t.closest('[data-delask]')) {
+          var p = evSheet.id ? evFind(evSheet.id) : null;
+          evSheet.delBox.innerHTML = '<p class="ev-delq">' + (p ? esc(p.name) + ' 님' : '이분') +
+            '의 기도 기록을 지울까요?<br>함께 기도한 날짜와 기도제목도 함께 사라집니다.</p>' +
+            '<div class="ev-delrow"><button class="tbtn" type="button" data-delno="1">그대로 둘게요</button>' +
+            '<button class="tbtn ev-delok" type="button" data-delyes="1">네, 지울게요</button></div>';
+          return;
+        }
+        if (t.closest('[data-delno]')) { evResetDel(); return; }
+        if (t.closest('[data-delyes]')) { evDelete(evSheet.id); return; }
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !evSheet.wrap.hidden) { closeEv(); }
+    });
+  })();
+
+  /* 첫 화면 채우기 */
+  renderQt();
+  renderEv();
 
   /* ══════════════════════════════════════════════════════════
      글씨 크기 · 카톡 안내 · 여러 탭 동기화
