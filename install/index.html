@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F0E3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131411" media="(prefers-color-scheme: dark)">
+<title>따뜻한교회 성경통독 앱 설치하기 · 말씀 한 끼</title>
+<meta name="description" content="눌러서 바로 바탕화면에 ‘말씀 한 끼’ 앱을 깔아 보세요. 카톡에서 눌러도 크롬(아이폰은 사파리)으로 넘어가 한 번에 설치됩니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zusarang1925-sketch.github.io/warm-church-bible-2027/install/">
+
+<!-- 카카오톡·메신저 링크 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="따뜻한 밥상 · 말씀 한 끼">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="따뜻한교회 성경통독 앱 설치하기">
+<meta property="og:description" content="눌러서 바로 바탕화면에 ‘말씀 한 끼’ 앱을 깔아 보세요.">
+<meta property="og:url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/install/">
+<meta property="og:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
+<meta property="og:image:secure_url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="따뜻한 밥상 · 말씀 한 끼 — 따뜻한교회 2027 성경통독">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="따뜻한교회 성경통독 앱 설치하기">
+<meta name="twitter:description" content="눌러서 바로 바탕화면에 ‘말씀 한 끼’ 앱을 깔아 보세요.">
+<meta name="twitter:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
+
+<!-- 휴대폰 홈 화면 · 아이콘 · 앱 설치(PWA) -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="말씀 한 끼">
+<meta name="application-name" content="말씀 한 끼">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#F6F0E3; --paper:#FFFCF4; --paper-2:#F8F2E4;
+  --ink:#23251D; --ink-2:#4B4C3F; --muted:#857E6C;
+  --line:rgba(35,37,29,.13); --line-2:rgba(35,37,29,.28);
+  --green:#3E5B45; --green-soft:rgba(62,91,69,.10); --on-green:#FBF7EC;
+  --gold:#B08A47; --stamp:#B3472E;
+  --shadow:0 1px 2px rgba(35,37,29,.04), 0 18px 34px -26px rgba(35,37,29,.5);
+  --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR',serif;
+  --sans:'Noto Sans KR','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131411; --paper:#1C1E19; --paper-2:#232520;
+    --ink:#EEE8D8; --ink-2:#CFC8B4; --muted:#968F7D;
+    --line:rgba(238,232,216,.13); --line-2:rgba(238,232,216,.28);
+    --green:#9CBB9C; --green-soft:rgba(156,187,156,.13); --on-green:#14160F;
+    --gold:#C7A566; --stamp:#DE7C5E;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 34px -26px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(120% 55% at 50% -18%, var(--green-soft), transparent 62%);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none !important}
+::selection{background:rgba(179,71,46,.14)}
+
+.page{max-width:560px;margin:0 auto;min-width:0;padding:calc(22px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom))}
+
+/* ── 머리말 ───────────────────────────── */
+.masthead{text-align:center}
+.appicon{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:23px;background:#fff;box-shadow:0 10px 24px -16px rgba(35,37,29,.75), 0 0 0 1px var(--line)}
+.kicker{display:inline-block;margin:0;padding:6px 16px;border-radius:999px;font-size:17px;font-weight:700;letter-spacing:.06em;background:var(--green);color:var(--on-green);box-shadow:0 2px 10px -4px rgba(62,91,69,.45)}
+h1{margin:12px 0 0;font-family:var(--serif);font-size:27px;line-height:1.34;font-weight:700;letter-spacing:-.02em;word-break:keep-all}
+.sub{margin:9px 0 0;font-size:18px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.rule{height:1px;margin:20px 0 0;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);opacity:.45}
+
+/* ── 안내 카드 ────────────────────────── */
+.card{
+  position:relative;margin-top:20px;padding:20px 18px 20px;
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--green),transparent 88%);opacity:.45}
+.lead{margin:0;font-size:18px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+.lead b{color:var(--ink);font-weight:700}
+
+.go{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  min-height:66px;margin-top:15px;padding:14px 14px;border-radius:16px;
+  background:var(--green);color:var(--on-green);
+  font-size:20px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-align:center;word-break:keep-all;
+  box-shadow:0 12px 24px -16px rgba(62,91,69,.95);
+  transition:transform .12s,opacity .15s;
+}
+.go:active{transform:scale(.985);opacity:.94}
+.alt{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:58px;margin-top:10px;padding:12px 14px;border-radius:14px;
+  background:var(--paper-2);border:1px solid var(--line-2);color:var(--ink);
+  font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-align:center;word-break:keep-all;
+}
+.alt:active{transform:scale(.985);opacity:.94}
+
+.steps{list-style:none;margin:15px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border:1px solid var(--line);background:var(--paper-2);border-radius:12px;font-size:17.5px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+.steps li b{color:var(--ink);font-weight:700}
+.steps .n{flex:0 0 auto;width:25px;height:25px;margin-top:2px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:14px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.note{margin:15px 0 0;font-size:17px;line-height:1.72;color:var(--muted);word-break:keep-all}
+.note b{color:var(--ink-2);font-weight:700}
+.ok{display:flex;flex-direction:column;gap:5px;padding:16px;border:1.5px solid var(--green);background:var(--green-soft);border-radius:14px;font-size:18px;line-height:1.68;color:var(--green);word-break:keep-all}
+.ok b{font-family:var(--serif);font-size:20px;font-weight:700}
+.ok span b{font-family:var(--sans);font-size:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:6px 14px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:17px;font-weight:700;letter-spacing:.01em}
+
+/* ── 꼬리말 ───────────────────────────── */
+.foot{margin:22px 0 0;text-align:center;font-size:17px;line-height:1.75;color:var(--muted);word-break:keep-all}
+.foot a{border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.url{display:block;margin:12px auto 0;max-width:100%;font-size:15px;line-height:1.6;color:var(--muted);word-break:break-all;text-align:center;-webkit-user-select:text;user-select:text}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:70;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  max-width:calc(100% - 36px);padding:12px 18px;border-radius:99px;
+  background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;line-height:1.5;text-align:center;
+  box-shadow:0 12px 28px -14px rgba(0,0,0,.55);transition:opacity .22s ease,transform .22s ease;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:340px){
+  h1{font-size:24px}
+  .go{font-size:18.5px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <img class="appicon" src="../icon-192.png" alt="말씀 한 끼 앱 아이콘" width="192" height="192">
+    <p class="kicker">따뜻한교회 · 말씀 한 끼</p>
+    <h1 id="instHead">바탕화면에 앱으로 깔기</h1>
+    <p class="sub" id="instSub">카톡으로 받은 링크도 앱처럼 열려요</p>
+  </header>
+  <div class="rule" aria-hidden="true"></div>
+
+  <main class="card" id="instBody" aria-live="polite">
+    <p class="lead">잠시만 기다려 주세요. 지금 쓰시는 휴대폰에 맞는 방법을 준비하고 있어요.</p>
+  </main>
+
+  <p class="foot">
+    읽음 도장과 한 줄 메모는 <b>이 휴대폰에만</b> 저장됩니다.<br>
+    <a href="../">앱 화면으로 돌아가기</a> · <a href="../privacy.html">개인정보 안내</a>
+    <span class="url" id="instUrl"></span>
+  </p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════════════════════════════════════════════════════
+     카톡 → 크롬 원탭 설치 페이지
+     · 안드로이드 카톡: intent:// 로 크롬에 한 번 자동 점프 + 큰 버튼
+     · 안드로이드 크롬: beforeinstallprompt 로 1탭 네이티브 설치
+     · 아이폰: 사파리 공유 → 홈 화면에 추가
+     기존 저장 키(read.v1·memo.v1·listen.*·bible.pos.v1)는 건드리지 않는다.
+  ═══════════════════════════════════════════════════════════ */
+  var UA = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(UA);
+  var isKakao = /KAKAOTALK/i.test(UA);
+  var isInApp = isKakao || /FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|KAKAOSTORY/i.test(UA);
+  var isSafari = isIOS && /Safari/i.test(UA) && !/CriOS|FxiOS|EdgiOS|Whale|NAVER/i.test(UA);
+  var isSamsung = /SamsungBrowser/i.test(UA);
+  var LIVE = 'https://zusarang1925-sketch.github.io/warm-church-bible-2027/';
+  var INTENT = 'intent://zusarang1925-sketch.github.io/warm-church-bible-2027/install/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fzusarang1925-sketch.github.io%2Fwarm-church-bible-2027%2Finstall%2F%3Ffrom%3Dkakao;end';
+  var AUTO_KEY = 'installJump.v1';
+
+  var el = {
+    head: document.getElementById('instHead'),
+    sub: document.getElementById('instSub'),
+    body: document.getElementById('instBody'),
+    url: document.getElementById('instUrl'),
+    toast: document.getElementById('toast')
+  };
+  var deferred = null;   /* beforeinstallprompt 이벤트 보관 */
+  var justDone = false;  /* 방금 설치를 마쳤는지 */
+
+  function $(id) { return document.getElementById(id); }
+
+  function toast(msg) {
+    if (!el.toast) { return; }
+    el.toast.textContent = msg;
+    el.toast.classList.add('on');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { el.toast.classList.remove('on'); }, 2600);
+  }
+
+  function standalone() {
+    try {
+      if (window.matchMedia) {
+        var m = window.matchMedia;
+        if (m('(display-mode: standalone)').matches) { return true; }
+        if (m('(display-mode: fullscreen)').matches) { return true; }
+        if (m('(display-mode: minimal-ui)').matches) { return true; }
+      }
+    } catch (e) { /* 무시 */ }
+    return navigator.standalone === true;
+  }
+
+  function hasParam(name) {
+    return new RegExp('[?&]' + name + '=').test(location.search || '');
+  }
+
+  function steps(list) {
+    var html = '<ol class="steps">', i;
+    for (i = 0; i < list.length; i++) {
+      html += '<li><span class="n">' + (i + 1) + '</span><span>' + list[i] + '</span></li>';
+    }
+    return html + '</ol>';
+  }
+
+  function render() {
+    if (!el.body) { return; }
+    var html = '', head = '바탕화면에 앱으로 깔기', sub = '카톡으로 받은 링크도 앱처럼 열려요';
+    if (el.url) { el.url.textContent = LIVE + 'install/'; }
+
+    /* ① 이미 설치된 앱에서 열었을 때 */
+    if (standalone()) {
+      head = '이미 앱으로 설치되어 있어요 ✓';
+      sub = '바탕화면의 ‘말씀 한 끼’ 아이콘으로 열려 있어요';
+      html = '<div class="ok"><b>설치 완료 ✓</b><span>지금 <b>앱으로 설치된 상태</b>에서 열려 있어요. 바탕화면의 <b>‘말씀 한 끼’</b> 아이콘을 누르면 바로 열리고, 인터넷이 약해도 열립니다.</span></div>' +
+        '<a class="go" href="../">📖 오늘 말씀 열기</a>';
+      finish(head, sub, html);
+      return;
+    }
+
+    /* ② 방금 설치를 마쳤을 때 */
+    if (justDone) {
+      head = '설치를 마쳤어요';
+      sub = '이제 바탕화면 아이콘으로 열 수 있어요';
+      html = '<div class="ok"><b>✓ 설치 완료!</b><span>바탕화면에서 <b>‘말씀 한 끼’</b> 아이콘을 눌러 주세요. 읽음 도장과 메모는 지금 쓰시는 그대로 이어집니다.</span></div>' +
+        '<a class="go" href="../">📖 성경통독 바로 열기</a>';
+      finish(head, sub, html);
+      return;
+    }
+
+    /* ③ 아이폰 */
+    if (isIOS) {
+      if (isInApp) {
+        head = 'Safari로 열어 주세요';
+        sub = '아이폰 · 카카오톡 안에서 열려 있어요';
+        html = '<p class="lead">카톡 안에서는 <b>홈 화면에 추가</b>가 되지 않아요. <b>사파리로 연 뒤</b> 아래 세 번만 누르면 됩니다.</p>' +
+          steps([
+            '화면 <b>오른쪽 아래</b>의 <b>점 세 개(⋮)</b>를 눌러요.',
+            '<b>Safari로 열기</b>를 눌러요.',
+            '사파리가 열리면 <b>하단 가운데 공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b>.'
+          ]) +
+          '<p class="note">바탕화면에 <b>‘말씀 한 끼’</b> 아이콘이 생깁니다.</p>' +
+          '<a class="alt" href="../">📖 설치 없이 바로 읽기</a>';
+      } else if (isSafari) {
+        head = '홈 화면에 추가하면 끝';
+        sub = '아이폰 · 사파리에서 열려 있어요';
+        html = '<p class="lead">아이폰은 사파리의 <b>공유 → 홈 화면에 추가</b>로 앱처럼 깔립니다.</p>' +
+          steps([
+            '화면 <b>하단 가운데 공유 버튼(□↑)</b>을 눌러요.',
+            '목록을 조금 내려 <b>홈 화면에 추가</b>를 골라요.',
+            '오른쪽 위 <b>추가</b>를 누르면 끝.'
+          ]) +
+          '<p class="note">바탕화면에 <b>‘말씀 한 끼’</b> 아이콘이 생깁니다. 기록은 지금 쓰시는 그대로 이어집니다.</p>' +
+          '<a class="alt" href="../">📖 바로 읽기</a>';
+      } else {
+        head = '사파리에서 열어 주세요';
+        sub = '아이폰 · 다른 브라우저에서 열려 있어요';
+        html = '<p class="lead">아이폰은 <b>사파리</b>에서 열어야 홈 화면에 추가가 됩니다. 지금 브라우저에도 공유 버튼이 보이면 같은 방법으로 깔 수 있어요.</p>' +
+          steps([
+            '화면 <b>하단 가운데 공유 버튼(□↑)</b>을 눌러요.',
+            '<b>홈 화면에 추가</b>를 골라요.',
+            '<b>추가</b>를 누르면 끝.'
+          ]) +
+          '<a class="alt" href="../">📖 설치 없이 바로 읽기</a>';
+      }
+      finish(head, sub, html);
+      return;
+    }
+
+    /* ④ 안드로이드 */
+    if (isAndroid) {
+      if (isInApp) {
+        head = '크롬으로 열어서 바로 설치해요';
+        sub = '안드로이드 · 카카오톡 안에서 열려 있어요';
+        html = '<div class="badge">🌐 크롬으로 넘어가요</div>' +
+          '<p class="lead">카톡 안에서는 바로 설치가 안 돼요. 아래 <b>큰 버튼</b>을 누르면 <b>크롬</b>이 열리고, 그 화면에서 한 번만 더 누르면 바탕화면에 깔립니다.</p>' +
+          '<a class="go" id="instChrome" href="' + INTENT + '">🌐 크롬으로 열어서 바로 설치하기</a>' +
+          steps([
+            '크롬이 열리면 <b>📲 지금 바탕화면에 앱 깔기</b>를 눌러요.',
+            '나오는 창에서 <b>설치</b>를 한 번 더 누르면 끝.'
+          ]) +
+          '<p class="note">버튼이 안 열리면 카톡 <b>오른쪽 위 점 세 개(⋮) → 다른 브라우저로 열기</b>에서 <b>크롬</b>을 골라 주세요. 크롬이 없으시면 아래 주소를 길게 눌러 복사한 뒤 크롬 주소창에 붙여넣으셔도 됩니다.</p>' +
+          '<a class="alt" href="../">📖 설치 없이 바로 읽기</a>';
+      } else if (deferred) {
+        head = '한 번만 누르면 설치돼요';
+        sub = isSamsung ? '안드로이드 · 삼성 인터넷' : '안드로이드 · 크롬';
+        html = '<p class="lead">아래 <b>큰 버튼</b>을 누르면 설치 창이 뜹니다. <b>설치</b>를 한 번 더 누르면 바탕화면에 <b>‘말씀 한 끼’</b> 아이콘이 생겨요.</p>' +
+          '<button class="go" type="button" id="goInstall">📲 지금 바탕화면에 앱 깔기</button>' +
+          '<p class="note">이미 깔려 있으면 <b>[열기]</b>로 나올 수 있어요. 읽음 도장과 메모는 지금 쓰시는 그대로 이어집니다.</p>' +
+          '<a class="alt" href="../">📖 설치 없이 바로 읽기</a>';
+      } else {
+        head = '메뉴에서 두 번이면 끝';
+        sub = isSamsung ? '안드로이드 · 삼성 인터넷' : '안드로이드 · 크롬';
+        html = (isSamsung
+            ? '<p class="lead">삼성 인터넷에서는 <b>메뉴 → 홈 화면에 추가</b>로 깔립니다.</p>' +
+              steps([
+                '오른쪽 아래 <b>≡</b> 메뉴를 눌러요.',
+                '<b>홈 화면에 추가</b>를 골라요.',
+                '<b>추가</b>를 누르면 끝.'
+              ])
+            : '<p class="lead">크롬에서는 <b>점 세 개(⋮)</b> 메뉴에서 두 번만 누르면 됩니다.</p>' +
+              steps([
+                '오른쪽 위 <b>점 세 개(⋮)</b>를 눌러요.',
+                '<b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 골라요.',
+                '<b>설치</b>를 한 번 더 누르면 끝.'
+              ])) +
+          '<p class="note">‘앱 설치’가 안 보이면 <b>‘홈 화면에 추가’</b>를 고르셔도 됩니다. 이미 깔려 있다면 바탕화면의 <b>‘말씀 한 끼’</b> 아이콘을 눌러 주세요.</p>' +
+          '<a class="alt" href="../">📖 설치 없이 바로 읽기</a>';
+      }
+      finish(head, sub, html);
+      return;
+    }
+
+    /* ⑤ PC 브라우저 */
+    head = 'PC에서도 앱처럼 깔 수 있어요';
+    sub = '휴대폰으로 보신다면 크롬·사파리에서 열어 주세요';
+    html = '<p class="lead">크롬에서는 주소창 오른쪽 <b>설치 아이콘</b>을 누르거나 <b>점 세 개(⋮) → 앱 설치</b>로 바탕화면에 깔 수 있어요.</p>' +
+      steps([
+        '주소창 오른쪽 <b>설치 아이콘(모니터↓)</b>을 눌러요.',
+        '<b>설치</b>를 누르면 바탕화면과 시작 메뉴에 생겨요.'
+      ]) +
+      '<a class="alt" href="../">📖 설치 없이 바로 읽기</a>';
+    finish(head, sub, html);
+  }
+
+  function finish(head, sub, html) {
+    el.head.textContent = head;
+    el.sub.textContent = sub;
+    el.body.innerHTML = html;
+    var go = $('goInstall');
+    if (go) { go.addEventListener('click', promptInstall); }
+  }
+
+  function promptInstall() {
+    if (!deferred) { render(); return; }
+    var ev = deferred;
+    deferred = null;
+    try { ev.prompt(); } catch (e) { render(); return; }
+    var choice = ev.userChoice;
+    if (choice && choice.then) {
+      choice.then(function (res) {
+        if (res && res.outcome === 'accepted') {
+          justDone = true;
+          render();
+        } else {
+          toast('설치를 취소하셨어요. 언제든 다시 깔 수 있어요.');
+          render();
+        }
+      }, function () { render(); });
+    } else {
+      render();
+    }
+  }
+
+  /* 카톡(안드로이드)에서 크롬으로 한 번만 자동 점프 — 무한 반복 방지 장치 3중 */
+  function autoJump() {
+    if (!isAndroid || !isKakao) { return; }
+    if (hasParam('from')) { return; }                 /* 크롬 미설치 fallback(?from=kakao)으로 돌아온 경우 */
+    try {
+      if (sessionStorage.getItem(AUTO_KEY)) { return; }  /* 이번 방문에서 이미 한 번 시도함 */
+      sessionStorage.setItem(AUTO_KEY, '1');
+    } catch (e) { /* 저장이 막혀도 아래 한 번은 시도 */ }
+    setTimeout(function () {
+      try { location.href = INTENT; } catch (e) { /* 막히면 화면의 큰 버튼으로 */ }
+    }, 320);
+  }
+
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    try { ev.preventDefault(); } catch (e) { /* 무시 */ }
+    deferred = ev;
+    render();
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    justDone = true;
+    render();
+    toast('바탕화면에 ‘말씀 한 끼’를 깔았어요.');
+  });
+
+  /* 서비스워커 — 이 페이지에서도 설치 조건이 갖춰지도록 루트 스코프로 등록 */
+  (function () {
+    if (!('serviceWorker' in navigator)) { return; }
+    var host = location.hostname;
+    if (location.protocol !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') { return; }
+    function reg() {
+      try {
+        navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {
+          /* 스코프 해석이 다른 브라우저는 기본 스코프(스크립트 위치)로 다시 시도 */
+          try { navigator.serviceWorker.register('../sw.js').catch(function () { /* 무시 */ }); } catch (e) { /* 무시 */ }
+        });
+      } catch (e) { /* 무시 */ }
+    }
+    if (document.readyState === 'complete') { reg(); }
+    else { window.addEventListener('load', reg); }
+  })();
+
+  render();
+  autoJump();
+})();
+</script>
+</body>
+</html>

@@ -825,6 +825,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <div class="share-tabs" role="tablist" aria-label="공유 내용 고르기">
       <button id="shareTabInvite" type="button" role="tab" aria-selected="true">초대 문구</button>
       <button id="shareTabToday" type="button" role="tab" aria-selected="false">오늘 말씀</button>
+      <button id="shareTabInstall" type="button" role="tab" aria-selected="false">설치 링크</button>
     </div>
     <div class="share-prev" id="sharePrev" tabindex="0" aria-label="공유할 내용"></div>
     <button class="share-copy" type="button" id="shareCopy">초대 문구와 주소 복사하기</button>
@@ -833,8 +834,8 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <div class="kprev">
       <img class="kprev-img" src="og-image.png" alt="카톡 링크 미리보기 이미지" loading="lazy" width="1200" height="630">
       <div class="kprev-t">
-        <b>따뜻한교회 2027 성경통독, 말씀 한 끼</b>
-        <span>하루하루 말씀을 읽고 들으며 하나님을 알아가는 365일 성경통독에 함께해요.</span>
+        <b id="kprevT">따뜻한교회 2027 성경통독, 말씀 한 끼</b>
+        <span id="kprevD">하루하루 말씀을 읽고 들으며 하나님을 알아가는 365일 성경통독에 함께해요.</span>
       </div>
     </div>
     <details class="share-qr">
@@ -1546,13 +1547,14 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
      · 기존 저장 키(read.v1·memo.v1·listen.*)는 건드리지 않는다
   ═══════════════════════════════════════════════════════════ */
   var LIVE_URL = 'https://zusarang1925-sketch.github.io/warm-church-bible-2027/';
+  var INSTALL_URL = LIVE_URL + 'install/';
   var KAKAO_UA = /KAKAOTALK/i.test(navigator.userAgent || '');
   var shState = { open: false, tab: 'invite', pushed: false, lastFocus: null };
   var shEl = {
     wrap: $('shareWrap'), scrim: $('shareScrim'), close: $('shareClose'),
-    tabI: $('shareTabInvite'), tabT: $('shareTabToday'), title: $('shareTitle'),
+    tabI: $('shareTabInvite'), tabT: $('shareTabToday'), tabN: $('shareTabInstall'), title: $('shareTitle'),
     prev: $('sharePrev'), copy: $('shareCopy'), hint: $('shareHint'), url: $('shareUrl'),
-    btn: $('shareBtn')
+    kT: $('kprevT'), kD: $('kprevD'), btn: $('shareBtn')
   };
 
   function pageUrl() {
@@ -1572,7 +1574,21 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     ].join('\n');
   }
 
-  function shareText(tab) { return tab === 'today' ? todayMessage() : inviteMessage(); }
+  /* 설치 전용 페이지 — 카톡에서 눌러도 크롬(아이폰은 사파리)으로 넘어가 한 번에 설치 */
+  function installMessage() {
+    return [
+      '[따뜻한교회] 2027 성경통독 ‘말씀 한 끼’ 앱 설치 안내',
+      '아래 주소를 누르면 크롬으로 넘어가 바탕화면에 바로 깔립니다.',
+      '카톡 안에서 화면이 그대로면 오른쪽 위 점 세 개(⋮) → 다른 브라우저로 열기에서 크롬을 골라 주세요.',
+      INSTALL_URL
+    ].join('\n');
+  }
+
+  function shareText(tab) {
+    if (tab === 'today') { return todayMessage(); }
+    if (tab === 'install') { return installMessage(); }
+    return inviteMessage();
+  }
 
   function copyWith(text, ok, fail) {
     var nav = window.navigator, ta, done = false;
@@ -1605,27 +1621,39 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   }
 
   function renderShare() {
-    var isInv = shState.tab === 'invite';
+    var tab = shState.tab, isInv = tab === 'invite', isToday = tab === 'today', isInst = tab === 'install';
     shEl.tabI.classList.toggle('on', isInv);
-    shEl.tabT.classList.toggle('on', !isInv);
+    shEl.tabT.classList.toggle('on', isToday);
+    if (shEl.tabN) { shEl.tabN.classList.toggle('on', isInst); }
     shEl.tabI.setAttribute('aria-selected', isInv ? 'true' : 'false');
-    shEl.tabT.setAttribute('aria-selected', isInv ? 'false' : 'true');
-    shEl.title.textContent = isInv ? '초대 문구' : '오늘 말씀';
-    shEl.prev.textContent = shareText(shState.tab);
+    shEl.tabT.setAttribute('aria-selected', isToday ? 'true' : 'false');
+    if (shEl.tabN) { shEl.tabN.setAttribute('aria-selected', isInst ? 'true' : 'false'); }
+    shEl.title.textContent = isInv ? '초대 문구' : (isToday ? '오늘 말씀' : '설치 링크');
+    shEl.prev.textContent = shareText(tab);
     shEl.prev.scrollTop = 0;
     shEl.copy.classList.remove('done');
-    shEl.copy.textContent = isInv ? '초대 문구와 주소 복사하기' : '오늘 말씀과 주소 복사하기';
+    shEl.copy.textContent = isInv ? '초대 문구와 주소 복사하기' : (isToday ? '오늘 말씀과 주소 복사하기' : '설치 안내와 링크 복사하기');
     shEl.hint.className = 'share-hint';
     shEl.hint.innerHTML = isInv
       ? '복사한 뒤 카톡방의 글 쓰는 칸을 <b>꾹</b> 누르고 ‘붙여넣기’를 고르시면 돼요.'
-      : '오늘 읽을 말씀과 주소가 함께 담겨요.';
-    if (shEl.url) { shEl.url.textContent = pageUrl(); }
+      : (isToday
+        ? '오늘 읽을 말씀과 주소가 함께 담겨요.'
+        : '교인들이 누르면 <b>크롬으로 넘어가</b> 바탕화면에 바로 깔 수 있어요. 아이폰은 사파리로 안내됩니다.');
+    if (shEl.url) { shEl.url.textContent = isInst ? INSTALL_URL : pageUrl(); }
+    if (shEl.kT) {
+      shEl.kT.textContent = isInst ? '따뜻한교회 성경통독 앱 설치하기' : '따뜻한교회 2027 성경통독, 말씀 한 끼';
+      if (shEl.kD) {
+        shEl.kD.textContent = isInst
+          ? '눌러서 바로 바탕화면에 ‘말씀 한 끼’ 앱을 깔아 보세요.'
+          : '하루하루 말씀을 읽고 들으며 하나님을 알아가는 365일 성경통독에 함께해요.';
+      }
+    }
   }
 
   function openShare(tab) {
     if (shState.open) { return; }
     shState.open = true;
-    shState.tab = tab === 'today' ? 'today' : 'invite';
+    shState.tab = (tab === 'today' || tab === 'install') ? tab : 'invite';
     shState.lastFocus = document.activeElement;
     renderShare();
     shEl.wrap.hidden = false;
@@ -1667,13 +1695,13 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   });
 
   shEl.copy.addEventListener('click', function () {
-    var isInv = shState.tab === 'invite';
-    copyWith(shareText(shState.tab), function () {
+    var tab = shState.tab;
+    copyWith(shareText(tab), function () {
       shEl.copy.classList.add('done');
       shEl.copy.textContent = '복사 완료! 카톡방에 붙여넣기 하세요';
       shEl.hint.className = 'share-hint';
       shEl.hint.innerHTML = '① 카톡방의 글 쓰는 칸을 꾹 눌러 주세요. ② 나오는 ‘붙여넣기’를 누르면 그대로 전송됩니다.';
-      toast(isInv ? '초대 문구를 복사했어요.' : '오늘 말씀을 복사했어요.');
+      toast(tab === 'invite' ? '초대 문구를 복사했어요.' : (tab === 'today' ? '오늘 말씀을 복사했어요.' : '설치 안내와 링크를 복사했어요.'));
     }, function () {
       shEl.hint.className = 'share-hint';
       shEl.hint.innerHTML = '자동 복사가 막혔어요. 위 글을 손가락으로 <b>길게 눌러</b> 복사해 주세요.';
@@ -1683,6 +1711,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
   shEl.tabI.addEventListener('click', function () { shState.tab = 'invite'; renderShare(); });
   shEl.tabT.addEventListener('click', function () { shState.tab = 'today'; renderShare(); });
+  if (shEl.tabN) { shEl.tabN.addEventListener('click', function () { shState.tab = 'install'; renderShare(); }); }
   shEl.close.addEventListener('click', function () { closeShare(false); });
   shEl.scrim.addEventListener('click', function () { closeShare(false); });
   document.addEventListener('keydown', function (ev) {
