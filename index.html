@@ -3793,7 +3793,8 @@ textarea.ev-in{resize:none;font-family:inherit}
   window.addEventListener('storage', function (ev) {
     var k = (ev && ev.key) ? ev.key : '';
     if (!k) { return; }
-    if (k.indexOf('read.v1.') !== 0 && k.indexOf('memo.v1.') !== 0) { return; }
+    if (k.indexOf('read.v1.') !== 0 && k.indexOf('memo.v1.') !== 0 &&
+        k.indexOf('qt.v1.') !== 0 && k.indexOf('evangelism.v1') !== 0) { return; }
     if (document.activeElement === el.tMemo) { return; }
     refresh();
   });
