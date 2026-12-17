@@ -95,18 +95,21 @@ function run(fr, tag) {
   q('#lpVoiceBtn').click();
 
   // 재생 상태 기계 (합성 클릭이라 실제 소리는 정책상 막힐 수 있음)
-  var posBefore = q('#lpPos').textContent;
+  var st0 = q('#lpStat').textContent;
   q('#lpPlay').click();
-  var st1 = q('#lpStat').textContent;
-  rec(tag + ' 재생 버튼 상태 전환', st1 === '듣는 중' || st1 === '재생 준비', st1 + ' / speaking=' + (w.speechSynthesis && w.speechSynthesis.speaking));
-  var pl = d.getElementById('lpPlay').textContent;
-  rec(tag + ' 재생 아이콘', pl === '❚❚' || pl === '▶', pl);
+  var stP = q('#lpStat').textContent;
+  q('#lpPlay').click();
+  var stR = q('#lpStat').textContent;
+  rec(tag + ' 재생·일시정지·재개', stP === '일시정지' && stR === '듣는 중', st0 + ' → ' + stP + ' → ' + stR);
+  var posBefore = q('#lpPos').textContent;
   q('#lpNext').click();
   var posNext = q('#lpPos').textContent;
   q('#lpPrev').click();
   var posBack = q('#lpPos').textContent;
   rec(tag + ' 다음·이전 문장', posNext !== posBefore && posBack === posBefore, posBefore + ' → ' + posNext + ' → ' + posBack);
   if (d.getElementById('lpPlay').textContent === '❚❚') { q('#lpPlay').click(); }
+  var g2 = qa('#lpReader .lp-s')[1] ? qa('#lpReader .lp-s')[1].textContent : '';
+  rec(tag + ' 둘째 문장 읽기 문구', g2.indexOf('일일째') === -1, g2);
 
   q('#lpTabPaste').click();
   rec(tag + ' 내 본문 탭 열림', !q('#lpPasteBox').hidden, q('#lpPasteBox').hidden ? 'hidden' : 'open');
@@ -144,9 +147,10 @@ function run(fr, tag) {
 
   rec(tag + ' localStorage 사용 가능', (function () { try { w.localStorage.setItem('__qa', '1'); w.localStorage.removeItem('__qa'); return true; } catch (e) { return false; } })(), 'ok');
 
-  // 화면에 넘치는 요소가 있는지 (가로)
+  // 화면 밖으로 넘치는 요소 (가로 스크롤 영역 안은 제외)
   var over = [];
   qa('body *').forEach(function (el) {
+    if (el.closest('.months') || el.closest('.lp-set') || el.closest('.lp-reader')) { return; }
     var r = el.getBoundingClientRect();
     if (r.width > 0 && r.right > w.innerWidth + 2) { over.push(el.className || el.tagName); }
   });

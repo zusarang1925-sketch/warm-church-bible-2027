@@ -1452,15 +1452,18 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   ];
   var LP_DAY1 = '태초에 하나님이 천지를 창조하시니라 — 모든 것의 시작이 하나님께로부터 왔다는 고백으로 한 해를 엽니다.';
 
+  var LP_ORD = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째', '일곱째', '여덟째', '아홉째', '열째'];
+
   function lpGuide() {
-    var i = todayIdx, segs = PLAN[i], k, sg, pass = [], out = [], passTxt;
+    var i = todayIdx, segs = PLAN[i], k, sg, pass = [], out = [], passTxt, ord;
     for (k = 0; k < segs.length; k++) {
       sg = segs[k];
-      pass.push(BOOKS[sg[0]][0] + ' ' + koNum(sg[1]) + '장' + (sg[1] === sg[2] ? '' : '부터 ' + koNum(sg[2]) + '장까지'));
+      pass.push(BOOKS[sg[0]][0] + ' ' + koNum(sg[1]) + ' 장' + (sg[1] === sg[2] ? '' : '부터 ' + koNum(sg[2]) + ' 장까지'));
     }
     passTxt = pass.length > 1 ? pass.slice(0, -1).join(', ') + ', 그리고 ' + pass[pass.length - 1] : pass[0];
+    ord = (i + 1) <= 10 ? LP_ORD[i] : koNum(i + 1) + '째';
     out.push({ txt: '따뜻한 밥상, 말씀 한 끼입니다.', gap: 520 });
-    out.push({ txt: '통독 ' + koNum(i + 1) + '일째, 오늘 함께 읽을 말씀은 ' + passTxt + '입니다.', gap: 640 });
+    out.push({ txt: '통독 ' + ord + ' 날입니다. 오늘 함께 읽을 말씀은 ' + passTxt + '입니다.', gap: 640 });
     if (i === 0) { out.push({ txt: LP_DAY1, gap: 660 }); }
     out.push({ txt: LP_INVITE[i % LP_INVITE.length], gap: 560 });
     out.push({ txt: LP_PRAY[i % LP_PRAY.length], gap: 720 });
