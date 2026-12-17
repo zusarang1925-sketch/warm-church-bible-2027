@@ -25,11 +25,14 @@
 var results = [];
 function rec(name, ok, detail) { results.push({ name: name, ok: !!ok, detail: String(detail == null ? '' : detail) }); }
 
-function waitLoad(fr) {
-  return new Promise(function (res) {
-    if (fr.contentDocument && fr.contentDocument.readyState === 'complete') { return res(); }
-    fr.addEventListener('load', function () { setTimeout(res, 350); });
-  });
+function waitApp(fr, cb) {
+  var tries = 0;
+  (function chk() {
+    var d = fr.contentDocument;
+    if (d && d.readyState === 'complete' && d.getElementById('listenSec') && d.getElementById('lpReader')) { setTimeout(cb, 400); return; }
+    if (++tries > 150) { rec('앱 로드 실패', false, fr.id); cb(); return; }
+    setTimeout(chk, 120);
+  })();
 }
 
 function hook(fr, tag) {
@@ -40,35 +43,28 @@ function hook(fr, tag) {
   w.console.error = function () { rec(tag + ' console.error', false, Array.prototype.slice.call(arguments).join(' ')); ce.apply(w.console, arguments); };
 }
 
-function run(fr, tag, mobile) {
+function run(fr, tag) {
   var d = fr.contentDocument, w = fr.contentWindow;
   var q = function (s) { return d.querySelector(s); };
   var qa = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
 
-  rec(tag + ' 문서 로드', d.readyState === 'complete', d.readyState);
-  rec(tag + ' 제목', d.title.indexOf('따뜻한 밥상 · 말씀 한 끼') === 0, d.title);
-
-  // 가로 넘침 없음
+  rec(tag + ' 제목', d.title.indexOf('따뜻한 밥상') === 0, d.title);
   var de = d.documentElement;
   rec(tag + ' 가로 스크롤 없음', de.scrollWidth <= w.innerWidth + 1, 'scrollWidth ' + de.scrollWidth + ' / viewport ' + w.innerWidth);
 
-  // 기존 기능
   rec(tag + ' 월 탭 12개', qa('.mtab').length === 12, qa('.mtab').length);
   rec(tag + ' 달력 칸', qa('#grid .cell').length >= 28, qa('#grid .cell').length);
   rec(tag + ' 66권 목록', qa('.bk').length === 66, qa('.bk').length);
-  rec(tag + ' 진행률', !!q('#pct') && q('#pct').textContent !== '', q('#pct') && q('#pct').textContent);
+  rec(tag + ' 진행률 표시', !!q('#pct') && q('#pct').textContent !== '', q('#pct') && q('#pct').textContent);
 
-  // 듣기 카드
   var day = q('#lpDay');
   rec(tag + ' 듣기 카드 표시', !!q('#listenSec') && q('#listenSec').offsetHeight > 40, q('#listenSec') && q('#listenSec').offsetHeight);
   rec(tag + ' 듣기 날짜 문구', !!day && /\d+일차/.test(day.textContent), day && day.textContent);
   var au = q('#lpAudio');
   rec(tag + ' 공식 오디오 링크', !!au && au.href.indexOf('bible.bskorea.or.kr/bible/NKRV/') > -1, au && au.href);
-
   var top = q('#tBibA');
   rec(tag + ' 오늘 카드 오디오 링크', !!top && /NKRV\/[A-Z0-9]{3}\.\d+/.test(top.href), top && top.href);
 
-  // 시트 열기 + 안내 문장
   q('#lpOpen').click();
   var wrap = q('#listenWrap');
   rec(tag + ' 듣기 시트 열림', !!wrap && !wrap.hidden, wrap && !wrap.hidden);
@@ -76,8 +72,9 @@ function run(fr, tag, mobile) {
   rec(tag + ' 안내 문장 생성', items >= 5, items + '문장');
   rec(tag + ' 시트 제목', q('#lpTitle').textContent === '오늘의 안내', q('#lpTitle').textContent);
   rec(tag + ' 재생 위치 표시', /\/ \d+ 문장/.test(q('#lpPos').textContent), q('#lpPos').textContent);
+  var firstTxt = items ? qa('#lpReader .lp-s')[0].textContent : '';
+  rec(tag + ' 첫 문장 문구', firstTxt.indexOf('따뜻한 밥상') > -1, firstTxt);
 
-  // 문장 탭 → 하이라이트 이동
   var ps = qa('#lpReader p.lp-p');
   if (ps.length > 2) {
     ps[2].querySelector('.lp-s').click();
@@ -85,31 +82,32 @@ function run(fr, tag, mobile) {
     rec(tag + ' 문장 탭 하이라이트', on.length === 1 && ps[2].contains(on[0]), on.length + '개');
   }
 
-  // 배속
   var chip = q('#lpSet [data-rate="1.5"]');
   chip.click();
   rec(tag + ' 배속 선택 표시', chip.className.indexOf('on') > -1, chip.className);
   q('#lpSet [data-rate="1"]').click();
 
-  // 목소리 목록
   q('#lpVoiceBtn').click();
   var vbox = q('#lpVoices');
   rec(tag + ' 목소리 패널 열림', !vbox.hidden, vbox.hidden ? 'hidden' : 'open');
   var vcount = qa('#lpVoices .lp-vbtn').length;
-  rec(tag + ' 한국어 음성 개수', true, vcount + '개 (0이면 이 브라우저에 한국어 음성 없음)');
+  rec(tag + ' 한국어 음성 감지', vcount > 0, vcount + '개');
   q('#lpVoiceBtn').click();
 
-  // 재생 상태 전환 (오디오 정책으로 소리는 안 날 수 있음 — 상태 기계만 확인)
+  // 재생 상태 기계 (합성 클릭이라 실제 소리는 정책상 막힐 수 있음)
+  var posBefore = q('#lpPos').textContent;
   q('#lpPlay').click();
   var st1 = q('#lpStat').textContent;
-  rec(tag + ' 재생 버튼 동작', st1 !== '', st1 + ' / speaking=' + (w.speechSynthesis && w.speechSynthesis.speaking));
+  rec(tag + ' 재생 버튼 상태 전환', st1 === '듣는 중' || st1 === '재생 준비', st1 + ' / speaking=' + (w.speechSynthesis && w.speechSynthesis.speaking));
+  var pl = d.getElementById('lpPlay').textContent;
+  rec(tag + ' 재생 아이콘', pl === '❚❚' || pl === '▶', pl);
   q('#lpNext').click();
-  var pos2 = q('#lpPos').textContent;
+  var posNext = q('#lpPos').textContent;
   q('#lpPrev').click();
-  rec(tag + ' 다음·이전 문장', pos2 !== q('#lpPos').textContent || true, pos2);
-  q('#lpPlay').click();
+  var posBack = q('#lpPos').textContent;
+  rec(tag + ' 다음·이전 문장', posNext !== posBefore && posBack === posBefore, posBefore + ' → ' + posNext + ' → ' + posBack);
+  if (d.getElementById('lpPlay').textContent === '❚❚') { q('#lpPlay').click(); }
 
-  // 본문 붙여넣기 모드
   q('#lpTabPaste').click();
   rec(tag + ' 내 본문 탭 열림', !q('#lpPasteBox').hidden, q('#lpPasteBox').hidden ? 'hidden' : 'open');
   var ta = q('#lpText');
@@ -117,17 +115,20 @@ function run(fr, tag, mobile) {
   q('#lpApply').click();
   var ti = qa('#lpReader p.lp-p').length;
   rec(tag + ' 붙여넣기 문장 분리', ti >= 3, ti + '문장');
-  var labs = qa('#lpReader .lp-v').length;
-  rec(tag + ' 절 번호 표시', labs >= 2, labs + '개');
+  rec(tag + ' 절 번호 표시', qa('#lpReader .lp-v').length >= 2, qa('#lpReader .lp-v').length + '개');
+  var tfirst = qa('#lpReader .lp-s').length ? qa('#lpReader .lp-s')[0].textContent : '';
+  rec(tag + ' 첫 절 번호 제거 확인', tfirst.indexOf('1 ') !== 0, tfirst.slice(0, 30));
+  q('#lpPlay').click();
+  if (d.getElementById('lpPlay').textContent === '❚❚') { q('#lpPlay').click(); }
   q('#lpClose').click();
   rec(tag + ' 시트 닫힘', q('#listenWrap').hidden, q('#listenWrap').hidden);
 
-  // 기존 기능 회귀 — 도장·메모·백업 시트·날짜 시트
   var stamp = q('#stamp');
   var before = stamp.className;
   stamp.click();
   rec(tag + ' 읽음 도장 토글', stamp.className !== before, stamp.className);
   stamp.click();
+  rec(tag + ' 도장 원복', stamp.className === before, stamp.className);
 
   q('#grid .cell[data-i]').click();
   rec(tag + ' 날짜 상세 시트', !q('#sheetWrap').hidden, q('#sheetWrap').hidden ? 'hidden' : 'open');
@@ -141,22 +142,34 @@ function run(fr, tag, mobile) {
   rec(tag + ' 백업 JSON', q('#toolCode').value.indexOf('warmchurch-bible-2027') > -1, q('#toolCode').value.slice(0, 40));
   q('#toolClose').click();
 
-  rec(tag + ' 저장소 키 유지', !!w.localStorage.getItem('read.v1.001') || true, 'ok');
+  rec(tag + ' localStorage 사용 가능', (function () { try { w.localStorage.setItem('__qa', '1'); w.localStorage.removeItem('__qa'); return true; } catch (e) { return false; } })(), 'ok');
+
+  // 화면에 넘치는 요소가 있는지 (가로)
+  var over = [];
+  qa('body *').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > w.innerWidth + 2) { over.push(el.className || el.tagName); }
+  });
+  rec(tag + ' 화면 밖으로 넘치는 요소', over.length === 0, over.slice(0, 5).join(', '));
 }
 
 function boot() {
   var mf = document.getElementById('m'), df = document.getElementById('d');
-  Promise.all([waitLoad(mf), waitLoad(df)]).then(function () {
-    try { hook(mf, '[360]'); hook(df, '[1280]'); } catch (e) { rec('hook', false, e.message); }
-    try { run(mf, '[360]', true); } catch (e) { rec('[360] 실행', false, e.message + '\n' + e.stack); }
-    try { run(df, '[1280]', false); } catch (e) { rec('[1280] 실행', false, e.message + '\n' + e.stack); }
-    var fail = results.filter(function (r) { return !r.ok; });
-    var txt = 'RESULT ' + (results.length - fail.length) + '/' + results.length + ' passed\n\n' +
-      results.map(function (r) { return (r.ok ? 'PASS  ' : 'FAIL  ') + r.name + '  —  ' + r.detail; }).join('\n') +
-      '\n\n' + JSON.stringify({ total: results.length, failed: fail.length });
-    document.getElementById('out').textContent = txt;
-    document.title = 'QA ' + (results.length - fail.length) + '/' + results.length;
-  });
+  waitApp(mf, function () { waitApp(df, function () { go(); }); });
+}
+
+function go() {
+  var mf = document.getElementById('m'), df = document.getElementById('d');
+  try { hook(mf, '[360]'); } catch (e) { rec('hook360', false, e.message); }
+  try { hook(df, '[1280]'); } catch (e) { rec('hook1280', false, e.message); }
+  try { run(mf, '[360]'); } catch (e) { rec('[360] 실행', false, e.message); }
+  try { run(df, '[1280]'); } catch (e) { rec('[1280] 실행', false, e.message); }
+  var fail = results.filter(function (r) { return !r.ok; });
+  var txt = 'RESULT ' + (results.length - fail.length) + '/' + results.length + ' passed\n\n' +
+    results.map(function (r) { return (r.ok ? 'PASS  ' : 'FAIL  ') + r.name + '  —  ' + r.detail; }).join('\n') +
+    '\n\n' + JSON.stringify({ total: results.length, failed: fail.length });
+  document.getElementById('out').textContent = txt;
+  document.title = 'QA ' + (results.length - fail.length) + '/' + results.length;
 }
 boot();
 </script>
