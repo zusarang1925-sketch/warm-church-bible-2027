@@ -30,9 +30,13 @@
 <meta name="twitter:description" content="하루하루 말씀을 읽고 들으며 하나님을 알아가는 365일 성경통독에 함께해요.">
 <meta name="twitter:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/og-image.png">
 
-<!-- 휴대폰 홈 화면 · 아이콘 -->
+<!-- 휴대폰 홈 화면 · 아이콘 · 앱 설치(PWA) -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="말씀 한 끼">
 <meta name="application-name" content="말씀 한 끼">
 <meta name="format-detection" content="telephone=no">
@@ -343,6 +347,9 @@ a{color:inherit;text-decoration:none}
 .lp-set::-webkit-scrollbar{display:none}
 .lp-chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:6px 9px;font-size:calc(10.5px * var(--fsx,1));font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .lp-chip.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.lp-chip[data-fast]:not(.on){border-color:rgba(176,138,71,.5);color:var(--gold-2)}
+.lp-now{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.lp-now.fast{color:var(--stamp)}
 .lp-voice{flex:0 0 auto;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:6px 9px;font-size:calc(10.5px * var(--fsx,1));font-weight:600;color:var(--ink-2);white-space:nowrap;max-width:44%;overflow:hidden;text-overflow:ellipsis}
 .lp-msg{margin:9px 0 0;font-size:calc(11px * var(--fsx,1));line-height:1.7;color:var(--muted);text-align:center;word-break:keep-all}
 .lp-msg.alert{color:var(--stamp)}
@@ -433,7 +440,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .knote-x{flex:0 0 auto;width:34px;height:34px;margin:-3px -3px 0 auto;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);color:var(--muted);font-size:calc(11px * var(--fsx,1));display:grid;place-items:center}
 
 /* ── 카톡 공유 버튼 · 시트 ─────────────── */
-.share-row{margin-top:13px}
+.share-row{display:grid;gap:8px;margin-top:13px}
 .share-btn{
   display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;
   background:var(--green);color:var(--on-green);font-size:calc(14.5px * var(--fsx,1));font-weight:700;letter-spacing:-.01em;
@@ -441,6 +448,22 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 .share-btn i{font-style:normal;font-size:calc(16px * var(--fsx,1))}
 .share-btn:active{transform:scale(.99);opacity:.92}
+.install-btn{background:var(--paper);color:var(--ink);border:1px solid var(--line-2);box-shadow:var(--shadow);font-size:calc(13.5px * var(--fsx,1))}
+.install-btn i{font-size:calc(15px * var(--fsx,1))}
+.install-btn.installed{background:var(--green-soft);border-color:var(--green);color:var(--green);box-shadow:none}
+#installSheet{max-height:88vh;max-height:88dvh}
+.inst-lead{margin:13px 0 0;font-size:calc(13px * var(--fsx,1));line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.inst-lead b{color:var(--ink);font-weight:700}
+.inst-go{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:12px;min-height:54px;border-radius:14px;background:var(--green);color:var(--on-green);font-size:calc(14.5px * var(--fsx,1));font-weight:700;letter-spacing:-.01em;box-shadow:0 10px 22px -16px rgba(62,91,69,.9)}
+.inst-go:active{transform:scale(.99);opacity:.94}
+.inst-steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+.inst-steps li{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border:1px solid var(--line);background:var(--paper-2);border-radius:11px;font-size:calc(12.5px * var(--fsx,1));line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.inst-steps li b{color:var(--ink);font-weight:700}
+.inst-n{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:calc(10px * var(--fsx,1));font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.inst-note{margin:11px 0 0;font-size:calc(11px * var(--fsx,1));line-height:1.7;color:var(--muted);word-break:keep-all}
+.inst-note b{color:var(--ink-2);font-weight:700;word-break:break-all}
+.inst-url{margin:8px 0 0;font-size:calc(10px * var(--fsx,1));line-height:1.6;color:var(--muted);word-break:break-all;text-align:center}
+.inst-ok{display:flex;align-items:flex-start;gap:9px;margin:13px 0 0;padding:13px;border:1px solid var(--green);background:var(--green-soft);border-radius:12px;font-size:calc(12.5px * var(--fsx,1));font-weight:600;line-height:1.65;color:var(--green);word-break:keep-all}
 #shareSheet{max-height:88vh;max-height:88dvh}
 .share-tabs{display:flex;gap:4px;margin-top:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:3px}
 .share-tabs button{flex:1;min-height:44px;border-radius:8px;font-size:calc(12.5px * var(--fsx,1));font-weight:600;color:var(--muted);transition:background .16s,color .16s}
@@ -522,7 +545,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   </header>
 
   <div class="knote" id="knote" hidden>
-    <p><b>카카오톡 안에서 열었어요.</b> 읽음 도장과 메모는 이 브라우저에 저장되는데, 카톡을 정리하거나 다른 브라우저로 열면 기록이 사라질 수 있어요. 오래 간직하시려면 ‘내 기록’의 <b>백업</b>을 한 번씩 해 두세요.</p>
+    <p><b>카카오톡 안에서 열었어요.</b> 읽음 도장과 메모는 이 브라우저에 저장되는데, 카톡을 정리하거나 다른 브라우저로 열면 기록이 사라질 수 있어요. 오래 간직하시려면 ‘내 기록’의 <b>백업</b>을 한 번씩 해 두세요. 크롬·사파리로 열어 <b>📲 바탕화면에 앱으로 깔기</b>를 누르면 앱처럼 쓸 수 있어요.</p>
     <button class="knote-x" type="button" id="knoteX" aria-label="안내 닫기">✕</button>
   </div>
 
@@ -567,6 +590,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </div>
     <div class="share-row">
       <button class="share-btn" type="button" id="shareBtn"><i aria-hidden="true">💬</i>카톡에 공유</button>
+      <button class="install-btn share-btn" type="button" id="installBtn"><i aria-hidden="true">📲</i>바탕화면에 앱으로 깔기</button>
     </div>
   </section>
 
@@ -579,7 +603,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <button class="lp-sub" type="button" id="lpPaste">📋 내 본문 붙여넣어 듣기</button>
         <a class="lp-sub" id="lpAudio" href="https://bible.bskorea.or.kr/bible/NKRV/GEN.1" target="_blank" rel="noopener">🎧 공식 오디오로 듣기</a>
       </div>
-      <p class="lp-note">읽어주기는 이 기기의 한국어 음성으로 읽습니다. 화면을 끄고 걸으며 들으실 때는 공식 오디오를 권해요.</p>
+      <p class="lp-note">읽어주기는 이 기기의 한국어 음성으로 읽습니다. 배속은 0.8x∼2.5x까지 — <b>1.8x 이상 속독 모드</b>에서는 문장 사이 쉼도 함께 짧아져 끊김 없이 이어집니다. 화면을 끄고 걸으며 들으실 때는 공식 오디오를 권해요.</p>
     </div>
   </section>
 
@@ -700,15 +724,16 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <button class="lp-play" type="button" id="lpPlay" aria-label="재생">▶</button>
         <button class="lp-btn" type="button" id="lpNext" aria-label="다음 문장">▶▶</button>
       </div>
-      <div class="lp-meta"><span id="lpPos">0 / 0</span><b id="lpStat">재생 준비</b></div>
+      <div class="lp-meta"><span id="lpPos">0 / 0</span><span class="lp-now" id="lpRate" aria-live="polite">속도 1.0x</span><b id="lpStat">재생 준비</b></div>
       <div class="lp-track"><i id="lpFill"></i></div>
       <div class="lp-set" id="lpSet">
         <button class="lp-chip" type="button" data-rate="0.8">0.8x</button>
-        <button class="lp-chip" type="button" data-rate="0.9">0.9x</button>
         <button class="lp-chip" type="button" data-rate="1">1.0x</button>
-        <button class="lp-chip" type="button" data-rate="1.15">1.15x</button>
-        <button class="lp-chip" type="button" data-rate="1.3">1.3x</button>
+        <button class="lp-chip" type="button" data-rate="1.25">1.25x</button>
         <button class="lp-chip" type="button" data-rate="1.5">1.5x</button>
+        <button class="lp-chip" type="button" data-rate="1.8" data-fast="1">1.8x</button>
+        <button class="lp-chip" type="button" data-rate="2" data-fast="1">2.0x</button>
+        <button class="lp-chip" type="button" data-rate="2.5" data-fast="1">2.5x</button>
         <button class="lp-voice" type="button" id="lpVoiceBtn">목소리 고르기</button>
       </div>
     </div>
@@ -780,6 +805,23 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       </div>
     </details>
     <p class="share-url" id="shareUrl"></p>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="installWrap" hidden>
+  <div class="scrim" id="installScrim"></div>
+  <div class="sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-top">
+      <div>
+        <span class="sh-day" id="installKicker">바탕화면에 앱으로 깔기</span>
+        <span class="sh-date" id="installSub">카톡으로 받은 링크도 앱처럼</span>
+      </div>
+      <button class="sh-x" id="installClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="sh-chap" id="installTitle" style="font-size:calc(18px * var(--fsx,1))">바탕화면에 앱으로 깔기</p>
+    <div id="installBody"></div>
+    <p class="inst-url" id="installUrl"></p>
   </div>
 </div>
 
@@ -1611,6 +1653,255 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   });
 
   /* ══════════════════════════════════════════════════════════
+     바탕화면에 앱으로 깔기 — PWA 설치 안내
+     카톡 안 → 크롬/Safari로 열기 · 크롬 → 1탭 설치
+     아이폰 사파리 → 공유 → 홈 화면에 추가
+  ═══════════════════════════════════════════════════════════ */
+  var INST_INTENT = 'intent://zusarang1925-sketch.github.io/warm-church-bible-2027/#Intent;scheme=https;package=com.android.chrome;end';
+  var INST_HOST = 'zusarang1925-sketch.github.io/warm-church-bible-2027/';
+  var instEl = {
+    wrap: $('installWrap'), scrim: $('installScrim'), close: $('installClose'),
+    body: $('installBody'), url: $('installUrl'), btn: $('installBtn'), sub: $('installSub'),
+    title: $('installTitle')
+  };
+  var instEvt = null, instShown = false, instPushed = false, instLastFocus = null, instDone = false;
+
+  function instUA() {
+    var ua = navigator.userAgent || '';
+    var iosUA = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    return {
+      ios: iosUA,
+      android: /Android/i.test(ua),
+      kakao: /KAKAOTALK/i.test(ua),
+      otherApp: /FBAN|FBAV|Instagram|Line\/|NAVER\(inapp/i.test(ua),
+      safari: iosUA && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|Whale|NAVER/i.test(ua),
+      samsung: /SamsungBrowser/i.test(ua),
+      chrome: /Chrome\//.test(ua) && !/Edg|OPR|SamsungBrowser|Whale|NAVER/i.test(ua)
+    };
+  }
+
+  function instStandalone() {
+    try {
+      if (window.matchMedia) {
+        if (window.matchMedia('(display-mode: standalone)').matches) { return true; }
+        if (window.matchMedia('(display-mode: fullscreen)').matches) { return true; }
+        if (window.matchMedia('(display-mode: minimal-ui)').matches) { return true; }
+      }
+    } catch (e) { /* 무시 */ }
+    return navigator.standalone === true;
+  }
+
+  function instSteps(list) {
+    var html = '<ol class="inst-steps">', i;
+    for (i = 0; i < list.length; i++) {
+      html += '<li><span class="inst-n">' + (i + 1) + '</span><span>' + list[i] + '</span></li>';
+    }
+    return html + '</ol>';
+  }
+
+  function instSync() {
+    if (!instEl.btn) { return; }
+    if (instStandalone() || instDone) {
+      instEl.btn.classList.add('installed');
+      instEl.btn.innerHTML = '<i aria-hidden="true">✓</i>앱으로 설치되어 있어요';
+      instEl.btn.setAttribute('aria-label', '앱으로 설치되어 있어요');
+    } else {
+      instEl.btn.classList.remove('installed');
+      instEl.btn.innerHTML = '<i aria-hidden="true">📲</i>바탕화면에 앱으로 깔기';
+      instEl.btn.setAttribute('aria-label', '바탕화면에 앱으로 깔기');
+    }
+  }
+
+  function instRender() {
+    if (!instEl.body) { return; }
+    var u = instUA(), html = '', canPrompt = !!instEvt;
+    if (instEl.url) { instEl.url.textContent = pageUrl(); }
+
+    if (instStandalone() || instDone) {
+      instEl.sub.textContent = '이미 설치된 앱에서 열었어요';
+      instEl.title.textContent = '이미 앱으로 설치되어 있어요';
+      html = '<div class="inst-ok"><i aria-hidden="true">✓</i><span>지금 <b>앱으로 설치된 상태</b>에서 열려 있어요. 바탕화면의 <b>말씀 한 끼</b> 아이콘을 누르면 이 화면이 바로 뜨고, 인터넷이 약해도 열립니다.</span></div>';
+      instEl.body.innerHTML = html;
+      return;
+    }
+
+    if (u.kakao || u.otherApp) {
+      instEl.sub.textContent = u.ios ? '아이폰 · 카카오톡' : '안드로이드 · 카카오톡';
+      instEl.title.textContent = u.ios ? 'Safari로 열어 주세요' : '크롬으로 열어 주세요';
+      if (u.ios) {
+        html = '<p class="inst-lead">카카오톡 안에서는 바탕화면에 깔 수 없어요. <b>사파리로 연 뒤</b> 아래 세 번만 누르면 됩니다.</p>' +
+          instSteps([
+            '오른쪽 아래 <b>⋮</b> → <b>Safari로 열기</b>를 눌러요.',
+            '사파리가 열리면 하단 가운데 <b>공유 버튼(□↑)</b>을 눌러요.',
+            '<b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>를 누르면 끝.'
+          ]) +
+          '<p class="inst-note">바탕화면에 <b>말씀 한 끼</b> 아이콘이 생깁니다. 읽음 도장과 메모는 지금 쓰는 그대로 이어집니다.</p>';
+      } else {
+        html = '<p class="inst-lead">카카오톡 안에서는 바탕화면에 깔 수 없어요. <b>크롬으로 열면</b> 한 번에 설치됩니다.</p>' +
+          '<a class="inst-go" id="instChrome" href="' + INST_INTENT + '">🌐 크롬으로 열기</a>' +
+          instSteps([
+            '크롬으로 열린 화면에서 <b>📲 바탕화면에 앱으로 깔기</b>를 눌러요.',
+            '<b>설치</b>를 한 번 더 누르면 바탕화면에 아이콘이 생겨요.'
+          ]) +
+          '<p class="inst-note">크롬이 없으면 아래 주소를 길게 눌러 복사한 뒤 크롬 주소창에 붙여넣어 주세요.</p>';
+      }
+      instEl.body.innerHTML = html;
+      return;
+    }
+
+    if (u.ios) {
+      instEl.sub.textContent = u.safari ? '아이폰 · 사파리' : '아이폰 · 다른 브라우저';
+      instEl.title.textContent = u.safari ? '홈 화면에 추가하면 끝' : '사파리에서 열어 주세요';
+      if (u.safari) {
+        html = '<p class="inst-lead">아이폰은 사파리의 <b>공유 → 홈 화면에 추가</b>로 앱처럼 깔립니다.</p>' +
+          instSteps([
+            '하단 가운데 <b>공유 버튼(□↑)</b>을 눌러요.',
+            '목록을 조금 내려 <b>홈 화면에 추가</b>를 골라요.',
+            '오른쪽 위 <b>추가</b>를 누르면 끝.'
+          ]) +
+          '<p class="inst-note">바탕화면에 <b>말씀 한 끼</b> 아이콘이 생깁니다. 기록은 지금 쓰는 그대로 이어집니다.</p>';
+      } else {
+        html = '<p class="inst-lead">아이폰은 <b>사파리</b>에서 열어야 홈 화면에 추가가 됩니다. 지금 브라우저에도 아래 공유 버튼이 보이면 같은 방법으로 깔 수 있어요.</p>' +
+          instSteps([
+            '하단 <b>공유 버튼(□↑)</b>을 눌러요.',
+            '<b>홈 화면에 추가</b>를 골라요.',
+            '<b>추가</b>를 누르면 끝.'
+          ]) +
+          '<p class="inst-note">공유 버튼이 없으면 사파리 주소창에 아래 주소를 붙여넣어 열어 주세요.</p>';
+      }
+      instEl.body.innerHTML = html;
+      return;
+    }
+
+    if (canPrompt) {
+      instEl.sub.textContent = u.android ? '안드로이드 크롬' : '이 브라우저';
+      instEl.title.textContent = '한 번만 누르면 설치돼요';
+      html = '<p class="inst-lead">아래 <b>지금 설치하기</b>를 누르면 브라우저가 설치 창을 띄웁니다. <b>설치</b>를 한 번 더 누르면 바탕화면에 <b>말씀 한 끼</b> 아이콘이 생겨요.</p>' +
+        '<button class="inst-go" id="instGo" type="button">📲 지금 설치하기</button>' +
+        '<p class="inst-note">이미 깔려 있으면 [열기]로 나올 수 있어요. 읽음 도장과 메모는 지금 쓰는 그대로 이어집니다.</p>';
+      instEl.body.innerHTML = html;
+      var go = $('instGo');
+      if (go) { go.addEventListener('click', instPrompt); }
+      return;
+    }
+
+    instEl.sub.textContent = u.android ? (u.samsung ? '삼성 인터넷' : '안드로이드 크롬') : 'PC 브라우저';
+    instEl.title.textContent = u.android ? '메뉴에서 두 번이면 끝' : 'PC에서도 앱처럼 깔 수 있어요';
+    if (u.android && u.samsung) {
+      html = '<p class="inst-lead">삼성 인터넷에서는 <b>메뉴 → 홈 화면에 추가</b>로 깔립니다.</p>' +
+        instSteps([
+          '오른쪽 아래 <b>≡</b> 메뉴를 눌러요.',
+          '<b>홈 화면에 추가</b>를 골라요.',
+          '<b>추가</b>를 누르면 끝.'
+        ]);
+    } else if (u.android) {
+      html = '<p class="inst-lead">크롬 오른쪽 위 <b>⋮</b> 메뉴에서 두 번이면 깔립니다.</p>' +
+        instSteps([
+          '오른쪽 위 <b>⋮</b> 메뉴를 눌러요.',
+          '<b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 골라요.',
+          '<b>설치</b>를 한 번 더 누르면 끝.'
+        ]) +
+        '<p class="inst-note">‘앱 설치’가 안 보이면 ‘홈 화면에 추가’를 고르셔도 됩니다. 한 번 열어 두면 다음부터는 주소 없이 아이콘으로 열려요.</p>';
+    } else {
+      html = '<p class="inst-lead">PC 크롬에서는 주소창 오른쪽 <b>설치 아이콘</b>이나 <b>⋮ → 앱 설치</b>로 바탕화면에 깔 수 있어요.</p>' +
+        instSteps([
+          '주소창 오른쪽 <b>설치 아이콘(모니터↓)</b>을 눌러요.',
+          '<b>설치</b>를 누르면 바탕화면과 시작 메뉴에 생겨요.'
+        ]) +
+        '<p class="inst-note">휴대폰으로 보신다면 크롬·사파리에서 열어 주세요.</p>';
+    }
+    instEl.body.innerHTML = html;
+  }
+
+  function instPrompt() {
+    if (!instEvt) { instRender(); return; }
+    var ev = instEvt;
+    instEvt = null;
+    try { ev.prompt(); } catch (e) { instRender(); return; }
+    var p = ev.userChoice;
+    if (p && p.then) {
+      p.then(function (res) {
+        if (res && res.outcome === 'accepted') {
+          instDone = true;
+          instSync();
+          toast('설치를 시작했어요. 바탕화면에 ‘말씀 한 끼’가 생깁니다.');
+          instRender();
+        } else {
+          toast('설치를 취소하셨어요. 언제든 다시 깔 수 있어요.');
+          instRender();
+        }
+      }, function () { instRender(); });
+    }
+  }
+
+  function instOpen() {
+    if (!instEl.wrap) { return; }
+    instShown = true;
+    instLastFocus = document.activeElement;
+    instRender();
+    instEl.wrap.hidden = false;
+    document.body.classList.add('locked');
+    try { history.pushState({ warmInstall: 1 }, ''); instPushed = true; } catch (e) { instPushed = false; }
+    setTimeout(function () { try { instEl.close.focus(); } catch (e) { /* 무시 */ } }, 240);
+  }
+
+  function instClose(fromPop) {
+    if (!instShown) { return; }
+    instShown = false;
+    instEl.wrap.hidden = true;
+    document.body.classList.remove('locked');
+    if (!fromPop && instPushed) {
+      instPushed = false;
+      try { history.back(); } catch (e) { /* 무시 */ }
+    } else {
+      instPushed = false;
+    }
+    if (instLastFocus && instLastFocus.focus) {
+      try { instLastFocus.focus(); } catch (e) { /* 무시 */ }
+    }
+  }
+
+  if (instEl.btn) { instEl.btn.addEventListener('click', instOpen); }
+  if (instEl.close) { instEl.close.addEventListener('click', function () { instClose(false); }); }
+  if (instEl.scrim) { instEl.scrim.addEventListener('click', function () { instClose(false); }); }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && instShown) { instClose(false); }
+  });
+  window.addEventListener('popstate', function () {
+    if (instShown) { instClose(true); }
+  });
+
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    try { ev.preventDefault(); } catch (e) { /* 무시 */ }
+    instEvt = ev;
+    if (instShown) { instRender(); }
+  });
+
+  window.addEventListener('appinstalled', function () {
+    instEvt = null;
+    instDone = true;
+    instSync();
+    if (instShown) { instRender(); }
+    toast('바탕화면에 ‘말씀 한 끼’를 깔았어요.');
+  });
+
+  instSync();
+
+  /* 서비스워커 — 한 번 열면 인터넷이 약해도 다시 열립니다 */
+  (function () {
+    if (!('serviceWorker' in navigator)) { return; }
+    var host = location.hostname;
+    if (location.protocol !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') { return; }
+    function reg() {
+      try {
+        navigator.serviceWorker.register('./sw.js').catch(function () { /* 설치 안내는 그대로 쓸 수 있음 */ });
+      } catch (e) { /* 무시 */ }
+    }
+    if (document.readyState === 'complete') { reg(); }
+    else { window.addEventListener('load', reg); }
+  })();
+
+  /* ══════════════════════════════════════════════════════════
      말씀 듣기 — 기기 한국어 음성 낭독
      Gemini(설계) × ChatGPT(비평·구현) 협업안을 합쳐 반영:
      문장 청킹, 호흡 휴지, 세션 식별, 목소리 샘플 선택,
@@ -1771,7 +2062,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     text: $('lpText'), pasteBtn: $('lpPasteBtn'), clear: $('lpClear'), apply: $('lpApply'),
     reader: $('lpReader'), msg: $('lpMsg'), failAudio: $('lpFailAudio'), voices: $('lpVoices'),
     play: $('lpPlay'), prev: $('lpPrev'), next: $('lpNext'), pos: $('lpPos'), stat: $('lpStat'),
-    fill: $('lpFill'), set: $('lpSet'), voiceBtn: $('lpVoiceBtn'), title: $('lpTitle'),
+    fill: $('lpFill'), set: $('lpSet'), rate: $('lpRate'), voiceBtn: $('lpVoiceBtn'), title: $('lpTitle'),
     mini: $('miniBar'), miniK: $('miniK'), miniT: $('miniT'), miniPlay: $('miniPlay'),
     miniOpen: $('miniOpen'), miniClose: $('miniClose')
   };
@@ -1783,9 +2074,27 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   };
   var koVoices = [], lpWakeLock = null, lpManualScroll = 0;
 
+  /* 배속 단게 — 느리게(0.8x)부터 속독(2.5x)까지 */
+  var LP_RATES = [0.8, 1, 1.25, 1.5, 1.8, 2, 2.5];
+  var LP_RATE_MAX = 2.5;
+
+  function lpSnapRate(v) {
+    var best = 1, d = 99, i, dd;
+    for (i = 0; i < LP_RATES.length; i++) {
+      dd = Math.abs(LP_RATES[i] - v);
+      if (dd < d) { d = dd; best = LP_RATES[i]; }
+    }
+    return best;
+  }
+
+  function lpRateText(v) {
+    var s = String(Math.round(v * 100) / 100);
+    return (s.indexOf('.') < 0 ? s + '.0' : s) + 'x';
+  }
+
   try {
     var lr = parseFloat(store.getItem('listen.rate.v1'));
-    if (lr >= 0.8 && lr <= 1.5) { lp.rate = lr; }
+    if (lr >= 0.8 && lr <= LP_RATE_MAX) { lp.rate = lpSnapRate(lr); }
     var lv = store.getItem('listen.voice.v1');
     if (lv) { lp.voiceURI = lv; }
     var lt = store.getItem('listen.text.v1');
@@ -1830,8 +2139,20 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     var v = lpVoice(), n = v ? String(v.name).toLowerCase() : '', cal = 1;
     if (n.indexOf('samsung') > -1) { cal = 0.96; }
     else if (n.indexOf('yuna') > -1 || n.indexOf('sora') > -1 || n.indexOf('suhyun') > -1) { cal = 0.96; }
-    var r = lp.rate * 0.94 * cal;
-    return Math.max(0.8, Math.min(1.5, Math.round(r * 100) / 100));
+    /* 1.5배까지는 지금까지의 보정(0.94)을 그대로, 그 위 속독 구간은 고른 배속에 가깝게 */
+    var r = lp.rate <= 1.5 ? lp.rate * 0.94 * cal : lp.rate * cal;
+    /* 기기 TTS 엔진이 2.0을 넘기지 못하는 경우가 있어 브라우저 한계 안(최대 2.5)으로 붂는다 */
+    return Math.max(0.8, Math.min(LP_RATE_MAX, Math.round(r * 100) / 100));
+  }
+
+  /* 배속이 오르면 문장 사이·쉼표 휴지도 함께 짧아진다.
+     1.5배를 넘는 속독 구간에서는 더 바짝 죄여 멈춧거림 없이 이어 읽는다. */
+  function lpGapMs(g) {
+    var r = Math.max(0.5, lp.rate || 1);
+    var base = (g > 0) ? g : 320;
+    var ms = base / r;
+    if (r > 1.5) { ms = ms * Math.pow(1.5 / r, 0.45); }
+    return Math.max(45, Math.round(ms));
   }
 
   function esc(s) {
@@ -1881,6 +2202,11 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     var chips = lpEl.set.querySelectorAll('[data-rate]');
     for (i = 0; i < chips.length; i++) {
       chips[i].classList.toggle('on', Math.abs(parseFloat(chips[i].getAttribute('data-rate')) - lp.rate) < 0.001);
+    }
+    if (lpEl.rate) {
+      lpEl.rate.textContent = (lp.rate >= 1.8 ? '속독 ' : '속도 ') + lpRateText(lp.rate);
+      lpEl.rate.classList.toggle('fast', lp.rate >= 1.8);
+      lpEl.rate.setAttribute('aria-label', '지금 배속 ' + lpRateText(lp.rate) + (lp.rate >= 1.8 ? ' (속독)' : ''));
     }
     var v = lpVoice();
     lpEl.voiceBtn.textContent = v ? ('🎙 ' + String(v.name).replace(/\s*\(.*$/, '').slice(0, 11)) : '🎙 목소리';
@@ -2024,7 +2350,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       if (sid !== lp.session) { return; }
       if (!lp.playing || lp.paused) { return; }
       lpSay(lp.idx + 1);
-    }, it.gap || 440);
+    }, lpGapMs(it.gap || 440));
   }
 
   function lpFinish() {
@@ -2097,8 +2423,10 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   }
 
   function lpSetRate(v) {
-    lp.rate = v;
-    try { store.setItem('listen.rate.v1', String(v)); } catch (e) { /* 무시 */ }
+    lp.rate = lpSnapRate(Math.max(0.8, Math.min(LP_RATE_MAX, v)));
+    try { store.setItem('listen.rate.v1', String(lp.rate)); } catch (e) { /* 무시 */ }
+    if (lp.rate >= 1.8) { lpMsg('속독 모드 ' + lpRateText(lp.rate) + ' — 문장 사이 쉼도 짧아집니다. 기기·목소리에 따라 최대 속도가 조금 다를 수 있어요.'); }
+    else if (lp.rate >= 1.5) { lpMsg('빠르게 ' + lpRateText(lp.rate) + ' — 따라 읽기 어려우면 한 단계 낮춰 보세요.'); }
     if (lp.playing && !lp.paused) { lpSay(lp.idx); } else { lpUI(); }
   }
 
