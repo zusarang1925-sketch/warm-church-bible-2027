@@ -1473,7 +1473,13 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     btn: $('shareBtn')
   };
 
-  function pageUrl() { return siteUrl() || LIVE_URL; }
+  function pageUrl() {
+    var u = siteUrl();
+    if (!u) { return LIVE_URL; }
+    /* 같은 사이트면 추적용 파라미터가 붙지 않은 대표 주소로 공유한다 */
+    if (u.indexOf('zusarang1925-sketch.github.io/warm-church-bible-2027') > -1) { return LIVE_URL; }
+    return u;
+  }
 
   function inviteMessage() {
     return [
