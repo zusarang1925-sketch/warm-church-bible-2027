@@ -714,6 +714,49 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .welcome-card p{margin:0 0 8px;font-size:14px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
 .welcome-card p:last-of-type{margin-bottom:13px}
 
+/* ── Thank God! (감사헌금) ───────────────────────────────── */
+.thanks-card{
+  position:relative;
+  background:linear-gradient(180deg,#F6EEDD 0%,#F1E7D3 100%);
+  border-left:4px solid var(--ink);
+  border-color:rgba(27,42,74,.10);
+  padding-left:15px;
+}
+.thanks-kicker{
+  display:inline-block;margin-left:2px;font-family:var(--sans);font-size:11.5px;
+  font-weight:700;letter-spacing:.06em;color:var(--gold-text);vertical-align:middle;
+}
+.thanks-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.thanks-list li{padding:0 0 10px;border-bottom:1px solid rgba(194,166,110,.34)}
+.thanks-list li:last-child{border-bottom:0;padding-bottom:0}
+.th-who{display:block;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.th-text{margin:3px 0 0;font-size:14px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+.thanks-verse{
+  margin:0;padding-top:11px;border-top:1px solid rgba(194,166,110,.5);
+  font-family:var(--serif);font-size:12.5px;line-height:1.7;color:var(--olive-text);word-break:keep-all;
+}
+.thanks-verse span{display:block;margin-top:3px;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+.thanks-form{margin-top:14px;padding-top:13px;border-top:1px dashed rgba(27,42,74,.18)}
+.thanks-label{display:block;margin-bottom:7px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.thanks-input{
+  width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--line-strong);background:var(--paper);
+  font-family:var(--sans);font-size:14px;line-height:1.6;color:var(--ink);
+  resize:vertical;min-height:82px;
+}
+.thanks-input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.thanks-actions{margin-top:9px;display:flex;gap:8px}
+@media (prefers-color-scheme: dark){
+  .thanks-card{background:linear-gradient(180deg,#232F45 0%,#1C2637 100%);border-left-color:var(--navy-card-gold);border-color:rgba(255,255,255,.08)}
+  .thanks-list li{border-bottom-color:rgba(216,190,135,.28)}
+  .th-who{color:var(--navy-card-fg)}
+  .th-text{color:var(--navy-card-muted)}
+  .thanks-verse{color:var(--navy-card-gold);border-top-color:rgba(216,190,135,.35)}
+  .thanks-form{border-top-color:rgba(255,255,255,.14)}
+  .thanks-label{color:var(--navy-card-fg)}
+  .thanks-input{background:#1A2333;color:var(--navy-card-fg);border-color:rgba(255,255,255,.18)}
+}
+
 /* ── 오시는 길 ───────────────────────────────────────────── */
 .addr-card{padding:18px 16px 16px}
 .addr-label{
@@ -1096,6 +1139,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         </div>
       </section>
 
+      <section class="card thanks-card" aria-labelledby="thanks-h">
+        <div class="card-head">
+          <h3 class="card-title" id="thanks-h">Thank God! <span class="thanks-kicker">감사헌금</span></h3>
+        </div>
+        <p class="card-lead">한 주간의 감사를 적어 헌금 봉투에 넣어 주시면, 주보 4면에 함께 실어 드립니다.</p>
+        <ul class="thanks-list" id="thanks-list"></ul>
+        <p class="thanks-verse">범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라 <span>데살로니가전서 5:18</span></p>
+
+        <div class="thanks-form">
+          <label class="thanks-label" for="thanks-input">이번 주 감사 제목 적기</label>
+          <textarea id="thanks-input" class="thanks-input" rows="3" maxlength="200" placeholder="예) 가정과 건강을 지켜 주심에 감사합니다."></textarea>
+          <div class="thanks-actions">
+            <button class="btn btn-copy" id="copy-thanks" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 0 1 2-2h9"/></svg>
+              <span id="copy-thanks-label">감사 제목 복사</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
 
       <article class="card" aria-labelledby="channels-h">
         <div class="card-head">
@@ -1196,7 +1259,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
       <article class="card addr-card" aria-labelledby="addr-h">
         <h3 class="addr-label" id="addr-h">주소</h3>
-        <p class="addr-text">경기도 광주시 양벌로 195-40 <span class="addr-sub">(오포읍)</span></p>
+        <p class="addr-text">경기도 광주시 양벌로 195-40 <span class="addr-sub">(양벌동 327-9)</span></p>
 
         <button class="btn btn-copy" id="copy-address" type="button" data-copy="경기도 광주시 양벌로 195-40" aria-label="주소 복사하기">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 0 1 2-2h9"/></svg>
@@ -1222,7 +1285,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <dl class="info-list">
           <div><dt>교회</dt><dd>따뜻한교회</dd></div>
           <div><dt>담임목사</dt><dd>김형철 목사</dd></div>
-          <div><dt>주소</dt><dd>경기도 광주시 양벌로 195-40 (오포읍)</dd></div>
+          <div><dt>주소</dt><dd>경기도 광주시 양벌로 195-40 (양벌동 327-9)</dd></div>
           <div><dt>전화</dt><dd><a href="tel:0317611533" aria-label="교회 전화 031-761-1533 걸기">031-761-1533</a></dd></div>
         </dl>
       </article>
@@ -1254,7 +1317,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
     <p class="foot-church">따뜻한교회</p>
     <p class="foot-motto">「그분을 알고, 그분을 알리자」</p>
-    <p class="foot-meta">담임목사 김형철 · 경기도 광주시 양벌로 195-40 (오포읍)</p>
+    <p class="foot-meta">담임목사 김형철 · 경기도 광주시 양벌로 195-40 (양벌동 327-9)</p>
     <p class="foot-meta" id="foot-issue">주일 주보 · 2026년 12월 20일</p>
   </footer>
 
@@ -1282,7 +1345,7 @@ const JUBO = {
   "church": {
     "name": "따뜻한교회",
     "pastor": "김형철 목사",
-    "address": "경기도 광주시 오포읍 양벌로 195-40 (양벌리 327-9)",
+    "address": "경기도 광주시 양벌로 195-40 (양벌동 327-9)",
     "tel": "031) 761-1533",
     "fax": "031) 761-1530",
     "bank": "농협 351-1042-9614-53",
@@ -1419,6 +1482,11 @@ const JUBO = {
     "preacher": "김형철 목사",
     "note": "대림절 두 번째 주일"
   },
+  "thanks": [
+    { "who": "김상철", "text": "대림절 두 번째 주일입니다. 강건한 믿음, 강력한 기도의 자녀되게 하옵소서. 투철한 용기와 꾸준한 인내를 허락하옵소서." },
+    { "who": "신연자", "text": "일기 불순한 가운데 대구 행사 잘 마치고 돌아오게 하심을 감사드립니다." },
+    { "who": "강형철(장지안)", "text": "지나온 모든 것이 은혜였음에 감사드립니다." }
+  ],
   "prayerTopics": [
     "올 한 해 은혜를 깊이 경험하고 사랑을 넓게 하며 부흥을 크게 경험하게 하옵소서",
     "주님의 뜻을 잘 분별하여 이 땅 가운데 주님의 영광을 드러내게 하소서",
@@ -1775,6 +1843,12 @@ const JUBO = {
              '<p>' + n.body.map(esc).join(' ') + '</p></div></li>';
     }).join("");
 
+    // Thank God! 감사 제목
+    $("thanks-list").innerHTML = (JUBO.thanks || []).map(function(t){
+      return '<li><strong class="th-who">' + esc(t.who) + '</strong>' +
+             '<p class="th-text">' + esc(t.text) + '</p></li>';
+    }).join("");
+
     // 교회 일정
     $("cal-list").innerHTML = JUBO.calendar.rows.map(function(r){
       return '<li><span class="pk-name">' + esc(r.day) + '</span>' +
@@ -1937,6 +2011,42 @@ const JUBO = {
       finish(legacyCopy(text));
     }
   });
+
+  /* ── 감사 제목 복사 ─────────────────────────────────────── */
+  var thanksBtn = $("copy-thanks");
+  var thanksInput = $("thanks-input");
+  var thanksLabel = $("copy-thanks-label");
+  var thanksTimer = null;
+  if (thanksBtn && thanksInput){
+    thanksBtn.addEventListener("click", function(){
+      var val = thanksInput.value.trim();
+      if (!val){
+        showToast("감사 제목을 먼저 적어 주세요");
+        thanksInput.focus();
+        return;
+      }
+      var text = "Thank God! 감사 제목\n" + val;
+      var done = function(ok){
+        if (ok){
+          showToast("복사되었습니다 · 목양실에 붙여 보내 주세요");
+          thanksBtn.classList.add("is-done");
+          thanksLabel.textContent = "복사됨";
+          window.clearTimeout(thanksTimer);
+          thanksTimer = window.setTimeout(function(){
+            thanksBtn.classList.remove("is-done");
+            thanksLabel.textContent = "감사 제목 복사";
+          }, 2200);
+        } else {
+          showToast("직접 선택해 복사해 주세요");
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  }
 
   /* ── 시작 ───────────────────────────────────────────────── */
   renderJubo();
