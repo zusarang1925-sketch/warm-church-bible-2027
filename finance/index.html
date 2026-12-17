@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-font="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>교회 재정 — 우리 교회 재정관리</title>
+<meta name="description" content="작은 교회를 위한 쉽고 안전한 재정관리. 헌금과 지출을 기록하고, 예산과 결산을 한눈에. 모든 자료는 이 기기 안에만 저장됩니다.">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ───────────── 잠금 화면 ───────────── -->
+<div id="lockScreen" class="lock-screen hidden" role="dialog" aria-modal="true" aria-label="잠금 화면">
+  <div class="lock-inner">
+    <div class="lock-mark" aria-hidden="true">✝</div>
+    <h1 class="lock-title" id="lockTitle">잠겨 있습니다</h1>
+    <p class="lock-sub" id="lockSub">비밀번호 4자리를 눌러 주세요.</p>
+    <div class="pin-dots" id="pinDots" aria-live="polite"></div>
+    <div class="keypad" id="lockKeypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="clear" class="key-sub">지우기</button>
+      <button data-k="0">0</button>
+      <button data-k="del" class="key-sub" aria-label="한 자리 지우기">⌫</button>
+    </div>
+    <p class="lock-foot">비밀번호를 잊으셨다면 <button class="linkbtn" id="forgotPin">여기</button>를 눌러 주세요.</p>
+  </div>
+</div>
+
+<!-- ───────────── 처음 화면 ───────────── -->
+<div id="onboarding" class="onboard hidden" role="dialog" aria-modal="true" aria-label="시작하기">
+  <div class="onboard-inner">
+    <div class="onboard-top">
+      <div class="onboard-mark" aria-hidden="true">✝</div>
+      <p class="onboard-kicker">작은 교회를 위한 재정관리</p>
+      <h1>교회 재정</h1>
+      <p class="onboard-lede">헌금과 지출을 쉽게 적고,<br>예산과 결산을 한눈에 봅니다.</p>
+    </div>
+    <ul class="onboard-points">
+      <li><strong>이 휴대폰 안에만</strong> 저장됩니다. 서버로 보내지 않습니다.</li>
+      <li>제직회·공동의회 보고서와 <strong>기부금 합산</strong>까지.</li>
+      <li>인터넷이 없어도 그대로 쓸 수 있습니다.</li>
+    </ul>
+    <label class="field">
+      <span class="field-label">우리 교회 이름</span>
+      <input id="obChurchName" type="text" placeholder="예) 따뜻한교회" autocomplete="off">
+    </label>
+    <button id="obSample" class="btn btn-primary btn-block">샘플 자료로 먼저 둘러보기</button>
+    <button id="obNew" class="btn btn-quiet btn-block">새 교회로 시작하기 (빈 장부)</button>
+    <p class="onboard-note">샘플은 언제든 <b>관리 → 전체 비우기</b>로 지우고 새로 시작할 수 있습니다.</p>
+  </div>
+</div>
+
+<!-- ───────────── 앱 ───────────── -->
+<div id="app" class="app hidden">
+  <header class="app-header no-print">
+    <button class="brand" id="brandBtn" aria-label="교회 정보">
+      <span class="brand-mark" aria-hidden="true">✝</span>
+      <span class="brand-text">
+        <span class="brand-name" id="hdrChurch">우리 교회</span>
+        <span class="brand-sub" id="hdrSub">재정관리</span>
+      </span>
+    </button>
+    <div class="header-actions">
+      <button class="icon-btn" id="fontBtn" aria-label="글자 크기 바꾸기"><span aria-hidden="true">가</span><span class="icon-label" id="fontLabel">보통</span></button>
+      <button class="icon-btn" id="lockNowBtn" aria-label="지금 잠그기"><span aria-hidden="true">🔒</span><span class="icon-label">잠금</span></button>
+    </div>
+  </header>
+
+  <div id="updateBar" class="update-bar hidden no-print">
+    <span>새 버전이 준비되었습니다.</span>
+    <button id="updateBtn" class="btn btn-small">지금 새로 고치기</button>
+  </div>
+
+  <main id="main" class="main">
+
+    <!-- 홈 -->
+    <section id="screen-home" class="screen" aria-label="홈">
+      <div class="hello">
+        <p class="hello-line" id="homeHello">평안하세요. 오늘도 수고 많으십니다.</p>
+        <p class="hello-month" id="homeMonth">2026년 12월</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="stat stat-in">
+          <h2 class="stat-label">이번 달 들어온 돈</h2>
+          <p class="stat-value" id="homeIncome">0<span class="won">원</span></p>
+        </article>
+        <article class="stat stat-out">
+          <h2 class="stat-label">이번 달 나간 돈</h2>
+          <p class="stat-value" id="homeExpense">0<span class="won">원</span></p>
+        </article>
+        <article class="stat stat-bal">
+          <h2 class="stat-label">지금 남은 돈</h2>
+          <p class="stat-value" id="homeBalance">0<span class="won">원</span></p>
+          <p class="stat-foot" id="homeBalanceFoot">통장·현금 합계</p>
+        </article>
+      </div>
+
+      <div class="quick-row">
+        <button class="quick quick-in" data-quick="income"><span aria-hidden="true">＋</span> 헌금·수입 적기</button>
+        <button class="quick quick-out" data-quick="expense"><span aria-hidden="true">－</span> 지출 적기</button>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>올해 예산 쓰임</h2>
+          <button class="linkbtn" data-goto="report">결산 보기</button>
+        </div>
+        <div id="homeBudget" class="bars"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>목적헌금 남은 돈</h2>
+          <button class="linkbtn" data-goto="report">자세히</button>
+        </div>
+        <div id="homeFunds" class="fund-row"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>최근에 적은 내역</h2>
+          <button class="linkbtn" data-goto="ledger">장부 전체</button>
+        </div>
+        <ul id="homeRecent" class="tx-list"></ul>
+      </section>
+
+      <div class="backup-hint" id="backupHint"></div>
+    </section>
+
+    <!-- 장부 -->
+    <section id="screen-ledger" class="screen hidden" aria-label="장부">
+      <div class="screen-head">
+        <h1>장부</h1>
+        <p class="screen-sub">적은 내역을 찾아보고 고칠 수 있습니다.</p>
+      </div>
+
+      <div class="search-wrap">
+        <input id="ledgerSearch" type="search" placeholder="이름·사용처·메모로 찾기" autocomplete="off" aria-label="장부 검색">
+      </div>
+
+      <div class="filter-row">
+        <select id="ledgerMonth" aria-label="기간 선택"></select>
+        <select id="ledgerCat" aria-label="항목 선택"></select>
+      </div>
+
+      <div class="chips" id="ledgerType" role="group" aria-label="종류">
+        <button class="chip on" data-type="all">전체</button>
+        <button class="chip" data-type="income">수입</button>
+        <button class="chip" data-type="expense">지출</button>
+        <button class="chip" data-type="transfer">이체</button>
+        <button class="chip" data-type="canceled">취소된 것</button>
+      </div>
+
+      <div class="list-sum" id="ledgerSum"></div>
+      <div id="ledgerList" class="ledger-list"></div>
+      <button id="ledgerMore" class="btn btn-quiet btn-block hidden">더 보기</button>
+    </section>
+
+    <!-- 입력 -->
+    <section id="screen-entry" class="screen hidden" aria-label="입력">
+      <div class="screen-head">
+        <h1 id="entryTitle">수입 적기</h1>
+        <p class="screen-sub" id="entrySub">받은 헌금을 적어 주세요.</p>
+      </div>
+
+      <div class="seg seg-type" role="group" aria-label="수입 또는 지출">
+        <button class="seg-btn on" data-et="income">수입 (받은 돈)</button>
+        <button class="seg-btn" data-et="expense">지출 (쓴 돈)</button>
+        <button class="seg-btn" data-et="transfer">통장 옮기기</button>
+      </div>
+
+      <div id="entryIncomeExpense">
+        <label class="field">
+          <span class="field-label">날짜</span>
+          <input id="entryDate" type="date">
+        </label>
+
+        <div class="field">
+          <span class="field-label">어떤 항목인가요?</span>
+          <div class="chips" id="entryCat" role="group" aria-label="대분류"></div>
+          <div class="chips chips-items" id="entryItem" role="group" aria-label="세부 항목"></div>
+          <p class="field-help" id="entryItemHelp"></p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">얼마인가요?</span>
+          <div class="amount-box">
+            <span class="amount-value" id="entryAmt">0</span><span class="amount-won">원</span>
+          </div>
+          <p class="amount-korean" id="entryAmtKorean">영 원</p>
+          <div class="chips chips-money">
+            <button class="chip" data-add="10000">+1만</button>
+            <button class="chip" data-add="50000">+5만</button>
+            <button class="chip" data-add="100000">+10만</button>
+            <button class="chip" data-add="500000">+50만</button>
+            <button class="chip" data-add="1000000">+100만</button>
+          </div>
+          <div class="keypad keypad-entry" id="entryKeypad">
+            <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+            <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+            <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+            <button data-k="00">00</button><button data-k="0">0</button>
+            <button data-k="del" class="key-sub" aria-label="한 자리 지우기">⌫</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label" id="entryPartyLabel">헌금자 (선택) — 이름을 모르면 비워 두세요</span>
+          <input id="entryParty" type="text" list="memberList" autocomplete="off" placeholder="예) 김은혜">
+          <datalist id="memberList"></datalist>
+        </label>
+        <div class="chips chips-anon" id="entryAnonWrap">
+          <button class="chip" id="anonBtn">무명 헌금으로 적기</button>
+        </div>
+
+        <div class="field">
+          <span class="field-label">어디로 들어왔나요? (돈이 있는 곳)</span>
+          <div class="chips" id="entryCash" role="group" aria-label="돈이 있는 곳"></div>
+        </div>
+
+        <div class="field" id="entryFundField">
+          <span class="field-label">목적헌금 (선택)</span>
+          <div class="chips" id="entryFund" role="group" aria-label="목적헌금"></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">적요·메모 (선택)</span>
+          <input id="entryMemo" type="text" placeholder="예) 12월 둘째 주일" autocomplete="off">
+        </label>
+
+        <div class="entry-actions">
+          <button id="entrySave" class="btn btn-primary btn-block btn-tall">장부에 저장하기</button>
+          <button id="entryRepeat" class="btn btn-quiet btn-block">지난번과 똑같이 적기</button>
+        </div>
+      </div>
+
+      <div id="entryTransfer" class="hidden">
+        <label class="field">
+          <span class="field-label">날짜</span>
+          <input id="trDate" type="date">
+        </label>
+        <div class="field">
+          <span class="field-label">어디서 옮기나요?</span>
+          <div class="chips" id="trFrom" role="group" aria-label="보내는 곳"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">어디로 옮기나요?</span>
+          <div class="chips" id="trTo" role="group" aria-label="받는 곳"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">얼마를 옮기나요?</span>
+          <div class="amount-box">
+            <span class="amount-value" id="trAmt">0</span><span class="amount-won">원</span>
+          </div>
+          <p class="amount-korean" id="trAmtKorean">영 원</p>
+          <div class="keypad keypad-entry" id="trKeypad">
+            <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+            <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+            <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+            <button data-k="00">00</button><button data-k="0">0</button>
+            <button data-k="del" class="key-sub" aria-label="한 자리 지우기">⌫</button>
+          </div>
+        </div>
+        <label class="field">
+          <span class="field-label">메모 (선택)</span>
+          <input id="trMemo" type="text" placeholder="예) 선교 통장으로 옮김" autocomplete="off">
+        </label>
+        <button id="trSave" class="btn btn-primary btn-block btn-tall">장부에 저장하기</button>
+        <p class="field-help">통장끼리 옮긴 것은 수입도 지출도 아닙니다. 잔액만 옮겨집니다.</p>
+      </div>
+    </section>
+
+    <!-- 결산 -->
+    <section id="screen-report" class="screen hidden" aria-label="결산">
+      <div class="screen-head">
+        <h1>결산·보고</h1>
+        <p class="screen-sub">제직회·공동의회에 올릴 보고서를 만들 수 있습니다.</p>
+      </div>
+
+      <div class="report-controls no-print">
+        <div class="seg" role="group" aria-label="기간 종류" id="repSeg">
+          <button class="seg-btn on" data-rep="month">월간</button>
+          <button class="seg-btn" data-rep="quarter">분기</button>
+          <button class="seg-btn" data-rep="year">연간</button>
+        </div>
+        <input id="repMonth" type="month" aria-label="기준 월">
+      </div>
+
+      <div class="report-title" id="repTitle">2026년 12월 결산</div>
+
+      <section class="panel">
+        <h2 class="panel-h2">수입·지출 요약</h2>
+        <table class="tbl">
+          <tbody id="repSummary"></tbody>
+        </table>
+        <p class="check-line" id="repEquation"></p>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">항목별 예산과 집행</h2>
+        <div id="repBudget" class="stack-list"></div>
+        <p class="field-help">예산과 집행은 올해(연간) 기준입니다.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">돈이 있는 곳 (계좌별 잔액)</h2>
+        <div id="repCash" class="stack-list"></div>
+        <button class="linkbtn no-print" id="reconBtn">실제 잔액 맞춰 보기</button>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">목적헌금</h2>
+        <div id="repFunds" class="stack-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">결산 확인 (맞는지 스스로 검사)</h2>
+        <ul class="checks" id="repChecks"></ul>
+      </section>
+
+      <section class="panel no-print">
+        <h2 class="panel-h2">보고서 만들기</h2>
+        <button class="btn btn-primary btn-block" id="printBtn">보고서 인쇄·PDF로 저장</button>
+        <button class="btn btn-quiet btn-block" id="xlReportBtn">보고서를 엑셀(.xls)로 받기</button>
+        <button class="btn btn-quiet btn-block" id="hwpReportBtn">보고서를 한글 문서로 받기 (.html)</button>
+        <button class="btn btn-quiet btn-block" id="copyBtn">카톡 보고 문구 복사</button>
+        <button class="linkbtn" id="rtfReportBtn">한글에서 잘 안 열리면 — 다른 형식(.rtf)으로 받기</button>
+        <p class="field-help">엑셀·한글 파일은 휴대폰 ‘다운로드’ 폴더에 저장됩니다.<br>한글에서 열 때는 <b>[파일 &gt; 불러오기]</b>를 누르고, 파일 형식을 <b>[모든 파일]</b>로 바꾸어 고르시면 표와 결재란이 그대로 열립니다.</p>
+      </section>
+
+      <section class="panel no-print">
+        <h2 class="panel-h2">연말 기부금 합산</h2>
+        <div class="report-controls">
+          <input id="donYear" type="number" min="2000" max="2100" aria-label="기부금 연도">
+        </div>
+        <p class="field-help">이름이 있는 헌금 중 영수증 대상 항목만 더합니다. 무명 헌금과 통장 이자는 빠집니다.</p>
+        <table class="tbl tbl-dense">
+          <thead><tr><th>교인</th><th class="num">연간 합계</th><th></th></tr></thead>
+          <tbody id="donList"></tbody>
+        </table>
+        <button class="btn btn-quiet btn-block" id="donXlsBtn">성도별 합산표를 엑셀(.xls)로 받기</button>
+        <button class="btn btn-quiet btn-block" id="donCsvBtn">합산표를 엑셀(CSV)로 내려받기</button>
+        <p class="field-help">성도 이름을 누르면 그분의 헌금 내역을 보고, 개인별 엑셀·한글 문서로 바로 받을 수 있습니다.</p>
+      </section>
+    </section>
+
+    <!-- 관리 -->
+    <section id="screen-settings" class="screen hidden" aria-label="관리">
+      <div class="screen-head">
+        <h1>관리</h1>
+        <p class="screen-sub">교회 정보와 자료를 관리합니다.</p>
+      </div>
+
+      <section class="panel">
+        <h2 class="panel-h2">교회 정보</h2>
+        <label class="field"><span class="field-label">교회 이름</span><input id="setName" type="text"></label>
+        <label class="field"><span class="field-label">고유번호 (기부금영수증용, 선택)</span><input id="setRegNo" type="text" inputmode="numeric" placeholder="예) 130-82-00000"></label>
+        <label class="field"><span class="field-label">주소 (선택)</span><input id="setAddress" type="text"></label>
+        <label class="field"><span class="field-label">담임목사 (선택)</span><input id="setPastor" type="text"></label>
+        <label class="field"><span class="field-label">재정 담당 (선택)</span><input id="setTreasurer" type="text"></label>
+        <button class="btn btn-primary btn-block" id="saveChurchBtn">교회 정보 저장</button>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">돈이 있는 곳 (계좌)</h2>
+        <ul class="manage-list" id="cashList"></ul>
+        <div class="add-row">
+          <input id="newCashName" type="text" placeholder="예) 주거래 통장">
+          <input id="newCashOpening" type="number" inputmode="numeric" placeholder="처음 잔액(원)">
+          <button class="btn btn-small" id="addCashBtn">추가</button>
+        </div>
+        <p class="field-help">계좌를 지우면 그 계좌로 적은 내역은 남지만 합계에서 빠집니다. 되도록 이름만 바꿔 쓰세요.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">목적헌금</h2>
+        <ul class="manage-list" id="fundList"></ul>
+        <div class="add-row">
+          <input id="newFundName" type="text" placeholder="예) 선교헌금">
+          <button class="btn btn-small" id="addFundBtn">추가</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">교인 명부</h2>
+        <ul class="manage-list" id="memberListUI"></ul>
+        <div class="add-row">
+          <input id="newMemberName" type="text" placeholder="이름">
+          <input id="newMemberBirth" type="text" placeholder="생년 (선택)" inputmode="numeric">
+          <button class="btn btn-small" id="addMemberBtn">추가</button>
+        </div>
+        <p class="field-help">이름만 있으면 됩니다. 주민등록번호는 앱에 저장하지 마세요.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">예산 편성</h2>
+        <div class="add-row">
+          <label class="field-inline">회계연도
+            <input id="budYear" type="number" min="2000" max="2100">
+          </label>
+        </div>
+        <div id="budgetEditor" class="budget-editor"></div>
+        <button class="btn btn-primary btn-block" id="saveBudgetBtn">예산 저장</button>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">월 마감</h2>
+        <p class="field-help">마감한 달은 고치거나 지울 수 없습니다. 제직회 보고가 끝난 뒤에 마감해 주세요.</p>
+        <ul class="manage-list" id="periodList"></ul>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">화면 설정</h2>
+        <div class="field">
+          <span class="field-label">글자 크기</span>
+          <div class="chips" id="fontChips">
+            <button class="chip" data-font="normal">보통</button>
+            <button class="chip" data-font="large">크게</button>
+            <button class="chip" data-font="xlarge">아주 크게</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">밝기</span>
+          <div class="chips" id="themeChips">
+            <button class="chip" data-theme="auto">기기 설정 따름</button>
+            <button class="chip" data-theme="light">밝게</button>
+            <button class="chip" data-theme="dark">어둡게</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">잠금 (비밀번호)</h2>
+        <p class="field-help" id="pinState">잠금이 꺼져 있습니다.</p>
+        <button class="btn btn-quiet btn-block" id="pinSetBtn">비밀번호 정하기</button>
+        <button class="btn btn-quiet btn-block hidden" id="pinOffBtn">잠금 끄기</button>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">자료 보관</h2>
+        <p class="field-help" id="storageInfo"></p>
+        <button class="btn btn-primary btn-block" id="backupBtn">장부 파일로 보관하기 (암호 걸기)</button>
+        <button class="btn btn-quiet btn-block" id="restoreBtn">보관한 파일 불러오기</button>
+        <button class="btn btn-quiet btn-block" id="xlLedgerBtn">장부 전체를 엑셀(.xls)로 받기</button>
+        <button class="btn btn-quiet btn-block" id="hwpLedgerBtn">장부 전체를 한글 문서로 받기 (.html)</button>
+        <button class="btn btn-quiet btn-block" id="csvBtn">장부를 엑셀(CSV)로 내려받기</button>
+        <button class="linkbtn" id="rtfLedgerBtn">다른 형식(.rtf)으로 받기</button>
+        <p class="field-help">한글에서 열 때는 <b>[파일 &gt; 불러오기]</b>에서 파일 형식을 [모든 파일]로 바꾸어 고르세요.</p>
+        <hr class="hr">
+        <button class="btn btn-quiet btn-block" id="sampleBtn">샘플 자료 다시 불러오기</button>
+        <button class="btn btn-danger-quiet btn-block" id="wipeBtn">전체 비우고 새로 시작</button>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-h2">앱 정보</h2>
+        <p class="field-help" id="aboutInfo"></p>
+        <button class="linkbtn" data-goto="privacy">개인정보 처리방침</button>
+      </section>
+    </section>
+
+    <!-- 개인정보 처리방침 -->
+    <section id="screen-privacy" class="screen hidden" aria-label="개인정보 처리방침">
+      <div class="screen-head">
+        <h1>개인정보 처리방침</h1>
+        <button class="linkbtn no-print" data-goto="settings">← 관리로</button>
+      </div>
+      <div class="policy">
+        <p>교회 재정(이하 “이 앱”)은 교회의 재정 기록을 돕는 앱입니다. 이 앱은 <b>어떤 자료도 외부 서버로 보내지 않습니다.</b></p>
+        <h2>1. 어떤 정보를 다루나요</h2>
+        <ul>
+          <li>교회가 직접 입력한 헌금·지출 내역, 예산, 교인 이름과 연락처</li>
+          <li>앱 설정값(교회 이름, 글자 크기, 잠금 여부 등)</li>
+        </ul>
+        <h2>2. 어디에 저장되나요</h2>
+        <p>모두 이용자의 기기 브라우저 저장소(IndexedDB)에만 저장됩니다. 개발자나 제3자가 볼 수 있는 곳으로 전송되지 않습니다.</p>
+        <h2>3. 백업 파일</h2>
+        <p>이용자가 직접 만든 백업 파일은 이용자가 정한 비밀번호로 암호화되며, 그 파일의 보관 책임은 이용자에게 있습니다. 비밀번호를 잊으면 복원할 수 없습니다.</p>
+        <h2>4. 제3자 제공</h2>
+        <p>없습니다. 광고·분석 도구를 넣지 않았습니다.</p>
+        <h2>5. 자료 지우기</h2>
+        <p>관리 → “전체 비우고 새로 시작”을 누르거나, 앱을 삭제(브라우저 저장소 삭제)하면 모든 자료가 지워집니다. 지우기 전에 꼭 백업해 두세요.</p>
+        <h2>6. 문의</h2>
+        <p>이 앱은 무료로 배포되며, 문의는 배포 페이지의 개발자 연락처로 받습니다.</p>
+        <p class="policy-date">시행일: 2026년 12월</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar no-print" id="tabbar" aria-label="주요 화면">
+    <button class="tab on" data-screen="home"><span class="tab-ico" aria-hidden="true">⌂</span><span>홈</span></button>
+    <button class="tab" data-screen="ledger"><span class="tab-ico" aria-hidden="true">☰</span><span>장부</span></button>
+    <button class="tab tab-main" data-screen="entry"><span class="tab-ico" aria-hidden="true">＋</span><span>입력</span></button>
+    <button class="tab" data-screen="report"><span class="tab-ico" aria-hidden="true">▤</span><span>결산</span></button>
+    <button class="tab" data-screen="settings"><span class="tab-ico" aria-hidden="true">⚙</span><span>관리</span></button>
+  </nav>
+</div>
+
+<!-- 공통: 토스트 / 시트 / 대화상자 / 인쇄 -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="sheetWrap" class="sheet-wrap hidden">
+  <div class="sheet-backdrop" data-close-sheet></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" data-close-sheet></div>
+    <h2 id="sheetTitle" class="sheet-title">내역</h2>
+    <div id="sheetBody" class="sheet-body"></div>
+    <div id="sheetActions" class="sheet-actions"></div>
+  </div>
+</div>
+
+<div id="dlgWrap" class="dlg-wrap hidden">
+  <div class="dlg-backdrop"></div>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h2 id="dlgTitle" class="dlg-title">확인</h2>
+    <div id="dlgBody" class="dlg-body"></div>
+    <div id="dlgActions" class="dlg-actions"></div>
+  </div>
+</div>
+
+<div id="printArea" class="print-area" aria-hidden="true"></div>
+
+<input type="file" id="fileInput" accept=".cfbak,.json,application/json" class="hidden">
+
+<script src="app.js"></script>
+</body>
+</html>
