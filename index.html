@@ -183,6 +183,9 @@ a{color:inherit;text-decoration:none}
 .bib-a:active{transform:scale(.985);opacity:.9}
 .bib-a.sub{border-color:var(--line);background:var(--paper-2);color:var(--ink-2);font-weight:600}
 .sheet .bib{margin-top:12px}
+.sh-listen{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:12px;border-radius:12px;padding:13px 12px;background:var(--green);color:var(--on-green);font-size:calc(13.5px * var(--fsx,1));font-weight:700;letter-spacing:-.01em;box-shadow:0 8px 20px -14px rgba(62,91,69,.75)}
+.sh-listen:active{transform:scale(.985);opacity:.94}
+.sh-listen i{font-style:normal;font-size:calc(13px * var(--fsx,1));opacity:.9}
 
 .stamp{
   position:relative;flex:0 0 auto;width:82px;height:82px;margin-top:2px;border-radius:50%;
@@ -238,10 +241,10 @@ a{color:inherit;text-decoration:none}
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
   padding:4px 0 3px;transition:background .2s,border-color .2s,transform .12s;
 }
-.cell b{position:relative;font-family:var(--serif);font-size:calc(12px * var(--fsx,1));font-weight:700;line-height:1.08;letter-spacing:0;font-variant-numeric:tabular-nums}
+.cell b{position:relative;font-family:var(--serif);font-size:calc(13px * var(--fsx,1));font-weight:700;line-height:1.08;letter-spacing:0;font-variant-numeric:tabular-nums}
 .cell .cr{
   display:block;max-width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  font-size:calc(9px * var(--fsx,1));font-weight:500;line-height:1.16;letter-spacing:-.045em;color:var(--ink-2);opacity:.86;
+  font-size:calc(9px * var(--fsx,1));font-weight:500;line-height:1.16;letter-spacing:-.045em;color:var(--ink-2);opacity:.95;
 }
 .cell .cr.sm{font-size:calc(8px * var(--fsx,1));letter-spacing:-.06em}
 .cell .ckk{display:none}
@@ -259,23 +262,15 @@ a{color:inherit;text-decoration:none}
 
 .cal-note{margin:12px 2px 0;font-size:calc(10px * var(--fsx,1));line-height:1.7;color:var(--muted);word-break:keep-all}
 .cal-note b{color:var(--stamp);font-weight:700}
-.list{margin-top:15px;border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:9px;padding:9px 1px;border-bottom:1px solid var(--line)}
-.row-open{flex:1;min-width:0;display:flex;align-items:baseline;gap:9px;text-align:left}
-.row-d{flex:0 0 auto;min-width:50px;font-family:var(--serif);font-size:calc(11.5px * var(--fsx,1));color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
-.row-d b{font-size:calc(13px * var(--fsx,1));font-weight:700;color:var(--ink)}
-.row-d em{display:block;margin-top:2px;font-style:normal;font-size:calc(9px * var(--fsx,1));letter-spacing:0;color:var(--muted)}
-.row.r .row-d b{color:var(--muted)}
-.row-t{flex:1;min-width:0;font-size:calc(13.5px * var(--fsx,1));line-height:1.45;word-break:keep-all}
-.row.r .row-t{color:var(--muted)}
-.ck{
-  flex:0 0 auto;width:27px;height:27px;border-radius:50%;border:1.5px solid var(--line-2);
-  color:transparent;display:grid;place-items:center;font-size:calc(11px * var(--fsx,1));line-height:1;transition:all .18s;
-}
-.ck.on{background:var(--stamp);border-color:var(--stamp);color:#fff;transform:rotate(-6deg)}
-.ck:active{transform:scale(.9)}
 
 /* ── 66권 ─────────────────────────────── */
+.books-more{margin-top:4px}
+.books-more summary{display:flex;align-items:center;gap:6px;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:calc(12.5px * var(--fsx,1));font-weight:700;color:var(--ink-2);cursor:pointer;list-style:none}
+.books-more summary::-webkit-details-marker{display:none}
+.books-more summary span{margin-left:auto;font-size:calc(10px * var(--fsx,1));font-weight:500;color:var(--muted)}
+.books-more summary::after{content:'▾';flex:0 0 auto;color:var(--muted)}
+.books-more[open] summary::after{content:'▴'}
+.books-more[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .tstats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
 .tstat{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
 .tstat .tl{display:block;font-size:calc(10.5px * var(--fsx,1));font-weight:600;letter-spacing:.06em;color:var(--muted)}
@@ -322,15 +317,9 @@ a{color:inherit;text-decoration:none}
 .foot{margin:24px 0 0;text-align:center;font-size:calc(10px * var(--fsx,1));line-height:1.9;color:var(--muted);letter-spacing:.01em}
 
 /* ── 말씀 듣기 ─────────────────────────── */
-.lp-card{padding:16px 16px 14px}
-.lp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.lp-h h2{margin:0;font-family:var(--serif);font-size:calc(16.5px * var(--fsx,1));font-weight:700;letter-spacing:-.01em}
-.lp-h span{font-size:calc(10px * var(--fsx,1));color:var(--muted);letter-spacing:.02em}
-.lp-day{margin:9px 0 0;font-family:var(--serif);font-size:calc(15px * var(--fsx,1));font-weight:700;color:var(--green);word-break:keep-all}
-.lp-main{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:13px;border-radius:13px;padding:14px 12px;background:var(--green);color:var(--on-green);font-size:calc(14.5px * var(--fsx,1));font-weight:700;letter-spacing:-.01em;box-shadow:0 8px 20px -14px rgba(62,91,69,.75);transition:transform .12s,opacity .15s}
-.lp-main:active{transform:scale(.985);opacity:.94}
-.lp-main i{font-style:normal;font-size:calc(13px * var(--fsx,1));opacity:.9}
-.lp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lp-quick{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.lp-q{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:9px 6px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);color:var(--ink-2);font-size:calc(11.5px * var(--fsx,1));font-weight:600;line-height:1.35;text-align:center;word-break:keep-all}
+.lp-q:active{transform:scale(.985);opacity:.92}
 .lp-sub{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);color:var(--ink-2);font-size:calc(12px * var(--fsx,1));font-weight:600;line-height:1.4;text-align:center;word-break:keep-all}
 .lp-sub:active{transform:scale(.985);opacity:.92}
 .lp-note{margin:10px 2px 0;font-size:calc(10px * var(--fsx,1));line-height:1.7;color:var(--muted);word-break:keep-all}
@@ -632,7 +621,6 @@ textarea.ev-in{resize:none;font-family:inherit}
 @media (max-width:364px){
   .chapters{font-size:calc(20px * var(--fsx,1))}
   .stamp{width:70px;height:70px}
-  .row-d{min-width:46px}
 }
 
 /* ── 넓은 화면 ────────────────────────── */
@@ -650,8 +638,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   .creed-hero::after{max-width:300px;margin-top:15px}
   .creed-caption{margin-top:13px;font-size:calc(13px * var(--fsx,1))}
   .chapters{font-size:calc(28px * var(--fsx,1))}
-  .cal-body{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:start}
-  .cal-body .list{margin-top:0;border-top:0}
+  .cal-body{max-width:560px;margin-left:auto;margin-right:auto}
   .bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tstats{grid-template-columns:1fr 1fr}
   .sheet{border-radius:20px;border-bottom:1px solid var(--line);margin-bottom:28px}
@@ -726,6 +713,10 @@ textarea.ev-in{resize:none;font-family:inherit}
         </button>
       </div>
       <button class="t-listen" type="button" id="tListen"><i aria-hidden="true">📖</i>오늘 말씀 바로 듣기</button>
+      <div class="lp-quick">
+        <button class="lp-q" type="button" id="lpGuideBtn">▶ 오늘의 안내 듣기</button>
+        <button class="lp-q" type="button" id="lpPaste">📋 내 본문 붙여넣어 듣기</button>
+      </div>
       <div class="bib" id="tBib">
         <a class="bib-a" id="tBib0" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=gen&amp;chap=1" target="_blank" rel="noopener">📖 개역개정 본문 읽기</a>
         <a class="bib-a sub" id="tBib1" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=exo&amp;chap=1" target="_blank" rel="noopener" hidden>📖 출애굽기 1~2장</a>
@@ -775,24 +766,6 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
   </section>
 
-  <section class="sec" id="listenSec">
-    <div class="card lp-card">
-      <div class="lp-h"><h2>말씀 듣기</h2><span>누르면 바로 읽고 들려드려요</span></div>
-      <p class="lp-day" id="lpDay">1월 1일 금요일 · 창세기 1~3장</p>
-      <button class="lp-main" type="button" id="lpOpen"><i aria-hidden="true">📖</i>오늘 말씀 바로 듣기</button>
-      <div class="lp-row">
-        <button class="lp-sub" type="button" id="lpGuideBtn">▶ 오늘의 안내 듣기</button>
-        <a class="lp-sub" id="lpAudio" href="https://bible.bskorea.or.kr/bible/NKRV/GEN.1" target="_blank" rel="noopener">🎧 공식 오디오로 듣기</a>
-      </div>
-      <div class="lp-row">
-        <button class="lp-sub" type="button" id="lpPaste">📋 내 본문 붙여넣어 듣기</button>
-        <a class="lp-sub" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=gen&amp;chap=1" id="lpReadLink" target="_blank" rel="noopener">📖 개역개정 본문 읽기</a>
-      </div>
-      <p class="lp-note">오늘 배정된 장이 앱 안에 들어 있어 <b>붙여넣지 않아도</b> 바로 읽고 들을 수 있습니다. 읽어주기는 이 기기의 한국어 음성으로 하고, 배속은 0.8x∼2.5x까지 — <b>1.8x 이상 속독 모드</b>에서는 문장 사이 쉼도 함께 짧아져 끊김 없이 이어집니다. 화면을 끄고 걸으며 들으실 때는 공식 오디오를 권해요.</p>
-      <p class="lp-src">내장 본문: 성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료 공용본) · 개역개정은 공식 링크로 연결</p>
-    </div>
-  </section>
-
   <section class="sec">
     <div class="sec-head">
       <h2>월별 통독표</h2>
@@ -800,17 +773,14 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
     <div class="months" id="months" role="tablist" aria-label="월 선택"></div>
     <div class="cal-body">
-      <div>
-        <div class="wd" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-        <div class="grid" id="grid"></div>
-      </div>
-      <div class="list" id="list"></div>
+      <div class="wd" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="grid" id="grid"></div>
     </div>
-    <p class="cal-note">날짜 칸을 누르면 그날 본문을 바로 읽고 들을 수 있어요. 다 읽은 날은 <b>✓</b>로 표시되고, 아래 목록의 ○를 누르면 그 자리에서 읽음 표시가 됩니다.</p>
+    <p class="cal-note">날짜 칸을 누르면 그날 본문을 바로 읽고 들을 수 있어요. 그 화면에서 <b>✓ 읽음</b> 표시와 한 줄 메모도 남길 수 있습니다.</p>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><h2>성경 66권 현황</h2><span class="legend">권을 누르면 그 책으로 이동</span></div>
+    <div class="sec-head"><h2>성경 66권 현황</h2></div>
     <div class="tstats">
       <div class="tstat">
         <span class="tl">구약 39권</span>
@@ -825,10 +795,13 @@ textarea.ev-in{resize:none;font-family:inherit}
         <span class="tf" id="ntFin">완독 0권</span>
       </div>
     </div>
-    <h3 class="books-sub">구약 <small>39권</small></h3>
-    <div class="bgrid" id="otBooks"></div>
-    <h3 class="books-sub">신약 <small>27권</small></h3>
-    <div class="bgrid" id="ntBooks"></div>
+    <details class="books-more">
+      <summary>성경 66권 자세히 보기<span>권을 누르면 그 책으로 이동</span></summary>
+      <h3 class="books-sub">구약 <small>39권</small></h3>
+      <div class="bgrid" id="otBooks"></div>
+      <h3 class="books-sub">신약 <small>27권</small></h3>
+      <div class="bgrid" id="ntBooks"></div>
+    </details>
   </section>
 
   <section class="sec" id="tools">
@@ -836,13 +809,12 @@ textarea.ev-in{resize:none;font-family:inherit}
     <div class="card tools">
       <p class="tools-d">읽음 도장과 메모, 큐티 기록, 전도 대상자 기도 기록은 모두 <b>이 휴대폰 브라우저에만</b> 저장됩니다. 다른 분의 진도와 섞이지 않아요. 기기를 바꾸거나 인터넷 기록을 지우기 전에는 <b>백업</b>해 두세요.</p>
       <div class="tbtns">
-        <button class="tbtn primary" type="button" id="copyBtn"><i aria-hidden="true">📋</i>오늘 본문 복사 (듣기용)</button>
-        <button class="tbtn" type="button" id="backupBtn">내 기록 백업</button>
+        <button class="tbtn primary" type="button" id="backupBtn"><i aria-hidden="true">💾</i>내 기록 백업</button>
         <button class="tbtn" type="button" id="restoreBtn">기록 불러오기</button>
         <button class="tbtn" type="button" id="dlAll">말씀 전체 저장</button>
       </div>
       <p class="tools-f" id="dlNote">‘말씀 전체 저장’을 누르면 66권 본문(약 4.5MB)을 휴대폰에 받아 두어 <b>인터넷이 없어도</b> 읽고 들을 수 있습니다. 와이파이에서 한 번만 눌러 두세요.</p>
-      <p class="tools-f" id="toolsFoot">새 휴대폰에서는 ‘기록 불러오기’로 그대로 되살릴 수 있어요. 백업에는 성경통독·메모뿐 아니라 큐티와 전도 기도 기록도 함께 담깁니다.</p>
+      <p class="tools-f" id="toolsFoot">새 휴대폰에서는 ‘기록 불러오기’로 그대로 되살릴 수 있어요.</p>
       <p class="warn" id="storeWarn" hidden>이 브라우저에서는 자동 저장이 막혀 있어 창을 닫으면 기록이 사라집니다. ‘내 기록 백업’으로 꼭 보관해 주세요.</p>
     </div>
   </section>
@@ -852,7 +824,6 @@ textarea.ev-in{resize:none;font-family:inherit}
     <div class="card">
       <p class="tools-d">매일의 묵상과 연재 소설·신앙툰은 <b>티스토리 블로그</b>에, 짧은 말씀 한 줄과 사진은 <b>X</b>·<b>인스타그램</b>에 함께 올라갑니다. 이 앱을 바탕화면에 담아 두시면 매일 ‘따뜻한 말씀한끼’를 잊지 않고 챙기실 수 있어요.</p>
       <div class="tbtns">
-        <a class="tbtn primary" href="install/"><i aria-hidden="true">📲</i>따뜻한 말씀한끼 앱 설치</a>
         <a class="tbtn" href="https://warmbapsang.tistory.com" target="_blank" rel="noopener">📖 티스토리 블로그</a>
         <a class="tbtn" href="https://x.com/warmbapsang" target="_blank" rel="noopener">✳️ X (트위터)</a>
         <a class="tbtn" href="https://www.instagram.com/warmbapsang_warmchurch" target="_blank" rel="noopener">📷 인스타그램</a>
@@ -862,7 +833,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
   </section>
 
-  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>읽음 도장과 메모는 이 휴대폰에 저장됩니다<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · <a href="privacy.html">개인정보처리방침</a></p>
+  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a></p>
 </main>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
@@ -877,6 +848,7 @@ textarea.ev-in{resize:none;font-family:inherit}
       <button class="sh-x" id="shClose" type="button" aria-label="닫기">✕</button>
     </div>
     <p class="sh-chap" id="shChap">창세기 1~3장</p>
+    <button class="sh-listen" type="button" id="shListen"><i aria-hidden="true">📖</i>이 날 본문 바로 듣기</button>
     <div class="bib" id="shBib">
       <a class="bib-a" id="shBib0" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=gen&amp;chap=1" target="_blank" rel="noopener">📖 개역개정 본문 읽기</a>
       <a class="bib-a sub" id="shBib1" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=exo&amp;chap=1" target="_blank" rel="noopener" hidden>📖 출애굽기 1~2장</a>
@@ -1220,12 +1192,12 @@ textarea.ev-in{resize:none;font-family:inherit}
     pct: $('pct'), readDays: $('readDays'), remain: $('remain'), fill: $('fill'),
     tDate: $('tDate'), tChip: $('tChip'), tLabel: $('tLabel'),
     tChap: $('tChap'), tCount: $('tCount'), stamp: $('stamp'), tMemo: $('tMemo'),
-    months: $('months'), grid: $('grid'), list: $('list'),
+    months: $('months'), grid: $('grid'),
     otCh: $('otCh'), ntCh: $('ntCh'), otBar: $('otBar'), ntBar: $('ntBar'),
     otFin: $('otFin'), ntFin: $('ntFin'), otBooks: $('otBooks'), ntBooks: $('ntBooks'),
     wrap: $('sheetWrap'), scrim: $('scrim'), shDay: $('shDay'), shDate: $('shDate'),
     shChap: $('shChap'), shPos: $('shPos'), shPrev: $('shPrev'), shNext: $('shNext'),
-    shMemo: $('shMemo'), shStamp: $('shStamp'), shClose: $('shClose')
+    shMemo: $('shMemo'), shStamp: $('shStamp'), shClose: $('shClose'), shListen: $('shListen')
   };
 
   var curMonth = dateOf(todayIdx).getMonth();
@@ -1337,22 +1309,6 @@ textarea.ev-in{resize:none;font-family:inherit}
         '<b>' + (k + 1) + '<i class="ckk" aria-hidden="true">✓</i></b>' + lh + '</button>';
     }
     el.grid.innerHTML = html;
-
-    var rows = '';
-    for (k = 0; k < st.len; k++) {
-      var idx = st.first + k, r = isRead(idx), dd = dateOf(idx);
-      rows += '<div class="row' + (r ? ' r' : '') + '">' +
-        '<button class="row-open" type="button" data-open="' + idx + '">' +
-          '<span class="row-d"><b>' + (dd.getMonth() + 1) + '월 ' + dd.getDate() + '일</b><em>' +
-            WD[dd.getDay()] + '요일</em></span>' +
-          '<span class="row-t">' + chapterText(idx) + '</span>' +
-        '</button>' +
-        '<button class="ck' + (r ? ' on' : '') + '" type="button" data-ck="' + idx + '" ' +
-          'role="checkbox" aria-checked="' + (r ? 'true' : 'false') + '" ' +
-          'aria-label="' + (dd.getMonth() + 1) + '월 ' + dd.getDate() + '일 ' + (r ? '읽음 취소' : '읽음 표시') + '">✓</button>' +
-      '</div>';
-    }
-    el.list.innerHTML = rows;
   }
 
   function bookStats(bi) {
@@ -1472,13 +1428,6 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (t) { openSheet(parseInt(t.getAttribute('data-i'), 10)); }
   });
 
-  el.list.addEventListener('click', function (ev) {
-    var c = ev.target.closest('[data-ck]');
-    if (c) { toggleRead(parseInt(c.getAttribute('data-ck'), 10)); return; }
-    var o = ev.target.closest('[data-open]');
-    if (o) { openSheet(parseInt(o.getAttribute('data-open'), 10)); }
-  });
-
   function bookJump(ev) {
     var t = ev.target.closest('[data-b]');
     if (!t) { return; }
@@ -1495,6 +1444,12 @@ textarea.ev-in{resize:none;font-family:inherit}
   el.shClose.addEventListener('click', closeSheet);
   el.shPrev.addEventListener('click', function () { stepSheet(-1); });
   el.shNext.addEventListener('click', function () { stepSheet(1); });
+  el.shListen.addEventListener('click', function () {
+    if (shIdx === null) { return; }
+    var day = shIdx;
+    closeSheet();
+    lpOpenBible(day, true);
+  });
   el.shStamp.addEventListener('click', function () {
     if (shIdx !== null) { toggleRead(shIdx); }
   });
@@ -1529,7 +1484,7 @@ textarea.ev-in{resize:none;font-family:inherit}
 
   /* ══ 내 기록 도구 — 백업 · 불러오기 · 오늘 말씀 복사 ══ */
   var tk = {
-    copyBtn: $('copyBtn'), backupBtn: $('backupBtn'), restoreBtn: $('restoreBtn'),
+    backupBtn: $('backupBtn'), restoreBtn: $('restoreBtn'),
     warn: $('storeWarn'), saveState: $('saveState'),
     wrap: $('toolWrap'), scrim: $('toolScrim'), closeBtn: $('toolClose'),
     kicker: $('toolKicker'), sub: $('toolSub'), title: $('toolTitle'),
@@ -1786,20 +1741,6 @@ textarea.ev-in{resize:none;font-family:inherit}
     toast('불러왔어요 · 읽음 ' + rAdd + '일, 메모 ' + mAdd + '개, 큐티 ' + qAdd + '일, 기도 ' + eAdd + '명을 더했어요');
   }
 
-  tk.copyBtn.addEventListener('click', function () {
-    if (tk.copyBtn.disabled) { return; }
-    var i = todayIdx;
-    tk.copyBtn.disabled = true;
-    tk.copyBtn.innerHTML = '<i aria-hidden="true">⏳</i>본문을 준비하고 있어요…';
-    lpBibleData(i).then(function (res) {
-      copyText(bibleBodyText(res, i), '오늘 본문 ' + res.total + '절을 복사했어요. ‘내 본문’에 붙여 넣어 보세요.');
-    }, function () {
-      copyText(todayMessage(), '본문을 불러오지 못해 안내 문구만 복사했어요.');
-    }).then(function () {
-      tk.copyBtn.innerHTML = '<i aria-hidden="true">📋</i>오늘 본문 복사 (듣기용)';
-      tk.copyBtn.disabled = false;
-    });
-  });
   tk.backupBtn.addEventListener('click', function () { openTools('backup'); });
   tk.restoreBtn.addEventListener('click', function () { openTools('restore'); });
   tk.tabB.addEventListener('click', function () { tMode = 'backup'; renderTool(); });
@@ -2332,16 +2273,8 @@ textarea.ev-in{resize:none;font-family:inherit}
   }
 
   function lpSyncDay() {
-    var d = $('lpDay');
-    if (d) { d.textContent = dateLabel(todayIdx) + ' · ' + chapterText(todayIdx); }
     var sub = $('lpSub');
     if (sub) { sub.textContent = dateLabel(todayIdx); }
-    var s0 = PLAN[todayIdx][0], a = $('lpReadLink'), au = $('lpAudio');
-    if (a) {
-      a.setAttribute('href', BIBLE_URL + BCODE[s0[0]] + '&chap=' + s0[1]);
-      a.textContent = '📖 개역개정 ' + BOOKS[s0[0]][0] + ' ' + s0[1] + (s0[2] === s0[1] ? '장' : '~' + s0[2] + '장');
-    }
-    if (au) { au.setAttribute('href', BIBLE_NKRV + BCODE[s0[0]].toUpperCase() + '.' + s0[1]); }
   }
 
   /* 낭독용 텍스트 — 화면 글자는 그대로, 읽는 글자만 다듬는다 */
@@ -3240,7 +3173,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     } else {
       lpUI();
     }
-    if (mode === 'text' && !lp.items.length) { lpMsg('아래 칸에 본문을 붙여넣고 ‘읽기 시작’을 누르면 읽어 드립니다. 앱에서 ‘오늘 본문 복사’를 먼저 눌렀다면 ‘붙여넣기’만 누르면 됩니다.'); }
+    if (mode === 'text' && !lp.items.length) { lpMsg('아래 칸에 본문을 붙여넣고 ‘읽기 시작’을 누르면 읽어 드립니다. 위의 ‘오늘 본문 담기’를 누르면 오늘 본문이 한 번에 들어갑니다.'); }
     if (autoplay) { lpToggle(); }
     if (mode === 'text') { setTimeout(function () { try { lpEl.text.focus(); } catch (e) { /* 무시 */ } }, 240); }
   }
@@ -3255,7 +3188,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   /* ── 이벤트 ── */
   lpEl.reader.addEventListener('scroll', function () { lpManualScroll = Date.now(); }, { passive: true });
 
-  lpEl.open.addEventListener('click', function () { lpOpenBible(todayIdx, true); });
+  if (lpEl.open) { lpEl.open.addEventListener('click', function () { lpOpenBible(todayIdx, true); }); }
   (function () {
     var t = $('tListen');
     if (t) { t.addEventListener('click', function () { lpOpenBible(todayIdx, true); }); }
