@@ -5,13 +5,16 @@
    - 읽음 도장·메모(localStorage)는 서비스워커가 건드리지 않습니다.
    - 영상 도서관(videos/data.json)은 '인터넷 먼저' — 늘 새 목록을 보고, 인터넷이 없을 때만
      따로 작은 캐시(warm-videos-v1)에 담아 둔 지난 목록을 씁니다. 썸네일(i.ytimg.com)은
-     바깥 주소라 받아 두지 않아 앱 설치 용량을 늘리지 않습니다. */
-var CACHE = 'warm-bible-v1.5.4';
+     바깥 주소라 받아 두지 않아 앱 설치 용량을 늘리지 않습니다.
+   - 오늘의 낭독 영상(daily-video/*.mp4)과 그 포스터(media/daily/*)는 캐시에 담지 않고
+     네트워크에서 바로 재생합니다 — 앱 설치 용량이 커지지 않도록 서비스워커가 가로채지 않습니다. */
+var CACHE = 'warm-bible-v1.5.5';
 var BIBLE = 'warm-bible-bible-v1';
 var VIDEOS = 'warm-videos-v1';
 var ASSETS = [
   './',
   './index.html',
+  './daily-video/index.html',
   './privacy.html',
   './manifest.webmanifest',
   './icon-192.png',
@@ -19,6 +22,7 @@ var ASSETS = [
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './favicon.svg',
+  './favicon.png',
   './og-image.png',
   './assets/church-logo.png',
   './qr-code.svg'
@@ -53,6 +57,10 @@ self.addEventListener('fetch', function (ev) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== location.origin) { return; }   /* 폰트 등 바깥 주소는 그대로 */
+
+  /* 낭독 영상(media/daily/*.mp4·포스터): 서비스워커가 가로채지 않고 네트워크에서 바로 스트리밍
+     (Range 요청도 그대로 전달, 앱 설치 용량에 넣지 않음) */
+  if (url.pathname.indexOf('/media/') > -1) { return; }
 
   /* 성경 본문: 캐시 먼저(오프라인 확실), 없으면 받아서 저장 */
   if (url.pathname.indexOf('/bible/krv/') > -1) {
@@ -100,7 +108,13 @@ self.addEventListener('fetch', function (ev) {
         return res;
       }).catch(function () {
         return caches.match(req).then(function (hit) {
-          return hit || caches.match('./index.html');
+          if (hit) { return hit; }
+          if (url.pathname.indexOf('/daily-video/') > -1) {
+            return caches.match('./daily-video/index.html').then(function (h2) {
+              return h2 || caches.match('./index.html');
+            });
+          }
+          return caches.match('./index.html');
         });
       })
     );

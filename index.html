@@ -32,6 +32,7 @@
 
 <!-- 휴대폰 홈 화면 · 아이콘 · 앱 설치(PWA) -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -127,8 +128,8 @@ a{color:inherit;text-decoration:none}
 /* ── 머리말 ───────────────────────────── */
 .masthead{text-align:center;padding:calc(26px + env(safe-area-inset-top)) 0 0}
 /* 교회 로고 — 밝은 라운드 캡슐 위에 올려 다크 모드에서도 글씨·마크가 또렷합니다 */
-.church-logo{display:flex;width:max-content;max-width:100%;margin:0 auto 13px;padding:11px 17px 12px;border-radius:20px;background:#FFFDF6;border:1px solid rgba(176,138,71,.32);box-shadow:0 12px 26px -20px rgba(35,37,29,.6),inset 0 0 0 1px rgba(255,255,255,.55)}
-.church-logo img{display:block;width:min(236px,62vw);height:auto}
+.church-logo{display:flex;width:max-content;max-width:100%;margin:0 auto 10px;padding:6px 14px 7px;border-radius:16px;background:#FFFDF6;border:1px solid rgba(176,138,71,.32);box-shadow:0 12px 26px -20px rgba(35,37,29,.6),inset 0 0 0 1px rgba(255,255,255,.55)}
+.church-logo img{display:block;width:min(152px,44vw);height:auto}
 @media (prefers-color-scheme:dark){
   .church-logo{background:#FBF6EA;border-color:rgba(199,165,102,.55);box-shadow:0 14px 28px -18px rgba(0,0,0,.85),0 0 0 4px rgba(199,165,102,.08)}
 }
@@ -311,6 +312,7 @@ a{color:inherit;text-decoration:none}
   display:flex;align-items:center;justify-content:center;gap:6px;
   border:1px solid var(--line);background:var(--paper-2);border-radius:11px;
   padding:12px 8px;font-size:calc(12.5px * var(--fsx,1));font-weight:600;letter-spacing:-.01em;color:var(--ink);
+  word-break:keep-all;text-align:center;
 }
 .tbtn:active{transform:scale(.985);opacity:.92}
 .tbtn.primary{grid-column:1/-1;background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:700;font-size:calc(13.5px * var(--fsx,1));padding:13px 8px}
@@ -630,8 +632,8 @@ textarea.ev-in{resize:none;font-family:inherit}
   .page{--pad:26px;padding-bottom:calc(52px + env(safe-area-inset-bottom))}
   .kicker{padding:8px 20px;font-size:calc(17px * var(--fsx,1))}
   .brand{font-size:calc(36px * var(--fsx,1));line-height:1.25}
-  .church-logo{margin-bottom:15px;padding:13px 20px 14px;border-radius:22px}
-  .church-logo img{width:280px}
+  .church-logo{margin-bottom:12px;padding:7px 16px 8px;border-radius:18px}
+  .church-logo img{width:172px}
   .motto{font-size:calc(22px * var(--fsx,1));margin-top:14px}
   .creed-hero{margin-top:32px;padding:0 16px;max-width:680px}
   .creed-hr{max-width:300px}
@@ -820,13 +822,15 @@ textarea.ev-in{resize:none;font-family:inherit}
   <section class="sec" id="channels">
     <div class="sec-head"><h2>따뜻한 밥상 채널</h2><span class="legend">눌러서 바로 열기</span></div>
     <div class="card">
-      <p class="tools-d">매일의 묵상과 연재 소설·신앙툰은 <b>티스토리 블로그</b>에, 짧은 말씀 한 줄과 사진은 <b>X</b>·<b>인스타그램</b>에 함께 올라갑니다. 이 앱을 바탕화면에 담아 두시면 매일 ‘따뜻한 말씀한끼’를 잊지 않고 챙기실 수 있어요.</p>
+      <p class="tools-d">매일의 묵상과 연재 소설·신앙툰은 <b>티스토리 블로그</b>에, 짧은 말씀 한 줄과 사진은 <b>X</b>·<b>인스타그램</b>에 함께 올라갑니다. 이 앱을 바탕화면에 담아 두시면 매일 ‘따뜻한 말씀한끼’를 잊지 않고 챙기실 수 있어요. <b>오늘의 낭독 영상</b>은 아래 버튼에서 소리 켜고 바로 들으실 수 있어요.</p>
       <div class="tbtns">
+        <a class="tbtn primary" href="daily-video/">🎬 오늘의 낭독 영상 (큐티·기도)</a>
         <a class="tbtn" href="https://warmbapsang.tistory.com" target="_blank" rel="noopener">📖 티스토리 블로그</a>
         <a class="tbtn" href="https://x.com/warmbapsang" target="_blank" rel="noopener">✳️ X (트위터)</a>
         <a class="tbtn" href="https://www.instagram.com/warmbapsang_warmchurch" target="_blank" rel="noopener">📷 인스타그램</a>
         <a class="tbtn" href="https://www.youtube.com/@따뜻한교회-z8t" target="_blank" rel="noopener">📺 교회 유튜브</a>
         <a class="tbtn" href="videos/">🎬 교회 영상 도서관 (610개)</a>
+        <a class="tbtn" href="http://warmchurch.org/" target="_blank" rel="noopener">🏠 따뜻한교회 홈페이지</a>
       </div>
       <p class="tools-f">티스토리 <b>warmbapsang.tistory.com</b> · X <b>@warmbapsang</b> · 인스타그램 <b>@warmbapsang_warmchurch</b></p>
     </div>

@@ -8,6 +8,19 @@
 - 설치 없음 · 회원가입 없음 · 광고 없음 · 외부 전송 없음 (본문·진도는 각자 기기에만)
 - 원하면 **바탕화면에 앱으로 설치(PWA)** — 주소 없이 아이콘으로 열리고, 한 번 열면 인터넷이 약해도 열립니다.
 
+## 🎬 2026-12-19(2차) — 오늘의 낭독 영상 플레이어 `/daily-video/` · 앱 아이콘 C안 · 로고 아담하게 · 교회 홈페이지 버튼 (서비스워커 v1.5.5)
+
+- **오늘의 말씀·기도 낭독 영상 플레이어** https://zusarang1925-sketch.github.io/warm-church-bible-2027/daily-video/
+  - 탭 2개: **오늘의 큐티 · 시편 121편 (따뜻한 남성 낭독, 38초)** / **오늘의 기도 · 12월 19일 토요일 (차분한 여성 낭독, 40초)** — 주소 끝 `#qt` · `#prayer`로 바로 열 수 있습니다.
+  - **기본 소리 켜짐(`muted=false`, `volume=1`)**. 커버의 **「▶ 소리 켜고 듣기」**를 누르면 소리와 함께 처음부터 재생되고, 영상 아래 **큰 `🔊 소리 켜짐` ↔ `🔇 소리 꺼짐` 버튼**(높이 64px)으로 언제든 끄고 켭니다. `volumechange` 이벤트로 네이티브 컨트롤과 버튼 상태를 늘 100% 맞추고, `▶ 처음부터 재생` / `↻ 다시 듣기` 버튼도 함께 둡니다. 모바일이 재생을 막으면 `play()` 거부를 잡아 안내 문구를 띄웁니다.
+  - 재생 중에는 네이티브 컨트롤 표시, 커버가 떠 있을 때는 숨김. 낭독 원고 접어 보기 · 티스토리(`/52`·`/54`) · 인스타 릴스 · X 링크 · `← 말씀한끼 홈` · `💬 카톡 공유` · 다크 모드 · 360px 대응.
+  - 영상: `media/daily/qt-2026-12-19-warm-voiced.mp4`(15.1MB) · `media/daily/prayer-2026-12-19-warm-voiced-female.mp4`(12.2MB), 포스터 `media/daily/*-poster.jpg`(720×1280, 916 커버를 JPEG로). **서비스워커가 `/media/`를 가로채지 않아 캐시에 담기지 않습니다(네트워크 전용, 앱 설치 용량과 무관).**
+  - `index.html` 하단 ‘따뜻한 밥상 채널’ 카드 맨 위에 **`🎬 오늘의 낭독 영상 (큐티·기도)`** 버튼 추가.
+- **바탕화면 아이콘 C안(화이트 클린 & 브랜드 심볼)** — `icon-C-white-symbol.png`(1024) 원본으로 다시 만듦: `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`(180), `icon-maskable-512.png`(안전 영역 80% — 링 폭 410/512px, 여백은 크림 배경으로 이어짐), `favicon.png`(192, 새로 추가; `favicon.svg`는 그대로). `og-image.png`는 그대로 둠.
+- **따뜻한교회 로고 크기 아담하게** — 캡슐 패딩·여백을 얇게, 로고 `index.html` 152px(넓은 화면 172px) · `videos/` 148px · `jubo/` 148px · `install/` 140px · `daily-video/` 148px · 피클 미니앱 `2027 성경통독` 152px/172px.
+- **`🏠 따뜻한교회 홈페이지` 버튼** — `http://warmchurch.org/`(SSL 문제로 http) 새 탭. `index.html` 채널 카드 · 피클 미니앱 · `jubo/index.html` 채널 목록·공식 채널에 추가.
+- 서비스워커 캐시 `warm-bible-v1.5.4` → **`warm-bible-v1.5.5`** (`ASSETS`에 `./daily-video/index.html`·`./favicon.png` 추가, `/media/`는 통과, 오프라인일 때 `daily-video/`는 플레이어 껍데기로).
+
 ## 🏷️ 2026-12-19 — 머리말에 따뜻한교회 로고 (서비스워커 v1.5.4)
 
 - `index.html` · `install/index.html` · `videos/index.html` · `jubo/index.html` 머리말의 작은 원형 십자가 자리에 **따뜻한교회 로고**(`assets/church-logo.png`)를 올렸습니다. 로고 원본(흰 바탕 JPG)에서 흰 바탕만 투명으로 뽑은 PNG입니다.
@@ -142,6 +155,7 @@
 |---|---|
 | `index.html` | 전체 페이지 (외부 스크립트 없음, Google Fonts만 사용) |
 | `videos/index.html` · `videos/data.json` | 교회 유튜브 영상 도서관 (610개 · 8갈래 · 검색·연도·정렬) |
+| `daily-video/index.html` · `media/daily/` | 오늘의 말씀·기도 낭독 영상 플레이어 (소리 ON/OFF, MP4 2편·포스터) |
 | `privacy.html` | 개인정보처리방침 (Play 스토어 필수) |
 | `manifest.webmanifest` | PWA 매니페스트 |
 | `sw.js` | 서비스워커 — 화면은 인터넷 먼저, 성경 본문·그림은 캐시 먼저 |
