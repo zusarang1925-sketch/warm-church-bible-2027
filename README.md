@@ -8,6 +8,13 @@
 - 설치 없음 · 회원가입 없음 · 광고 없음 · 외부 전송 없음 (본문·진도는 각자 기기에만)
 - 원하면 **바탕화면에 앱으로 설치(PWA)** — 주소 없이 아이콘으로 열리고, 한 번 열면 인터넷이 약해도 열립니다.
 
+## 🏷️ 2026-12-19 — 머리말에 따뜻한교회 로고 (서비스워커 v1.5.4)
+
+- `index.html` · `install/index.html` · `videos/index.html` · `jubo/index.html` 머리말의 작은 원형 십자가 자리에 **따뜻한교회 로고**(`assets/church-logo.png`)를 올렸습니다. 로고 원본(흰 바탕 JPG)에서 흰 바탕만 투명으로 뽑은 PNG입니다.
+- 다크 모드에서도 로고 글씨가 또렷하도록 **밝은 크림색 라운드 캡슐** 위에 로고를 올렸습니다.
+- `assets/church-logo.png`(심볼+‘따뜻한교회’, 1153×384) · `assets/church-logo-full.png`(대한예수교 장로회·전화번호 줄 포함) · `assets/church-mark.png`(심볼만) — 바탕화면 아이콘 시안용
+- 서비스워커 캐시 `warm-bible-v1.5.3` → `warm-bible-v1.5.4`(로고도 오프라인 캐시에 담습니다).
+
 ## 🎬 2026-12-19 — 교회 영상 도서관 `/videos/` 추가 (서비스워커 v1.5.3)
 
 - 따뜻한교회 유튜브(`@따뜻한교회-z8t`) 공개 영상 **610개**를 한 페이지에서 찾아보는 **영상 도서관**: https://zusarang1925-sketch.github.io/warm-church-bible-2027/videos/

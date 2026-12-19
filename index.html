@@ -126,8 +126,12 @@ a{color:inherit;text-decoration:none}
 
 /* ── 머리말 ───────────────────────────── */
 .masthead{text-align:center;padding:calc(26px + env(safe-area-inset-top)) 0 0}
-.seal{width:44px;height:44px;margin:0 auto 11px;color:var(--green);opacity:.92}
-.seal svg{display:block;width:100%;height:100%}
+/* 교회 로고 — 밝은 라운드 캡슐 위에 올려 다크 모드에서도 글씨·마크가 또렷합니다 */
+.church-logo{display:flex;width:max-content;max-width:100%;margin:0 auto 13px;padding:11px 17px 12px;border-radius:20px;background:#FFFDF6;border:1px solid rgba(176,138,71,.32);box-shadow:0 12px 26px -20px rgba(35,37,29,.6),inset 0 0 0 1px rgba(255,255,255,.55)}
+.church-logo img{display:block;width:min(236px,62vw);height:auto}
+@media (prefers-color-scheme:dark){
+  .church-logo{background:#FBF6EA;border-color:rgba(199,165,102,.55);box-shadow:0 14px 28px -18px rgba(0,0,0,.85),0 0 0 4px rgba(199,165,102,.08)}
+}
 .kicker{
   display:inline-block;margin:0;padding:7px 18px;border-radius:999px;
   font-size:calc(16px * var(--fsx,1));font-weight:700;letter-spacing:.055em;line-height:1.4;
@@ -626,6 +630,8 @@ textarea.ev-in{resize:none;font-family:inherit}
   .page{--pad:26px;padding-bottom:calc(52px + env(safe-area-inset-bottom))}
   .kicker{padding:8px 20px;font-size:calc(17px * var(--fsx,1))}
   .brand{font-size:calc(36px * var(--fsx,1));line-height:1.25}
+  .church-logo{margin-bottom:15px;padding:13px 20px 14px;border-radius:22px}
+  .church-logo img{width:280px}
   .motto{font-size:calc(22px * var(--fsx,1));margin-top:14px}
   .creed-hero{margin-top:32px;padding:0 16px;max-width:680px}
   .creed-hr{max-width:300px}
@@ -646,12 +652,8 @@ textarea.ev-in{resize:none;font-family:inherit}
 <main class="page">
 
   <header class="masthead">
-    <div class="seal" aria-hidden="true">
-      <svg viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r="30.2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
-        <circle cx="32" cy="32" r="25.6" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 3.2" opacity=".55"/>
-        <path d="M32 17.5v29M22.4 27.6h19.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
+    <div class="church-logo">
+      <img src="assets/church-logo.png" alt="따뜻한교회 로고" width="1153" height="384">
     </div>
     <p class="kicker">따뜻한 밥상 · 따뜻한 말씀한끼</p>
     <h1 class="brand">따뜻한교회 2027 성경통독</h1>

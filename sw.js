@@ -6,7 +6,7 @@
    - 영상 도서관(videos/data.json)은 '인터넷 먼저' — 늘 새 목록을 보고, 인터넷이 없을 때만
      따로 작은 캐시(warm-videos-v1)에 담아 둔 지난 목록을 씁니다. 썸네일(i.ytimg.com)은
      바깥 주소라 받아 두지 않아 앱 설치 용량을 늘리지 않습니다. */
-var CACHE = 'warm-bible-v1.5.3';
+var CACHE = 'warm-bible-v1.5.4';
 var BIBLE = 'warm-bible-bible-v1';
 var VIDEOS = 'warm-videos-v1';
 var ASSETS = [
@@ -20,6 +20,7 @@ var ASSETS = [
   './apple-touch-icon.png',
   './favicon.svg',
   './og-image.png',
+  './assets/church-logo.png',
   './qr-code.svg'
 ];
 

@@ -168,8 +168,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   pointer-events:none;
 }
 .hero > *{position:relative}
-.seal{width:46px;height:46px;margin:0 auto 8px;color:var(--olive)}
-.seal svg{display:block;width:100%;height:100%}
+/* 교회 로고 — 밝은 라운드 캡슐 위에 올려 다크 모드에서도 글씨·마크가 또렷합니다 */
+.church-logo{display:flex;width:max-content;max-width:100%;margin:0 auto 9px;padding:10px 16px 11px;border-radius:18px;background:#FFFDF6;border:1px solid rgba(194,166,110,.5);box-shadow:0 10px 22px -18px rgba(27,42,74,.5),inset 0 0 0 1px rgba(255,255,255,.5)}
+.church-logo img{display:block;width:min(228px,60vw);height:auto}
 .hero-kicker{
   margin:0;
   font-size:10.5px;
@@ -963,12 +964,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   <!-- ══════════ 상단 배너 ══════════ -->
   <header class="hero" aria-label="따뜻한교회 주일 주보">
-    <div class="seal" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none">
-        <circle cx="32" cy="32" r="29.5" stroke="currentColor" stroke-width="1.4"/>
-        <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width=".8" opacity=".5"/>
-        <path d="M32 17v30M17 32h30" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
-      </svg>
+    <div class="church-logo">
+      <img src="../assets/church-logo.png" alt="따뜻한교회 로고" width="1153" height="384">
     </div>
     <p class="hero-kicker">SUNDAY JUBO</p>
     <h1 class="hero-name">따뜻한교회</h1>
