@@ -3,7 +3,7 @@
    - 화면(index.html)은 '인터넷 먼저'라서 새 배포가 바로 반영됩니다.
    - 성경 본문(bible/krv/*.json)은 '캐시 먼저' — 한 번 받은 권은 인터넷이 없어도 읽고 들을 수 있습니다.
    - 읽음 도장·메모(localStorage)는 서비스워커가 건드리지 않습니다. */
-var CACHE = 'warm-bible-v1.5.0';
+var CACHE = 'warm-bible-v1.5.1';
 var BIBLE = 'warm-bible-bible-v1';
 var ASSETS = [
   './',

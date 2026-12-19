@@ -546,9 +546,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .creed-hr::before,.creed-hr::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent);opacity:.6}
 .creed-hr span{flex:0 0 auto;width:5px;height:5px;background:var(--gold);transform:rotate(45deg);opacity:.9}
 .creed-eyebrow{margin:14px 0 0;font-size:calc(12.5px * var(--fsx,1));font-weight:700;letter-spacing:.13em;color:var(--gold-2)}
-.creed-statement{margin:9px 0 0;font-family:var(--serif);font-size:calc(18.5px * var(--fsx,1));font-weight:500;line-height:1.8;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
-.creed-br-m{display:inline}
-.creed-br-d{display:none}
+.creed-statement{margin:9px 0 0;font-family:var(--serif);font-size:calc(clamp(16.5px, 5.2vw, 18.5px) * var(--fsx,1));font-weight:500;line-height:1.8;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
 .creed-caption{margin:11px 0 0;font-size:calc(12.5px * var(--fsx,1));font-weight:600;letter-spacing:.09em;color:var(--ink-2)}
 .creed-hero::after{content:"";display:block;height:1px;max-width:220px;margin:13px auto 0;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent);opacity:.28}
 
@@ -631,8 +629,6 @@ textarea.ev-in{resize:none;font-family:inherit}
   .creed-hr{max-width:300px}
   .creed-eyebrow{margin-top:16px;font-size:calc(13px * var(--fsx,1))}
   .creed-statement{font-size:calc(21px * var(--fsx,1));line-height:1.75;letter-spacing:-.015em}
-  .creed-br-m{display:none}
-  .creed-br-d{display:inline}
   .creed-hero::after{max-width:300px;margin-top:15px}
   .creed-caption{margin-top:13px;font-size:calc(13px * var(--fsx,1))}
   .chapters{font-size:calc(28px * var(--fsx,1))}
@@ -661,7 +657,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     <section class="creed-hero" id="creed" aria-label="우리 교회 사명선언서">
       <div class="creed-hr" aria-hidden="true"><span></span></div>
       <p class="creed-eyebrow">우리 교회가 함께 품는 마음</p>
-      <p class="creed-statement">우리는 말씀과 기도로 회복되어 <br class="creed-br-m">복음의 증인되어 <br class="creed-br-d">한 영혼을 구원하는 <br class="creed-br-m">예배공동체 따뜻한 교회입니다</p>
+      <p class="creed-statement">우리는 하나님의 부르심을 받아<br>말씀과 기도로 자라 예수님의 제자가 되고,<br>복음으로 한 영혼을 살리는 예배 공동체,<br>따뜻한교회입니다.</p>
       <p class="creed-caption">따뜻한교회 사명선언서</p>
     </section>
     <div class="fswrap">
