@@ -2,9 +2,13 @@
    - 한 번 열어 두면 인터넷이 약해도 다시 열립니다(오프라인 캐시).
    - 화면(index.html)은 '인터넷 먼저'라서 새 배포가 바로 반영됩니다.
    - 성경 본문(bible/krv/*.json)은 '캐시 먼저' — 한 번 받은 권은 인터넷이 없어도 읽고 들을 수 있습니다.
-   - 읽음 도장·메모(localStorage)는 서비스워커가 건드리지 않습니다. */
-var CACHE = 'warm-bible-v1.5.2';
+   - 읽음 도장·메모(localStorage)는 서비스워커가 건드리지 않습니다.
+   - 영상 도서관(videos/data.json)은 '인터넷 먼저' — 늘 새 목록을 보고, 인터넷이 없을 때만
+     따로 작은 캐시(warm-videos-v1)에 담아 둔 지난 목록을 씁니다. 썸네일(i.ytimg.com)은
+     바깥 주소라 받아 두지 않아 앱 설치 용량을 늘리지 않습니다. */
+var CACHE = 'warm-bible-v1.5.3';
 var BIBLE = 'warm-bible-bible-v1';
+var VIDEOS = 'warm-videos-v1';
 var ASSETS = [
   './',
   './index.html',
@@ -32,7 +36,7 @@ self.addEventListener('install', function (ev) {
 self.addEventListener('activate', function (ev) {
   ev.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== BIBLE; })
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== BIBLE && k !== VIDEOS; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -62,6 +66,24 @@ self.addEventListener('fetch', function (ev) {
             }
             return res;
           });
+        });
+      })
+    );
+    return;
+  }
+
+  /* 영상 도서관 목록: 인터넷 먼저, 실패하면 지난번 목록(작은 런타임 캐시) */
+  if (url.pathname.indexOf('/videos/data.json') > -1) {
+    ev.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(VIDEOS).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.open(VIDEOS).then(function (c) { return c.match(req); }).then(function (hit) {
+          return hit || new Response('{"items":[]}', { status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
         });
       })
     );
