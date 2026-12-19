@@ -95,8 +95,10 @@
     --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 34px -26px rgba(0,0,0,.9);
   }
 }
-html[data-fs="l"]{--fsx:1.08}
-html[data-fs="xl"]{--fsx:1.16}
+/* 글씨 크기 3단계 — 작게(0.88) · 보통(1) · 크게(1.25), 기본은 보통 */
+html[data-fs="s"]{--fsx:.88}
+html[data-fs="m"]{--fsx:1}
+html[data-fs="l"]{--fsx:1.25}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;padding:0;overflow-x:hidden}
@@ -155,7 +157,7 @@ a{color:inherit;text-decoration:none}
 .legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px}
 .legend i:first-child{margin-left:0}
 .lg-on{background:var(--stamp);opacity:.85}
-.lg-ck{width:9px !important;height:9px !important;border-radius:50% !important;background:var(--stamp);color:#fff;font-size:6.5px;line-height:9px;text-align:center;font-style:normal;font-weight:700}
+.lg-ck{width:9px !important;height:9px !important;border-radius:50% !important;background:var(--stamp);color:#fff;font-size:calc(6.5px * var(--fsx,1));line-height:9px;text-align:center;font-style:normal;font-weight:700}
 .lg-off{background:transparent;border:1px solid var(--line-2)}
 
 /* ── 오늘 카드 ────────────────────────── */
@@ -468,7 +470,7 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .fswrap{display:flex;justify-content:center;margin-top:20px}
 .fsctl{display:inline-flex;align-items:center;gap:2px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:3px}
 .fsctl span{font-size:calc(10.5px * var(--fsx,1));color:var(--muted);font-weight:600;letter-spacing:.04em;padding:0 6px 0 10px}
-.fsctl button{min-width:44px;min-height:40px;border-radius:99px;color:var(--ink-2);font-family:var(--serif);font-weight:700;display:grid;place-items:center;transition:background .16s,color .16s}
+.fsctl button{min-width:44px;min-height:44px;border-radius:99px;color:var(--ink-2);font-family:var(--serif);font-weight:700;display:grid;place-items:center;transition:background .16s,color .16s}
 .fsctl button.on{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
 .fsctl button[data-fs="s"]{font-size:calc(12.5px * var(--fsx,1))}
 .fsctl button[data-fs="m"]{font-size:calc(15px * var(--fsx,1))}
@@ -663,9 +665,9 @@ textarea.ev-in{resize:none;font-family:inherit}
     <div class="fswrap">
       <div class="fsctl" role="group" aria-label="글씨 크기">
         <span>글씨</span>
-        <button type="button" data-fs="s" aria-label="글씨 보통 크기" aria-pressed="true">가</button>
-        <button type="button" data-fs="m" aria-label="글씨 크게" aria-pressed="false">가</button>
-        <button type="button" data-fs="l" aria-label="글씨 아주 크게" aria-pressed="false">가</button>
+        <button type="button" data-fs="s" aria-label="글씨 작게" aria-pressed="false">가</button>
+        <button type="button" data-fs="m" aria-label="글씨 보통 크기" aria-pressed="true">가</button>
+        <button type="button" data-fs="l" aria-label="글씨 크게" aria-pressed="false">가</button>
       </div>
     </div>
     <div class="rule"></div>
@@ -925,7 +927,7 @@ textarea.ev-in{resize:none;font-family:inherit}
         <span class="sh-day" id="evKicker">새 기도 대상자</span>
         <span class="sh-date" id="evSub">이름과 기도제목을 적어 주세요</span>
       </div>
-      <button class="sh-x" id="evClose" type="button" aria-label="닭기">✕</button>
+      <button class="sh-x" id="evClose" type="button" aria-label="닫기">✕</button>
     </div>
     <p class="sh-chap" id="evTitle" style="font-size:calc(18px * var(--fsx,1))">새 기도 대상자</p>
     <label class="ev-l" for="evName">이름</label>
@@ -1787,7 +1789,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   var LIVE_URL = 'https://zusarang1925-sketch.github.io/warm-church-bible-2027/';
   var INSTALL_URL = LIVE_URL + 'install/';
   var KAKAO_UA = /KAKAOTALK/i.test(navigator.userAgent || '');
-  var shState = { open: false, tab: 'invite', pushed: false, lastFocus: null };
+  var shState = { open: false, tab: 'invite', lastFocus: null };
   var shEl = {
     wrap: $('shareWrap'), scrim: $('shareScrim'), close: $('shareClose'),
     tabI: $('shareTabInvite'), tabT: $('shareTabToday'), tabN: $('shareTabInstall'), title: $('shareTitle'),
@@ -1908,21 +1910,14 @@ textarea.ev-in{resize:none;font-family:inherit}
     renderShare();
     shEl.wrap.hidden = false;
     document.body.classList.add('locked');
-    try { history.pushState({ warmShare: 1 }, ''); shState.pushed = true; } catch (e) { shState.pushed = false; }
     setTimeout(function () { try { shEl.close.focus(); } catch (e) { /* 무시 */ } }, 240);
   }
 
-  function closeShare(fromPop) {
+  function closeShare() {
     if (!shState.open) { return; }
     shState.open = false;
     shEl.wrap.hidden = true;
     document.body.classList.remove('locked');
-    if (!fromPop && shState.pushed) {
-      shState.pushed = false;
-      try { history.back(); } catch (e) { /* 무시 */ }
-    } else {
-      shState.pushed = false;
-    }
     if (shState.lastFocus && shState.lastFocus.focus) {
       try { shState.lastFocus.focus(); } catch (e) { /* 무시 */ }
     }
@@ -1962,13 +1957,10 @@ textarea.ev-in{resize:none;font-family:inherit}
   shEl.tabI.addEventListener('click', function () { shState.tab = 'invite'; renderShare(); });
   shEl.tabT.addEventListener('click', function () { shState.tab = 'today'; renderShare(); });
   if (shEl.tabN) { shEl.tabN.addEventListener('click', function () { shState.tab = 'install'; renderShare(); }); }
-  shEl.close.addEventListener('click', function () { closeShare(false); });
-  shEl.scrim.addEventListener('click', function () { closeShare(false); });
+  shEl.close.addEventListener('click', function () { closeShare(); });
+  shEl.scrim.addEventListener('click', function () { closeShare(); });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && shState.open) { closeShare(false); }
-  });
-  window.addEventListener('popstate', function () {
-    if (shState.open) { closeShare(true); }
+    if (ev.key === 'Escape' && shState.open) { closeShare(); }
   });
 
   /* ══════════════════════════════════════════════════════════
@@ -1983,7 +1975,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     body: $('installBody'), url: $('installUrl'), btn: $('installBtn'), sub: $('installSub'),
     title: $('installTitle')
   };
-  var instEvt = null, instShown = false, instPushed = false, instLastFocus = null, instDone = false;
+  var instEvt = null, instShown = false, instLastFocus = null, instDone = false;
 
   function instUA() {
     var ua = navigator.userAgent || '';
@@ -2160,34 +2152,24 @@ textarea.ev-in{resize:none;font-family:inherit}
     instRender();
     instEl.wrap.hidden = false;
     document.body.classList.add('locked');
-    try { history.pushState({ warmInstall: 1 }, ''); instPushed = true; } catch (e) { instPushed = false; }
     setTimeout(function () { try { instEl.close.focus(); } catch (e) { /* 무시 */ } }, 240);
   }
 
-  function instClose(fromPop) {
+  function instClose() {
     if (!instShown) { return; }
     instShown = false;
     instEl.wrap.hidden = true;
     document.body.classList.remove('locked');
-    if (!fromPop && instPushed) {
-      instPushed = false;
-      try { history.back(); } catch (e) { /* 무시 */ }
-    } else {
-      instPushed = false;
-    }
     if (instLastFocus && instLastFocus.focus) {
       try { instLastFocus.focus(); } catch (e) { /* 무시 */ }
     }
   }
 
   if (instEl.btn) { instEl.btn.addEventListener('click', instOpen); }
-  if (instEl.close) { instEl.close.addEventListener('click', function () { instClose(false); }); }
-  if (instEl.scrim) { instEl.scrim.addEventListener('click', function () { instClose(false); }); }
+  if (instEl.close) { instEl.close.addEventListener('click', function () { instClose(); }); }
+  if (instEl.scrim) { instEl.scrim.addEventListener('click', function () { instClose(); }); }
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && instShown) { instClose(false); }
-  });
-  window.addEventListener('popstate', function () {
-    if (instShown) { instClose(true); }
+    if (ev.key === 'Escape' && instShown) { instClose(); }
   });
 
   window.addEventListener('beforeinstallprompt', function (ev) {
@@ -3344,36 +3326,93 @@ textarea.ev-in{resize:none;font-family:inherit}
   });
 
   /* ══════════════════════════════════════════════════════════
-     안드로이드 뒤로가기 — 열린 시트를 먼저 닫는다(TWA 필수 동작)
+     안드로이드 뒤로가기 — 열린 시트(날짜·듣기·기도·내 기록·공유·설치)를 먼저 닫는다
+     · 시트가 열릴 때마다 history 상태를 하나 쌓고(backed), 닫으면 되돌린다
+     · 버튼으로 닫힌 뒤에는 setTimeout(0)으로 한 번 모아 history.go(-k)를 부른다
+       (닫자마자 다른 시트를 열면 그 상태를 새 시트가 이어받아 꼬이지 않는다)
+     · pushState가 막히는 WebView에서도 history를 건드리지 않도록 성공한 것만 센다
+     · 뒤로가기(popstate)로 닫힌 경우에는 popClosing으로 표시해 다시 되돌리지 않는다
   ═══════════════════════════════════════════════════════════ */
   (function () {
-    var ids = ['listenWrap', 'sheetWrap', 'shareWrap', 'installWrap', 'toolWrap'];
-    var wraps = [], opened = 0, i;
+    var ids = ['sheetWrap', 'listenWrap', 'evWrap', 'toolWrap', 'shareWrap', 'installWrap'];
+    var wraps = [], i;
     for (i = 0; i < ids.length; i++) { var e = $(ids[i]); if (e) { wraps.push(e); } }
     if (!wraps.length || !window.MutationObserver) { return; }
+    var shown = 0, backed = 0, free = 0, popClosing = 0, selfBack = 0, pendingBack = 0;
+
     function visible() {
       var out = [], k;
       for (k = 0; k < wraps.length; k++) { if (!wraps[k].hidden) { out.push(wraps[k]); } }
       return out;
     }
-    var mo = new window.MutationObserver(function () {
-      var n = visible().length;
-      if (n > opened) {
-        try { history.pushState({ sheet: opened + 1 }, ''); } catch (err) { /* 무시 */ }
+    function hideTop(top) {
+      top.hidden = true;
+      document.body.classList.remove('locked');
+      if (top.id === 'sheetWrap') {
+        if (shIdx !== null) {
+          saveMemo(shIdx, el.shMemo.value); flushMemo(shIdx);
+          var backDay = shIdx;
+          shIdx = null;
+          if (backDay === todayIdx) { refresh(); }
+        }
+      } else if (top.id === 'listenWrap') {
+        lpUI(); lpResumeLabel();
+      } else if (top.id === 'shareWrap') {
+        shState.open = false;
+      } else if (top.id === 'installWrap') {
+        instShown = false;
       }
-      opened = n;
+    }
+    function scheduleFlush() {
+      if (pendingBack) { return; }
+      pendingBack = setTimeout(function () {
+        pendingBack = 0;
+        if (visible().length > 0) { return; }   /* 그사이 새 시트가 상태를 이어받음 */
+        var k = free;
+        free = 0;
+        if (k > 0) {
+          selfBack++;
+          try { history.go(-k); } catch (err) { selfBack = Math.max(0, selfBack - 1); }
+        }
+      }, 0);
+    }
+
+    var mo = new window.MutationObserver(function () {
+      var n = visible().length, d, k, ok;
+      if (n > shown) {
+        d = n - shown;
+        shown = n;
+        while (d > 0) {
+          if (free > 0) { free--; backed++; }
+          else {
+            ok = false;
+            try { history.pushState({ warmSheet: shown }, ''); ok = true; } catch (err) { /* 무시 */ }
+            if (ok) { backed++; }
+          }
+          d--;
+        }
+        if (pendingBack) { clearTimeout(pendingBack); pendingBack = 0; }
+      } else if (n < shown) {
+        d = shown - n;
+        shown = n;
+        while (d > 0) {
+          if (popClosing > 0) { popClosing--; if (backed > 0) { backed--; } }
+          else if (backed > 0) { backed--; free++; }
+          d--;
+        }
+        if (free > 0) { scheduleFlush(); }
+      }
     });
     for (i = 0; i < wraps.length; i++) {
       mo.observe(wraps[i], { attributes: true, attributeFilter: ['hidden'] });
     }
+
     window.addEventListener('popstate', function () {
+      if (selfBack > 0) { selfBack--; return; }
       var vis = visible();
       if (!vis.length) { return; }
-      var top = vis[vis.length - 1];
-      top.hidden = true;
-      document.body.classList.remove('locked');
-      if (top.id === 'listenWrap') { lpUI(); lpResumeLabel(); }
-      opened = Math.max(0, opened - 1);
+      popClosing++;
+      hideTop(vis[vis.length - 1]);
     });
   })();
 
@@ -3591,7 +3630,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     qtEl.btn.classList.toggle('on', done);
     qtEl.btn.setAttribute('aria-pressed', done ? 'true' : 'false');
     qtEl.btn.setAttribute('aria-label', done ? '오늘 큐티 완료됨, 다시 누르면 취소' : '오늘 큐티 마쳤습니다로 표시하기');
-    if (qtEl.txt) { qtEl.txt.textContent = done ? '✓ 오늘 큐티 마쳤어요' : '오늘 큐티 마쳤습니다'; }
+    if (qtEl.txt) { qtEl.txt.textContent = done ? '오늘 큐티 마쳤어요' : '오늘 큐티 마쳤습니다'; }
     if (qtEl.lead) {
       qtEl.lead.textContent = done
         ? '오늘도 말씀 앞에 앉으셨네요. 남은 하루도 말씀과 함께하시길 바랍니다.'
@@ -3894,9 +3933,9 @@ textarea.ev-in{resize:none;font-family:inherit}
   ═══════════════════════════════════════════════════════════ */
   var fsBtns = document.querySelectorAll('.fsctl button');
   function applyFs(v) {
-    var s = (v === 'm' || v === 'l') ? v : 's';
-    if (s === 's') { document.documentElement.removeAttribute('data-fs'); }
-    else { document.documentElement.setAttribute('data-fs', s); }
+    /* s=작게(0.88) · m=보통(1, 기본) · l=크게(1.25). 예전에 저장된 s/m/l도 그대로 읽는다 */
+    var s = (v === 's' || v === 'l') ? v : 'm';
+    document.documentElement.setAttribute('data-fs', s);
     for (var i = 0; i < fsBtns.length; i++) {
       var on = fsBtns[i].getAttribute('data-fs') === s;
       fsBtns[i].classList.toggle('on', on);
@@ -3904,9 +3943,9 @@ textarea.ev-in{resize:none;font-family:inherit}
     }
   }
   (function () {
-    var saved = 's', i, v;
+    var saved = 'm', i, v;
     try { v = store.getItem('ui.fs.v1'); } catch (e) { v = null; }
-    if (v === 'm' || v === 'l') { saved = v; }
+    if (v === 's' || v === 'm' || v === 'l') { saved = v; }
     applyFs(saved);
     for (i = 0; i < fsBtns.length; i++) {
       fsBtns[i].addEventListener('click', function () {
