@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F3EB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F131B" media="(prefers-color-scheme: dark)">
 <title>따뜻한교회 모바일 주보</title>
-<meta name="description" content="경기도 광주시 양벌로 195-40 · 주일예배 1부 9:30 · 2부 11:30 · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
+<meta name="description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 주일예배 1부 11:00 · 2부 14:00 (2027년 1월부터 1부 9:30 · 2부 11:30) · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
 <meta name="keywords" content="따뜻한교회, 모바일 주보, 주일 예배, 오시는 길, 김형철 목사, 그분을 알고 그분을 알리자, 2027 성경통독, 따뜻한 밥상">
 <meta name="author" content="따뜻한교회">
 <meta name="robots" content="index,follow">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="따뜻한교회">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="따뜻한교회 모바일 주보">
-<meta property="og:description" content="경기도 광주시 양벌로 195-40 · 주일예배 1부 9:30 · 2부 11:30 · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
+<meta property="og:description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 주일예배 1부 11:00 · 2부 14:00 (2027년 1월부터 1부 9:30 · 2부 11:30) · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
 <meta property="og:url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/jubo/">
 <meta property="og:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/jubo/og-image.png">
 <meta property="og:image:secure_url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/jubo/og-image.png">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="따뜻한교회 모바일 주보 — 그분을 알고, 그분을 알리자">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="따뜻한교회 모바일 주보">
-<meta name="twitter:description" content="경기도 광주시 양벌로 195-40 · 주일예배 1부 9:30 · 2부 11:30 · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
+<meta name="twitter:description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 주일예배 1부 11:00 · 2부 14:00 (2027년 1월부터 1부 9:30 · 2부 11:30) · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
 <meta name="twitter:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/jubo/og-image.png">
 
 <!-- 아이콘 -->
@@ -730,6 +730,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .thanks-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
 .thanks-list li{padding:0 0 10px;border-bottom:1px solid rgba(194,166,110,.34)}
 .thanks-list li:last-child{border-bottom:0;padding-bottom:0}
+.thanks-list li.th-empty{font-size:13px;line-height:1.65;color:var(--muted);border-bottom:0;padding-bottom:0;word-break:keep-all}
 .th-who{display:block;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:.02em}
 .th-text{margin:3px 0 0;font-size:14px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
 .thanks-verse{
@@ -1031,7 +1032,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="ph-row">
           <h2 class="panel-title">예배 순서 · 이번 주 말씀</h2>
           </div>
-        <p class="sample-note">2026년 12월 13일 주일 주보입니다. 2027년 1월부터 주일예배는 <strong>1부 오전 9:30 · 2부 오전 11:30</strong>으로 드립니다.</p>
+        <p class="sample-note">2026년 12월 20일 성탄주일 주보입니다. 2027년 1월부터 주일예배는 <strong>1부 오전 9:30 · 2부 오전 11:30</strong>으로 드립니다.</p>
       </div>
 
       <noscript>
@@ -1083,6 +1084,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <h3 class="card-title" id="weekly-h">예배 · 모임 안내</h3>
         </div>
         <ul class="pair-list" id="weekly-list"></ul>
+        <p class="tiny" id="weekly-note"></p>
       </section>
 
 
@@ -1358,10 +1360,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    ═══════════════════════════════════════════════════════════════ */
 const JUBO = {
   "week": {
-    "dateISO": "2026-12-13",
-    "dateText": "2026년 12월 13일",
-    "dayText": "주일",
-    "issueText": "제16권 51호 · 2026년 12월 13일 주일"
+    "dateISO": "2026-12-20",
+    "dateText": "2026년 12월 20일",
+    "dayText": "성탄주일",
+    "issueText": "2026년 12월 20일 · 제16권 52호 (성탄주일)"
   },
   "church": {
     "name": "따뜻한교회",
@@ -1383,17 +1385,17 @@ const JUBO = {
       "그분을 알리자"
     ],
     "mission": "우리는 하나님의 부르심을 받아\n말씀과 기도로 자라 예수님의 제자가 되고,\n복음으로 한 영혼을 살리는 예배 공동체,\n따뜻한교회입니다.",
-    "serviceChangeNote": "2027년부터 주일예배 1부 오전 9시 30분 · 2부 오전 11시 30분"
+    "serviceChangeNote": "2027년 1월부터 주일예배 1부 오전 9시 30분 · 2부 오전 11시 30분"
   },
   "sundayServices": [
     {
       "name": "주일 1부",
-      "time": "오전 9:30",
+      "time": "오전 11:00",
       "place": "4층 본당"
     },
     {
       "name": "주일 2부",
-      "time": "오전 11:30",
+      "time": "오후 2:00",
       "place": "4층 본당"
     }
   ],
@@ -1435,8 +1437,8 @@ const JUBO = {
     },
     {
       "part": "대표 기도",
-      "content": "김성경 집사",
-      "who": "합심 기도",
+      "content": "김복임 권사",
+      "who": "합심기도",
       "accent": false,
       "highlight": false
     },
@@ -1449,8 +1451,8 @@ const JUBO = {
     },
     {
       "part": "헌금 위원",
-      "content": "김복임 권사",
-      "who": "김근수 학생",
+      "content": "김성희 권사",
+      "who": "이다예 학생",
       "accent": true,
       "highlight": false
     },
@@ -1463,28 +1465,28 @@ const JUBO = {
     },
     {
       "part": "교회 소식",
-      "content": "그분을 알고, 그분을 알리자",
+      "content": "은혜는 깊게, 사랑은 넓게, 부흥은 크게",
       "who": "같음",
       "accent": false,
       "highlight": false
     },
     {
       "part": "성경 봉독",
-      "content": "이사야 8:22 ~ 9:7 (구 977)",
+      "content": "요한복음 1장 14절 (신 142)",
       "who": "같음",
       "accent": false,
       "highlight": false
     },
     {
       "part": "강론",
-      "content": "흑암을 뚫고 찾아 온 큰 빛",
+      "content": "우리 동네에 이사오신 예수님",
       "who": "김형철 목사",
       "accent": false,
       "highlight": true
     },
     {
       "part": "찬양",
-      "content": "빛 되신 주 / 오직 주만이",
+      "content": "예수 우리들의 밝은 빛",
       "who": "같음",
       "accent": true,
       "highlight": false
@@ -1498,34 +1500,30 @@ const JUBO = {
     }
   ],
   "sermon": {
-    "title": "흑암을 뚫고 찾아 온 큰 빛",
-    "scripture": "이사야 8:22 ~ 9:7",
+    "title": "우리 동네에 이사오신 예수님",
+    "scripture": "요한복음 1장 14절",
     "preacher": "김형철 목사",
-    "note": "대림절 두 번째 주일"
+    "note": "성탄주일"
   },
-  "thanks": [
-    { "who": "김상철", "text": "대림절 두 번째 주일입니다. 강건한 믿음, 강력한 기도의 자녀되게 하옵소서. 투철한 용기와 꾸준한 인내를 허락하옵소서." },
-    { "who": "신연자", "text": "일기 불순한 가운데 대구 행사 잘 마치고 돌아오게 하심을 감사드립니다." },
-    { "who": "강형철(장지안)", "text": "지나온 모든 것이 은혜였음에 감사드립니다." }
-  ],
+  "thanks": [],
   "prayerTopics": [
     "올 한 해 은혜를 깊이 경험하고 사랑을 넓게 하며 부흥을 크게 경험하게 하옵소서",
     "주님의 뜻을 잘 분별하여 이 땅 가운데 주님의 영광을 드러내게 하소서",
     "성도들의 건강과 가정을 지켜주시고 일터를 축복하시며, 성령 충만케 하옵소서",
     "다음 세대인 우리의 자녀들이 하나님을 인격적으로 만나는 은혜를 주옵소서",
-    "다음 세대 유치동부 및 중고청의 진도와 문이 열려 구원의 수가 더 해지고 부흥하게 하옵소서",
+    "다음 세대 유치동부 및 중고청의 전도의 문이 열려 구원의 수가 더 해지고 부흥하게 하옵소서",
     "선교 사역과 복음 전파에 힘쓰게 하옵소서",
     "이 땅의 교회와 대한민국을 지켜주옵소서"
   ],
   "meetings": [
     {
       "name": "주일예배 1부",
-      "when": "주일 오전 9:30",
+      "when": "주일 오전 11:00",
       "where": "4층 본당"
     },
     {
       "name": "주일예배 2부",
-      "when": "주일 오전 11:30",
+      "when": "주일 오후 2:00",
       "where": "4층 본당"
     },
     {
@@ -1542,6 +1540,11 @@ const JUBO = {
       "name": "청년부",
       "when": "주일 오후 2:00",
       "where": "4층"
+    },
+    {
+      "name": "성탄 감사예배",
+      "when": "12.25(금) 오전 11:00",
+      "where": "4층 본당"
     },
     {
       "name": "금요찬양기도회",
@@ -1563,7 +1566,7 @@ const JUBO = {
       "time": "오전 11:00",
       "pending": false,
       "christmas": true,
-      "note": "성탄 선물 준비 · 축하 공연"
+      "note": "성탄 선물 찬조 · 축하 공연(소그룹 또는 연합)"
     },
     {
       "date": "12.31",
@@ -1583,14 +1586,14 @@ const JUBO = {
       "time": "1부 9:30 · 2부 11:30",
       "pending": false,
       "christmas": false,
-      "note": "2027년 새해 첫 주일 — 새 시간으로 예배드립니다."
+      "note": "2027년 새해 첫 주일 — 2027년 1월부터 주일예배는 1부 오전 9:30 · 2부 오전 11:30으로 드립니다."
     }
   ],
   "nextWeek": [
     {
       "part": "1부",
       "role": "찬양",
-      "names": "김옥희 김성경 신기한 이강원"
+      "names": "김옥희 김성경 신기찬 이강원"
     },
     {
       "part": "1부",
@@ -1600,7 +1603,7 @@ const JUBO = {
     {
       "part": "2부",
       "role": "찬양",
-      "names": "고유선 김미경 이나래 이혜나"
+      "names": "고윤성 김미경 이나래 이예나"
     },
     {
       "part": "2부",
@@ -1608,14 +1611,24 @@ const JUBO = {
       "names": "교사 및 중고청 임원"
     },
     {
-      "part": "금요",
+      "part": "금요(성탄)",
       "role": "찬양",
-      "names": "박정현 김미현 김성경 신기한"
+      "names": "박정현 김미현 김성경 신기찬"
     },
     {
-      "part": "금요",
+      "part": "금요(성탄)",
       "role": "안내",
       "names": "최근우 김숙희"
+    },
+    {
+      "part": "다음 주",
+      "role": "기도",
+      "names": "1부 김성희"
+    },
+    {
+      "part": "다음 주",
+      "role": "헌금",
+      "names": "1부 김정은 · 2부 권진서"
     }
   ],
   "news": [
@@ -1624,14 +1637,14 @@ const JUBO = {
       "head": "예배 및 영적 성장",
       "body": [
         "새가족 환영 — 우리 교회에 오신 형제, 자매 여러분 환영합니다. 등록 후 행복한 신앙생활의 기쁨을 맛보시길 축복합니다.",
-        "예배 15분 전에 오셔서 거룩한 예배 문화를 함께 만들어 갑시다."
+        "예배 15분 전에 오셔서 거룩한 예배문화를 함께 만들어 갑시다."
       ]
     },
     {
       "no": "02",
-      "head": "저녁 기도회 · 금요 찬양 기도회",
+      "head": "저녁기도회 (월~목) 오후 8시 / 금요찬양기도회 오후 9시",
       "body": [
-        "월~목 오후 8시, 금요일 오후 9시 — 나라와 교회, 선교사님들을 위해 기도합니다.",
+        "나라와 교회, 선교사님들을 위해 기도합시다.",
         "중보기도 카드 제출 — 교역자와 중보기도 팀이 함께 기도하겠습니다. (카드 위치: 필경대)",
         "영혼 사랑 — 한 영혼을 위해 기도와 전도에 힘쓰는 성도가 됩시다."
       ]
@@ -1640,22 +1653,21 @@ const JUBO = {
       "no": "03",
       "head": "청소 및 주방 봉사",
       "body": [
-        "귀한 섬김에 감사합니다. 이번 주 1여전도회 / 다음 주 2여전도회"
+        "귀한 섬김에 감사합니다. 이번 주: 2여전도회 / 다음 주: 남전도회"
       ]
     },
     {
       "no": "04",
       "head": "교회 행정 및 알림",
       "body": [
-        "12월호 큐티 책 받아가시기 바랍니다.",
         "심방 날짜를 신청해 주시기 바랍니다."
       ]
     },
     {
       "no": "05",
-      "head": "교회 옥상 화단 정리",
+      "head": "교회 옥상 화단 정리 (끝날 때까지)",
       "body": [
-        "끝날 때까지 진행합니다. 옥상 화단 정리에 동참해 주시길 부탁드립니다."
+        "옥상 화단 정리에 동참해 주시길 부탁드립니다."
       ]
     },
     {
@@ -1667,28 +1679,21 @@ const JUBO = {
     },
     {
       "no": "07",
-      "head": "성탄 예배 (25일 오전 11시)",
+      "head": "성탄 감사예배 / 25일 (금) 오전 11시",
       "body": [
-        "성탄 선물 준비를 받습니다.",
+        "성탄 선물 찬조 받습니다.",
         "축하 공연은 소그룹 혹은 연합해서 준비합니다."
       ]
     },
     {
       "no": "08",
-      "head": "전도대 모임",
+      "head": "전도대 모임 (매주 화요일 오후 4시 30분)",
       "body": [
-        "매주 화요일 오후 4시 30분 — 한 영혼의 구원을 위해 전도하며 기도합시다."
+        "한 영혼의 구원을 위해 전도하며 기도합시다."
       ]
     },
     {
       "no": "09",
-      "head": "운영위원회 모임",
-      "body": [
-        "식사 후 오후 1시 10분, 목양실에서 모입니다."
-      ]
-    },
-    {
-      "no": "10",
       "head": "2027년 달력 배부",
       "body": [
         "가정당 1부씩 받아가시기 바랍니다."
@@ -1698,11 +1703,6 @@ const JUBO = {
   "calendar": {
     "title": "12월 교회 일정",
     "rows": [
-      {
-        "day": "13일(주일)",
-        "event": "운영위원회",
-        "time": "오후 1시 10분"
-      },
       {
         "day": "25일(금)",
         "event": "성탄절",
@@ -1769,8 +1769,14 @@ const JUBO = {
         "이시후"
       ]
     }
+  ],
+  "weeklyNote": [
+    "이번 주 금요찬양기도회(12/25)는 성탄 감사예배(오전 11시 · 4층 본당)로 드립니다.",
+    "저녁 기도회 — 월~목 오후 8:00, 김형철 목사 인도",
+    "소그룹 모임 및 리더 교육 — 12월: 성탄 준비 · 1월: 방학 · 2월: 리더 교육"
   ]
 };
+
 
 /* ═══════════════════════════════════════════════════════════════
    아래부터는 화면 동작 코드입니다. (주보 내용 수정은 위 JUBO만)
@@ -1851,6 +1857,13 @@ const JUBO = {
              '<span class="pk-where">' + esc(m.where) + '</span></li>';
     }).join("");
 
+    // 예배·모임 안내 보충 안내
+    var weeklyNoteEl = $("weekly-note");
+    if (weeklyNoteEl){
+      weeklyNoteEl.innerHTML = (JUBO.weeklyNote || []).map(esc).join("<br>");
+      if (!(JUBO.weeklyNote || []).length) weeklyNoteEl.hidden = true;
+    }
+
     // 다음 주 예배 위원
     $("nextweek-list").innerHTML = JUBO.nextWeek.map(function(n){
       return '<li><span class="pk-name">' + esc(n.part) + ' · ' + esc(n.role) + '</span>' +
@@ -1865,10 +1878,12 @@ const JUBO = {
     }).join("");
 
     // Thank God! 감사 제목
-    $("thanks-list").innerHTML = (JUBO.thanks || []).map(function(t){
-      return '<li><strong class="th-who">' + esc(t.who) + '</strong>' +
-             '<p class="th-text">' + esc(t.text) + '</p></li>';
-    }).join("");
+    $("thanks-list").innerHTML = (JUBO.thanks && JUBO.thanks.length)
+      ? JUBO.thanks.map(function(t){
+          return '<li><strong class="th-who">' + esc(t.who) + '</strong>' +
+                 '<p class="th-text">' + esc(t.text) + '</p></li>';
+        }).join("")
+      : '<li class="th-empty">이번 주 인쇄 주보에는 감사 제목이 실리지 않았습니다. 아래에 적어 주시면 다음 주보에 함께 실어 드립니다.</li>';
 
     // 교회 일정
     $("cal-list").innerHTML = JUBO.calendar.rows.map(function(r){
