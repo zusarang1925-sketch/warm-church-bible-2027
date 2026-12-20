@@ -65,6 +65,8 @@
   --gold:#B08A47;
   --gold-2:#8E6C33;
   --gold-3:#9B8457;
+  --gold-soft:rgba(176,138,71,.12);
+  --gold-ink:#75511F;
   --motto:#8A6D3B;
   --stamp:#B3472E;
   --stamp-soft:rgba(179,71,46,.10);
@@ -90,6 +92,8 @@
     --gold:#C7A566;
     --gold-2:#D9BC85;
     --gold-3:#C9AE7C;
+    --gold-soft:rgba(199,165,102,.16);
+    --gold-ink:#E7CD96;
     --motto:#E7CD96;
     --stamp:#DE7C5E;
     --stamp-soft:rgba(222,124,94,.14);
@@ -622,6 +626,62 @@ textarea.ev-in{resize:none;font-family:inherit}
 .ev-delrow .tbtn{width:100%;min-height:50px}
 .ev-delrow .tbtn[data-delno]{border-color:var(--line-2);color:var(--ink);font-weight:700}
 .ev-delok{border-color:var(--stamp);color:var(--stamp);font-weight:700}
+
+/* ── 기도 응답 노트 (Gemini 설계 · ChatGPT 검수 반영) ── */
+#pn{margin-top:30px}
+#pn .sec-head{margin-bottom:15px}
+.pn-card{padding:0}
+.pn-acc{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:15px 16px;text-align:left}
+.pn-acc:active{opacity:.92}
+.pn-acc-l{flex:1 1 auto;min-width:0}
+.pn-sum{display:block;font-family:var(--serif);font-size:calc(14.5px * var(--fsx,1));font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.45;word-break:keep-all;font-variant-numeric:tabular-nums}
+.pn-s-pray{color:var(--green)}
+.pn-s-ans{color:var(--gold-ink)}
+.pn-sub{display:block;margin-top:2px;font-size:calc(11px * var(--fsx,1));line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.pn-chev{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper-2);color:var(--muted);display:grid;place-items:center;font-size:calc(11px * var(--fsx,1));transition:transform .18s}
+.pn-acc[aria-expanded="true"] .pn-chev{transform:rotate(180deg)}
+.pn-body{padding:0 16px 15px;border-top:1px dashed var(--line)}
+.pn-tabs{display:flex;gap:4px;margin-top:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:3px}
+.pn-tabs button{flex:1;min-width:0;min-height:42px;font-size:calc(11.5px * var(--fsx,1));font-weight:600;color:var(--muted);padding:6px 2px;border-radius:8px;transition:background .16s,color .16s;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pn-tabs button.on{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);font-weight:700}
+.pn-tabc{font-weight:700;opacity:.85}
+.pn-list{display:grid;gap:10px;margin-top:12px}
+.pn-empty{margin:4px 0 0;padding:12px 2px;font-size:calc(12.5px * var(--fsx,1));line-height:1.75;color:var(--ink-2);word-break:keep-all;text-align:center}
+.pn-item{position:relative;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--paper-2);padding:12px 13px 12px 15px}
+.pn-item.answered{border-color:rgba(176,138,71,.5);background:var(--gold-soft);box-shadow:inset 3px 0 0 var(--gold)}
+.pn-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.pn-cat{display:inline-block;max-width:100%;font-size:calc(10.5px * var(--fsx,1));font-weight:600;letter-spacing:.01em;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--ink-2);background:var(--paper);word-break:keep-all}
+.pn-badge{display:inline-block;font-size:calc(10.5px * var(--fsx,1));font-weight:700;letter-spacing:.02em;border-radius:99px;padding:2px 9px;white-space:nowrap;word-break:keep-all}
+.pn-badge.praying{background:var(--green-soft);color:var(--green)}
+.pn-badge.answered{background:var(--gold-soft);color:var(--gold-ink);border:1px solid rgba(176,138,71,.5)}
+.pn-title{margin:8px 0 0;font-family:var(--serif);font-size:calc(16px * var(--fsx,1));font-weight:700;line-height:1.45;letter-spacing:-.015em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.pn-text{margin:5px 0 0;font-size:calc(12.5px * var(--fsx,1));line-height:1.7;color:var(--ink-2);white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pn-item.open .pn-text{display:block;-webkit-line-clamp:unset;overflow:visible}
+.pn-moretxt{display:inline-flex;align-items:center;min-height:36px;margin-top:1px;font-size:calc(11px * var(--fsx,1));font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.pn-thanks{margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--paper);border:1px dashed rgba(176,138,71,.55);font-family:var(--pen);font-size:calc(16px * var(--fsx,1));line-height:1.6;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.pn-thanks b{display:block;margin-bottom:2px;font-family:var(--sans);font-size:calc(10px * var(--fsx,1));font-weight:700;letter-spacing:.08em;color:var(--gold-ink)}
+.pn-date{margin:8px 0 0;font-size:calc(11px * var(--fsx,1));line-height:1.6;color:var(--ink-2);font-variant-numeric:tabular-nums;word-break:keep-all}
+.pn-date b{font-weight:700;color:var(--gold-ink)}
+.pn-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pn-acts button{width:100%;min-height:46px;border-radius:11px;border:1px solid var(--line);background:var(--paper);font-size:calc(12px * var(--fsx,1));font-weight:600;color:var(--ink-2);padding:7px 4px;line-height:1.35;word-break:keep-all}
+.pn-acts .pn-ans{border-color:var(--green);background:var(--green);color:var(--on-green);font-weight:700}
+.pn-acts .pn-share{border-color:rgba(176,138,71,.6);color:var(--gold-ink);font-weight:700}
+.pn-acts button:active{transform:scale(.985);opacity:.92}
+.pn-more{display:block;width:100%;min-height:48px;margin-top:10px;border:1px solid var(--line-2);border-radius:12px;background:var(--paper);font-size:calc(12.5px * var(--fsx,1));font-weight:700;color:var(--ink-2)}
+.pn-add{width:100%;margin-top:10px}
+.pn-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.pn-chip{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);font-size:calc(12.5px * var(--fsx,1));font-weight:600;color:var(--ink-2);word-break:keep-all}
+.pn-chip.on{background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:700}
+.pn-in-date{min-height:48px}
+.pn-err{margin:9px 2px 0;padding:9px 11px;border:1px solid var(--stamp);background:var(--stamp-soft);color:var(--stamp);border-radius:10px;font-size:calc(11.5px * var(--fsx,1));line-height:1.6;word-break:keep-all}
+.pn-stbox{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.pn-stq{margin:0;font-size:calc(12px * var(--fsx,1));line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.pn-stbox .pn-badge{margin-bottom:6px}
+.pn-revb{display:block;width:100%;min-height:46px;margin-top:8px;border-radius:11px;border:1px solid var(--line-2);background:var(--paper-2);font-size:calc(12px * var(--fsx,1));font-weight:700;color:var(--ink-2);word-break:keep-all}
+.pn-stbox .ev-delrow{margin-top:8px}
+.pn-ans-for{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);background:var(--paper-2);border-radius:11px;font-family:var(--serif);font-size:calc(14px * var(--fsx,1));font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.pn-ans-for small{display:block;margin-bottom:3px;font-family:var(--sans);font-size:calc(10px * var(--fsx,1));font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.pn-ans-lead{margin:8px 0 0;font-size:calc(12px * var(--fsx,1));line-height:1.7;color:var(--ink-2);word-break:keep-all}
 @media (max-width:364px){
   .chapters{font-size:calc(20px * var(--fsx,1))}
   .stamp{width:70px;height:70px}
@@ -766,6 +826,30 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
   </section>
 
+  <section class="sec" id="pn">
+    <div class="sec-head"><h2>기도 응답 노트</h2><span class="legend" id="pnHead">응답 기록</span></div>
+    <div class="card pn-card">
+      <button class="pn-acc" id="pnAcc" type="button" aria-expanded="false" aria-controls="pnBody">
+        <span class="pn-acc-l">
+          <span class="pn-sum" id="pnSum"><span class="pn-s-pray">기도 중 0건</span> · <span class="pn-s-ans">응답됨 0건</span></span>
+          <span class="pn-sub" id="pnSub">첫 기도를 적어보세요.</span>
+        </span>
+        <span class="pn-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="pn-body" id="pnBody" hidden>
+        <div class="pn-tabs" role="tablist" aria-label="기도 목록 고르기">
+          <button type="button" role="tab" data-pnf="all" aria-selected="true">전체 <span class="pn-tabc">0</span></button>
+          <button type="button" role="tab" data-pnf="praying" aria-selected="false">기도 중 <span class="pn-tabc">0</span></button>
+          <button type="button" role="tab" data-pnf="answered" aria-selected="false">응답됨 <span class="pn-tabc">0</span></button>
+        </div>
+        <div class="pn-list" id="pnList"></div>
+        <button class="pn-more" id="pnMore" type="button" hidden>전체 보기</button>
+        <button class="tbtn primary pn-add" id="pnAdd" type="button"><i aria-hidden="true">＋</i>기도 적기</button>
+        <p class="tools-f">기도 제목과 응답 기록은 <b>이 휴대폰에만</b> 저장됩니다. 백업 파일을 다른 분께 보낼 때는 이 내용이 함께 담긴다는 점을 기억해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="sec-head">
       <h2>월별 통독표</h2>
@@ -807,7 +891,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   <section class="sec" id="tools">
     <div class="sec-head"><h2>내 기록</h2><span class="legend" id="saveState">이 휴대폰에 저장</span></div>
     <div class="card tools">
-      <p class="tools-d">읽음 도장과 메모, 큐티 기록, 전도 대상자 기도 기록은 모두 <b>이 휴대폰 브라우저에만</b> 저장됩니다. 다른 분의 진도와 섞이지 않아요. 기기를 바꾸거나 인터넷 기록을 지우기 전에는 <b>백업</b>해 두세요.</p>
+      <p class="tools-d">읽음 도장과 메모, 큐티 기록, 전도 대상자 기도 기록, 기도 응답 노트는 모두 <b>이 휴대폰 브라우저에만</b> 저장됩니다. 다른 분의 진도와 섞이지 않아요. 기기를 바꾸거나 인터넷 기록을 지우기 전에는 <b>백업</b>해 두세요.</p>
       <div class="tbtns">
         <button class="tbtn primary" type="button" id="backupBtn"><i aria-hidden="true">💾</i>내 기록 백업</button>
         <button class="tbtn" type="button" id="restoreBtn">기록 불러오기</button>
@@ -949,6 +1033,68 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
     <div class="ev-delbox" id="evDelBox" hidden>
       <button class="ev-delb" id="evDel" type="button" data-delask="1">이분 기록 지우기</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="pnAnsWrap" hidden>
+  <div class="scrim" id="pnAnsScrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pnAnsTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-top">
+      <div>
+        <span class="sh-day" id="pnAnsKicker">기도 응답 노트</span>
+        <span class="sh-date" id="pnAnsSub">응답 날짜와 감사 메모를 남겨요</span>
+      </div>
+      <button class="sh-x" id="pnAnsClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="sh-chap" id="pnAnsTitle" style="font-size:calc(18px * var(--fsx,1))">기도 응답을 기록해요 ✨</p>
+    <p class="pn-ans-for"><small>기도 제목</small><span id="pnAnsForT"></span></p>
+    <p class="pn-ans-lead">하나님께서 어떻게 응답해 주셨는지 기록해 보세요. 감사의 마음도 함께 남길 수 있어요.</p>
+    <label class="ev-l" for="pnAnsDate">응답 날짜</label>
+    <input class="ev-in pn-in-date" id="pnAnsDate" type="date">
+    <label class="ev-l" for="pnAnsMemo">감사 메모 (선택)</label>
+    <textarea class="ev-in" id="pnAnsMemo" rows="3" maxlength="300" placeholder="어떤 응답을 경험했는지 자유롭게 적어보세요."></textarea>
+    <p class="pn-err" id="pnAnsErr" role="alert" hidden></p>
+    <div class="ev-acts">
+      <button class="tbtn" id="pnAnsCancel" type="button">취소</button>
+      <button class="tbtn primary" id="pnAnsSave" type="button">응답으로 기록하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="pnWrap" hidden>
+  <div class="scrim" id="pnScrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pnFTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-top">
+      <div>
+        <span class="sh-day" id="pnKicker">새 기도</span>
+        <span class="sh-date" id="pnSheetSub">기도 제목과 내용을 적어 주세요</span>
+      </div>
+      <button class="sh-x" id="pnClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="sh-chap" id="pnFTitle" style="font-size:calc(18px * var(--fsx,1))">기도 적기</p>
+    <label class="ev-l" id="pnCatLbl">분류</label>
+    <div class="pn-chips" id="pnCats" role="group" aria-labelledby="pnCatLbl"></div>
+    <label class="ev-l" for="pnTitleIn">기도 제목</label>
+    <input class="ev-in" id="pnTitleIn" type="text" maxlength="60" autocomplete="off" placeholder="예: 가정이 평안하게 하소서">
+    <label class="ev-l" for="pnBodyIn">기도 내용 (선택)</label>
+    <textarea class="ev-in" id="pnBodyIn" rows="3" maxlength="300" placeholder="마음에 품은 기도를 자유롭게 적어보세요."></textarea>
+    <label class="ev-l" for="pnStartIn">기도 시작일</label>
+    <input class="ev-in pn-in-date" id="pnStartIn" type="date">
+    <p class="pn-err" id="pnErr" role="alert" hidden></p>
+    <div class="pn-stbox" id="pnStBox" hidden>
+      <span class="pn-badge answered">응답됨 ✨</span>
+      <p class="pn-stq" id="pnStQ">응답으로 기록된 기도예요.</p>
+      <div class="pn-stacts" id="pnStActs"></div>
+    </div>
+    <div class="ev-acts">
+      <button class="tbtn" id="pnCancel" type="button">그만두기</button>
+      <button class="tbtn primary" id="pnSave" type="button">저장</button>
+    </div>
+    <div class="ev-delbox" id="pnDelBox" hidden>
+      <button class="ev-delb" id="pnDel" type="button">이 기도 기록 지우기</button>
     </div>
   </div>
 </div>
@@ -1361,6 +1507,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     renderBooks();
     renderQt();
     renderEv();
+    renderPn();
     if (shIdx !== null) { renderSheetStamp(); }
     lpSyncDay();
   }
@@ -1529,11 +1676,12 @@ textarea.ev-in{resize:none;font-family:inherit}
       if (v) { memo[String(i + 1)] = v; }
     }
     return {
-      app: 'warmchurch-bible-2027', v: 2, schemaVersion: 2,
+      app: 'warmchurch-bible-2027', v: 3, schemaVersion: 3,
       savedAt: new Date().toISOString(),
       read: read, memo: memo,
       qt: { days: qtArr(), memo: qtMemos() },
-      evangelism: evLoad()
+      evangelism: evLoad(),
+      prayerNotes: pnLoad()
     };
   }
   function backupCode() { return JSON.stringify(backupObj()); }
@@ -1633,9 +1781,9 @@ textarea.ev-in{resize:none;font-family:inherit}
     tk.actRestore.hidden = isB;
     if (isB) {
       tk.kicker.textContent = '내 기록';
-      tk.sub.textContent = '읽음 ' + countRead() + '일 · 메모 ' + countMemo() + '개 · 큐티 ' + qtArr().length + '일 · 기도 ' + evLoad().people.length + '명';
+      tk.sub.textContent = '읽음 ' + countRead() + '일 · 메모 ' + countMemo() + '개 · 큐티 ' + qtArr().length + '일 · 기도 ' + evLoad().people.length + '명 · 응답 노트 ' + pnLoad().length + '건';
       tk.title.textContent = '내 기록 백업';
-      tk.help.textContent = '아래 내용이 지금 이 휴대폰에 저장된 진도·메모·큐티·전도 기도 기록 전부입니다. 복사해 두시거나 파일로 저장해 두세요.';
+      tk.help.textContent = '아래 내용이 지금 이 휴대폰에 저장된 진도·메모·큐티·전도 기도 기록·기도 응답 노트 전부입니다. 복사해 두시거나 파일로 저장해 두세요.';
       tk.code.readOnly = true;
       tk.code.removeAttribute('placeholder');
       tk.code.value = backupCode();
@@ -1677,7 +1825,8 @@ textarea.ev-in{resize:none;font-family:inherit}
     var hasRead = Object.prototype.toString.call(data.read) === '[object Array]';
     var qtIn = (data.qt && typeof data.qt === 'object') ? data.qt : null;
     var evIn = (data.evangelism && typeof data.evangelism === 'object') ? data.evangelism : null;
-    if (!hasRead && !qtIn && !evIn) { toast('성경통독 백업 내용이 아니에요.'); return; }
+    var pnIn = (Object.prototype.toString.call(data.prayerNotes) === '[object Array]') ? data.prayerNotes : null;
+    if (!hasRead && !qtIn && !evIn && !pnIn) { toast('성경통독 백업 내용이 아니에요.'); return; }
     var read = hasRead ? data.read : [];
     var memo = (data.memo && typeof data.memo === 'object') ? data.memo : {};
     var rAdd = 0, mAdd = 0, qAdd = 0, qmAdd = 0, eAdd = 0, i, d, v, key, k;
@@ -1739,9 +1888,21 @@ textarea.ev-in{resize:none;font-family:inherit}
       }
       evSaveData(cur);
     }
+    /* ── 기도 응답 노트: 새 id만 더하고, 같은 id는 이 휴대폰 기록을 둔다 (v1·v2 백업이면 그대로 유지) ── */
+    var pAdd = 0;
+    if (pnIn && pnIn.length) {
+      var curPn = pnLoad(), byPn = {}, norm;
+      for (i = 0; i < curPn.length; i++) { byPn[curPn[i].id] = curPn[i]; }
+      for (i = 0; i < pnIn.length; i++) {
+        norm = pnNorm(pnIn[i]);
+        if (!norm || byPn[norm.id]) { continue; }
+        curPn.push(norm); byPn[norm.id] = norm; pAdd++;
+      }
+      if (pAdd) { pnSaveData(curPn); }
+    }
     refresh();
     closeTools();
-    toast('불러왔어요 · 읽음 ' + rAdd + '일, 메모 ' + mAdd + '개, 큐티 ' + qAdd + '일, 기도 ' + eAdd + '명을 더했어요');
+    toast('불러왔어요 · 읽음 ' + rAdd + '일, 메모 ' + mAdd + '개, 큐티 ' + qAdd + '일, 기도 ' + eAdd + '명' + (pAdd ? ', 응답 노트 ' + pAdd + '건' : '') + '을 더했어요');
   }
 
   tk.backupBtn.addEventListener('click', function () { openTools('backup'); });
@@ -3341,7 +3502,7 @@ textarea.ev-in{resize:none;font-family:inherit}
      · 뒤로가기(popstate)로 닫힌 경우에는 popClosing으로 표시해 다시 되돌리지 않는다
   ═══════════════════════════════════════════════════════════ */
   (function () {
-    var ids = ['sheetWrap', 'listenWrap', 'evWrap', 'toolWrap', 'shareWrap', 'installWrap'];
+    var ids = ['sheetWrap', 'listenWrap', 'evWrap', 'toolWrap', 'shareWrap', 'installWrap', 'pnAnsWrap', 'pnWrap'];
     var wraps = [], i;
     for (i = 0; i < ids.length; i++) { var e = $(ids[i]); if (e) { wraps.push(e); } }
     if (!wraps.length || !window.MutationObserver) { return; }
@@ -3368,6 +3529,10 @@ textarea.ev-in{resize:none;font-family:inherit}
         shState.open = false;
       } else if (top.id === 'installWrap') {
         instShown = false;
+      } else if (top.id === 'pnAnsWrap') {
+        if (typeof pnAnsBack === 'function') { pnAnsBack(); }
+      } else if (top.id === 'pnWrap') {
+        if (typeof pnSheetBack === 'function') { pnSheetBack(); }
       }
     }
     function scheduleFlush() {
@@ -3931,9 +4096,455 @@ textarea.ev-in{resize:none;font-family:inherit}
     });
   })();
 
+  /* ══════════════════════════════════════════════════════════
+     기도 응답 노트 — Gemini 설계 · ChatGPT 최종 검수안 반영
+     · 기기에만 저장 — 키: prayerNotes.v1 (배열)
+     · 기존 키(read.v1.* · memo.v1.* · qt.v1.* · evangelism.v1)는 건드리지 않는다
+     · '기도 중 → 응답됨 ✨' 원탭 전환(오늘 날짜로 즉시 기록) 뒤 응답 시트에서
+       응답 날짜와 감사 메모를 확정한다. 취소·뒤로가기로 닫아도 응답됨은 유지.
+     ═══════════════════════════════════════════════════════════ */
+  var PN_KEY = 'prayerNotes.v1';
+  var PN_CATS = ['개인', '가정', '교회', '건강·일터', '이웃·중보'];
+  var PN_MAX_SHOW = 3;
+  var PN_EMPTY = {
+    all: ['아직 기록한 기도가 없어요.', '마음에 품은 기도를 하나님께 올려드리고 기록해 보세요.'],
+    praying: ['아직 기도 중인 제목이 없어요.', '새로운 기도 제목을 적어보세요.'],
+    answered: ['아직 기록된 응답이 없어요.', '하나님께서 행하실 일을 기대하며 기도해요.']
+  };
+
+  function pnToday() { return dayKey(new Date()); }
+  function pnTrim(s, n) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, '').slice(0, n); }
+  function pnDateOk(k) { return !isNaN(keyNo(k)); }
+  function pnFmt(k) { return String(k).replace(/-/g, '.'); }
+  function pnStamp() { return new Date().toISOString(); }
+
+  function pnNorm(raw) {
+    if (!raw || typeof raw !== 'object' || Object.prototype.toString.call(raw) === '[object Array]') { return null; }
+    var title = pnTrim(raw.title, 60);
+    if (!title) { return null; }
+    var cat = pnTrim(raw.category, 20);
+    if (PN_CATS.indexOf(cat) < 0) { cat = PN_CATS[0]; }
+    var st = pnDateOk(raw.startedAt) ? String(raw.startedAt) : pnToday();
+    var status = raw.status === 'answered' ? 'answered' : 'praying';
+    var ans = pnDateOk(raw.answeredAt) ? String(raw.answeredAt) : '';
+    if (status === 'answered' && !ans) { ans = st; }
+    var pid = pnTrim(raw.id, 40).replace(/[^A-Za-z0-9_-]/g, '');
+    return {
+      id: pid || ('pn' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+      category: cat, title: title, body: pnTrim(raw.body, 300),
+      startedAt: st, status: status, answeredAt: ans,
+      thanksMemo: pnTrim(raw.thanksMemo, 300),
+      createdAt: pnTrim(raw.createdAt, 40), updatedAt: pnTrim(raw.updatedAt, 40)
+    };
+  }
+  function pnLoad() {
+    var v, out = [], i, it;
+    try { v = JSON.parse(store.getItem(PN_KEY) || '[]'); } catch (e) { v = []; }
+    if (Object.prototype.toString.call(v) !== '[object Array]') { return out; }
+    for (i = 0; i < v.length; i++) {
+      it = pnNorm(v[i]);
+      if (it) { out.push(it); }
+    }
+    return out;
+  }
+  function pnSaveData(arr) { put(PN_KEY, JSON.stringify(arr)); }
+  function pnFind(arr, id) { var i; for (i = 0; i < arr.length; i++) { if (arr[i].id === id) { return arr[i]; } } return null; }
+  function pnSort(arr) {
+    var p = [], a = [], i;
+    for (i = 0; i < arr.length; i++) { (arr[i].status === 'answered' ? a : p).push(arr[i]); }
+    p.sort(function (x, y) { return keyNo(y.startedAt) - keyNo(x.startedAt); });
+    a.sort(function (x, y) { return keyNo(y.answeredAt) - keyNo(x.answeredAt); });
+    return p.concat(a);
+  }
+
+  var pnState = { open: false, filter: 'all', showAll: false, openText: {} };
+  var pnEl = {
+    acc: $('pnAcc'), body: $('pnBody'), sum: $('pnSum'), sub: $('pnSub'), head: $('pnHead'),
+    tabs: document.querySelectorAll('#pn [data-pnf]'), list: $('pnList'), more: $('pnMore'), add: $('pnAdd')
+  };
+
+  function pnCard(it) {
+    var ans = it.status === 'answered', open = !!pnState.openText[it.id];
+    var h = '<article class="pn-item' + (ans ? ' answered' : '') + (open ? ' open' : '') + '" data-pnid="' + esc(it.id) + '">';
+    h += '<div class="pn-top"><span class="pn-cat">' + esc(it.category) + '</span>' +
+         '<span class="pn-badge ' + (ans ? 'answered' : 'praying') + '">' + (ans ? '응답됨 ✨' : '기도 중') + '</span></div>';
+    h += '<h3 class="pn-title">' + esc(it.title) + '</h3>';
+    if (it.body) {
+      h += '<p class="pn-text">' + esc(it.body) + '</p>';
+      if (it.body.length > 80 || it.body.split('\n').length > 3) {
+        h += '<button class="pn-moretxt" type="button" data-pntx="' + esc(it.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+             (open ? '접기' : '더 보기') + '</button>';
+      }
+    }
+    if (ans && it.thanksMemo) {
+      h += '<div class="pn-thanks"><b>감사 메모</b>' + esc(it.thanksMemo) + '</div>';
+    }
+    if (ans) {
+      h += '<p class="pn-date">' + pnFmt(it.startedAt) + ' 시작 → <b>' + pnFmt(it.answeredAt) + ' 응답</b></p>';
+    } else {
+      h += '<p class="pn-date">' + pnFmt(it.startedAt) + ' 시작</p>';
+    }
+    h += '<div class="pn-acts">' +
+         (ans
+           ? '<button class="pn-share" type="button" data-pnshare="' + esc(it.id) + '">감사 나누기</button>'
+           : '<button class="pn-ans" type="button" data-pnans="' + esc(it.id) + '">응답됨으로 표시 ✨</button>') +
+         '<button class="pn-edit" type="button" data-pnedit="' + esc(it.id) + '">수정</button>' +
+         '</div>';
+    h += '</article>';
+    return h;
+  }
+
+  function renderPn() {
+    if (!pnEl || !pnEl.acc) { return; }
+    var all = pnLoad(), c = { all: all.length, praying: 0, answered: 0 }, i, f, lab, on, list, shown, h = '', em;
+    for (i = 0; i < all.length; i++) { c[all[i].status === 'answered' ? 'answered' : 'praying']++; }
+    pnEl.acc.setAttribute('aria-expanded', pnState.open ? 'true' : 'false');
+    pnEl.body.hidden = !pnState.open;
+    if (pnEl.sum) {
+      pnEl.sum.innerHTML = '<span class="pn-s-pray">기도 중 ' + c.praying + '건</span> · <span class="pn-s-ans">응답됨 ' + c.answered + '건</span>';
+    }
+    if (pnEl.sub) {
+      pnEl.sub.textContent = all.length ? '' : '첫 기도를 적어보세요.';
+      pnEl.sub.hidden = all.length > 0;
+    }
+    if (pnEl.head) { pnEl.head.textContent = c.answered ? '응답 ' + c.answered + '건' : '응답 기록'; }
+    for (i = 0; i < pnEl.tabs.length; i++) {
+      f = pnEl.tabs[i].getAttribute('data-pnf');
+      lab = f === 'all' ? '전체' : (f === 'praying' ? '기도 중' : '응답됨');
+      on = pnState.filter === f;
+      pnEl.tabs[i].innerHTML = lab + ' <span class="pn-tabc">' + c[f] + '</span>';
+      pnEl.tabs[i].classList.toggle('on', on);
+      pnEl.tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    list = pnSort(all).filter(function (x) { return pnState.filter === 'all' || x.status === pnState.filter; });
+    shown = pnState.showAll ? list : list.slice(0, PN_MAX_SHOW);
+    for (i = 0; i < shown.length; i++) { h += pnCard(shown[i]); }
+    if (!list.length) {
+      em = PN_EMPTY[pnState.filter] || PN_EMPTY.all;
+      h = '<p class="pn-empty">' + em[0] + '<br>' + em[1] + '</p>';
+    }
+    pnEl.list.innerHTML = h;
+    if (pnEl.more) {
+      if (list.length > PN_MAX_SHOW) {
+        pnEl.more.hidden = false;
+        pnEl.more.textContent = pnState.showAll ? '접기' : '전체 보기 (총 ' + list.length + '건)';
+      } else { pnEl.more.hidden = true; }
+    }
+  }
+
+  function pnThanksText(it) {
+    var lines = ['🙏 기도 응답 감사 ✨'];
+    if (it.thanksMemo) {
+      lines.push('기도 제목: ' + it.title);
+      lines.push('응답 날짜: ' + pnFmt(it.answeredAt));
+      lines.push('');
+      lines.push(it.thanksMemo);
+      lines.push('');
+      lines.push('하나님께서 베풀어 주신 은혜에 함께 감사드려요.');
+    } else {
+      lines.push('‘' + it.title + '’을 위해 기도해 왔는데, 하나님께서 응답해 주셨어요.');
+      lines.push('기도 시작: ' + pnFmt(it.startedAt));
+      lines.push('응답 날짜: ' + pnFmt(it.answeredAt));
+      lines.push('');
+      lines.push('하나님의 은혜에 함께 감사와 영광을 올려드려요.');
+    }
+    lines.push('— 따뜻한 말씀한끼 기도 응답 노트');
+    return lines.join('\n');
+  }
+
+  /* ── 응답 시트 ─────────────────────── */
+  var pnAns = {
+    wrap: $('pnAnsWrap'), scrim: $('pnAnsScrim'), close: $('pnAnsClose'),
+    forT: $('pnAnsForT'), date: $('pnAnsDate'), memo: $('pnAnsMemo'),
+    err: $('pnAnsErr'), cancel: $('pnAnsCancel'), save: $('pnAnsSave'),
+    id: null, lastFocus: null, busy: false
+  };
+
+  function pnAnsErr(msg) {
+    if (!pnAns.err) { return; }
+    pnAns.err.textContent = msg;
+    pnAns.err.hidden = false;
+  }
+  function pnAnsAfterHide(committed) {
+    var lf = pnAns.lastFocus;
+    document.body.classList.remove('locked');
+    pnAns.id = null;
+    pnAns.lastFocus = null;
+    if (lf && lf.focus) { try { lf.focus(); } catch (e) { /* 무시 */ } }
+    if (!committed) { toast('응답으로 표시했어요. ✨ 감사 메모는 ‘수정’에서 언제든 남길 수 있어요.'); }
+  }
+  function openPnAns(it) {
+    if (!pnAns.wrap) { return; }
+    pnAns.id = it.id;
+    pnAns.lastFocus = document.activeElement;
+    pnAns.forT.textContent = it.title;
+    pnAns.date.min = it.startedAt || '';
+    pnAns.date.max = pnToday();
+    pnAns.date.value = it.answeredAt || pnToday();
+    pnAns.memo.value = it.thanksMemo || '';
+    pnAns.err.hidden = true; pnAns.err.textContent = '';
+    pnAns.wrap.hidden = false;
+    document.body.classList.add('locked');
+  }
+  function closePnAns(committed) {
+    if (!pnAns.wrap || pnAns.wrap.hidden) { return; }
+    pnAns.wrap.hidden = true;
+    pnAnsAfterHide(committed);
+  }
+  function pnAnsBack() {   /* 뒤로가기(popstate)로 시트가 닫혔을 때 — hideTop이 이미 숨김 */
+    if (!pnAns || !pnAns.id) { return; }
+    pnAnsAfterHide(false);
+  }
+  function pnAnswer(id) {
+    var arr = pnLoad(), it = pnFind(arr, id), today = pnToday();
+    if (!it) { return; }
+    if (it.status === 'answered') { openPnAns(it); return; }
+    it.status = 'answered';
+    it.answeredAt = keyNo(today) >= keyNo(it.startedAt) ? today : it.startedAt;
+    it.updatedAt = pnStamp();
+    pnSaveData(arr);
+    if (pnState.filter === 'praying') { pnState.filter = 'all'; pnState.showAll = true; }
+    renderPn();
+    openPnAns(it);
+  }
+  function pnAnsCommit() {
+    if (!pnAns.id || pnAns.busy) { return; }
+    var arr = pnLoad(), it = pnFind(arr, pnAns.id), d = String(pnAns.date.value || '');
+    if (!it) { closePnAns(true); renderPn(); return; }
+    pnAns.err.hidden = true;
+    if (!pnDateOk(d)) { pnAnsErr('응답 날짜를 골라 주세요.'); return; }
+    if (keyNo(d) < keyNo(it.startedAt)) { pnAnsErr('응답 날짜는 기도 시작일(' + pnFmt(it.startedAt) + ')보다 빠를 수 없어요.'); return; }
+    if (keyNo(d) > keyNo(pnToday())) { pnAnsErr('응답 날짜는 오늘보다 뒤로 정할 수 없어요.'); return; }
+    pnAns.busy = true;
+    pnAns.save.disabled = true;
+    it.status = 'answered';
+    it.answeredAt = d;
+    it.thanksMemo = pnTrim(pnAns.memo.value, 300);
+    it.updatedAt = pnStamp();
+    pnSaveData(arr);
+    pnAns.busy = false;
+    pnAns.save.disabled = false;
+    renderPn();
+    closePnAns(true);
+    toast('기도 응답을 기록했어요. ✨');
+  }
+
+  /* ── 기도 적기·수정 시트 ──────────────── */
+  var pnSheet = {
+    wrap: $('pnWrap'), scrim: $('pnScrim'), close: $('pnClose'), kicker: $('pnKicker'), sub: $('pnSheetSub'),
+    title: $('pnFTitle'), cats: $('pnCats'), titleIn: $('pnTitleIn'), bodyIn: $('pnBodyIn'), startIn: $('pnStartIn'),
+    err: $('pnErr'), stBox: $('pnStBox'), stQ: $('pnStQ'), stActs: $('pnStActs'),
+    save: $('pnSave'), cancel: $('pnCancel'), delBox: $('pnDelBox'), id: null, cat: PN_CATS[0], lastFocus: null
+  };
+
+  function pnSheetErr(msg) {
+    if (!pnSheet.err) { return; }
+    pnSheet.err.textContent = msg;
+    pnSheet.err.hidden = false;
+  }
+  function pnChips() {
+    var h = '', i;
+    for (i = 0; i < PN_CATS.length; i++) {
+      h += '<button class="pn-chip" type="button" data-pncat="' + PN_CATS[i] + '" aria-pressed="false">' + PN_CATS[i] + '</button>';
+    }
+    pnSheet.cats.innerHTML = h;
+  }
+  function pnMarkCat() {
+    var bs = pnSheet.cats.querySelectorAll('[data-pncat]'), i, on;
+    for (i = 0; i < bs.length; i++) {
+      on = bs[i].getAttribute('data-pncat') === pnSheet.cat;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function pnResetDel() { pnSheet.delBox.innerHTML = '<button class="ev-delb" id="pnDel" type="button">이 기도 기록 지우기</button>'; }
+  function pnRevertReset() {
+    pnSheet.stQ.textContent = '응답으로 기록된 기도예요.';
+    pnSheet.stActs.innerHTML = '<button class="pn-revb" type="button" data-pnrvask="1">기도 중으로 되돌리기</button>';
+  }
+  function pnRevertAsk() {
+    pnSheet.stQ.textContent = '기도 중으로 되돌릴까요? 작성한 감사 메모와 응답 날짜는 그대로 보관해요.';
+    pnSheet.stActs.innerHTML = '<div class="ev-delrow"><button class="tbtn" type="button" data-pnrvno="1">취소</button>' +
+      '<button class="tbtn" type="button" data-pnrvok="1">되돌리기</button></div>';
+  }
+  function openPnSheet(id) {
+    if (!pnSheet.wrap) { return; }
+    var arr = pnLoad(), it = id ? pnFind(arr, id) : null, today = pnToday();
+    pnSheet.id = it ? it.id : null;
+    pnSheet.cat = it ? it.category : PN_CATS[0];
+    pnSheet.kicker.textContent = it ? '기도 응답 노트' : '새 기도';
+    pnSheet.sub.textContent = it ? '기도 제목과 내용을 고칠 수 있어요' : '기도 제목과 내용을 적어 주세요';
+    pnSheet.title.textContent = it ? '기도 고치기' : '기도 적기';
+    pnSheet.titleIn.value = it ? it.title : '';
+    pnSheet.bodyIn.value = it ? it.body : '';
+    pnSheet.startIn.max = today;
+    pnSheet.startIn.value = it ? it.startedAt : today;
+    pnSheet.save.textContent = it ? '고친 내용 저장' : '저장';
+    pnSheet.err.hidden = true; pnSheet.err.textContent = '';
+    pnSheet.stBox.hidden = !(it && it.status === 'answered');
+    pnSheet.delBox.hidden = !it;
+    pnChips(); pnMarkCat(); pnResetDel(); pnRevertReset();
+    pnSheet.lastFocus = document.activeElement;
+    pnSheet.wrap.hidden = false;
+    document.body.classList.add('locked');
+    setTimeout(function () { try { pnSheet.titleIn.focus(); } catch (e) { /* 무시 */ } }, 260);
+  }
+  function closePnSheet() {
+    if (!pnSheet.wrap || pnSheet.wrap.hidden) { return; }
+    pnSheet.wrap.hidden = true;
+    pnSheet.id = null;
+    document.body.classList.remove('locked');
+    var lf = pnSheet.lastFocus;
+    pnSheet.lastFocus = null;
+    if (lf && lf.focus) { try { lf.focus(); } catch (e) { /* 무시 */ } }
+  }
+  function pnSheetBack() {   /* 뒤로가기(popstate)로 수정 시트가 닫혔을 때 */
+    if (!pnSheet || !pnSheet.id) { return; }
+    pnSheet.id = null;
+    var lf = pnSheet.lastFocus;
+    pnSheet.lastFocus = null;
+    if (lf && lf.focus) { try { lf.focus(); } catch (e) { /* 무시 */ } }
+  }
+  function pnSheetSave() {
+    var title = pnTrim(pnSheet.titleIn.value, 60), body = pnTrim(pnSheet.bodyIn.value, 300), st = String(pnSheet.startIn.value || '');
+    pnSheet.err.hidden = true;
+    if (!title) { pnSheetErr('기도 제목을 적어 주세요.'); try { pnSheet.titleIn.focus(); } catch (e) { /* 무시 */ } return; }
+    if (!pnDateOk(st)) { pnSheetErr('기도 시작일을 골라 주세요.'); return; }
+    if (keyNo(st) > keyNo(pnToday())) { pnSheetErr('기도 시작일은 오늘보다 뒤로 정할 수 없어요.'); return; }
+    var arr = pnLoad(), it = pnSheet.id ? pnFind(arr, pnSheet.id) : null, isNew = false;
+    if (!it) {
+      it = {
+        id: 'pn' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        category: pnSheet.cat, title: '', body: '', startedAt: st, status: 'praying',
+        answeredAt: '', thanksMemo: '', createdAt: pnStamp(), updatedAt: ''
+      };
+      arr.push(it); isNew = true;
+    }
+    it.category = pnSheet.cat; it.title = title; it.body = body; it.startedAt = st; it.updatedAt = pnStamp();
+    if (it.status === 'answered' && it.answeredAt && keyNo(it.answeredAt) < keyNo(st)) { it.answeredAt = st; }
+    pnSaveData(arr);
+    pnState.open = true;
+    closePnSheet();
+    renderPn();
+    toast(isNew ? '기도 제목을 기록했어요.' : '기도 제목을 수정했어요.');
+  }
+  function pnDoRevert() {
+    if (!pnSheet.id) { return; }
+    var id = pnSheet.id, arr = pnLoad(), it = pnFind(arr, id);
+    if (!it) { closePnSheet(); renderPn(); return; }
+    it.status = 'praying';
+    it.updatedAt = pnStamp();
+    pnSaveData(arr);
+    if (pnState.filter === 'answered') { pnState.filter = 'all'; pnState.showAll = true; }
+    closePnSheet();
+    renderPn();
+    toast('기도 중인 제목으로 되돌렸어요.');
+  }
+  function pnDelete(id) {
+    var arr = pnLoad(), keep = [], it = null, i;
+    for (i = 0; i < arr.length; i++) {
+      if (arr[i].id === id) { it = arr[i]; } else { keep.push(arr[i]); }
+    }
+    if (!it) { closePnSheet(); renderPn(); return; }
+    pnSaveData(keep);
+    closePnSheet();
+    renderPn();
+    toast('기도 기록을 삭제했어요.');
+  }
+
+  (function () {
+    if (!pnEl || !pnEl.acc) { return; }
+    pnEl.acc.addEventListener('click', function () { pnState.open = !pnState.open; renderPn(); });
+    for (var ti = 0; ti < pnEl.tabs.length; ti++) {
+      pnEl.tabs[ti].addEventListener('click', function () {
+        pnState.filter = this.getAttribute('data-pnf');
+        pnState.showAll = false;
+        renderPn();
+      });
+    }
+    if (pnEl.more) { pnEl.more.addEventListener('click', function () { pnState.showAll = !pnState.showAll; renderPn(); }); }
+    if (pnEl.add) { pnEl.add.addEventListener('click', function () { openPnSheet(null); }); }
+    pnEl.list.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t.closest) { return; }
+      var ed = t.closest('[data-pnedit]');
+      if (ed) { openPnSheet(ed.getAttribute('data-pnedit')); return; }
+      var an = t.closest('[data-pnans]');
+      if (an) { pnAnswer(an.getAttribute('data-pnans')); return; }
+      var tx = t.closest('[data-pntx]');
+      if (tx) {
+        var tid = tx.getAttribute('data-pntx');
+        if (pnState.openText[tid]) { delete pnState.openText[tid]; } else { pnState.openText[tid] = 1; }
+        renderPn();
+        return;
+      }
+      var sh = t.closest('[data-pnshare]');
+      if (sh) {
+        var it = pnFind(pnLoad(), sh.getAttribute('data-pnshare'));
+        if (it) {
+          copyWith(pnThanksText(it), function () {
+            toast('감사의 내용을 복사했어요. 카톡에 붙여넣어 보세요.');
+          }, function () {
+            toast('자동 복사가 막혔어요. 다시 눌러 주세요.');
+          });
+        }
+      }
+    });
+  })();
+
+  (function () {
+    if (!pnAns.wrap) { return; }
+    pnAns.close.addEventListener('click', function () { closePnAns(false); });
+    if (pnAns.cancel) { pnAns.cancel.addEventListener('click', function () { closePnAns(false); }); }
+    if (pnAns.scrim) { pnAns.scrim.addEventListener('click', function () { closePnAns(false); }); }
+    if (pnAns.save) { pnAns.save.addEventListener('click', pnAnsCommit); }
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !pnAns.wrap.hidden) { closePnAns(false); }
+    });
+  })();
+
+  (function () {
+    if (!pnSheet.wrap) { return; }
+    pnSheet.close.addEventListener('click', closePnSheet);
+    if (pnSheet.cancel) { pnSheet.cancel.addEventListener('click', closePnSheet); }
+    if (pnSheet.scrim) { pnSheet.scrim.addEventListener('click', closePnSheet); }
+    if (pnSheet.save) { pnSheet.save.addEventListener('click', pnSheetSave); }
+    pnSheet.cats.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-pncat]') : null;
+      if (!b) { return; }
+      pnSheet.cat = b.getAttribute('data-pncat');
+      pnMarkCat();
+    });
+    pnSheet.stActs.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t.closest) { return; }
+      if (t.closest('[data-pnrvask]')) { pnRevertAsk(); return; }
+      if (t.closest('[data-pnrvno]')) { pnRevertReset(); return; }
+      if (t.closest('[data-pnrvok]')) { pnDoRevert(); return; }
+    });
+    pnSheet.delBox.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t.closest) { return; }
+      if (t.closest('#pnDel')) {
+        var it = pnSheet.id ? pnFind(pnLoad(), pnSheet.id) : null;
+        pnSheet.delBox.innerHTML = '<p class="ev-delq">기도 제목을 삭제할까요?<br><b>' + (it ? esc(it.title) : '이 기도') +
+          '</b> 기록은 다시 복구할 수 없어요.</p>' +
+          '<div class="ev-delrow"><button class="tbtn" type="button" data-pndelno="1">취소</button>' +
+          '<button class="tbtn ev-delok" type="button" data-pndelyes="1">삭제하기</button></div>';
+        return;
+      }
+      if (t.closest('[data-pndelno]')) { pnResetDel(); return; }
+      if (t.closest('[data-pndelyes]')) { pnDelete(pnSheet.id); return; }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !pnSheet.wrap.hidden) { closePnSheet(); }
+    });
+  })();
+
   /* 첫 화면 채우기 */
   renderQt();
   renderEv();
+  renderPn();
 
   /* ══════════════════════════════════════════════════════════
      글씨 크기 · 카톡 안내 · 여러 탭 동기화
@@ -3980,7 +4591,8 @@ textarea.ev-in{resize:none;font-family:inherit}
     var k = (ev && ev.key) ? ev.key : '';
     if (!k) { return; }
     if (k.indexOf('read.v1.') !== 0 && k.indexOf('memo.v1.') !== 0 &&
-        k.indexOf('qt.v1.') !== 0 && k.indexOf('evangelism.v1') !== 0) { return; }
+        k.indexOf('qt.v1.') !== 0 && k.indexOf('evangelism.v1') !== 0 &&
+        k.indexOf('prayerNotes.v1') !== 0) { return; }
     if (document.activeElement === el.tMemo) { return; }
     refresh();
   });
