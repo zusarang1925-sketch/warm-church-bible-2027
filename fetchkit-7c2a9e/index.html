@@ -9,6 +9,7 @@ from <input id="from" value="0"> to <input id="to" value="1023"> chunkMB <input 
 <br>
 <button id="go">FETCH &amp; SAVE</button>
 <button id="all">FETCH CHUNK LOOP</button>
+<button id="diag">DIAG</button>
 <pre id="log">idle</pre>
 <script>
 const $ = id => document.getElementById(id);
@@ -31,6 +32,13 @@ async function grab(u, s, e, name, log) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   log.textContent += '\nOK ' + name + ' req=' + s + '-' + e + ' status=' + r.status + ' bytes=' + buf.byteLength + ' cr=' + cr;
 }
+$('diag').onclick = async () => {
+  const log = $('log'); const u = $('u').value.trim(); const out = [];
+  try { const r = await fetch(u, {mode:'cors', headers:{'Range':'bytes=0-1023'}, credentials:'omit'}); out.push('B cors+range status=' + r.status + ' type=' + r.type + ' cr=' + r.headers.get('content-range')); const b = await r.arrayBuffer(); out.push('B bytes=' + b.byteLength); } catch(e){ out.push('B ERR ' + e); }
+  try { const r = await fetch(u, {mode:'no-cors', headers:{'Range':'bytes=0-1023'}}); out.push('C no-cors status=' + r.status + ' type=' + r.type); } catch(e){ out.push('C ERR ' + e); }
+  try { const r = await fetch(u, {mode:'cors'}); out.push('A cors-norange status=' + r.status + ' type=' + r.type + ' len=' + r.headers.get('content-length')); r.body.cancel(); } catch(e){ out.push('A ERR ' + e); }
+  log.textContent = out.join('\n');
+};
 $('go').onclick = async () => {
   const log = $('log'); log.textContent = 'fetching single...';
   try { await grab($('u').value.trim(), $('from').value.trim(), $('to').value.trim(), $('pf').value.trim() || 'part.bin', log); }
