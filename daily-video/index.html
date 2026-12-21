@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-video-day="2026-12-21">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -223,6 +223,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px}
 .foot-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .foot p{margin:4px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.foot .ver{margin-top:8px;font-size:10px;letter-spacing:.08em;color:var(--muted);opacity:.66;font-variant-numeric:tabular-nums}
 
 /* ── 알림 ── */
 .toast{position:fixed;left:50%;bottom:22px;z-index:120;max-width:calc(100vw - 30px);padding:11px 17px;border-radius:999px;background:var(--toast-bg);color:var(--toast-fg);font-size:13px;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .2s,transform .2s;word-break:keep-all}
@@ -257,7 +258,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <p class="kicker">따뜻한교회 · 따뜻한 밥상</p>
     <h1>오늘의 말씀·기도 낭독 영상</h1>
     <p class="motto">「그분을 알고, 그분을 알리자」</p>
-    <p class="dateline">2026년 12월 21일 월요일</p>
+    <p class="dateline" id="dateline">2026년 12월 21일 월요일</p>
   </header>
 
   <main id="main">
@@ -265,13 +266,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="tabs" role="tablist" aria-label="낭독 영상 고르기">
       <button class="tab" id="tab-qt" role="tab" aria-selected="true" aria-controls="playerPanel" data-video="qt" type="button">
         <span class="tab-top"><i aria-hidden="true">📖</i>오늘의 큐티</span>
-        <span class="tab-sub">고린도후서 9:6~15 · 남성 낭독</span>
-        <span class="tab-dur">31초 · 8.8MB</span>
+        <span class="tab-sub" id="tab-qt-sub">고린도후서 9:6~15 · 남성 낭독</span>
+        <span class="tab-dur" id="tab-qt-dur">31초 · 8.8MB</span>
       </button>
       <button class="tab" id="tab-prayer" role="tab" aria-selected="false" aria-controls="playerPanel" data-video="prayer" tabindex="-1" type="button">
         <span class="tab-top"><i aria-hidden="true">🙏</i>오늘의 기도</span>
-        <span class="tab-sub">12월 21일 월요일 · 여성 낭독</span>
-        <span class="tab-dur">38초 · 11MB</span>
+        <span class="tab-sub" id="tab-prayer-sub">12월 21일 월요일 · 여성 낭독</span>
+        <span class="tab-dur" id="tab-prayer-dur">38초 · 11MB</span>
       </button>
     </div>
 
@@ -354,6 +355,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
     <p>따뜻한교회 · 경기도 광주시 양벌로 195-40</p>
     <p>낭독 영상은 인터넷에서 바로 재생됩니다(약 9~11MB, 앱 설치 용량에 더해지지 않아요). 와이파이에서 들으시면 더 좋아요.</p>
+    <p class="ver">v1.5.10</p>
   </footer>
 </div>
 
@@ -371,6 +373,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       src: '../media/daily/qt-2026-12-21-warm-voiced.mp4',
       poster: '../media/daily/qt-2026-12-21-poster.jpg',
       dur: '31초',
+      size: '8.8MB',
       voice: '따뜻한 남성 낭독',
       tistory: 'https://warmbapsang.tistory.com/61',
       tistoryLabel: 'warmbapsang.tistory.com/61',
@@ -390,6 +393,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       src: '../media/daily/prayer-2026-12-21-warm-voiced-female.mp4',
       poster: '../media/daily/prayer-2026-12-21-poster.jpg',
       dur: '38초',
+      size: '11MB',
       voice: '차분한 여성 낭독',
       tistory: 'https://warmbapsang.tistory.com/62',
       tistoryLabel: 'warmbapsang.tistory.com/62',
@@ -692,7 +696,116 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     if (k !== current) { setVideo(k, false); }
   });
 
+  /* ── 날짜별 일정(daily-video-schedule.json) ─────────────────────
+     - 형철 님 승인 후 등록한 날짜의 영상만 담습니다.
+     - 오늘 날짜가 없으면 가장 최근 승인된 날짜 영상을 보여 줍니다(내장 12/21도 fallback).
+     - 한국 시간(Asia/Seoul) 00:00이 지나면 오늘 날짜의 승인 영상으로 자동 전환합니다. */
+  var KST_FMT = null;
+  try {
+    KST_FMT = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+  } catch (e) { KST_FMT = null; }
+  function pad2(n){ return ('0' + n).slice(-2); }
+  function kstKey(d){
+    var x = d || new Date(), s, t;
+    if (KST_FMT) {
+      try { s = KST_FMT.format(x); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { return s; } } catch (e) { /* 아래 계산으로 */ }
+    }
+    t = new Date(x.getTime() + 9 * 3600000);
+    return t.getUTCFullYear() + '-' + pad2(t.getUTCMonth() + 1) + '-' + pad2(t.getUTCDate());
+  }
+  var BUILTIN_DAY = '2026-12-21';
+  var BUILTIN_VIDEOS = JSON.parse(JSON.stringify(VIDEOS));
+  var SCHED_DAYS = null, schedTried = 0, appliedSig = '', daySeen = kstKey(new Date());
+  var WD_KO = ['일','월','화','수','목','금','토'];
+  function dayDateLabel(k){
+    var p = String(k).split('-');
+    if (p.length !== 3) { return ''; }
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return p[0] + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 ' + WD_KO[d.getUTCDay()] + '요일';
+  }
+  function schedFetch(force){
+    var now = new Date().getTime();
+    if (!force && (SCHED_DAYS || now - schedTried < 60000)) { return; }
+    schedTried = now;
+    if (typeof fetch !== 'function') { return; }
+    fetch('../daily-video-schedule.json', { cache: 'no-cache' }).then(function(r){
+      return r && r.ok ? r.json() : null;
+    }).then(function(j){
+      if (j && j.days && typeof j.days === 'object') { SCHED_DAYS = j.days; applyToday(); }
+    }).catch(function(){ /* 오프라인·실패 시 내장 12/21 영상 유지 */ });
+  }
+  function pickDay(key){
+    if (SCHED_DAYS) {
+      var keys = Object.keys(SCHED_DAYS).sort(), i, best = '', first = '';
+      for (i = 0; i < keys.length; i++) {
+        if (!first) { first = keys[i]; }
+        if (keys[i] <= key) { best = keys[i]; }
+      }
+      var use = best || first;
+      if (use && SCHED_DAYS[use]) { return { date: use, day: SCHED_DAYS[use] }; }
+    }
+    return { date: BUILTIN_DAY, day: { dateline: '2026년 12월 21일 월요일', qt: BUILTIN_VIDEOS.qt, prayer: BUILTIN_VIDEOS.prayer } };
+  }
+  function voiceShort(v){ return String(v || '').replace(/^(따뜻한|차분한)\s*/, ''); }
+  function tabSubFor(v){
+    var k = String(v.kicker || '').replace(/^오늘의 (?:큐티|기도)\s*·\s*/, '');
+    return k + (v.voice ? ' · ' + voiceShort(v.voice) : '');
+  }
+  function applyDay(rec){
+    var day = rec.day || {}, dateStr = rec.date || '';
+    if (!day.qt || !day.prayer) { return; }
+    VIDEOS.qt = day.qt;
+    VIDEOS.prayer = day.prayer;
+    document.documentElement.setAttribute('data-video-day', dateStr);
+    var dl = $('dateline');
+    if (dl) { dl.textContent = day.dateline || dayDateLabel(dateStr); }
+    var qs = $('tab-qt-sub'), qd = $('tab-qt-dur'), ps = $('tab-prayer-sub'), pd = $('tab-prayer-dur');
+    if (qs) { qs.textContent = day.qt.tabSub || tabSubFor(day.qt); }
+    if (qd) { qd.textContent = day.qt.dur + (day.qt.size ? ' · ' + day.qt.size : ''); }
+    if (ps) { ps.textContent = day.prayer.tabSub || tabSubFor(day.prayer); }
+    if (pd) { pd.textContent = day.prayer.dur + (day.prayer.size ? ' · ' + day.prayer.size : ''); }
+    try {
+      var absPoster = new URL(day.qt.poster, location.href).href;
+      var m = document.querySelector('meta[property="og:image"]');
+      if (m) { m.setAttribute('content', absPoster); }
+      m = document.querySelector('meta[name="twitter:image"]');
+      if (m) { m.setAttribute('content', absPoster); }
+    } catch (e) { /* 무시 */ }
+  }
+  function applyToday(){
+    var rec = pickDay(kstKey(new Date()));
+    var sig = JSON.stringify(rec);
+    if (sig === appliedSig) { return; }
+    appliedSig = sig;
+    applyDay(rec);
+    setVideo(current, false);
+  }
+  var midnightTimer = 0;
+  function midnightDelay(){
+    var now = new Date().getTime();
+    var k = new Date(now + 9 * 3600000);
+    var next = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + 1) - 9 * 3600000;
+    return Math.max(500, next - now + 250);
+  }
+  function checkDay(){
+    var k = kstKey(new Date());
+    if (k === daySeen) { return; }
+    daySeen = k;
+    schedFetch(true);
+    applyToday();
+  }
+  function armMidnight(){
+    clearTimeout(midnightTimer);
+    midnightTimer = setTimeout(function(){ armMidnight(); checkDay(); }, midnightDelay());
+  }
+
   setVideo(keyFromLocation(), false);
+  appliedSig = JSON.stringify(pickDay(kstKey(new Date())));   /* 내장 12/21 기준 첫 표시 */
+  schedFetch(true);      /* 승인된 날짜별 일정을 불러와 오늘 날짜(또는 최근 승인일)로 */
+  armMidnight();
+  setInterval(checkDay, 30000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { checkDay(); } });
+  window.addEventListener('focus', checkDay);
 
   /* 서비스워커(화면 캐시) — 이 페이지를 바로 열어도 오프라인 껍데기는 열리게. 실패해도 재생에는 지장 없음 */
   if ('serviceWorker' in navigator) {

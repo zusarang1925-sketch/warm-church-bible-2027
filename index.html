@@ -407,6 +407,7 @@ a{color:inherit;text-decoration:none}
 .lp-here{flex:0 0 auto;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:5px 9px;font-size:calc(10px * var(--fsx,1));font-weight:700;color:var(--green);white-space:nowrap}
 .lp-here[hidden]{display:none}
 .foot a{color:var(--green);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.foot .ft-ver{font-size:calc(9.5px * var(--fsx,1));letter-spacing:.08em;color:var(--muted);opacity:.66;font-variant-numeric:tabular-nums}
 .t-listen{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin:15px 0 4px;border-radius:13px;padding:14px 12px;background:var(--green);color:var(--on-green);font-size:calc(14.5px * var(--fsx,1));font-weight:700;letter-spacing:-.01em;box-shadow:0 8px 20px -14px rgba(62,91,69,.75);transition:transform .12s,opacity .15s}
 .t-listen:active{transform:scale(.985);opacity:.94}
 .t-listen i{font-style:normal;font-size:calc(13px * var(--fsx,1));opacity:.9}
@@ -575,6 +576,11 @@ body.reading .page{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .qt-big.on{background:var(--green);border:1.5px solid var(--green);color:var(--on-green);box-shadow:0 10px 22px -16px rgba(62,91,69,.9)}
 .qt-big.on .qt-tick{display:inline}
 .qt-big:active{transform:scale(.99)}
+.qt-word{margin:9px 0 0;padding:0 4px;font-family:var(--serif);font-size:calc(12.5px * var(--fsx,1));line-height:1.55;color:var(--ink-2);text-align:center;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.qt-word .qw-ref{font-weight:700;color:var(--green)}
+.qt-word .qw-sep{color:var(--gold);opacity:.85}
+.qt-word .qw-title{font-weight:500}
+.qt-word[hidden]{display:none}
 .qt-sum{margin:10px 0 0;font-size:calc(11.5px * var(--fsx,1));font-weight:600;color:var(--green);text-align:center;word-break:keep-all}
 .qt-l{display:block;margin:15px 0 6px;font-size:calc(10px * var(--fsx,1));font-weight:700;letter-spacing:.14em;color:var(--muted)}
 #qtMemo{display:block;width:100%;border:1px solid var(--line);background:var(--paper-2);border-radius:11px;padding:10px 12px;resize:none;font-family:var(--pen);font-size:calc(16.5px * var(--fsx,1));line-height:1.6;min-height:64px;outline:none}
@@ -803,6 +809,7 @@ textarea.ev-in{resize:none;font-family:inherit}
         <span class="qt-tick" aria-hidden="true">✓</span>
         <span id="qtTodayTxt">오늘 큐티 마쳤습니다</span>
       </button>
+      <p class="qt-word" id="qtWord" aria-live="polite"><span class="qw-ref" id="qtWordRef">고린도후서 9:6~15</span><span class="qw-sep" id="qtWordSep" aria-hidden="true"> · </span><span class="qw-title" id="qtWordTitle">넘치는 은혜를 신뢰하며 기쁘게 헌신하라</span></p>
       <p class="qt-sum" id="qtSum" role="status" aria-live="polite">이번 달 0번 묵상했어요</p>
       <label class="qt-l" for="qtMemo">오늘 마음에 남은 한 줄</label>
       <textarea id="qtMemo" rows="2" placeholder="오늘 묵상에서 남은 한 문장…"></textarea>
@@ -920,7 +927,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
   </section>
 
-  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a></p>
+  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.10</span></p>
 </main>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
@@ -3792,12 +3799,57 @@ textarea.ev-in{resize:none;font-family:inherit}
   };
   var qtTimer = 0;
 
+  /* ── 한국 시간(Asia/Seoul) 기준 날짜 · 「날마다 솟는 샘물」 오늘 본문·제목 ──
+     - qt-schedule.json(본문·제목만)을 읽어 오늘 날짜의 한 줄을 보여 줍니다.
+     - 00:00(한국 시간)이 지나면 새 날짜의 본문·제목과 완료 표시로 자동 전환합니다. */
+  var KST_FMT = null;
+  try {
+    KST_FMT = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+  } catch (e) { KST_FMT = null; }
+  function kstKey(d) {
+    var x = d || new Date(), s, t;
+    if (KST_FMT) {
+      try { s = KST_FMT.format(x); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { return s; } } catch (e) { /* 아래 계산으로 */ }
+    }
+    t = new Date(x.getTime() + 9 * 3600000);
+    return t.getUTCFullYear() + '-' + pad2(t.getUTCMonth() + 1) + '-' + pad2(t.getUTCDate());
+  }
+  /* 인터넷이 없을 때를 위한 기본값(지금 오늘) */
+  var QT_WORD_FALLBACK = { '2026-12-21': { passage: '고린도후서 9:6~15', title: '넘치는 은혜를 신뢰하며 기쁘게 헌신하라' } };
+  var qtSchedule = null, qtSchedTried = 0;
+  function qtSchedFetch(force) {
+    var now = new Date().getTime();
+    if (!force && (qtSchedule || now - qtSchedTried < 60000)) { return; }
+    qtSchedTried = now;
+    if (typeof fetch !== 'function') { return; }
+    fetch('qt-schedule.json', { cache: 'no-cache' }).then(function (r) {
+      return r && r.ok ? r.json() : null;
+    }).then(function (j) {
+      if (j && j.days && typeof j.days === 'object') { qtSchedule = j.days; renderQtWord(); }
+    }).catch(function () { /* 오프라인·실패 시 기본값 유지 */ });
+  }
+  function qtWordFor(k) {
+    if (qtSchedule && qtSchedule[k]) { return qtSchedule[k]; }
+    if (QT_WORD_FALLBACK[k]) { return QT_WORD_FALLBACK[k]; }
+    return null;
+  }
+  function renderQtWord() {
+    var w = $('qtWord'), rf = $('qtWordRef'), sp = $('qtWordSep'), tt = $('qtWordTitle');
+    if (!w || !rf || !tt) { return; }
+    var k = kstKey(new Date()), e = qtWordFor(k);
+    if (!e || !e.passage) { w.hidden = true; return; }
+    rf.textContent = e.passage;
+    tt.textContent = e.title || '';
+    if (sp) { sp.hidden = !e.title; }
+    w.hidden = false;
+  }
+
   function renderQt() {
     if (!qtEl || !qtEl.btn) { return; }
-    var tk = dayKey(new Date()), dt = new Date(), done = qtHas(tk);
+    var tk = kstKey(new Date()), dt = keyDate(tk), done = qtHas(tk);
     var mc = qtMonthCount(tk.slice(0, 7)), st = qtStreak(tk);
     if (qtEl.day) {
-      qtEl.day.textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 ' + WD[dt.getDay()] + '요일' + (dt.getDay() === 0 ? ' · 주일' : '');
+      qtEl.day.textContent = (dt.getUTCMonth() + 1) + '월 ' + dt.getUTCDate() + '일 ' + WD[dt.getUTCDay()] + '요일' + (dt.getUTCDay() === 0 ? ' · 주일' : '');
     }
     qtEl.btn.classList.toggle('on', done);
     qtEl.btn.setAttribute('aria-pressed', done ? 'true' : 'false');
@@ -3819,6 +3871,8 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (qtEl.head) { qtEl.head.textContent = done ? '오늘 완료' : '오늘의 묵상'; }
     if (qtEl.memo && document.activeElement !== qtEl.memo) { qtEl.memo.value = qtMemoGet(tk); }
     renderQtPast(tk);
+    renderQtWord();
+    if (!qtWordFor(tk) && !qtSchedule) { qtSchedFetch(false); }
   }
 
   function renderQtPast(tk) {
@@ -3839,7 +3893,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   (function () {
     if (!qtEl || !qtEl.btn) { return; }
     qtEl.btn.addEventListener('click', function () {
-      var on = qtToggle(dayKey(new Date()));
+      var on = qtToggle(kstKey(new Date()));
       renderQt();
       toast(on ? '오늘 큐티를 마친 것으로 표시했어요. 수고하셨습니다.' : '오늘 큐티 표시를 풀었어요.');
     });
@@ -3847,11 +3901,11 @@ textarea.ev-in{resize:none;font-family:inherit}
       qtEl.memo.addEventListener('input', function () {
         var v = qtEl.memo.value;
         if (qtTimer) { clearTimeout(qtTimer); }
-        qtTimer = setTimeout(function () { qtTimer = 0; qtMemoSet(dayKey(new Date()), v); }, 400);
+        qtTimer = setTimeout(function () { qtTimer = 0; qtMemoSet(kstKey(new Date()), v); }, 400);
       });
       qtEl.memo.addEventListener('blur', function () {
         if (qtTimer) { clearTimeout(qtTimer); qtTimer = 0; }
-        qtMemoSet(dayKey(new Date()), qtEl.memo.value);
+        qtMemoSet(kstKey(new Date()), qtEl.memo.value);
       });
     }
     if (qtEl.list) {
@@ -3864,6 +3918,33 @@ textarea.ev-in{resize:none;font-family:inherit}
       });
     }
   })();
+
+  /* ── 00:00(한국 시간) 날짜 전환: 큐티 본문·제목·완료 표시를 새 날짜로 ── */
+  var qtMidnightTimer = 0, qtDaySeen = kstKey(new Date());
+  function qtMidnightDelay() {
+    var now = new Date().getTime();
+    var k = new Date(now + 9 * 3600000);
+    var next = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + 1) - 9 * 3600000;
+    return Math.max(500, next - now + 250);
+  }
+  function qtCheckDay() {
+    var nowKey = kstKey(new Date());
+    if (nowKey === qtDaySeen) { return; }
+    qtDaySeen = nowKey;
+    renderQt();
+    qtSchedFetch(true);
+  }
+  function qtArmMidnight() {
+    clearTimeout(qtMidnightTimer);
+    qtMidnightTimer = setTimeout(function () {
+      qtArmMidnight();
+      qtCheckDay();
+    }, qtMidnightDelay());
+  }
+  qtArmMidnight();
+  setInterval(qtCheckDay, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { qtCheckDay(); } });
+  window.addEventListener('focus', qtCheckDay);
 
   /* ── 전도 대상자 기도 수첩 ────────────── */
   function evDays(o) {
@@ -4543,6 +4624,7 @@ textarea.ev-in{resize:none;font-family:inherit}
 
   /* 첫 화면 채우기 */
   renderQt();
+  qtSchedFetch(true);
   renderEv();
   renderPn();
 

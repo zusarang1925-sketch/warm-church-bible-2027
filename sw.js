@@ -8,7 +8,7 @@
      바깥 주소라 받아 두지 않아 앱 설치 용량을 늘리지 않습니다.
    - 오늘의 낭독 영상(daily-video/*.mp4)과 그 포스터(media/daily/*)는 캐시에 담지 않고
      네트워크에서 바로 재생합니다 — 앱 설치 용량이 커지지 않도록 서비스워커가 가로채지 않습니다. */
-var CACHE = 'warm-bible-v1.5.9';
+var CACHE = 'warm-bible-v1.5.10';
 var BIBLE = 'warm-bible-bible-v1';
 var VIDEOS = 'warm-videos-v1';
 var ASSETS = [
@@ -25,7 +25,9 @@ var ASSETS = [
   './favicon.png',
   './og-image.png',
   './assets/church-logo.png',
-  './qr-code.svg'
+  './qr-code.svg',
+  './qt-schedule.json',
+  './daily-video-schedule.json'
 ];
 
 self.addEventListener('install', function (ev) {
@@ -75,6 +77,25 @@ self.addEventListener('fetch', function (ev) {
             }
             return res;
           });
+        });
+      })
+    );
+    return;
+  }
+
+  /* 날짜별 일정(qt-schedule.json · daily-video-schedule.json): 인터넷 먼저 — 날짜가 바뀌거나
+     새 승인 영상이 등록되면 앱을 다시 깔지 않아도 바로 새 것을 받습니다. 실패하면 지난번 것. */
+  if (url.pathname.indexOf('qt-schedule.json') > -1 || url.pathname.indexOf('daily-video-schedule.json') > -1) {
+    ev.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy).catch(function () {}); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) {
+          return hit || new Response('{}', { status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
         });
       })
     );
