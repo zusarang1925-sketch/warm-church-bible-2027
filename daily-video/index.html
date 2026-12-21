@@ -232,7 +232,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   :root{--pad:22px}
   .page{max-width:680px}
   .mast h1{font-size:32px}
-  .link-btns{grid-template-columns:1fr 1fr 1fr}
+  .link-btns{grid-template-columns:1fr 1fr}
   .controls{grid-template-columns:1.35fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
@@ -314,7 +314,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
     <section class="links-card" aria-labelledby="moreTitle">
       <h2 id="moreTitle">이 낭독 더 보기</h2>
-      <p class="links-sub">같은 내용을 글로 읽고, 릴스와 X에서도 만나 보세요.</p>
+      <p class="links-sub">같은 내용을 글로 읽고, 유튜브 쇼츠·릴스·X에서도 만나 보세요.</p>
       <div class="link-btns">
         <a class="lbtn green" id="lnkTistory" href="https://warmbapsang.tistory.com/" target="_blank" rel="noopener">
           <span class="le" aria-hidden="true">📖</span>
@@ -329,6 +329,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <a class="lbtn" id="lnkX" href="https://x.com/warmbapsang" target="_blank" rel="noopener">
           <span class="le" aria-hidden="true">✳️</span>
           <span><b>X (트위터)</b><small id="lnkXSub">@warmbapsang</small></span>
+          <span class="lar" aria-hidden="true">↗</span>
+        </a>
+        <a class="lbtn" id="lnkYt" href="https://www.youtube.com/@따뜻한교회-z8t" target="_blank" rel="noopener">
+          <span class="le" aria-hidden="true">🎬</span>
+          <span><b>유튜브 쇼츠</b><small id="lnkYtSub">@따뜻한교회-z8t</small></span>
           <span class="lar" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -367,10 +372,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       poster: '../media/daily/qt-2026-12-21-poster.jpg',
       dur: '31초',
       voice: '따뜻한 남성 낭독',
-      tistory: 'https://warmbapsang.tistory.com/',
-      tistoryLabel: 'warmbapsang.tistory.com',
+      tistory: 'https://warmbapsang.tistory.com/61',
+      tistoryLabel: 'warmbapsang.tistory.com/61',
       insta: 'https://www.instagram.com/warmbapsang_warmchurch/',
-      x: 'https://x.com/warmbapsang',
+      x: 'https://x.com/warmbapsang/status/2134841835537510563',
+      yt: 'https://www.youtube.com/shorts/7Mzf0UJtypo',
       docTitle: '오늘의 큐티 · 고린도후서 9:6~15 · 즐겨 내는 마음에 넘치는 은혜 (낭독 영상) | 따뜻한 말씀한끼',
       coverLabel: '소리 켜고 듣기 — 오늘의 큐티 · 고린도후서 9:6~15 낭독 영상',
       shareTitle: '오늘의 큐티 · 고린도후서 9:6~15 · 즐겨 내는 마음에 넘치는 은혜 (낭독 영상)',
@@ -385,10 +391,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       poster: '../media/daily/prayer-2026-12-21-poster.jpg',
       dur: '38초',
       voice: '차분한 여성 낭독',
-      tistory: 'https://warmbapsang.tistory.com/',
-      tistoryLabel: 'warmbapsang.tistory.com',
+      tistory: 'https://warmbapsang.tistory.com/62',
+      tistoryLabel: 'warmbapsang.tistory.com/62',
       insta: 'https://www.instagram.com/warmbapsang_warmchurch/',
-      x: 'https://x.com/warmbapsang',
+      x: 'https://x.com/warmbapsang/status/2134842267529805972',
+      yt: 'https://www.youtube.com/shorts/jkhCRRXkRgI',
       docTitle: '오늘의 기도 · 12월 21일 월요일 · 월요일 아침, 새 한 주를 여는 기도 (낭독 영상) | 따뜻한 말씀한끼',
       coverLabel: '소리 켜고 듣기 — 오늘의 기도 · 12월 21일 월요일 낭독 영상',
       shareTitle: '오늘의 기도 · 12월 21일 월요일 · 월요일 아침, 새 한 주를 여는 기도 (낭독 영상)',
@@ -543,6 +550,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     $('lnkTistorySub').textContent = v.tistoryLabel;
     $('lnkInsta').href = v.insta;
     $('lnkX').href = v.x;
+    if (v.yt) { $('lnkYt').href = v.yt; }
     document.title = v.docTitle;
     $('player').setAttribute('aria-label', v.kicker + ' 낭독 영상');
   }
