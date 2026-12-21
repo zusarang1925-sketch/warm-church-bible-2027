@@ -2538,7 +2538,11 @@ function toast(msg) {
 }
 
 /* ══════════════════ 이벤트 연결 ══════════════════ */
-$$('.step').forEach(s => s.addEventListener('click', () => goStep(+s.dataset.step)));
+$$('.step').forEach(s => s.addEventListener('click', () => {
+  const n = +s.dataset.step;
+  if (n === 4 && !invoke) { openOverlay('webRenderOverlay'); return; }  // 모바일·웹에서는 4단계 렌더링 대신 PC 앱 안내
+  goStep(n);
+}));
 $('#btnPrev').addEventListener('click', () => goStep(Math.max(1, state.step - 1)));
 $('#btnNext').addEventListener('click', () => {
   if (state.step === 3) {
