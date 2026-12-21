@@ -549,7 +549,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     $('lnkTistory').href = v.tistory;
     $('lnkTistorySub').textContent = v.tistoryLabel;
     $('lnkInsta').href = v.insta;
-    $('lnkX').href = v.x;
+    $('lnkX').href = xLinkUrl(v.x);
     if (v.yt) { $('lnkYt').href = v.yt; }
     document.title = v.docTitle;
     $('player').setAttribute('aria-label', v.kicker + ' 낭독 영상');
@@ -651,6 +651,34 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       legacy();
     }
   }
+
+  /* ── X(트위터) 버튼: 안드로이드 설치 앱(PWA)에서는 X 앱 대신 크롬에서 열기 ──
+     X 링크는 안드로이드 App Link 로 X 앱이 열리는데, X 앱은 자기만의 작업(task)으로 뜨기 때문에
+     뒤로 가기를 누르면 따뜻한 말씀한끼 앱이 아니라 홈 화면으로 나가 버립니다(다른 버튼들은 정상).
+     그래서 안드로이드 설치 앱(standalone)에서는 X 버튼만 Chrome 을 골라 여는 intent:// 주소로
+     바꿔, X 앱을 거치지 않고 크롬에서 X 글이 열렸다가 뒤로 가기 하면 이 앱으로 돌아오게 합니다.
+     (크롬을 찾지 못하면 S.browser_fallback_url 로 원래 X 주소가 열립니다. 아이폰·PC·일반 탭은 그대로.) */
+  function inAndroidApp(){
+    var mm = window.matchMedia ? window.matchMedia.bind(window) : null;
+    var inApp = !!(mm && (mm('(display-mode: standalone)').matches || mm('(display-mode: minimal-ui)').matches || mm('(display-mode: fullscreen)').matches));
+    if (!inApp && navigator.standalone === true) { inApp = true; }
+    return inApp && /Android/i.test(navigator.userAgent || '');
+  }
+  function xLinkUrl(url){
+    if (!inAndroidApp() || !/^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\//i.test(url)) { return url; }
+    return 'intent://' + url.replace(/^https:\/\//i, '') +
+      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+      encodeURIComponent(url) + ';end';
+  }
+  function tuneXLinkForAndroidApp(){
+    var lnk = $('lnkX');
+    if (!lnk) { return; }
+    if (inAndroidApp()) {
+      lnk.setAttribute('target', '_self');
+      lnk.setAttribute('rel', 'noopener');
+    }
+  }
+  tuneXLinkForAndroidApp();
 
   /* ── 시작: 주소의 #qt / #prayer 로 바로 그 영상 열기 ── */
   function keyFromLocation(){

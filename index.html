@@ -910,7 +910,7 @@ textarea.ev-in{resize:none;font-family:inherit}
       <div class="tbtns">
         <a class="tbtn primary" href="daily-video/">🎬 오늘의 낭독 영상 (큐티·기도)</a>
         <a class="tbtn" href="https://warmbapsang.tistory.com" target="_blank" rel="noopener">📖 티스토리 블로그</a>
-        <a class="tbtn" href="https://x.com/warmbapsang" target="_blank" rel="noopener">✳️ X (트위터)</a>
+        <a class="tbtn" id="chanX" href="https://x.com/warmbapsang" target="_blank" rel="noopener">✳️ X (트위터)</a>
         <a class="tbtn" href="https://www.instagram.com/warmbapsang_warmchurch" target="_blank" rel="noopener">📷 인스타그램</a>
         <a class="tbtn" href="https://www.youtube.com/@따뜻한교회-z8t" target="_blank" rel="noopener">📺 교회 유튜브</a>
         <a class="tbtn" href="videos/">🎬 교회 영상 도서관 (610개)</a>
@@ -4585,6 +4585,26 @@ textarea.ev-in{resize:none;font-family:inherit}
         try { put('ui.kakao.v1', '1'); } catch (e) { /* 무시 */ }
       });
     }
+  })();
+
+  /* 안드로이드 설치 앱(PWA)에서는 X(트위터) 버튼을 X 앱 대신 크롬에서 열기
+     X 앱(App Link)으로 열었다가 뒤로 가기를 누르면 따뜻한 말씀한끼 앱이 아니라 홈 화면으로
+     나가 버려서, Chrome 을 골라 여는 intent:// 주소로 바꿉니다.
+     (daily-video 페이지의 X 버튼과 같은 처리 · 아이폰·PC·일반 탭에서는 기존 그대로) */
+  (function () {
+    var lnk = $('chanX');
+    if (!lnk) { return; }
+    var mq = window.matchMedia ? window.matchMedia.bind(window) : null;
+    var inApp = !!(mq && (mq('(display-mode: standalone)').matches || mq('(display-mode: minimal-ui)').matches || mq('(display-mode: fullscreen)').matches));
+    if (!inApp && navigator.standalone === true) { inApp = true; }
+    if (!inApp || !/Android/i.test(navigator.userAgent || '')) { return; }
+    var url = lnk.getAttribute('href') || '';
+    if (!/^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\//i.test(url)) { return; }
+    lnk.setAttribute('href', 'intent://' + url.replace(/^https:\/\//i, '') +
+      '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+      encodeURIComponent(url) + ';end');
+    lnk.setAttribute('target', '_self');
+    lnk.setAttribute('rel', 'noopener');
   })();
 
   window.addEventListener('storage', function (ev) {
