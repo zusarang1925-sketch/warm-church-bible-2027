@@ -999,6 +999,70 @@ body.web .mini-btn.add{display:inline-flex; align-items:center; gap:4px; border-
   .toast{position:fixed; bottom:92px; max-width:calc(100vw - 28px); font-size:12.5px; padding:10px 15px; white-space:normal; text-align:left; align-items:flex-start; line-height:1.4}
   .toast .ic{margin-top:2px; flex:none}
 }
+
+/* ══ v3.2: 성도용 Windows 다운로드 링크 · 도움말 · 모바일 터치 44px ══ */
+.ai-collab:not([open]) .ai-panel{display:none}
+.notice-dl{display:inline-flex; align-items:center; justify-content:center; gap:5px; flex:none; padding:5px 11px; border-radius:999px; background:var(--olive); color:var(--cream)!important; font-weight:700; font-size:11.5px; text-decoration:none; white-space:nowrap; border:0; cursor:pointer; font-family:inherit; box-shadow:0 2px 6px rgba(40,75,54,.18); line-height:1.25}
+.notice-dl:hover{filter:brightness(1.06)}
+.web-notice{align-items:center; flex-wrap:wrap}
+.web-notice>span{flex:1 1 220px; min-width:0}
+.web-notice .notice-dl{margin-left:auto}
+.web-help{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:9px 14px 10px; font-size:11.5px; line-height:1.5; color:#4E5B4E; background:#F4F7F1; border-top:1px solid #D9E4D5; word-break:keep-all}
+.web-help[hidden]{display:none}
+.web-help .wh-item{display:inline-flex; align-items:flex-start; gap:5px; flex:1 1 260px; min-width:0}
+.web-help .wh-item b{color:var(--olive); font-weight:700}
+.web-help .ic{width:13px; height:13px; margin-top:2px; flex:none}
+.web-help .notice-dl{background:var(--gold-deep)}
+.dl-big{display:flex; align-items:center; gap:12px; margin:12px 0 6px; padding:13px 14px; border-radius:14px; background:linear-gradient(180deg,#31593F,#254632); color:#FBF6E9!important; text-decoration:none; box-shadow:0 6px 16px rgba(40,75,54,.22)}
+.dl-big:hover{filter:brightness(1.06)}
+.dl-big .dl-ic{width:42px; height:42px; flex:none; border-radius:12px; background:rgba(255,255,255,.14); display:grid; place-items:center; font-size:20px}
+.dl-big b{display:block; font-size:15px; line-height:1.3}
+.dl-big small{display:block; font-size:11px; opacity:.88; margin-top:2px; line-height:1.4}
+.warn-line.ss{margin:8px 0 0}
+@media (max-width:900px){
+  .web-notice{padding:7px 12px 8px; gap:6px 8px}
+  .web-notice .notice-dl{margin-left:0; padding:9px 13px; font-size:12px; min-height:44px}
+  .web-help{padding:9px 12px 10px; font-size:11px; gap:6px 10px}
+  .web-help .wh-item{flex:1 1 100%}
+  .web-help .notice-dl{padding:9px 13px; font-size:12px; min-height:44px; width:100%}
+  .dl-big{padding:11px 12px; gap:10px}
+  .dl-big b{font-size:14px}
+  /* 터치 영역 44px */
+  .stepper .step{min-height:44px}
+  .wp-folder-link{min-height:44px}
+  .btn-autosel{height:44px; font-size:12px}
+  .mini-btn{height:44px; font-size:12px; padding:0 12px}
+  .ai-toggle{height:44px; font-size:13px}
+  .seg button{height:44px}
+  .ai-row select{flex:none; width:100%; height:44px; font-size:14px}
+  .ai-btn{height:44px; font-size:12.5px}
+  .ai-x{width:44px; height:44px}
+  .btn-magic{height:44px}
+  .s3-gen input{height:44px; font-size:15px}
+  .direct input{min-height:44px; font-size:14px}
+  #customTitle{min-height:44px; font-size:15px}
+  .chap{min-height:56px}
+  .chap input{min-height:44px; font-size:14px}
+  .input-xl{height:48px; font-size:16px}
+  .field-inline input, .date-wrap input, .s2-date{min-height:44px}
+  .date-wrap{min-height:44px; align-items:center}
+  .field-inline>span:first-child{width:58px}
+  .mood .pbtn, .tile-extra .xicon{width:44px; height:44px}
+  .mood,.tile-extra{height:66px}
+  .card .sel{width:44px; height:44px; left:0; top:0; border:0; background:transparent; backdrop-filter:none; z-index:4; display:grid; place-items:center}
+  .card .sel::before{content:''; position:absolute; left:6px; top:6px; width:28px; height:28px; border-radius:50%; border:1.6px solid rgba(255,255,255,.9); background:rgba(30,25,15,.35); transition:.12s}
+  .card .sel .ic{width:15px; height:15px; position:relative; z-index:1}
+  .card .sel.on{background:transparent; border:0; color:#fff}
+  .card .sel.on::before{background:var(--olive); border-color:#fff}
+  .card .sel:not(.on){color:transparent}
+  .card .cmeta{flex-direction:column; align-items:stretch; gap:5px; padding:6px 7px 7px}
+  .card .cmeta .cmeta-text{width:100%; flex:none}
+  .card .movers{width:100%; gap:4px}
+  .card .movers button{flex:1 1 0; width:auto; height:44px; border-radius:9px}
+  .card .movers .ic{width:15px; height:15px}
+  .thumb .lead{left:40px}
+  .thumb .kindbadge{top:4px; right:4px}
+}
 </style>
 <style id="webNoticeStyle">@media (min-width:901px){body.web{overflow:auto} body.web .app{height:864px; flex:none; margin:0 auto}}</style>
 </head>
@@ -1046,7 +1110,7 @@ body.web .mini-btn.add{display:inline-flex; align-items:center; gap:4px; border-
   </header>
 
   <!-- ───────── 모바일·웹 1줄 안내 (상단) ───────── -->
-  <div class="web-notice" id="webNoticeTop" role="note" hidden><svg class="ic"><use href="#i-lock"/></svg><span>모바일·웹에서는 <b>기획·AI 협업·미리보기</b>를 지원하며, <b>4~10분 1080p MP4 렌더링</b>은 PC용 <b>따뜻한 영상.exe</b>에서 진행됩니다.</span></div>
+  <div class="web-notice" id="webNoticeTop" role="note" hidden><svg class="ic"><use href="#i-lock"/></svg><span>모바일·웹에서는 <b>기획·AI 협업·미리보기</b>를 지원하며, <b>4~10분 1080p MP4 렌더링</b>은 PC용 <b>따뜻한 영상.exe</b>에서 진행됩니다.</span><a class="notice-dl" id="linkExeTop" href="https://github.com/zusarang1925-sketch/warm-church-video-maker/releases/latest/download/warm-church-video_1.1.0_x64-setup.exe" target="_blank" rel="noopener">⬇ Windows .exe 받기</a></div>
 
   <!-- ───────── 단계 표시줄 ───────── -->
   <nav class="stepper" id="stepper" aria-label="4단계 진행">
@@ -1084,6 +1148,7 @@ body.web .mini-btn.add{display:inline-flex; align-items:center; gap:4px; border-
       <div class="web-pick" id="webPick">
         <button class="wp-main" id="btnGalleryPick" type="button"><span class="wp-emoji">📱</span>사진첩·영상에서 고르기</button>
         <p class="wp-hint"><svg class="ic"><use href="#i-lock"/></svg><span>휴대폰 <b>사진첩의 사진</b>과 <b>영상</b>을 골라 바로 담아요 · <b>서버 업로드 0</b>, 이 기기 안에서만 처리돼요</span></p>
+        <p class="wp-hint"><svg class="ic"><use href="#i-image"/></svg><span><b>본인·가족·교회 행사 사진</b>만 골라 주세요 — 인터넷에서 찾은 사진이나 다른 분 얼굴이 크게 나온 사진은 쓰지 않아요.</span></p>
         <div class="wp-subrow">
           <button class="wp-sub" id="btnPhotoPick" type="button"><svg class="ic"><use href="#i-image"/></svg>사진첩에서 고르기</button>
           <button class="wp-sub" id="btnVideoPick" type="button"><svg class="ic"><use href="#i-video"/></svg>영상에서 고르기</button>
@@ -1405,7 +1470,16 @@ body.web .mini-btn.add{display:inline-flex; align-items:center; gap:4px; border-
   </footer>
 
   <!-- ───────── 모바일·웹 1줄 안내 (하단) ───────── -->
-  <div class="web-notice web-notice-bottom" id="webNoticeBottom" role="note" hidden><svg class="ic"><use href="#i-lock"/></svg><span>모바일·웹에서는 <b>기획·AI 협업·미리보기</b>를 지원하며, <b>4~10분 1080p MP4 렌더링</b>은 PC용 <b>따뜻한 영상.exe</b>에서 진행됩니다.</span></div>
+  <div class="web-notice web-notice-bottom" id="webNoticeBottom" role="note" hidden><svg class="ic"><use href="#i-lock"/></svg><span>모바일·웹에서는 <b>기획·AI 협업·미리보기</b>를 지원하며, <b>4~10분 1080p MP4 렌더링</b>은 PC용 <b>따뜻한 영상.exe</b>에서 진행됩니다.</span><a class="notice-dl" id="linkExeBottom" href="https://github.com/zusarang1925-sketch/warm-church-video-maker/releases/latest/download/warm-church-video_1.1.0_x64-setup.exe" target="_blank" rel="noopener">⬇ Windows .exe 받기</a></div>
+
+  <!-- ───────── 모바일·웹 도움말 (성도용) ───────── -->
+  <div class="web-help" id="webHelp" hidden>
+    <span class="wh-item"><svg class="ic"><use href="#i-lock"/></svg><span>사진·영상은 <b>교회 서버로 가지 않아요</b>. 외부 AI에 붙여넣을 때는 이름·전화번호를 빼고 적어 주세요.</span></span>
+    <span class="wh-item"><svg class="ic"><use href="#i-spark"/></svg><span><b>홈 화면에 추가</b> — 안드로이드 크롬 ⋮ → ‘홈 화면에 추가’ / 아이폰 사파리 공유 □↑ → ‘홈 화면에 추가’</span></span>
+    <span class="wh-item"><svg class="ic"><use href="#i-folder"/></svg><span><b>카톡에서 파일 선택이 안 열리면</b> 오른쪽 위 ⋮ → ‘다른 브라우저로 열기’로 크롬·사파리에서 열어 주세요.</span></span>
+    <span class="wh-item"><svg class="ic"><use href="#i-film"/></svg><span><b>저작권</b> — 본인·가족·교회 사진만, 찬양 음원은 권리가 있는 것만 쓰세요. Suno 무료 곡은 비상업 용도로만 쓸 수 있어요.</span></span>
+    <button type="button" class="notice-dl" id="btnShareVideo">🔗 이 페이지 링크 공유</button>
+  </div>
 
   <!-- ───────── 영상 보기 대화상자 ───────── -->
   <div class="overlay" id="videoOverlay">
@@ -1440,6 +1514,11 @@ body.web .mini-btn.add{display:inline-flex; align-items:center; gap:4px; border-
       <h3>1080p MP4 렌더링은 PC용 앱에서</h3>
       <p class="sub">모바일·웹에서는 행사 정리 · 제목·자막 · 🤝 AI 협업 · 미리보기까지 할 수 있어요.</p>
       <div class="warn-line"><svg class="ic"><use href="#i-film"/></svg><span>4~10분 1080p MP4 영상 만들기는 사진 원본이 있는 PC에서 진행해야 해서 <b>PC용 ‘따뜻한 영상.exe’</b>에서 만들어요. 여기서 정한 제목·부제·장면 자막·엔딩 문구는 PC 앱 3단계에 그대로 다시 넣으시면 됩니다.</span></div>
+      <a class="dl-big" id="linkExeOverlay" href="https://github.com/zusarang1925-sketch/warm-church-video-maker/releases/latest/download/warm-church-video_1.1.0_x64-setup.exe" target="_blank" rel="noopener">
+        <span class="dl-ic">⬇</span>
+        <span><b>Windows용 ‘따뜻한 영상.exe’ 내려받기</b><small>Windows 10·11 64비트 · 약 103MB · 로그인 없이 바로 받아요 (Wi-Fi 권장)</small></span>
+      </a>
+      <div class="warn-line ss"><svg class="ic"><use href="#i-lock"/></svg><span>설치할 때 파란 경고창(<b>Windows의 PC 보호</b>)이 뜨면 <b>[추가 정보] → [실행]</b>을 누르세요. 교회가 공개한 이 공식 주소에서 받은 파일일 때만 실행하고, 인터넷에서 따로 받은 파일은 실행하지 마세요. 설치가 끝나면 바탕화면의 ‘따뜻한 영상’ 아이콘으로 열면 됩니다.</span></div>
       <div class="drow"><button class="btn-primary" data-close="webRenderOverlay" style="height:44px; font-size:15px; padding:0 22px">확인했어요</button></div>
     </div>
   </div>
@@ -2890,8 +2969,14 @@ async function startRealRender() {
 }
 async function initTauri() {
   if (!invoke) {
+    const sb = $('#btnShareVideo');
+    if (sb) sb.addEventListener('click', () => {
+      const url = location.href.split('#')[0];
+      if (navigator.share) { navigator.share({ title: '따뜻한 영상 — 따뜻한교회', text: '따뜻한교회 행사 사진으로 감사 영상 만들기', url }).catch(() => {}); return; }
+      copyTextSafe(url).then(ok => toast(ok ? '🔗 주소를 복사했어요. 카카오톡 등 대화창에 붙여넣어 공유하세요.' : '주소를 길게 눌러 직접 복사해 주세요: ' + url));
+    });
     document.body.classList.add('web');
-    $$('.web-notice').forEach(el => { el.hidden = false; });
+    $$('.web-notice, .web-help').forEach(el => { el.hidden = false; });
     const s1Sub = $('#s1Sub'); if (s1Sub) s1Sub.textContent = '휴대폰 사진첩의 사진과 영상을 골라 주세요. 고른 사진·영상은 이 기기 안에서만 처리돼요.';
     return;
   }
