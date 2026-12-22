@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F3EB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F131B" media="(prefers-color-scheme: dark)">
 <title>따뜻한교회 모바일 주보</title>
-<meta name="description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 주일예배 1부 11:00 · 2부 14:00 (2027년 1월부터 1부 9:30 · 2부 11:30) · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
+<meta name="description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 새 예배 시간표(2027년 1월부터) 주일 1부 9:30 · 2부 11:30 · 3부 목장 모임 13:30 · 유초등부·중고등부·청년부 11:30 · 저녁 기도회 월~목 20:00 · 금요 찬양기도회 금 21:00 · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
 <meta name="keywords" content="따뜻한교회, 모바일 주보, 주일 예배, 오시는 길, 김형철 목사, 그분을 알고 그분을 알리자, 2027 성경통독, 따뜻한 밥상">
 <meta name="author" content="따뜻한교회">
 <meta name="robots" content="index,follow">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="따뜻한교회">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="따뜻한교회 모바일 주보">
-<meta property="og:description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 주일예배 1부 11:00 · 2부 14:00 (2027년 1월부터 1부 9:30 · 2부 11:30) · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
+<meta property="og:description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 새 예배 시간표(2027년 1월부터) 주일 1부 9:30 · 2부 11:30 · 3부 목장 모임 13:30 · 유초등부·중고등부·청년부 11:30 · 저녁 기도회 월~목 20:00 · 금요 찬양기도회 금 21:00 · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
 <meta property="og:url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/jubo/">
 <meta property="og:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/jubo/og-image.png">
 <meta property="og:image:secure_url" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/jubo/og-image.png">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="따뜻한교회 모바일 주보 — 그분을 알고, 그분을 알리자">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="따뜻한교회 모바일 주보">
-<meta name="twitter:description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 주일예배 1부 11:00 · 2부 14:00 (2027년 1월부터 1부 9:30 · 2부 11:30) · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
+<meta name="twitter:description" content="경기도 광주시 양벌로 195-40 · 2026년 12월 20일 성탄주일 · 새 예배 시간표(2027년 1월부터) 주일 1부 9:30 · 2부 11:30 · 3부 목장 모임 13:30 · 유초등부·중고등부·청년부 11:30 · 저녁 기도회 월~목 20:00 · 금요 찬양기도회 금 21:00 · 예배 순서, 기도제목, 교회 소식, 오시는 길 · 그분을 알고 그분을 알리자">
 <meta name="twitter:image" content="https://zusarang1925-sketch.github.io/warm-church-bible-2027/jubo/og-image.png">
 
 <!-- 아이콘 -->
@@ -400,6 +400,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ── 예배 시간 ───────────────────────────────────────────── */
 .times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.times .time-tile:last-child:nth-child(odd){grid-column:1/-1}
 .time-tile{
   padding:12px 10px 11px;
   border-radius:14px;
@@ -940,6 +941,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pk-when{flex:1 1 auto;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .pk-when.wide{font-weight:400;color:var(--muted);font-size:12.5px}
 .pk-where{flex:0 0 auto;min-width:52px;text-align:right;color:var(--muted);font-size:12.5px}
+#weekly-list li{flex-wrap:wrap;row-gap:2px}
+#weekly-list .pk-where{margin-left:auto}
 .servant-list li{display:flex;gap:10px;font-size:13px;line-height:1.55;padding-bottom:8px;
   border-bottom:1px solid var(--line)}
 .servant-list li:last-child{border-bottom:0;padding-bottom:0}
@@ -1032,7 +1035,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="ph-row">
           <h2 class="panel-title">예배 순서 · 이번 주 말씀</h2>
           </div>
-        <p class="sample-note">2026년 12월 20일 성탄주일 주보입니다. 2027년 1월부터 주일예배는 <strong>1부 오전 9:30 · 2부 오전 11:30</strong>으로 드립니다.</p>
+        <p class="sample-note">2026년 12월 20일 성탄주일 주보입니다. 2027년 1월부터 새 시간표로 드립니다 — 주일 <strong>1부 오전 9:30 · 2부 오전 11:30 · 3부 목장 모임 오후 1:30</strong>, 유초등부·중고등부·청년부 <strong>오전 11:30</strong>, 저녁 기도회 <strong>월~목 오후 8:00</strong> · 금요 찬양기도회 <strong>금 오후 9:00</strong>.</p>
       </div>
 
       <noscript>
@@ -1385,18 +1388,23 @@ const JUBO = {
       "그분을 알리자"
     ],
     "mission": "우리는 하나님의 부르심을 받아\n말씀과 기도로 자라 예수님의 제자가 되고,\n복음으로 한 영혼을 살리는 예배 공동체,\n따뜻한교회입니다.",
-    "serviceChangeNote": "2027년 1월부터 주일예배 1부 오전 9시 30분 · 2부 오전 11시 30분"
+    "serviceChangeNote": "2027년 1월부터 새 예배·모임 시간표: 주일 1부 오전 9:30 · 2부 오전 11:30 · 3부 목장 모임 오후 1:30 · 유초등부·중고등부·청년부 오전 11:30 · 저녁 기도회 월~목 오후 8:00 · 금요 찬양기도회 금 오후 9:00"
   },
   "sundayServices": [
     {
       "name": "주일 1부",
-      "time": "오전 11:00",
+      "time": "오전 9:30",
       "place": "4층 본당"
     },
     {
       "name": "주일 2부",
-      "time": "오후 2:00",
+      "time": "오전 11:30",
       "place": "4층 본당"
+    },
+    {
+      "name": "주일 3부 (목장 모임)",
+      "time": "오후 1:30",
+      "place": "각 목장 모임 장소"
     }
   ],
   "order": [
@@ -1518,27 +1526,32 @@ const JUBO = {
   "meetings": [
     {
       "name": "주일예배 1부",
-      "when": "주일 오전 11:00",
+      "when": "주일 오전 9:30",
       "where": "4층 본당"
     },
     {
       "name": "주일예배 2부",
-      "when": "주일 오후 2:00",
+      "when": "주일 오전 11:30",
       "where": "4층 본당"
     },
     {
+      "name": "주일 3부 (목장 모임)",
+      "when": "주일 오후 1:30",
+      "where": "각 목장 모임 장소"
+    },
+    {
       "name": "유초등부",
-      "when": "주일 오전 11:00",
+      "when": "주일 오전 11:30",
       "where": "3층"
     },
     {
-      "name": "청소년부",
-      "when": "주일 오후 2:00",
+      "name": "중고등부",
+      "when": "주일 오전 11:30",
       "where": "4층"
     },
     {
       "name": "청년부",
-      "when": "주일 오후 2:00",
+      "when": "주일 오전 11:30",
       "where": "4층"
     },
     {
@@ -1547,13 +1560,13 @@ const JUBO = {
       "where": "4층 본당"
     },
     {
-      "name": "금요찬양기도회",
-      "when": "금요일 저녁 9:00",
+      "name": "금요 찬양기도회",
+      "when": "금요일 오후 9:00",
       "where": "4층 본당"
     },
     {
       "name": "저녁 기도회",
-      "when": "월~목 저녁 8:00",
+      "when": "월~목 오후 8:00",
       "where": "4층 본당"
     }
   ],
@@ -1586,7 +1599,7 @@ const JUBO = {
       "time": "1부 9:30 · 2부 11:30",
       "pending": false,
       "christmas": false,
-      "note": "2027년 새해 첫 주일 — 2027년 1월부터 주일예배는 1부 오전 9:30 · 2부 오전 11:30으로 드립니다."
+      "note": "2027년 새해 첫 주일 — 2027년 1월부터 새 시간표(1부 오전 9:30 · 2부 오전 11:30 · 3부 목장 모임 오후 1:30)로 드립니다."
     }
   ],
   "nextWeek": [
@@ -1642,7 +1655,7 @@ const JUBO = {
     },
     {
       "no": "02",
-      "head": "저녁기도회 (월~목) 오후 8시 / 금요찬양기도회 오후 9시",
+      "head": "저녁기도회 (월~목) 오후 8시 / 금요 찬양기도회 오후 9시",
       "body": [
         "나라와 교회, 선교사님들을 위해 기도합시다.",
         "중보기도 카드 제출 — 교역자와 중보기도 팀이 함께 기도하겠습니다. (카드 위치: 필경대)",
@@ -1771,7 +1784,7 @@ const JUBO = {
     }
   ],
   "weeklyNote": [
-    "이번 주 금요찬양기도회(12/25)는 성탄 감사예배(오전 11시 · 4층 본당)로 드립니다.",
+    "이번 주 금요 찬양기도회(12/25)는 성탄 감사예배(오전 11시 · 4층 본당)로 드립니다.",
     "저녁 기도회 — 월~목 오후 8:00, 김형철 목사 인도",
     "소그룹 모임 및 리더 교육 — 12월: 성탄 준비 · 1월: 방학 · 2월: 리더 교육"
   ]
