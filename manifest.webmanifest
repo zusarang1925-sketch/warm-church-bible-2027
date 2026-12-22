@@ -19,6 +19,7 @@
     { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "따뜻한 매일 1분 큐티·1분 기도", "short_name": "매일 1분 큐티·기도", "url": "./daily-video/", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "오늘 말씀 바로 듣기", "short_name": "오늘 말씀", "url": "./index.html?go=listen", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "말씀 듣기", "short_name": "말씀 듣기", "url": "./index.html#listenSec", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "내 기록 · 백업", "short_name": "내 기록", "url": "./index.html#tools", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
