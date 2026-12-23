@@ -8,6 +8,14 @@
 - 설치 없음 · 회원가입 없음 · 광고 없음 · 외부 전송 없음 (본문·진도는 각자 기기에만)
 - 원하면 **바탕화면에 앱으로 설치(PWA)** — 주소 없이 아이콘으로 열리고, 한 번 열면 인터넷이 약해도 열립니다.
 
+## 🔗 2026-12-23 — 인스타그램 `@warmbapsang_warmchurch` 영구 비활성화 → `@warm_church · 따뜻한 밥상`으로 링크 일괄 교체 · v1.5.16
+
+- 2026-12-23 14:44 Instagram 검토 메일로 `@warmbapsang_warmchurch` 계정이 **영구 비활성화**됨. 형철 님 결정(14:55: “따뜻한밥상 계정은 포기하고, 기존 warm_church 계정으로 공식 API 연동 준비해 주세요!”)으로 앱 안의 인스타그램 링크·표기를 기존 교회 공식 계정 **`@warm_church` (따뜻한 밥상)** — `https://www.instagram.com/warm_church/` — 로 일괄 교체했습니다.
+- 바뀐 곳: `index.html`(채널 버튼·하단 표기) · `daily-video/index.html`(인스타그램 단추·12/21 두 편의 insta 링크) · `home-preview/index.html` · `jubo/index.html`(채널 목록·공식 채널 바로가기) · `install/index.html`(꼬리말) · `daily-video-schedule.json`(12/21·12/22·12/23 `insta` 6개) · `README.md`.
+- 깨진 옛 게시물 링크: `daily-video-schedule.json`에 남아 있던 `@warmbapsang_warmchurch`의 `/reel/...` 5개(12/21 큐티·기도, 12/22 큐티·기도, 12/23 큐티)는 계정 영구 비활성화로 열리지 않으므로 프로필 URL `https://www.instagram.com/warm_church/`로 정리했습니다.
+- 표기: `@warm_church · 따뜻한 밥상` (버튼·설명에는 `warm_church (따뜻한 밥상)`).
+- 서비스워커 캐시 `warm-bible-v1.5.15` → **`warm-bible-v1.5.16`**.
+
 ## ▶️ 2026-12-23 — `/daily-video/` 탭 클릭 즉시 재생 · 홈 진입 `?play=1` · v1.5.15
 
 - 형철 님 지시(2026-12-23): “여기 1분 큐티 1분 기도 누르면 바로 재생되게 해주고 재생되게 해줘 재생 한번 더 누르니까 귀찮아” · “다른 곳도 확인해보고..”
@@ -250,7 +258,7 @@
 본문 변환 스크립트는 `work/bible2027/build_krv_split.py`, 검증은 `work/bible2027/test_app.py`.
 
 ## 채널 연결 (2026-12-17)
-- 하단 ‘따뜻한 밥상 채널’ 카드: 📲 따뜻한 말씀한끼 앱 설치(`install/`) · 📖 티스토리(`https://warmbapsang.tistory.com`) · ✳️ X(`https://x.com/warmbapsang`) · 📷 인스타그램(`https://www.instagram.com/warmbapsang_warmchurch`) · 📺 교회 유튜브
+- 하단 ‘따뜻한 밥상 채널’ 카드: 📲 따뜻한 말씀한끼 앱 설치(`install/`) · 📖 티스토리(`https://warmbapsang.tistory.com`) · ✳️ X(`https://x.com/warmbapsang`) · 📷 인스타그램(`https://www.instagram.com/warm_church/`, 2026-12-23 `@warm_church · 따뜻한 밥상`으로 교체) · 📺 교회 유튜브
 - `install/index.html` 꼬리말에도 티스토리·X·인스타그램·유튜브 링크
 - 앱 표시 이름: `따뜻한 말씀한끼` (manifest `short_name`, `apple-mobile-web-app-title`, 설치 안내 문구)
 - localStorage 키(`read.v1.*`, `memo.v1.*`, `listen.*`, `ui.*`, `bible.pos.v1`)는 변경하지 않음
