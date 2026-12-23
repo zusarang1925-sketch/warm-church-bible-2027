@@ -355,7 +355,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
     <p>따뜻한교회 · 경기도 광주시 양벌로 195-40</p>
     <p>1분 큐티·1분 기도 영상은 인터넷에서 바로 재생됩니다(약 8~18MB, 앱 설치 용량에 더해지지 않아요). 와이파이에서 들으시면 더 좋아요.</p>
-    <p class="ver">v1.5.14</p>
+    <p class="ver">v1.5.15</p>
   </footer>
 </div>
 
@@ -462,12 +462,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   function showHint(msg){ hintLine.textContent = msg; hintLine.hidden = false; }
   function hideHint(){ hintLine.hidden = true; hintLine.textContent = ''; }
 
-  /* ── 처음부터 재생 (forceSound=true면 소리도 켭니다) ── */
-  function playFromStart(forceSound){
+  var playSeq = 0;   /* play() 호출마다 번호를 매겨, 뒤이은 재생에 밀린 이전 실패는 조용히 버린다 */
+  /* ── 재생 (forceSound=true면 소리 켜고, fromStart=true면 처음부터) ── */
+  function playNow(forceSound, fromStart){
     hideHint();
     endedOnce = false;
-    try { video.pause(); } catch (e) {}
-    try { video.currentTime = 0; } catch (e) {}
+    var seq = ++playSeq;
+    if (fromStart) {
+      try { video.pause(); } catch (e) {}
+      /* 새 영상을 막 바꾼 직후(readyState 0)에는 어차피 처음이라 currentTime을 건드리지 않는다 */
+      try { if (video.readyState > 0) { video.currentTime = 0; } } catch (e) {}
+    }
     if (forceSound) {
       if (video.volume === 0) { video.volume = 1; }
       video.muted = false;
@@ -476,12 +481,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     try { p = video.play(); } catch (e) { p = null; }
     if (p && typeof p.catch === 'function') {
       p.catch(function(err){
-        /* 모바일 브라우저가 재생을 막은 경우: 안내를 띄우고 커버 버튼을 그대로 둡니다 */
+        if (seq !== playSeq) { return; }   /* 다른 재생이 뒤이어 시작됐으면 이 실패는 무시 */
+        if (err && err.name === 'AbortError') { return; }   /* pause()·load()로 인한 중단은 오류가 아님 */
+        /* 모바일 브라우저가 소리 자동재생을 막은 경우: 안내를 띄우고 커버 버튼을 그대로 둡니다 */
         stage.classList.remove('playing');
-        showHint('휴대폰이 재생을 잠시 막았어요. 화면 가운데 「▶ 소리 켜고 듣기」를 한 번 눌러 주세요.');
+        showHint('소리 자동재생이 잠시 막혔어요. 화면 가운데 「▶ 소리 켜고 듣기」를 한 번 눌러 주세요.');
       });
     }
   }
+  function playFromStart(forceSound){ playNow(forceSound, true); }
 
   /* ── 큰 소리 켜기/끄기 버튼 ── */
   soundBtn.addEventListener('click', function(){
@@ -580,6 +588,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     current = key;
 
     /* 지금 영상 멈추고 새 영상으로 (소리는 기본 켜짐) */
+    playSeq++;   /* 바뀌기 전 영상의 재생 시도가 남긴 실패는 무시 */
     try { video.pause(); } catch (e) {}
     hasPlayed = false;
     endedOnce = false;
@@ -607,10 +616,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     refreshStatus();
   }
 
+  /* ── 탭 클릭: 누르는 순간이 사용자 제스처라 휴대폰 브라우저도 소리 켠 재생을 허락합니다 ──
+     · 다른 탭 → 그 영상으로 바꿔 처음부터 바로 재생 (가운데 「소리 켜고 듣기」 오버레이 바로 숨김)
+     · 같은 탭 → 멈춰 있으면 이어서(끝났으면 처음부터) 바로 재생, 이미 재생 중이면 그대로 */
+  function playTab(key){
+    if (key !== current) {
+      setVideo(key, true);
+      playFromStart(true);
+      return;
+    }
+    if (video.ended) { playFromStart(true); return; }
+    if (video.paused) { playNow(true, false); }
+  }
+
   tabs.forEach(function(t, idx){
     t.addEventListener('click', function(){
-      var key = t.getAttribute('data-video');
-      if (key !== current) { setVideo(key, true); }
+      playTab(t.getAttribute('data-video'));
     });
     t.addEventListener('keydown', function(ev){
       var k = ev.key, next = -1;
@@ -699,13 +720,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   }
   tuneXLinkForAndroidApp();
 
-  /* ── 시작: 주소의 #qt / #prayer 로 바로 그 영상 열기 ── */
+  /* ── 시작: 주소의 #qt / #prayer 또는 ?tab=qt|prayer 로 바로 그 영상 열기 ── */
   function keyFromLocation(){
     var h = (location.hash || '').replace('#', '').toLowerCase();
     if (h === 'prayer' || h === 'qt') { return h; }
-    var m = /[?&]v=(qt|prayer)/i.exec(location.search || '');
+    var m = /[?&](?:v|tab)=(qt|prayer)/i.exec(location.search || '');
     return m ? m[1].toLowerCase() : 'qt';
   }
+
+  /* 홈 등에서 ?play=1 를 붙여 들어오면 한 번에 바로 재생을 시도합니다.
+     페이지를 옮겨 온 직후에는 휴대폰 브라우저가 소리 자동재생을 막을 수 있어,
+     막히면 오류 없이 기존 「소리 켜고 듣기」 오버레이를 그대로 둡니다. */
+  var AUTO_PLAY = /[?&]play=1(?:&|$)/i.test(location.search || '');
+  var autoPlayPending = AUTO_PLAY;
+  function tryAutoPlay(){
+    if (!autoPlayPending) { return; }
+    autoPlayPending = false;
+    if (!video.paused) { return; }
+    playFromStart(true);
+  }
+  if (AUTO_PLAY) { setTimeout(tryAutoPlay, 1500); }   /* 일정 불러오기가 늦어도 한 번은 시도 */
   window.addEventListener('hashchange', function(){
     var k = keyFromLocation();
     if (k !== current) { setVideo(k, false); }
@@ -747,7 +781,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       return r && r.ok ? r.json() : null;
     }).then(function(j){
       if (j && j.days && typeof j.days === 'object') { SCHED_DAYS = j.days; applyToday(); }
-    }).catch(function(){ /* 오프라인·실패 시 내장 12/21 영상 유지 */ });
+      tryAutoPlay();
+    }).catch(function(){
+      /* 오프라인·실패 시 내장 12/21 영상 유지 */
+      tryAutoPlay();
+    });
   }
   function pickDay(key){
     if (SCHED_DAYS) {
@@ -792,8 +830,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     var sig = JSON.stringify(rec);
     if (sig === appliedSig) { return; }
     appliedSig = sig;
+    /* 날짜가 바뀌어 새 영상으로 갈 때, 마침 듣고 있던 중이면 끊지 않고 이어서 재생 */
+    var wasPlaying = hasPlayed && !video.paused && !video.ended;
     applyDay(rec);
     setVideo(current, false);
+    if (wasPlaying) { playFromStart(true); }
   }
   var midnightTimer = 0;
   function midnightDelay(){
