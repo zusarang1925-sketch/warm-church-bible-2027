@@ -1,0 +1,735 @@
+{
+ "schema": 2,
+ "version": "1.5.19",
+ "updated": "2026-12-26T13:30:00+09:00",
+ "voice": "ko-kr-assistant-5",
+ "format": "mp3 48kbps mono 24kHz (잠언 19~22 64kbps)",
+ "loudness": "-18.5 LUFS",
+ "baseUrl": "media/audio/",
+ "total": 26,
+ "note": "따뜻한 말씀한끼 AI 성우 낭독 목차(schema 2). 키는 \"책이름-장\"(예: 창세기-1). src = 항목.url || baseUrl + 항목.file. 오디오를 다른 곳(예: Cloudflare Pages https://<프로젝트>.pages.dev/)으로 옮길 때는 baseUrl 한 줄만 바꾸면 됩니다. manifest.json(v1)은 구버전 앱 호환용으로 동결.",
+ "books": [
+  {
+   "name": "창세기",
+   "chapters": 50,
+   "done": 13
+  },
+  {
+   "name": "출애굽기",
+   "chapters": 40,
+   "done": 0
+  },
+  {
+   "name": "레위기",
+   "chapters": 27,
+   "done": 0
+  },
+  {
+   "name": "민수기",
+   "chapters": 36,
+   "done": 0
+  },
+  {
+   "name": "신명기",
+   "chapters": 34,
+   "done": 0
+  },
+  {
+   "name": "여호수아",
+   "chapters": 24,
+   "done": 0
+  },
+  {
+   "name": "사사기",
+   "chapters": 21,
+   "done": 0
+  },
+  {
+   "name": "룻기",
+   "chapters": 4,
+   "done": 0
+  },
+  {
+   "name": "사무엘상",
+   "chapters": 31,
+   "done": 0
+  },
+  {
+   "name": "사무엘하",
+   "chapters": 24,
+   "done": 0
+  },
+  {
+   "name": "열왕기상",
+   "chapters": 22,
+   "done": 0
+  },
+  {
+   "name": "열왕기하",
+   "chapters": 25,
+   "done": 0
+  },
+  {
+   "name": "역대상",
+   "chapters": 29,
+   "done": 0
+  },
+  {
+   "name": "역대하",
+   "chapters": 36,
+   "done": 0
+  },
+  {
+   "name": "에스라",
+   "chapters": 10,
+   "done": 0
+  },
+  {
+   "name": "느헤미야",
+   "chapters": 13,
+   "done": 0
+  },
+  {
+   "name": "에스더",
+   "chapters": 10,
+   "done": 0
+  },
+  {
+   "name": "욥기",
+   "chapters": 42,
+   "done": 0
+  },
+  {
+   "name": "시편",
+   "chapters": 150,
+   "done": 0
+  },
+  {
+   "name": "잠언",
+   "chapters": 31,
+   "done": 13
+  },
+  {
+   "name": "전도서",
+   "chapters": 12,
+   "done": 0
+  },
+  {
+   "name": "아가",
+   "chapters": 8,
+   "done": 0
+  },
+  {
+   "name": "이사야",
+   "chapters": 66,
+   "done": 0
+  },
+  {
+   "name": "예레미야",
+   "chapters": 52,
+   "done": 0
+  },
+  {
+   "name": "예레미야애가",
+   "chapters": 5,
+   "done": 0
+  },
+  {
+   "name": "에스겔",
+   "chapters": 48,
+   "done": 0
+  },
+  {
+   "name": "다니엘",
+   "chapters": 12,
+   "done": 0
+  },
+  {
+   "name": "호세아",
+   "chapters": 14,
+   "done": 0
+  },
+  {
+   "name": "요엘",
+   "chapters": 3,
+   "done": 0
+  },
+  {
+   "name": "아모스",
+   "chapters": 9,
+   "done": 0
+  },
+  {
+   "name": "오바댜",
+   "chapters": 1,
+   "done": 0
+  },
+  {
+   "name": "요나",
+   "chapters": 4,
+   "done": 0
+  },
+  {
+   "name": "미가",
+   "chapters": 7,
+   "done": 0
+  },
+  {
+   "name": "나훔",
+   "chapters": 3,
+   "done": 0
+  },
+  {
+   "name": "하박국",
+   "chapters": 3,
+   "done": 0
+  },
+  {
+   "name": "스바냐",
+   "chapters": 3,
+   "done": 0
+  },
+  {
+   "name": "학개",
+   "chapters": 2,
+   "done": 0
+  },
+  {
+   "name": "스가랴",
+   "chapters": 14,
+   "done": 0
+  },
+  {
+   "name": "말라기",
+   "chapters": 4,
+   "done": 0
+  },
+  {
+   "name": "마태복음",
+   "chapters": 28,
+   "done": 0
+  },
+  {
+   "name": "마가복음",
+   "chapters": 16,
+   "done": 0
+  },
+  {
+   "name": "누가복음",
+   "chapters": 24,
+   "done": 0
+  },
+  {
+   "name": "요한복음",
+   "chapters": 21,
+   "done": 0
+  },
+  {
+   "name": "사도행전",
+   "chapters": 28,
+   "done": 0
+  },
+  {
+   "name": "로마서",
+   "chapters": 16,
+   "done": 0
+  },
+  {
+   "name": "고린도전서",
+   "chapters": 16,
+   "done": 0
+  },
+  {
+   "name": "고린도후서",
+   "chapters": 13,
+   "done": 0
+  },
+  {
+   "name": "갈라디아서",
+   "chapters": 6,
+   "done": 0
+  },
+  {
+   "name": "에베소서",
+   "chapters": 6,
+   "done": 0
+  },
+  {
+   "name": "빌립보서",
+   "chapters": 4,
+   "done": 0
+  },
+  {
+   "name": "골로새서",
+   "chapters": 4,
+   "done": 0
+  },
+  {
+   "name": "데살로니가전서",
+   "chapters": 5,
+   "done": 0
+  },
+  {
+   "name": "데살로니가후서",
+   "chapters": 3,
+   "done": 0
+  },
+  {
+   "name": "디모데전서",
+   "chapters": 6,
+   "done": 0
+  },
+  {
+   "name": "디모데후서",
+   "chapters": 4,
+   "done": 0
+  },
+  {
+   "name": "디도서",
+   "chapters": 3,
+   "done": 0
+  },
+  {
+   "name": "빌레몬서",
+   "chapters": 1,
+   "done": 0
+  },
+  {
+   "name": "히브리서",
+   "chapters": 13,
+   "done": 0
+  },
+  {
+   "name": "야고보서",
+   "chapters": 5,
+   "done": 0
+  },
+  {
+   "name": "베드로전서",
+   "chapters": 5,
+   "done": 0
+  },
+  {
+   "name": "베드로후서",
+   "chapters": 3,
+   "done": 0
+  },
+  {
+   "name": "요한일서",
+   "chapters": 5,
+   "done": 0
+  },
+  {
+   "name": "요한이서",
+   "chapters": 1,
+   "done": 0
+  },
+  {
+   "name": "요한삼서",
+   "chapters": 1,
+   "done": 0
+  },
+  {
+   "name": "유다서",
+   "chapters": 1,
+   "done": 0
+  },
+  {
+   "name": "요한계시록",
+   "chapters": 22,
+   "done": 0
+  }
+ ],
+ "chapters": {
+  "잠언-19": {
+   "book": "잠언",
+   "chapter": 19,
+   "title": "잠언 19장",
+   "file": "proverbs-19.mp3",
+   "seconds": 192.21,
+   "bytes": 1538485,
+   "bit_rate": 64033,
+   "verses": 29,
+   "date": "2026-12-26",
+   "order": 1,
+   "voice": "ko-kr-assistant-5",
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독",
+   "parts": 1
+  },
+  "잠언-20": {
+   "book": "잠언",
+   "chapter": 20,
+   "title": "잠언 20장",
+   "file": "proverbs-20.mp3",
+   "seconds": 199.31,
+   "bytes": 1595317,
+   "bit_rate": 64033,
+   "verses": 30,
+   "date": "2026-12-26",
+   "order": 2,
+   "voice": "ko-kr-assistant-5",
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독",
+   "parts": 1
+  },
+  "잠언-21": {
+   "book": "잠언",
+   "chapter": 21,
+   "title": "잠언 21장",
+   "file": "proverbs-21.mp3",
+   "seconds": 186.76,
+   "bytes": 1494901,
+   "bit_rate": 64035,
+   "verses": 31,
+   "date": "2026-12-27",
+   "order": 3,
+   "voice": "ko-kr-assistant-5",
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독",
+   "parts": 1
+  },
+  "잠언-22": {
+   "book": "잠언",
+   "chapter": 22,
+   "title": "잠언 22장",
+   "file": "proverbs-22.mp3",
+   "seconds": 185.7,
+   "bytes": 1486453,
+   "bit_rate": 64036,
+   "verses": 29,
+   "date": "2026-12-27",
+   "order": 4,
+   "voice": "ko-kr-assistant-5",
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독",
+   "parts": 1
+  },
+  "잠언-23": {
+   "book": "잠언",
+   "chapter": 23,
+   "title": "잠언 23장",
+   "file": "proverbs-23.mp3",
+   "seconds": 198.55,
+   "bytes": 1191836,
+   "bit_rate": 48021,
+   "verses": 35,
+   "date": "2026-12-28",
+   "order": 5,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "잠언-24": {
+   "book": "잠언",
+   "chapter": 24,
+   "title": "잠언 24장",
+   "file": "proverbs-24.mp3",
+   "seconds": 215.23,
+   "bytes": 1291916,
+   "bit_rate": 48019,
+   "verses": 34,
+   "date": "2026-12-28",
+   "order": 6,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "잠언-25": {
+   "book": "잠언",
+   "chapter": 25,
+   "title": "잠언 25장",
+   "file": "proverbs-25.mp3",
+   "seconds": 161.08,
+   "bytes": 967052,
+   "bit_rate": 48028,
+   "verses": 28,
+   "date": "2026-12-29",
+   "order": 7,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "잠언-26": {
+   "book": "잠언",
+   "chapter": 26,
+   "title": "잠언 26장",
+   "file": "proverbs-26.mp3",
+   "seconds": 166.34,
+   "bytes": 998588,
+   "bit_rate": 48026,
+   "verses": 28,
+   "date": "2026-12-29",
+   "order": 8,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "잠언-27": {
+   "book": "잠언",
+   "chapter": 27,
+   "title": "잠언 27장",
+   "file": "proverbs-27.mp3",
+   "seconds": 170.92,
+   "bytes": 1026092,
+   "bit_rate": 48026,
+   "verses": 27,
+   "date": "2026-12-30",
+   "order": 9,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "잠언-28": {
+   "book": "잠언",
+   "chapter": 28,
+   "title": "잠언 28장",
+   "file": "proverbs-28.mp3",
+   "seconds": 175.76,
+   "bytes": 1055180,
+   "bit_rate": 48028,
+   "verses": 28,
+   "date": "2026-12-30",
+   "order": 10,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "잠언-29": {
+   "book": "잠언",
+   "chapter": 29,
+   "title": "잠언 29장",
+   "file": "proverbs-29.mp3",
+   "seconds": 158.75,
+   "bytes": 953084,
+   "bit_rate": 48029,
+   "verses": 27,
+   "date": "2026-12-31",
+   "order": 11,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "잠언-30": {
+   "book": "잠언",
+   "chapter": 30,
+   "title": "잠언 30장",
+   "file": "proverbs-30.mp3",
+   "seconds": 210.77,
+   "bytes": 1265276,
+   "bit_rate": 48024,
+   "verses": 33,
+   "date": "2026-12-31",
+   "order": 12,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "잠언-31": {
+   "book": "잠언",
+   "chapter": 31,
+   "title": "잠언 31장",
+   "file": "proverbs-31.mp3",
+   "seconds": 167.61,
+   "bytes": 1006220,
+   "bit_rate": 48026,
+   "verses": 31,
+   "date": "2026-12-31",
+   "order": 13,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-1": {
+   "book": "창세기",
+   "chapter": 1,
+   "title": "창세기 1장",
+   "file": "genesis-01.mp3",
+   "seconds": 236.76,
+   "bytes": 1421084,
+   "bit_rate": 48017,
+   "verses": 31,
+   "date": "2027-01-01",
+   "order": 14,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-2": {
+   "book": "창세기",
+   "chapter": 2,
+   "title": "창세기 2장",
+   "file": "genesis-02.mp3",
+   "seconds": 179.52,
+   "bytes": 1077644,
+   "bit_rate": 48023,
+   "verses": 25,
+   "date": "2027-01-01",
+   "order": 15,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-3": {
+   "book": "창세기",
+   "chapter": 3,
+   "title": "창세기 3장",
+   "file": "genesis-03.mp3",
+   "seconds": 211.04,
+   "bytes": 1266860,
+   "bit_rate": 48023,
+   "verses": 24,
+   "date": "2027-01-01",
+   "order": 16,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-4": {
+   "book": "창세기",
+   "chapter": 4,
+   "title": "창세기 4장",
+   "file": "genesis-04.mp3",
+   "seconds": 195.11,
+   "bytes": 1171244,
+   "bit_rate": 48023,
+   "verses": 26,
+   "date": "2027-01-02",
+   "order": 17,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-5": {
+   "book": "창세기",
+   "chapter": 5,
+   "title": "창세기 5장",
+   "file": "genesis-05.mp3",
+   "seconds": 152.0,
+   "bytes": 912620,
+   "bit_rate": 48032,
+   "verses": 32,
+   "date": "2027-01-02",
+   "order": 18,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-6": {
+   "book": "창세기",
+   "chapter": 6,
+   "title": "창세기 6장",
+   "file": "genesis-06.mp3",
+   "seconds": 177.6,
+   "bytes": 1066124,
+   "bit_rate": 48023,
+   "verses": 22,
+   "date": "2027-01-02",
+   "order": 19,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-7": {
+   "book": "창세기",
+   "chapter": 7,
+   "title": "창세기 7장",
+   "file": "genesis-07.mp3",
+   "seconds": 157.5,
+   "bytes": 945596,
+   "bit_rate": 48030,
+   "verses": 24,
+   "date": "2027-01-02",
+   "order": 20,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-8": {
+   "book": "창세기",
+   "chapter": 8,
+   "title": "창세기 8장",
+   "file": "genesis-08.mp3",
+   "seconds": 159.67,
+   "bytes": 958556,
+   "bit_rate": 48026,
+   "verses": 22,
+   "date": "2027-01-03",
+   "order": 21,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-9": {
+   "book": "창세기",
+   "chapter": 9,
+   "title": "창세기 9장",
+   "file": "genesis-09.mp3",
+   "seconds": 208.27,
+   "bytes": 1250156,
+   "bit_rate": 48020,
+   "verses": 29,
+   "date": "2027-01-03",
+   "order": 22,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-10": {
+   "book": "창세기",
+   "chapter": 10,
+   "title": "창세기 10장",
+   "file": "genesis-10.mp3",
+   "seconds": 178.34,
+   "bytes": 1070588,
+   "bit_rate": 48024,
+   "verses": 32,
+   "date": "2027-01-03",
+   "order": 23,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-11": {
+   "book": "창세기",
+   "chapter": 11,
+   "title": "창세기 11장",
+   "file": "genesis-11.mp3",
+   "seconds": 169.37,
+   "bytes": 1016876,
+   "bit_rate": 48030,
+   "verses": 32,
+   "date": "2027-01-04",
+   "order": 24,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-12": {
+   "book": "창세기",
+   "chapter": 12,
+   "title": "창세기 12장",
+   "file": "genesis-12.mp3",
+   "seconds": 159.59,
+   "bytes": 958124,
+   "bit_rate": 48029,
+   "verses": 20,
+   "date": "2027-01-04",
+   "order": 25,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "창세기-13": {
+   "book": "창세기",
+   "chapter": 13,
+   "title": "창세기 13장",
+   "file": "genesis-13.mp3",
+   "seconds": 129.85,
+   "bytes": 779708,
+   "bit_rate": 48037,
+   "verses": 18,
+   "date": "2027-01-04",
+   "order": 26,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  }
+ }
+}

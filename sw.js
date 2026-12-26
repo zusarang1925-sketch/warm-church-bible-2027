@@ -8,10 +8,10 @@
      바깥 주소라 받아 두지 않아 앱 설치 용량을 늘리지 않습니다.
    - 따뜻한 매일 1분 큐티·1분 기도 영상(daily-video/*.mp4)·포스터(media/daily/*)는 캐시에 담지 않고
      네트워크에서 바로 재생합니다 — 앱 설치 용량이 커지지 않도록 서비스워커가 가로채지 않습니다.
-   - AI 성우 낭독(media/audio/proverbs-*.mp3)과 배경음악(media/audio/bgm-felt-piano.mp3),
-     그 목록(media/audio/manifest.json)도 /media/ 제외 규칙으로 캐시하지 않습니다(위 참조).
-     → 매일 아침 새 장을 manifest.json에 추가해도 앱을 다시 설치할 필요가 없습니다. */
-var CACHE = 'warm-bible-v1.5.18';
+   - AI 성우 낭독(media/audio/*.mp3)과 배경음악(media/audio/bgm-felt-piano.mp3),
+     그 목록(media/audio/catalog.json · manifest.json)도 /media/ 제외 규칙으로 캐시하지 않습니다(위 참조).
+     → 매일 아침 새 장을 catalog.json에 추가해도 앱을 다시 설치할 필요가 없습니다. */
+var CACHE = 'warm-bible-v1.5.19';
 var BIBLE = 'warm-bible-bible-v1';
 var VIDEOS = 'warm-videos-v1';
 var ASSETS = [
