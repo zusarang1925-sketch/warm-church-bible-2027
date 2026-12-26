@@ -962,7 +962,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
   </section>
 
-  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.19</span></p>
+  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.20</span></p>
 </main>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
@@ -1056,7 +1056,7 @@ textarea.ev-in{resize:none;font-family:inherit}
       <div class="lp-brow" role="group" aria-label="배경음악">
         <button class="lp-chip lp-bgm" type="button" id="lpBgmBtn" aria-pressed="false">🎵 배경음악 OFF</button>
         <button class="lp-chip lp-bgmvol" type="button" id="lpBgmVol" hidden>음량 보통</button>
-        <span class="lp-bnote" id="lpBgmNote">잔잔한 펠트 피아노 · 속독 1.5x↑이면 자동으로 꺼짐</span>
+        <span class="lp-bnote" id="lpBgmNote">잔잔한 펠트 피아노 · 2.0x 이상이면 자동으로 꺼짐 (버튼으로 언제든 켜고 끄기)</span>
       </div>
     </div>
   </div>
@@ -3187,13 +3187,15 @@ textarea.ev-in{resize:none;font-family:inherit}
   /* ══════════════════════════════════════════════════════════
      배경음악 — 잔잔한 펠트 피아노 (HowWorks ‘Quiet Felt Room’, CC0 1.0)
      · 🎵 토글(기본 OFF · bgm.v1.enabled에 기억), 음량 기본 0.14(약하게·보통·조금 크게)
-     · 속독(1.5x 이상)이면 부드럽게 페이드아웃하고 자동으로 꺼 둠 — 1.25x 이하로 내리면 다시 페이드인
+     · 2.0x 이상(1.8x 초과)에서만 부드럽게 페이드아웃하고 자동으로 꺼 둠 — 1.8x 이하로 내리면 다시 페이드인
+     · 어느 배속에서든(0.8x~2.5x) 🎵 버튼을 누르면 즉시 켜고 끔 — 2.0x+ 에서 직접 켜면
+       bgm.manualOverride로 그 배속에서도 계속 깔고, 직접 끄면 즉시 정지하고 bgm.v1.enabled=false로 저장
      ══════════════════════════════════════════════════════════ */
   var BGM_FILE = LP_AUDIO_DIR + 'bgm-felt-piano.mp3';
-  var BGM_SPEED_OFF = 1.5;
+  var BGM_SPEED_OFF = 1.8;
   var BGM_VOLS = [0.10, 0.14, 0.20];
   var BGM_VOL_LABEL = ['약하게', '보통', '조금 크게'];
-  var bgm = { enabled: false, vol: 0.14, el: null, playing: false, timer: 0 };
+  var bgm = { enabled: false, vol: 0.14, el: null, playing: false, timer: 0, manualOverride: false };
 
   try {
     bgm.enabled = store.getItem('bgm.v1.enabled') === '1';
@@ -3201,10 +3203,14 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (bgv >= 0.05 && bgv <= 0.4) { bgm.vol = bgv; }
   } catch (e) { /* 저장소 예외 */ }
 
-  function bgmSpeedBlocked() { return (lp.rate || 1) >= BGM_SPEED_OFF; }
+  /* 2.0x·2.5x(1.8x 초과)에서만 자동 OFF — 1.8x 이하에서는 그대로 유지 */
+  function bgmSpeedBlocked() { return (lp.rate || 1) > BGM_SPEED_OFF + 0.0001; }
 
-  /* 지금 배경음악이 깔려야 하는가 — 듣는 중이고 · 토글이 켜져 있고 · 속독이 아닐 때만 */
-  function bgmWant() { return bgm.enabled && lp.playing && !lp.paused && !bgmSpeedBlocked(); }
+  /* 지금 배경음악이 실제로 켜진 상태인가 — 토글이 켜져 있고 2.0x+ 자동 꺼짐이 아니거나, 직접 켠 수동 강제일 때 */
+  function bgmActive() { return bgm.enabled && (!bgmSpeedBlocked() || bgm.manualOverride); }
+
+  /* 지금 배경음악이 깔려야 하는가 — 듣는 중이고 · 실제로 켜진 상태일 때 */
+  function bgmWant() { return bgmActive() && lp.playing && !lp.paused; }
 
   function bgmEl() {
     if (bgm.el) { return bgm.el; }
@@ -3242,6 +3248,8 @@ textarea.ev-in{resize:none;font-family:inherit}
   }
 
   function bgmSync() {
+    /* 1.8x 이하로 내리면 수동 강제는 풀고 원래 자동 규칙으로 돌아간다 */
+    if (bgm.manualOverride && !bgmSpeedBlocked()) { bgm.manualOverride = false; }
     var want = bgmWant(), a = bgm.el;
     if (want) {
       a = bgmEl();
@@ -3277,29 +3285,38 @@ textarea.ev-in{resize:none;font-family:inherit}
   function bgmUI() {
     var b = lpEl.bgm, v = lpEl.bgmVol;
     if (!b) { return; }
-    var on = bgm.enabled, blocked = on && bgmSpeedBlocked();
-    b.classList.toggle('on', on && !blocked);
-    b.classList.toggle('auto', blocked);
+    var on = bgmActive(), autoOff = bgm.enabled && bgmSpeedBlocked() && !bgm.manualOverride;
+    b.classList.toggle('on', on);
+    b.classList.toggle('auto', autoOff);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.textContent = !on ? '🎵 배경음악 OFF' : (blocked ? '🎵 속독 중 자동 꺼짐' : '🎵 배경음악 ON');
-    b.setAttribute('aria-label', !on ? '배경음악 켜기 (지금 꺼짐)' : (blocked ? '배경음악 켜 둠 — 속독 중이라 자동으로 꺼 둠' : '배경음악 끄기 (지금 켜짐)'));
+    b.textContent = autoOff ? '🎵 배경음악 OFF (2.0x+ 자동)' : (on ? '🎵 배경음악 ON' : '🎵 배경음악 OFF');
+    b.setAttribute('aria-label', autoOff ? '배경음악 켜기 (2.0x 이상이라 자동으로 꺼 둠 — 누르면 바로 켬)' : (on ? '배경음악 끄기 (지금 켜짐)' : '배경음악 켜기 (지금 꺼짐)'));
     if (v) {
       v.hidden = !on;
       v.textContent = '음량 ' + BGM_VOL_LABEL[bgmVolIndex()];
     }
     var note = $('lpBgmNote');
-    if (note) { note.hidden = !!on; }
+    if (note) { note.hidden = on; }
   }
 
   function bgmToggle() {
-    bgm.enabled = !bgm.enabled;
-    try { store.setItem('bgm.v1.enabled', bgm.enabled ? '1' : '0'); } catch (e) { /* 무시 */ }
-    if (bgm.enabled && bgmSpeedBlocked()) {
-      lpMsg('배경음악을 켜 두었어요. 속독(1.5x 이상) 중에는 자동으로 꺼 두고, 1.25x 이하로 내리면 다시 깔아 드려요.');
-    } else if (bgm.enabled) {
-      lpMsg(lp.playing && !lp.paused ? '배경음악을 켰어요. 낭독을 방해하지 않게 은은하게 깔아 드립니다.' : '배경음악을 켰어요. 말씀을 재생하면 은은하게 함께 깔립니다.');
-    } else {
+    var blocked = bgmSpeedBlocked(), wasPlaying = lp.playing && !lp.paused;
+    if (bgmActive()) {
+      /* 지금 켜져 있음(2.0x+에서 직접 켠 것 포함) → 어느 배속에서든 즉시 끄고 끈 상태를 기억 */
+      bgm.enabled = false;
+      bgm.manualOverride = false;
+      try { store.setItem('bgm.v1.enabled', '0'); } catch (e) { /* 무시 */ }
       lpMsg('배경음악을 껐어요.');
+    } else {
+      bgm.enabled = true;
+      try { store.setItem('bgm.v1.enabled', '1'); } catch (e) { /* 무시 */ }
+      if (blocked) {
+        /* 2.0x 이상에서도 버튼으로 직접 켜면 즉시 재생(수동 강제) */
+        bgm.manualOverride = true;
+        lpMsg(lpRateText(lp.rate) + '에서도 직접 켠 배경음악을 바로 깔아 드려요' + (wasPlaying ? '.' : ' — 말씀을 재생하면 함께 나옵니다.') + ' 다시 누르면 바로 꺼집니다.');
+      } else {
+        lpMsg(wasPlaying ? '배경음악을 켰어요. 낭독을 방해하지 않게 은은하게 깔아 드립니다.' : '배경음악을 켰어요. 말씀을 재생하면 은은하게 함께 깔립니다.');
+      }
     }
     bgmSync();
   }
@@ -3910,7 +3927,13 @@ textarea.ev-in{resize:none;font-family:inherit}
     else if (lp.rate >= 1.5) { lpMsg('빠르게 ' + lpRateText(lp.rate) + (was ? (live ? ' — 지금 바로 바뀝니다.' : ' — 다음 절부터 적용됩니다.') : ' — 따라 읽기 어려우면 한 단계 낮춰 보세요.')); }
     else { lpMsg((was ? (live ? '' : '다음 절부터 ') : '') + lpRateText(lp.rate) + '로 읽습니다.'); }
     if (bgm.enabled) {
-      lpMsg(lpEl.msg.textContent + (bgmSpeedBlocked() ? ' 🎵 속독 중이라 배경음악은 자동으로 꺼 둡니다.' : (was ? ' 🎵 배경음악도 은은하게 깔립니다.' : '')));
+      var btail = '';
+      if (bgmSpeedBlocked()) {
+        btail = bgm.manualOverride ? ' 🎵 직접 켜 둔 배경음악은 이 배속에서도 그대로 깔립니다.' : ' 🎵 2.0x 이상이라 배경음악은 자동으로 꺼 둡니다 — 🎵 버튼을 누르면 바로 켤 수 있어요.';
+      } else if (was) {
+        btail = ' 🎵 배경음악도 은은하게 깔립니다.';
+      }
+      lpMsg(lpEl.msg.textContent + btail);
     }
     lpUI();
   }
