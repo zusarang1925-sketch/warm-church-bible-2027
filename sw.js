@@ -11,7 +11,7 @@
    - AI 성우 낭독(media/audio/*.mp3)과 배경음악(media/audio/bgm-felt-piano.mp3),
      그 목록(media/audio/catalog.json · manifest.json)도 /media/ 제외 규칙으로 캐시하지 않습니다(위 참조).
      → 매일 아침 새 장을 catalog.json에 추가해도 앱을 다시 설치할 필요가 없습니다. */
-var CACHE = 'warm-bible-v1.5.21';
+var CACHE = 'warm-bible-v1.5.22';
 var BIBLE = 'warm-bible-bible-v1';
 var VIDEOS = 'warm-videos-v1';
 var ASSETS = [

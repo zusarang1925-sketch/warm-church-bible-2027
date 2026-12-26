@@ -337,31 +337,57 @@ a{color:inherit;text-decoration:none}
 .lp-sub{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);color:var(--ink-2);font-size:calc(12px * var(--fsx,1));font-weight:600;line-height:1.4;text-align:center;word-break:keep-all}
 .lp-sub:active{transform:scale(.985);opacity:.92}
 
-/* AI 성우 낭독 배지 · 준비된 장 칩 · 배경음악 토글 */
+/* AI 성우 낭독 배지 · 📚 성경 목차 버튼 · 배경음악 토글 */
 .lp-src{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--green-soft);border:1px solid rgba(62,91,69,.28);color:var(--green);font-size:calc(10px * var(--fsx,1));font-weight:700;letter-spacing:.01em;vertical-align:2px;white-space:nowrap}
 .lp-src[hidden]{display:none}
-.lp-arow{display:flex;align-items:center;gap:7px;margin:8px 0 0;overflow:hidden;flex:0 0 auto}
+.lp-arow{display:block;margin:7px 0 0;flex:0 0 auto;min-width:0}
 .lp-arow[hidden]{display:none}
-.lp-arow-h{flex:0 0 auto;font-size:calc(10.5px * var(--fsx,1));font-weight:700;color:var(--green);letter-spacing:.01em;white-space:nowrap}
-.lp-achips{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.lp-achips::-webkit-scrollbar{display:none}
+.lp-catopen{display:flex;align-items:center;gap:9px;width:100%;min-width:0;min-height:48px;padding:7px 12px;border:1px solid var(--green);border-radius:13px;background:linear-gradient(135deg,var(--green-soft),var(--paper) 72%);color:var(--green);text-align:left;box-shadow:0 8px 18px -16px rgba(62,91,69,.9)}
+.lp-catopen:active{transform:scale(.99);opacity:.94}
+.lp-catopen-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.lp-catopen-tx b{font-family:var(--serif);font-size:calc(14px * var(--fsx,1));font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-catopen-tx small{font-size:calc(10.5px * var(--fsx,1));font-weight:600;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-catopen-tx small em{font-style:normal;font-weight:700;color:var(--green)}
+.lp-catopen-go{flex:0 0 auto;font-size:calc(22px * var(--fsx,1));font-weight:400;line-height:1;color:var(--green);padding-left:2px}
 .lp-achip{flex:0 0 auto;min-height:34px;padding:5px 11px;border:1px solid rgba(62,91,69,.35);border-radius:999px;background:var(--green-soft);color:var(--green);font-size:calc(11.5px * var(--fsx,1));font-weight:700;white-space:nowrap}
 .lp-achip.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .lp-achip em{font-style:normal;margin-left:4px;padding:1px 5px;border-radius:999px;background:var(--gold-soft);color:var(--gold-2);font-size:calc(9px * var(--fsx,1));vertical-align:1px}
 .lp-achip.on em{background:rgba(255,255,255,.24);color:inherit}
-.lp-acat{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;background:var(--paper);border-color:var(--green)}
-.lp-acat b{font-weight:700;font-size:calc(10px * var(--fsx,1));padding:1px 5px;border-radius:999px;background:var(--green-soft);color:var(--green)}
-.lp-catsheet{display:flex;flex-direction:column;overflow:hidden;max-height:86vh;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-.lp-catbody{flex:1 1 auto;min-height:0;overflow-y:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
-.lp-catlist{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.lp-catlist::-webkit-scrollbar{display:none}
-.lp-catlist .lp-achip b{font-weight:700;font-size:calc(10px * var(--fsx,1));margin-left:3px;opacity:.8}
-.lp-catchaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-top:10px;padding-bottom:6px}
-.lp-catchap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);color:var(--ink-2);font-size:calc(13px * var(--fsx,1));font-weight:700;font-variant-numeric:tabular-nums}
-.lp-catchap i{font-style:normal;font-size:calc(9px * var(--fsx,1));font-weight:600;color:var(--muted)}
+/* 📚 성경 목차 시트 — 전체 / 구약 (39) / 신약 (27) 탭 · 책 격자 · 장 격자 */
+.lp-catsheet{display:flex;flex-direction:column;overflow:hidden;height:90vh;max-height:90vh;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.lp-cattabs{display:flex;gap:4px;margin-top:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:3px;flex:0 0 auto}
+.lp-cattabs button{flex:1;min-width:0;padding:8px 4px;border-radius:8px;font-size:calc(12px * var(--fsx,1));font-weight:700;color:var(--muted);white-space:nowrap;transition:background .16s,color .16s}
+.lp-cattabs button.on{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.lp-catbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;margin-top:10px;padding:1px 1px 12px;-webkit-overflow-scrolling:touch}
+.lp-today{margin:0 0 11px;padding:9px 10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)}
+.lp-today[hidden]{display:none}
+.lp-today-h{display:block;font-size:calc(10px * var(--fsx,1));font-weight:700;letter-spacing:.04em;color:var(--green)}
+.lp-today-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lp-catbooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.lp-catbooks[hidden]{display:none}
+.lp-bk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;min-height:46px;padding:8px 10px 7px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);color:var(--ink-2);text-align:left}
+.lp-bk:active{transform:scale(.985);opacity:.94}
+.lp-bk-n{display:block;max-width:100%;font-family:var(--serif);font-size:calc(12.5px * var(--fsx,1));font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-bk-m{display:block;font-size:calc(9.5px * var(--fsx,1));font-weight:600;line-height:1.35;color:var(--muted);white-space:nowrap}
+.lp-bk-m em{font-style:normal;font-weight:700;color:var(--green)}
+.lp-bk.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.lp-bk.on .lp-bk-m{color:inherit;opacity:.9}
+.lp-bk.on .lp-bk-m em{color:inherit}
+.lp-catchapwrap{min-width:0}
+.lp-catchapwrap[hidden]{display:none}
+.lp-catchap-h{display:flex;align-items:center;gap:8px;margin:0 0 9px;min-width:0}
+.lp-catback{flex:0 0 auto;min-height:36px;padding:6px 12px;border:1px solid var(--green);border-radius:999px;background:var(--paper-2);color:var(--green);font-size:calc(11px * var(--fsx,1));font-weight:700;white-space:nowrap}
+.lp-catback:active{transform:scale(.97)}
+.lp-catbookn{flex:1 1 auto;min-width:0;font-family:var(--serif);font-size:calc(13px * var(--fsx,1));font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-catchaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;padding-bottom:4px}
+.lp-catchap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);color:var(--ink-2);font-size:calc(13px * var(--fsx,1));font-weight:700;font-variant-numeric:tabular-nums}
+.lp-catchap:active{transform:scale(.96)}
+.lp-catchap i{font-style:normal;font-size:calc(8.5px * var(--fsx,1));font-weight:600;line-height:1.2;color:var(--muted)}
+.lp-catchap.has{border-color:var(--green);background:var(--paper)}
+.lp-ch-mic{position:absolute;top:3px;right:4px;font-size:calc(9px * var(--fsx,1));font-weight:400;line-height:1}
 .lp-catchap.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .lp-catchap.on i{color:inherit;opacity:.85}
-.lp-catnote{margin:8px 0 0;font-size:calc(10.5px * var(--fsx,1));line-height:1.6;color:var(--muted);text-align:center;word-break:keep-all}
+.lp-catnote{margin:8px 0 0;font-size:calc(10.5px * var(--fsx,1));line-height:1.6;color:var(--muted);text-align:center;word-break:keep-all;flex:0 0 auto}
 .lp-bgm.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .lp-bgmvol{color:var(--muted)}
 .lp-bgmvol[hidden]{display:none}
@@ -402,6 +428,7 @@ a{color:inherit;text-decoration:none}
 .lp-sheet #lpVoices{flex:0 0 auto}
 @media (max-height:700px){
   .sheet.lp-sheet{height:98vh;max-height:98vh}
+  .sheet.lp-catsheet{height:96vh;max-height:96vh}
   .lp-sheet .lp-reader{min-height:36px}
   .lp-sheet .lp-tabs button{padding:6px 4px}
   .lp-sheet .lp-paste{max-height:26vh}
@@ -976,7 +1003,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
   </section>
 
-  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.21</span></p>
+  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.22</span></p>
 </main>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
@@ -1028,10 +1055,14 @@ textarea.ev-in{resize:none;font-family:inherit}
       <button id="lpTabPaste" type="button" role="tab">내 본문</button>
     </div>
     <div class="lp-chaps" id="lpChaps" role="group" aria-label="장 이동" hidden></div>
-    <div class="lp-arow" id="lpAudioRow" hidden>
-      <span class="lp-arow-h">🎙️ AI 성우 낭독</span>
-      <div class="lp-achips" id="lpAudioChips" role="group" aria-label="오늘의 AI 성우 낭독 장"></div>
-      <button class="lp-achip lp-acat" id="lpAudioAll" type="button" aria-label="AI 성우 낭독 전체 목차 열기">📚 목차 <b id="lpAudioAllN">0</b></button>
+    <div class="lp-arow" id="lpAudioRow">
+      <button class="lp-catopen" id="lpAudioAll" type="button" aria-label="성경 목차 열기 — 66권 1,189장 전체">
+        <span class="lp-catopen-tx">
+          <b>📚 성경 목차</b>
+          <small>66권 전체 · <em>🎙️ <span id="lpAudioAllN">0</span>장 성우 낭독</em></small>
+        </span>
+        <span class="lp-catopen-go" aria-hidden="true">›</span>
+      </button>
     </div>
     <div class="lp-paste" id="lpPasteBox" hidden>
       <div class="lp-paste-h">
@@ -1079,20 +1110,35 @@ textarea.ev-in{resize:none;font-family:inherit}
 
 <div class="sheet-wrap" id="lpCatWrap" hidden>
   <div class="scrim" id="lpCatScrim"></div>
-  <div class="sheet lp-catsheet" role="dialog" aria-modal="true" aria-label="AI 성우 낭독 목차">
+  <div class="sheet lp-catsheet" role="dialog" aria-modal="true" aria-labelledby="lpCatTitle">
     <div class="grab" aria-hidden="true"></div>
     <div class="sh-top">
       <div>
-        <span class="sh-day">🎙️ AI 성우 낭독 목차</span>
-        <span class="sh-date" id="lpCatSub">준비된 장</span>
+        <span class="sh-day" id="lpCatTitle">📚 성경 목차</span>
+        <span class="sh-date" id="lpCatSub">66권 · 1,189장</span>
       </div>
       <button class="sh-x" id="lpCatClose" type="button" aria-label="닫기">✕</button>
     </div>
-    <div class="lp-catbody">
-      <div class="lp-catlist" id="lpCatBooks" role="tablist" aria-label="성우 낭독이 준비된 책"></div>
-      <div class="lp-catchaps" id="lpCatChaps" role="group" aria-label="장 선택"></div>
+    <div class="lp-cattabs" id="lpCatTabs" role="tablist" aria-label="성경 구분">
+      <button type="button" role="tab" data-ct="all" class="on" aria-selected="true">전체</button>
+      <button type="button" role="tab" data-ct="ot" aria-selected="false">구약 (39)</button>
+      <button type="button" role="tab" data-ct="nt" aria-selected="false">신약 (27)</button>
     </div>
-    <p class="lp-catnote" id="lpCatNote" role="status"></p>
+    <div class="lp-catbody" id="lpCatBody">
+      <div class="lp-today" id="lpCatToday" hidden>
+        <span class="lp-today-h">오늘 통독 — 바로 듣기</span>
+        <div class="lp-today-chips" id="lpCatTodayChips" role="group" aria-label="오늘 통독 장"></div>
+      </div>
+      <div class="lp-catbooks" id="lpCatBooks" role="group" aria-label="성경 66권"></div>
+      <div class="lp-catchapwrap" id="lpCatChapWrap" hidden>
+        <div class="lp-catchap-h">
+          <button class="lp-catback" id="lpCatBack" type="button">← 책 목록</button>
+          <span class="lp-catbookn" id="lpCatBookN"></span>
+        </div>
+        <div class="lp-catchaps" id="lpCatChaps" role="group" aria-label="장 선택"></div>
+      </div>
+    </div>
+    <p class="lp-catnote" id="lpCatNote" role="status">🎙️ 표시된 장은 AI 성우 낭독 · 나머지 장은 기기 음성으로 바로 들려드려요</p>
   </div>
 </div>
 
@@ -2806,8 +2852,10 @@ textarea.ev-in{resize:none;font-family:inherit}
     reader: $('lpReader'), msg: $('lpMsg'), failAudio: $('lpFailAudio'), voices: $('lpVoices'),
     play: $('lpPlay'), prev: $('lpPrev'), next: $('lpNext'), pos: $('lpPos'), stat: $('lpStat'),
     fill: $('lpFill'), set: $('lpSet'), rate: $('lpRate'), voiceBtn: $('lpVoiceBtn'), title: $('lpTitle'),
-    src: $('lpSrc'), arow: $('lpAudioRow'), achips: $('lpAudioChips'), aall: $('lpAudioAll'), bgm: $('lpBgmBtn'), bgmVol: $('lpBgmVol'),
-    catWrap: $('lpCatWrap'), catScrim: $('lpCatScrim'), catClose: $('lpCatClose'), catBooks: $('lpCatBooks'), catChaps: $('lpCatChaps'), catSub: $('lpCatSub'), catNote: $('lpCatNote'),
+    src: $('lpSrc'), arow: $('lpAudioRow'), aall: $('lpAudioAll'), bgm: $('lpBgmBtn'), bgmVol: $('lpBgmVol'),
+    catWrap: $('lpCatWrap'), catScrim: $('lpCatScrim'), catClose: $('lpCatClose'), catTabs: $('lpCatTabs'), catBody: $('lpCatBody'),
+    catToday: $('lpCatToday'), catTodayChips: $('lpCatTodayChips'), catBooks: $('lpCatBooks'), catChapWrap: $('lpCatChapWrap'),
+    catBack: $('lpCatBack'), catBookN: $('lpCatBookN'), catChaps: $('lpCatChaps'), catSub: $('lpCatSub'), catNote: $('lpCatNote'),
     mini: $('miniBar'), miniK: $('miniK'), miniT: $('miniT'), miniPlay: $('miniPlay'),
     miniOpen: $('miniOpen'), miniClose: $('miniClose')
   };
@@ -2861,7 +2909,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   var lpAudioReq = null;
   var lpAudio = null;
   var lpChunkTimer = 0;
-  var lpCat = { book: '' };
+  var lpCat = { tab: 'all', view: 'books', book: -1 };
   var lpAud = { active: false, key: '', src: '', sid: 0, from: 0, to: 0, lens: [], tot: 0, ratio: 0, pendingSeek: false, failed: {} };
 
   function lpTodayStr() {
@@ -3075,128 +3123,177 @@ textarea.ev-in{resize:none;font-family:inherit}
     lpAfter(sid);
   }
 
-  /* 오늘의 칩 목록 — 오늘 통독 장(PLAN[todayIdx]) 중 성우 낭독이 준비된 장 + 오늘 날짜로 지정된 장(12월 잠언 통독 등) */
-  function lpTodayAudioKeys() {
-    var map = lpAudioMap || {}, out = [], seen = {}, i, segs, c, k;
-    segs = PLAN[todayIdx] || [];
-    for (i = 0; i < segs.length; i++) {
-      for (c = segs[i][1]; c <= segs[i][2]; c++) {
-        k = BOOKS[segs[i][0]][0] + '-' + c;
-        if (lpAudioOk(map[k]) && !seen[k]) { seen[k] = 1; out.push(k); }
+  /* ── 📚 성경 목차 — 66권 1,189장 전체 (책 격자 → 장 격자) ──
+     · 상단 탭: 전체 / 구약 (39) / 신약 (27)
+     · AI 성우 MP3(catalog.json)가 있는 장은 🎙️ 배지(누르면 MP3), 없는 장은 기기 음성으로 바로 재생
+     · 지금 재생 중인(또는 낭독대에 올라온) 책·장을 자동 하이라이트 */
+  function lpCatCur() {
+    var it;
+    if (lp.single && lp.single.b != null && lp.single.c != null) {
+      return { b: lp.single.b, c: lp.single.c, key: BOOKS[lp.single.b][0] + '-' + lp.single.c };
+    }
+    if (lp.mode === 'bible' && lp.items && lp.items.length) {
+      it = lp.items[lp.idx] || lp.items[0];
+      if (it && it.b != null && it.c != null) { return { b: it.b, c: it.c, key: BOOKS[it.b][0] + '-' + it.c }; }
+    }
+    return null;
+  }
+
+  /* 오늘 통독 목록 — 오늘 날짜로 지정된 장(12월 잠언 통독 등 · catalog의 date) + 오늘 통독표(PLAN[todayIdx]) */
+  function lpTodayList() {
+    var map = lpAudioMap || {}, out = [], seen = {}, i, k, e, segs, c, today = lpTodayStr(), bi, nm;
+    for (k in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, k) || !lpAudioOk(map[k])) { continue; }
+      e = map[k];
+      if (e.date === today && e.book && e.chapter) {
+        bi = BOOKIDX[e.book];
+        if (bi == null) { continue; }
+        seen[k] = 1;
+        out.push({ b: bi, c: parseInt(e.chapter, 10), key: k, today: true });
       }
     }
-    var today = lpTodayStr();
-    for (k in map) {
-      if (Object.prototype.hasOwnProperty.call(map, k) && map[k] && map[k].date === today && lpAudioOk(map[k]) && !seen[k]) {
-        seen[k] = 1; out.push(k);
+    segs = PLAN[todayIdx] || [];
+    for (i = 0; i < segs.length; i++) {
+      nm = BOOKS[segs[i][0]][0];
+      for (c = segs[i][1]; c <= segs[i][2]; c++) {
+        k = nm + '-' + c;
+        if (!seen[k]) { seen[k] = 1; out.push({ b: segs[i][0], c: c, key: k, today: false }); }
       }
     }
     return out;
   }
 
-  function lpCurAudioKey() {
-    if (lp.single) { return BOOKS[lp.single.b][0] + '-' + lp.single.c; }
-    return lp.audioSrc || '';
-  }
-
-  /* 오늘 통독 장 칩(길어지지 않게 오늘 것만) + 📚 전체 목차 버튼 */
+  /* 📚 성경 목차 버튼 — 준비된 성우 낭독 장 수(catalog.json)를 버튼에 표시 (목차 버튼은 항상 보임) */
   function lpRenderAudioChips() {
-    if (!lpEl.arow || !lpEl.achips) { return; }
-    var map = lpAudioMap || {}, all = [], k, total = 0;
+    if (!lpEl.arow) { return; }
+    var map = lpAudioMap || {}, k, total = 0;
     for (k in map) { if (Object.prototype.hasOwnProperty.call(map, k) && lpAudioOk(map[k])) { total++; } }
-    if (!total) { lpEl.arow.hidden = true; lpEl.achips.innerHTML = ''; return; }
-    var keys = lpTodayAudioKeys(), cur = lpCurAudioKey();
-    if (cur && lpAudioOk(map[cur]) && keys.indexOf(cur) < 0) { keys.unshift(cur); }
-    var today = lpTodayStr(), html = '', i, e, on, isToday;
-    for (i = 0; i < keys.length; i++) {
-      e = map[keys[i]];
-      on = (cur === keys[i]);
-      isToday = !!(e.date && e.date === today);
-      html += '<button class="lp-achip' + (on ? ' on' : '') + '" type="button" data-ak="' + esc(keys[i]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        esc(e.title || ((e.book || '') + ' ' + e.chapter + '장')) + (isToday ? '<em>오늘</em>' : '') + '</button>';
-    }
-    lpEl.achips.innerHTML = html;
-    if (lpEl.aall) { lpEl.aall.hidden = false; }
     var nEl = $('lpAudioAllN');
     if (nEl) { nEl.textContent = String(total); }
     lpEl.arow.hidden = false;
+    if (lpEl.catWrap && !lpEl.catWrap.hidden) { lpCatRender(); }
   }
 
-  /* ── AI 성우 낭독 전체 목차 시트 — 책 탭 + 장 격자 ── */
-  function lpCatBooksList() {
-    var map = lpAudioMap || {}, out = [], seen = {}, k, nm;
-    for (k in map) {
-      if (!Object.prototype.hasOwnProperty.call(map, k) || !lpAudioOk(map[k])) { continue; }
-      nm = map[k].book || '';
-      if (nm && !seen[nm]) { seen[nm] = 1; out.push(nm); }
+  /* 목차 시트 안에서 대상 버튼이 보이도록 스크롤 (시트가 움직이는 중에도 어긋나지 않게 상대 좌표 사용) */
+  function lpCatScrollTo(node) {
+    var body = lpEl.catBody;
+    if (!body || !node) { return; }
+    var br = node.getBoundingClientRect(), cr = body.getBoundingClientRect();
+    if (br.top < cr.top + 4 || br.bottom > cr.bottom - 4) {
+      body.scrollTop += (br.top - cr.top) - Math.max(0, (cr.height - br.height) / 2);
     }
-    out.sort(function (x, y) {
-      var ix = BOOKIDX[x], iy = BOOKIDX[y];
-      return (ix == null ? 999 : ix) - (iy == null ? 999 : iy);
-    });
-    return out;
   }
 
-  function lpCatOpen(bookName) {
+  function lpCatOpen() {
     if (!lpEl.catWrap) { return; }
-    var books = lpCatBooksList();
-    if (!books.length) { return; }
-    if (!bookName || books.indexOf(bookName) < 0) {
-      var cur = lpCurAudioKey(), ce = cur && lpAudioMap ? lpAudioMap[cur] : null;
-      if (ce && ce.book && books.indexOf(ce.book) >= 0) { bookName = ce.book; }
-      else {
-        var tk = lpTodayAudioKeys(), te = tk.length ? lpAudioMap[tk[0]] : null;
-        bookName = (te && te.book && books.indexOf(te.book) >= 0) ? te.book : books[0];
-      }
-    }
-    lpCat.book = bookName;
+    var cur = lpCatCur();
+    if (cur && lpCat.tab !== 'all' && BOOKS[cur.b][2] !== (lpCat.tab === 'ot' ? 'OT' : 'NT')) { lpCat.tab = 'all'; }
+    lpCat.view = 'books';
     lpEl.catWrap.hidden = false;
     lpCatRender();
+    if (cur) {
+      var btn = lpEl.catBooks.querySelector('[data-bi="' + cur.b + '"]');
+      if (btn) { lpCatScrollTo(btn); }
+    }
   }
 
   function lpCatClose() {
     if (lpEl.catWrap) { lpEl.catWrap.hidden = true; }
   }
 
-  function lpCatRender() {
-    if (!lpEl.catBooks || !lpEl.catChaps) { return; }
-    var map = lpAudioMap || {}, books = lpCatBooksList(), i, k, html = '', nm, n, e;
-    for (i = 0; i < books.length; i++) {
-      nm = books[i]; n = 0;
-      for (k in map) { if (Object.prototype.hasOwnProperty.call(map, k) && map[k] && map[k].book === nm && lpAudioOk(map[k])) { n++; } }
-      html += '<button class="lp-achip' + (nm === lpCat.book ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (nm === lpCat.book ? 'true' : 'false') + '" data-cb="' + esc(nm) + '">' + esc(nm) + '<b>' + n + '</b></button>';
+  function lpCatPick(bi) {
+    if (!(bi >= 0) || bi >= BOOKS.length) { return; }
+    lpCat.book = bi;
+    lpCat.view = 'chaps';
+    lpCatRender();
+  }
+
+  /* 장을 누르면 목차 시트를 닫고 그 장을 바로 재생 — MP3가 있으면 성우, 없으면 기기 음성 */
+  function lpCatPlay(bi, c) {
+    lpCatClose();
+    lpOpenChapter(bi, c, true);
+  }
+
+  function lpCatRenderChaps(bi) {
+    var nm = BOOKS[bi][0], nch = BOOKS[bi][1], map = lpAudioMap || {}, cur = lpCatCur();
+    var c, e, key, has, on, mins, cnt = 0, html = '', btn;
+    for (c = 1; c <= nch; c++) {
+      key = nm + '-' + c;
+      e = map[key];
+      has = lpAudioOk(e);
+      if (has) { cnt++; }
+      on = !!(cur && cur.b === bi && cur.c === c);
+      mins = (has && e.seconds) ? Math.max(1, Math.round(e.seconds / 60)) : 0;
+      html += '<button class="lp-catchap' + (has ? ' has' : '') + (on ? ' on' : '') + '" type="button" data-bi="' + bi + '" data-c="' + c + '" data-ak="' + esc(key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(nm + ' ' + c + '장 — ' + (has ? 'AI 성우 낭독' + (mins ? ', 약 ' + mins + '분' : '') : '기기 음성으로 듣기')) + '">' +
+        (has ? '<b class="lp-ch-mic" aria-hidden="true">🎙️</b>' : '') +
+        '<span>' + c + '장</span>' +
+        (mins ? '<i>약 ' + mins + '분</i>' : '') +
+        '</button>';
     }
-    lpEl.catBooks.innerHTML = html;
-    var chs = [];
-    for (k in map) { if (Object.prototype.hasOwnProperty.call(map, k) && map[k] && map[k].book === lpCat.book && lpAudioOk(map[k])) { chs.push(map[k]); } }
-    chs.sort(function (a, b) { return (a.chapter || 0) - (b.chapter || 0); });
-    var cur = lpCurAudioKey();
-    html = '';
-    for (i = 0; i < chs.length; i++) {
-      e = chs[i];
-      var key = (e.book || '') + '-' + e.chapter;
-      var mins = e.seconds ? Math.max(1, Math.round(e.seconds / 60)) : 0;
-      var on = (key === cur) || (lp.audioSrc === key);
-      html += '<button class="lp-catchap' + (on ? ' on' : '') + '" type="button" data-ak="' + esc(key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc((e.book || '') + ' ' + e.chapter + '장' + (mins ? ', 약 ' + mins + '분' : '')) + '">' + esc(String(e.chapter)) + '장' + (mins ? '<i>' + mins + '분</i>' : '') + '</button>';
-    }
+    lpEl.catBooks.hidden = true;
+    lpEl.catChapWrap.hidden = false;
+    if (lpEl.catBookN) { lpEl.catBookN.textContent = nm + ' · ' + nch + '장' + (cnt ? ' · 🎙️ ' + cnt + '장' : ''); }
     lpEl.catChaps.innerHTML = html;
-    if (lpEl.catSub) { lpEl.catSub.textContent = lpCat.book + ' ' + chs.length + '장'; }
-    if (lpEl.catNote) {
-      var total = 0;
-      for (k in map) { if (Object.prototype.hasOwnProperty.call(map, k) && lpAudioOk(map[k])) { total++; } }
-      lpEl.catNote.textContent = '성우 낭독 준비 ' + total + '장 · 같은 목소리(따뜻한 남성) · 장을 누르면 바로 들려드려요';
+    if (lpEl.catNote) { lpEl.catNote.textContent = '🎙️ 표시된 장은 AI 성우 낭독 · 나머지 장은 기기 음성으로 바로 들려드려요'; }
+    if (lpEl.catBody) { lpEl.catBody.scrollTop = 0; }
+    if (cur && cur.b === bi) {
+      btn = lpEl.catChaps.querySelector('[data-c="' + cur.c + '"]');
+      if (btn) { lpCatScrollTo(btn); }
     }
   }
 
-  function lpMarkAudioChips() {
-    if (!lpEl.achips) { return; }
-    var bs = lpEl.achips.querySelectorAll('[data-ak]'), i, k, on, cur = lpCurAudioKey();
-    for (i = 0; i < bs.length; i++) {
-      k = bs[i].getAttribute('data-ak');
-      on = (cur === k);
-      bs[i].classList.toggle('on', !!on);
-      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  function lpCatRender() {
+    if (!lpEl.catBooks || !lpEl.catChaps) { return; }
+    var map = lpAudioMap || {}, i, k, bi, n, total = 0, chTotal = 0, html = '', tbs, onTab, tl, th, te;
+    var cur = lpCatCur(), curBook = cur ? cur.b : -1;
+    var counts = {};
+    for (i = 0; i < BOOKS.length; i++) { chTotal += BOOKS[i][1]; }
+    for (k in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, k) || !lpAudioOk(map[k])) { continue; }
+      total++;
+      bi = BOOKIDX[map[k].book];
+      if (bi != null) { counts[bi] = (counts[bi] || 0) + 1; }
     }
+    if (lpEl.catTabs) {
+      tbs = lpEl.catTabs.querySelectorAll('[data-ct]');
+      for (i = 0; i < tbs.length; i++) {
+        onTab = tbs[i].getAttribute('data-ct') === lpCat.tab;
+        tbs[i].classList.toggle('on', onTab);
+        tbs[i].setAttribute('aria-selected', onTab ? 'true' : 'false');
+      }
+    }
+    if (lpEl.catSub) { lpEl.catSub.textContent = BOOKS.length + '권 · ' + chTotal.toLocaleString('en-US') + '장 · 🎙️ ' + total + '장'; }
+    if (lpCat.view === 'chaps' && lpCat.book >= 0 && lpCat.book < BOOKS.length) {
+      if (lpEl.catToday) { lpEl.catToday.hidden = true; }
+      lpCatRenderChaps(lpCat.book);
+      return;
+    }
+    /* 오늘 통독 — 바로 듣기 */
+    if (lpEl.catToday && lpEl.catTodayChips) {
+      tl = lpTodayList(); th = '';
+      for (i = 0; i < tl.length; i++) {
+        te = tl[i];
+        onTab = !!(cur && cur.key === te.key);
+        th += '<button class="lp-achip' + (onTab ? ' on' : '') + '" type="button" data-bi="' + te.b + '" data-c="' + te.c + '" data-ak="' + esc(te.key) + '" aria-pressed="' + (onTab ? 'true' : 'false') + '">' +
+          esc(BOOKS[te.b][0] + ' ' + te.c + '장') + (lpAudioOk(map[te.key]) ? ' 🎙️' : '') + (te.today ? '<em>오늘</em>' : '') + '</button>';
+      }
+      lpEl.catTodayChips.innerHTML = th;
+      lpEl.catToday.hidden = !tl.length;
+    }
+    /* 66권 책 격자 (전체 / 구약 / 신약 탭) */
+    lpEl.catChapWrap.hidden = true;
+    lpEl.catBooks.hidden = false;
+    for (i = 0; i < BOOKS.length; i++) {
+      if (lpCat.tab === 'ot' && BOOKS[i][2] !== 'OT') { continue; }
+      if (lpCat.tab === 'nt' && BOOKS[i][2] !== 'NT') { continue; }
+      n = counts[i] || 0;
+      html += '<button class="lp-bk' + (i === curBook ? ' on' : '') + '" type="button" data-bi="' + i + '" aria-pressed="' + (i === curBook ? 'true' : 'false') + '" aria-label="' + esc(BOOKS[i][0] + ' ' + BOOKS[i][1] + '장 보기' + (n ? ', 성우 낭독 ' + n + '장' : '')) + '">' +
+        '<span class="lp-bk-n">' + esc(BOOKS[i][0]) + '</span>' +
+        '<span class="lp-bk-m">' + BOOKS[i][1] + '장' + (n ? ' · <em>🎙️ ' + n + '</em>' : '') + '</span>' +
+        '</button>';
+    }
+    lpEl.catBooks.innerHTML = html;
+    if (lpEl.catNote) { lpEl.catNote.textContent = '책을 누르면 1~N장 전체가 열려요 · 🎙️ 표시된 장은 AI 성우 낭독, 나머지는 기기 음성으로 바로 들려드려요'; }
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -3481,7 +3578,6 @@ textarea.ev-in{resize:none;font-family:inherit}
       else if (lp.mode === 'bible') { lpEl.src.hidden = false; lpEl.src.textContent = '🔈 기기 음성'; }
       else { lpEl.src.hidden = true; }
     }
-    lpMarkAudioChips();
     lpEl.mini.classList.toggle('on', lp.playing || lp.paused);
     document.body.classList.toggle('reading', lp.playing || lp.paused);
     lpEl.miniPlay.textContent = running ? '❚❚' : '▶';
@@ -4051,13 +4147,9 @@ textarea.ev-in{resize:none;font-family:inherit}
     });
   }
 
-  /* AI 성우 낭독이 준비된 장 하나를 낭독대로 올린다 (예: 잠언 19장) */
-  function lpOpenAudioChapter(key, autoplay) {
-    var e = lpAudioMap && lpAudioMap[key];
-    if (!e) { return; }
-    var bi = BOOKIDX[e.book];
-    var c = parseInt(e.chapter, 10);
-    if (bi == null || !(c > 0)) { return; }
+  /* 성경 한 장(권 bi · 장 c)을 낭독대로 올린다 — AI 성우 MP3가 있으면 MP3, 없으면 기기 음성 */
+  function lpOpenChapter(bi, c, autoplay) {
+    if (bi == null || !(bi >= 0) || bi >= BOOKS.length || !(c > 0) || c > BOOKS[bi][1]) { return; }
     lp.day = chDay[bstart[bi] + c - 1];
     lp.single = { b: bi, c: c };
     lpRenderAudioChips();
@@ -4095,6 +4187,17 @@ textarea.ev-in{resize:none;font-family:inherit}
       lpEl.reader.innerHTML = '<p class="lp-load">본문을 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.</p>';
       lpMsg('본문을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.', true);
     });
+  }
+
+  /* 옛 호출 호환 — "책이름-장" 키(예: 잠언-19)로도 열 수 있다 */
+  function lpOpenAudioChapter(key, autoplay) {
+    var e = lpAudioMap && lpAudioMap[key], bi = null, c = 0, p;
+    if (e) { bi = BOOKIDX[e.book]; c = parseInt(e.chapter, 10); }
+    else if (key) {
+      p = String(key).lastIndexOf('-');
+      if (p > 0) { bi = BOOKIDX[key.slice(0, p)]; c = parseInt(key.slice(p + 1), 10); }
+    }
+    lpOpenChapter(bi, c, autoplay);
   }
 
   function lpOpenSheet(mode, autoplay) {
@@ -4142,31 +4245,45 @@ textarea.ev-in{resize:none;font-family:inherit}
     lpSavePos(lp.idx);
     if (was) { lpSay(lp.idx); } else { if (lpAud.active) { lpAudioRelease(); } lpHL(true); lpUI(); }
   });
-  if (lpEl.achips) {
-    lpEl.achips.addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-ak]');
-      if (!b) { return; }
-      lpOpenAudioChapter(b.getAttribute('data-ak'), true);
-    });
-  }
   if (lpEl.aall) {
-    lpEl.aall.addEventListener('click', function () { lpCatOpen(''); });
+    lpEl.aall.addEventListener('click', function () { lpCatOpen(); });
+  }
+  if (lpEl.catTabs) {
+    lpEl.catTabs.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-ct]');
+      if (!b) { return; }
+      lpCat.tab = b.getAttribute('data-ct');
+      lpCat.view = 'books';
+      lpCatRender();
+      if (lpEl.catBody) { lpEl.catBody.scrollTop = 0; }
+    });
   }
   if (lpEl.catBooks) {
     lpEl.catBooks.addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-cb]');
+      var b = ev.target.closest('[data-bi]');
       if (!b) { return; }
-      lpCat.book = b.getAttribute('data-cb');
+      lpCatPick(parseInt(b.getAttribute('data-bi'), 10));
+    });
+  }
+  if (lpEl.catBack) {
+    lpEl.catBack.addEventListener('click', function () {
+      lpCat.view = 'books';
       lpCatRender();
+      if (lpEl.catBody) { lpEl.catBody.scrollTop = 0; }
     });
   }
   if (lpEl.catChaps) {
     lpEl.catChaps.addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-ak]');
+      var b = ev.target.closest('[data-bi]');
       if (!b) { return; }
-      var key = b.getAttribute('data-ak');
-      lpCatClose();
-      lpOpenAudioChapter(key, true);
+      lpCatPlay(parseInt(b.getAttribute('data-bi'), 10), parseInt(b.getAttribute('data-c'), 10));
+    });
+  }
+  if (lpEl.catTodayChips) {
+    lpEl.catTodayChips.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-bi]');
+      if (!b) { return; }
+      lpCatPlay(parseInt(b.getAttribute('data-bi'), 10), parseInt(b.getAttribute('data-c'), 10));
     });
   }
   if (lpEl.catClose) { lpEl.catClose.addEventListener('click', lpCatClose); }
@@ -4314,7 +4431,9 @@ textarea.ev-in{resize:none;font-family:inherit}
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && lpEl.wrap && !lpEl.wrap.hidden) { lpCloseSheet(); }
+    if (ev.key !== 'Escape') { return; }
+    if (lpEl.catWrap && !lpEl.catWrap.hidden) { lpCatClose(); return; }
+    if (lpEl.wrap && !lpEl.wrap.hidden) { lpCloseSheet(); }
   });
 
   /* 처음 열 때 AI 성우 목록을 미리 받아 두고, 배경음악 토글 상태를 화면에 반영 */
@@ -4330,7 +4449,7 @@ textarea.ev-in{resize:none;font-family:inherit}
      · 뒤로가기(popstate)로 닫힌 경우에는 popClosing으로 표시해 다시 되돌리지 않는다
   ═══════════════════════════════════════════════════════════ */
   (function () {
-    var ids = ['sheetWrap', 'listenWrap', 'evWrap', 'toolWrap', 'shareWrap', 'installWrap', 'pnAnsWrap', 'pnWrap'];
+    var ids = ['sheetWrap', 'listenWrap', 'lpCatWrap', 'evWrap', 'toolWrap', 'shareWrap', 'installWrap', 'pnAnsWrap', 'pnWrap'];
     var wraps = [], i;
     for (i = 0; i < ids.length; i++) { var e = $(ids[i]); if (e) { wraps.push(e); } }
     if (!wraps.length || !window.MutationObserver) { return; }
@@ -4343,6 +4462,11 @@ textarea.ev-in{resize:none;font-family:inherit}
     }
     function hideTop(top) {
       top.hidden = true;
+      if (top.id === 'lpCatWrap') {
+        /* 목차 시트만 닫힘 — 그 아래 듣기 시트가 아직 열려 있으면 화면 잠금을 그대로 둔다 */
+        if (lpEl.wrap && !lpEl.wrap.hidden) { document.body.classList.add('locked'); }
+        return;
+      }
       document.body.classList.remove('locked');
       if (top.id === 'sheetWrap') {
         if (shIdx !== null) {
