@@ -469,9 +469,9 @@ a{color:inherit;text-decoration:none}
 .lp-empty{margin:10px 0 0;font-size:calc(12px * var(--fsx,1));line-height:1.8;color:var(--muted);text-align:center}
 
 /* ── 성경 본문 내장 · 바로 듣기 ─────────── */
-.lp-chaps{display:flex;gap:7px;overflow-x:auto;margin:10px -2px 0;padding:2px 2px 5px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.lp-chaps::-webkit-scrollbar{display:none}
-.lp-chap{flex:0 0 auto;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--ink-2);font-size:calc(13px * var(--fsx,1));font-weight:700;word-break:keep-all}
+/* 오늘 본문 장 칩 — ‘창세기 1장’처럼 책 이름까지 넣어 360px에서도 두 줄로 자연스럽게 줄바꿈(flex-wrap) */
+.lp-chaps{display:flex;flex-wrap:wrap;gap:6px 7px;overflow-x:visible;margin:10px -2px 0;padding:2px 2px 4px}
+.lp-chap{flex:0 0 auto;max-width:100%;min-height:40px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--ink-2);font-size:calc(13px * var(--fsx,1));font-weight:700;word-break:keep-all;white-space:nowrap}
 .lp-chap.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .lp-p.lp-ch{margin:16px 0 9px;padding-top:12px;border-top:1px dashed var(--line-2);line-height:1.4}
 .lp-p.lp-ch:first-child{margin-top:4px;padding-top:0;border-top:0}
@@ -1003,7 +1003,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
   </section>
 
-  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.22</span></p>
+  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.23</span></p>
 </main>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
@@ -4072,20 +4072,19 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (!b) { lpChaps([]); }
   }
 
-  /* 장 탭 — 지금 읽고 있는 장을 굵게 */
+  /* 장 탭 — 지금 읽고 있는 장을 굵게 · 장 번호만이 아니라 책 이름까지 함께 표시한다(창세기 1장 · 창세기 2장 …) */
   function lpChaps(list) {
     if (list) { lp.chaps = list; }
-    var i, ch, h = '', multi = false;
+    var i, ch, h = '';
     if (lp.mode !== 'bible' || !lp.chaps || !lp.chaps.length) {
       lpEl.chaps.hidden = true;
       lpEl.chaps.innerHTML = '';
       return;
     }
-    for (i = 0; i < lp.chaps.length; i++) { if (lp.chaps[i].b !== lp.chaps[0].b) { multi = true; } }
     for (i = 0; i < lp.chaps.length; i++) {
       ch = lp.chaps[i];
-      h += '<button class="lp-chap" type="button" data-ci="' + i + '" aria-label="' + ch.name + ' ' + ch.c + '장으로 이동">' +
-        ((multi && (i === 0 || lp.chaps[i - 1].b !== ch.b)) ? ch.name + ' ' : '') + ch.c + '장</button>';
+      h += '<button class="lp-chap" type="button" data-ci="' + i + '" aria-label="' + esc(ch.name + ' ' + ch.c + '장으로 이동') + '">' +
+        esc(ch.name + ' ' + ch.c + '장') + '</button>';
     }
     lpEl.chaps.innerHTML = h;
     lpEl.chaps.hidden = false;
