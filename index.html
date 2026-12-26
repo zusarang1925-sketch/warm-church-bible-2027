@@ -337,6 +337,26 @@ a{color:inherit;text-decoration:none}
 .lp-sub{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2);color:var(--ink-2);font-size:calc(12px * var(--fsx,1));font-weight:600;line-height:1.4;text-align:center;word-break:keep-all}
 .lp-sub:active{transform:scale(.985);opacity:.92}
 
+/* AI 성우 낭독 배지 · 준비된 장 칩 · 배경음악 토글 */
+.lp-src{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--green-soft);border:1px solid rgba(62,91,69,.28);color:var(--green);font-size:calc(10px * var(--fsx,1));font-weight:700;letter-spacing:.01em;vertical-align:2px;white-space:nowrap}
+.lp-src[hidden]{display:none}
+.lp-arow{display:flex;align-items:center;gap:7px;margin:8px 0 0;overflow:hidden;flex:0 0 auto}
+.lp-arow[hidden]{display:none}
+.lp-arow-h{flex:0 0 auto;font-size:calc(10.5px * var(--fsx,1));font-weight:700;color:var(--green);letter-spacing:.01em;white-space:nowrap}
+.lp-achips{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.lp-achips::-webkit-scrollbar{display:none}
+.lp-achip{flex:0 0 auto;min-height:34px;padding:5px 11px;border:1px solid rgba(62,91,69,.35);border-radius:999px;background:var(--green-soft);color:var(--green);font-size:calc(11.5px * var(--fsx,1));font-weight:700;white-space:nowrap}
+.lp-achip.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.lp-achip em{font-style:normal;margin-left:4px;padding:1px 5px;border-radius:999px;background:var(--gold-soft);color:var(--gold-2);font-size:calc(9px * var(--fsx,1));vertical-align:1px}
+.lp-achip.on em{background:rgba(255,255,255,.24);color:inherit}
+.lp-bgm.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.lp-bgm.auto{border-color:rgba(176,138,71,.6);background:var(--paper-2);color:var(--gold-2)}
+.lp-bgmvol{color:var(--muted)}
+.lp-bgmvol[hidden]{display:none}
+.lp-brow{display:flex;align-items:center;gap:6px;margin-top:7px;min-height:28px}
+.lp-bnote{flex:1 1 auto;min-width:0;font-size:calc(9.5px * var(--fsx,1));line-height:1.35;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-bnote[hidden]{display:none}
+
 /* 낭독대 */
 .lp-tabs{display:flex;gap:4px;margin-top:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:3px}
 .lp-tabs button{flex:1;font-size:calc(12px * var(--fsx,1));font-weight:600;color:var(--muted);padding:8px 4px;border-radius:8px;transition:background .16s,color .16s}
@@ -929,7 +949,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     </div>
   </section>
 
-  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.17</span></p>
+  <p class="foot">따뜻한 밥상 · 따뜻한 말씀한끼 · 따뜻한교회 2027 성경통독<br>성경전서 개역한글판 © 대한성서공회 1961 (저작권 보호기간 만료) · 개역개정은 공식 링크로 연결<br><a href="privacy.html">개인정보처리방침</a> <span class="ft-ver">v1.5.18</span></p>
 </main>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
@@ -970,6 +990,7 @@ textarea.ev-in{resize:none;font-family:inherit}
       <div>
         <span class="sh-day" id="lpKicker">말씀 듣기</span>
         <span class="sh-date" id="lpSub">1월 1일 금요일</span>
+        <span class="lp-src" id="lpSrc" hidden>🎙️ AI 성우 낭독</span>
       </div>
       <button class="sh-x" id="lpClose" type="button" aria-label="닫기">✕</button>
     </div>
@@ -980,6 +1001,10 @@ textarea.ev-in{resize:none;font-family:inherit}
       <button id="lpTabPaste" type="button" role="tab">내 본문</button>
     </div>
     <div class="lp-chaps" id="lpChaps" role="group" aria-label="장 이동" hidden></div>
+    <div class="lp-arow" id="lpAudioRow" hidden>
+      <span class="lp-arow-h">🎙️ AI 성우 낭독</span>
+      <div class="lp-achips" id="lpAudioChips" role="group" aria-label="AI 성우 낭독 장"></div>
+    </div>
     <div class="lp-paste" id="lpPasteBox" hidden>
       <div class="lp-paste-h">
         <span>읽고 싶은 본문을 붙여넣으세요.</span>
@@ -1013,6 +1038,11 @@ textarea.ev-in{resize:none;font-family:inherit}
         <button class="lp-chip" type="button" data-rate="2" data-fast="1">2.0x</button>
         <button class="lp-chip" type="button" data-rate="2.5" data-fast="1">2.5x</button>
         <button class="lp-voice" type="button" id="lpVoiceBtn">목소리 고르기</button>
+      </div>
+      <div class="lp-brow" role="group" aria-label="배경음악">
+        <button class="lp-chip lp-bgm" type="button" id="lpBgmBtn" aria-pressed="false">🎵 배경음악 OFF</button>
+        <button class="lp-chip lp-bgmvol" type="button" id="lpBgmVol" hidden>음량 보통</button>
+        <span class="lp-bnote" id="lpBgmNote">잔잔한 펠트 피아노 · 속독 1.5x↑이면 자동으로 꺼짐</span>
       </div>
     </div>
   </div>
@@ -2416,8 +2446,13 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (lp.mode === 'bible') {
       var day = (lp.day == null) ? todayIdx : lp.day;
       if (sub) { sub.hidden = true; }
-      if (kicker) { kicker.textContent = dateLabel(day); }
-      lpEl.title.textContent = chapterText(day);
+      if (lp.single) {
+        if (kicker) { kicker.textContent = '말씀 듣기'; }
+        lpEl.title.textContent = BOOKS[lp.single.b][0] + ' ' + lp.single.c + '장';
+      } else {
+        if (kicker) { kicker.textContent = dateLabel(day); }
+        lpEl.title.textContent = chapterText(day);
+      }
     } else {
       if (sub) { sub.hidden = false; sub.textContent = dateLabel(todayIdx); }
       if (kicker) { kicker.textContent = '말씀 듣기'; }
@@ -2588,26 +2623,35 @@ textarea.ev-in{resize:none;font-family:inherit}
     return out.length ? out : [s];
   }
 
+  /* 한 장(책 bi · 장 c)의 절 단위 아이템 — 통독표의 날과 AI 성우 단일 장이 함께 쓴다 */
+  function lpChapterItems(data, bi, c, ci) {
+    var items = [], name = BOOKS[bi][0], v, verses, txt, sp, parts, total = 0;
+    items.push({ hd: true, txt: name + ' ' + c + '장', sp: name + ' ' + koNum(c) + ' 장', gap: 620, b: bi, c: c, ci: ci });
+    verses = (data.chapters[c - 1] || []);
+    for (v = 1; v <= verses.length; v++) {
+      txt = verses[v - 1];
+      sp = lpSpeech(txt);
+      parts = lpParts(sp);
+      items.push({ lab: String(v), txt: txt, sp: sp, parts: parts.length > 1 ? parts : null, gap: 380, b: bi, c: c, v: v, ci: ci });
+      total++;
+    }
+    return { items: items, total: total };
+  }
+
   /* 그날 배정된 장 전체를 절 단위 아이템으로 만든다 */
   function lpBibleData(day) {
     var segs = PLAN[day], jobs = [], k;
     if (!segs) { return Promise.reject(new Error('no plan')); }
     for (k = 0; k < segs.length; k++) { jobs.push(loadBook(segs[k][0])); }
     return Promise.all(jobs).then(function (list) {
-      var items = [], chaps = [], ci = 0, kk, c, v, sg, data, name, verses, txt, sp, parts, total = 0;
+      var items = [], chaps = [], ci = 0, kk, c, sg, data, name, res, total = 0;
       for (kk = 0; kk < segs.length; kk++) {
         sg = segs[kk]; data = list[kk]; name = BOOKS[sg[0]][0];
         for (c = sg[1]; c <= sg[2]; c++) {
           chaps.push({ b: sg[0], c: c, name: name, first: items.length });
-          items.push({ hd: true, txt: name + ' ' + c + '장', sp: name + ' ' + koNum(c) + ' 장', gap: 620, b: sg[0], c: c, ci: ci });
-          verses = (data.chapters[c - 1] || []);
-          for (v = 1; v <= verses.length; v++) {
-            txt = verses[v - 1];
-            sp = lpSpeech(txt);
-            parts = lpParts(sp);
-            items.push({ lab: String(v), txt: txt, sp: sp, parts: parts.length > 1 ? parts : null, gap: 380, b: sg[0], c: c, v: v, ci: ci });
-            total++;
-          }
+          res = lpChapterItems(data, sg[0], c, ci);
+          items = items.concat(res.items);
+          total += res.total;
           ci++;
         }
       }
@@ -2714,6 +2758,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     reader: $('lpReader'), msg: $('lpMsg'), failAudio: $('lpFailAudio'), voices: $('lpVoices'),
     play: $('lpPlay'), prev: $('lpPrev'), next: $('lpNext'), pos: $('lpPos'), stat: $('lpStat'),
     fill: $('lpFill'), set: $('lpSet'), rate: $('lpRate'), voiceBtn: $('lpVoiceBtn'), title: $('lpTitle'),
+    src: $('lpSrc'), arow: $('lpAudioRow'), achips: $('lpAudioChips'), bgm: $('lpBgmBtn'), bgmVol: $('lpBgmVol'),
     mini: $('miniBar'), miniK: $('miniK'), miniT: $('miniT'), miniPlay: $('miniPlay'),
     miniOpen: $('miniOpen'), miniClose: $('miniClose')
   };
@@ -2722,7 +2767,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     mode: 'guide', items: [], idx: 0, playing: false, paused: false, done: false,
     session: 0, utt: 0, timer: 0, watch: 0, heard: false, startAt: 0, lastEnd: 0,
     rate: 1, voiceURI: '', broken: false,
-    day: null, chaps: [], total: 0, load: 0
+    day: null, chaps: [], total: 0, load: 0, single: null, audioSrc: ''
   };
   var koVoices = [], lpWakeLock = null, lpManualScroll = 0;
 
@@ -2753,16 +2798,384 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (lt && lpEl.text) { lpEl.text.value = lt; }
   } catch (e) { /* 저장소 예외 */ }
 
+  /* ══════════════════════════════════════════════════════════
+     AI 성우 낭독 (media/audio/*.mp3) — 준비된 장은 MP3로, 나머지는 기기 음성으로
+     · manifest.json: { "chapters": { "잠언-19": {book, chapter, file, seconds, date, ...} } }
+     · 배속(0.8x~2.5x)은 playbackRate에 그대로, preservesPitch=true로 목소리 높낮이 유지
+     · media/audio/*.mp3·manifest는 서비스워커 캐시에서 제외 (앱 설치 용량 보호, 매일 추가 반영)
+     ══════════════════════════════════════════════════════════ */
+  var LP_AUDIO_DIR = 'media/audio/';
+  var lpAudioMap = null;   /* null: 아직 불러오지 않음 */
+  var lpAudioReq = null;
+  var lpAudio = null;
+  var lpChunkTimer = 0;
+  var lpAud = { active: false, key: '', src: '', sid: 0, from: 0, to: 0, lens: [], tot: 0, ratio: 0, pendingSeek: false, failed: {} };
+
+  function lpTodayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  function lpLoadAudioManifest() {
+    if (lpAudioMap) { return Promise.resolve(lpAudioMap); }
+    if (lpAudioReq) { return lpAudioReq; }
+    lpAudioReq = fetch(LP_AUDIO_DIR + 'manifest.json', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+      .then(function (d) {
+        var ch = (d && d.chapters && typeof d.chapters === 'object') ? d.chapters : {};
+        lpAudioMap = ch;
+        lpRenderAudioChips();
+        lpUI();
+        return lpAudioMap;
+      })
+      .catch(function () { lpAudioMap = {}; return lpAudioMap; });
+    return lpAudioReq;
+  }
+
+  function lpAudioKey(it) {
+    if (!it || it.b == null || it.c == null) { return ''; }
+    return BOOKS[it.b][0] + '-' + it.c;
+  }
+
+  function lpAudioEntry(it) {
+    var k = lpAudioKey(it);
+    if (!k || !lpAudioMap) { return null; }
+    var e = lpAudioMap[k];
+    return (e && e.file) ? e : null;
+  }
+
+  /* 장 하나(성경 모드) → 그 장의 첫·마지막 아이템 */
+  function lpAudioBounds(idx) {
+    var it = lp.items[idx];
+    if (!it || it.b == null || it.c == null) { return null; }
+    var a = idx, z = idx, n = lp.items.length;
+    while (a > 0 && lp.items[a - 1].b === it.b && lp.items[a - 1].c === it.c) { a--; }
+    while (z < n - 1 && lp.items[z + 1].b === it.b && lp.items[z + 1].c === it.c) { z++; }
+    return { a: a, z: z, key: lpAudioKey(it) };
+  }
+
+  function lpApplyAudioRate(a) {
+    if (!a) { return; }
+    try {
+      a.playbackRate = Math.max(0.8, Math.min(LP_RATE_MAX, lp.rate || 1));
+      a.preservesPitch = true;
+      a.mozPreservesPitch = true;
+      a.webkitPreservesPitch = true;
+    } catch (e) { /* 무시 */ }
+  }
+
+  function lpAudioEl() {
+    if (lpAudio) { return lpAudio; }
+    var a = new Audio();
+    a.preload = 'auto';
+    try { a.setAttribute('playsinline', ''); a.playsInline = true; } catch (e) { /* 무시 */ }
+    a.addEventListener('loadedmetadata', function () {
+      lpApplyAudioRate(a);
+      if (lpAud.pendingSeek) {
+        lpAud.pendingSeek = false;
+        try {
+          if (lpAud.ratio > 0.001 && a.duration > 0) { a.currentTime = Math.min(a.duration - 0.4, lpAud.ratio * a.duration); }
+        } catch (e) { /* 무시 */ }
+      }
+      lpAudioTick();
+    });
+    a.addEventListener('timeupdate', lpAudioTick);
+    a.addEventListener('ended', lpAudioEnded);
+    a.addEventListener('error', function () { lpAudioBroken(); });
+    lpAudio = a;
+    return a;
+  }
+
+  /* AI 성우 MP3로 한 장 재생 시작 — MP3가 없는 장이면 false(기기 음성으로 자동 폴백) */
+  function lpAudioStart(idx) {
+    if (lp.mode !== 'bible') { return false; }
+    var bd = lpAudioBounds(idx);
+    if (!bd) { return false; }
+    var e = lpAudioMap && lpAudioMap[bd.key];
+    if (!e || !e.file) { return false; }
+    if (lpAud.failed[bd.key]) { return false; }   /* 이 세션에서 불러오지 못한 장은 기기 음성으로 */
+    var a = lpAudioEl();
+    var src = LP_AUDIO_DIR + e.file;
+    lp.session++;
+    var sid = lp.session;
+    lp.idx = Math.max(bd.a, idx);
+    lp.done = false;
+    lp.audioSrc = bd.key;
+    lpAud.active = true; lpAud.key = bd.key; lpAud.sid = sid;
+    lpAud.from = bd.a; lpAud.to = bd.z;
+    /* 글자 수 비율 — 절 단위 하이라이트·이어듣기 위치 계산용 */
+    var i, it, L, k;
+    lpAud.lens = []; lpAud.tot = 0;
+    for (i = bd.a; i <= bd.z; i++) {
+      it = lp.items[i];
+      L = Math.max(4, String(it.sp || it.txt || '').length);
+      lpAud.lens.push(L);
+      lpAud.tot += L;
+    }
+    var pre = 0;
+    for (k = 0; k < lp.idx - bd.a && k < lpAud.lens.length; k++) { pre += lpAud.lens[k]; }
+    lpAud.ratio = lpAud.tot ? (pre / lpAud.tot) : 0;
+
+    if (lpAud.src !== src) {
+      lpAud.src = src;
+      lpAud.pendingSeek = true;
+      try { a.src = src; a.load(); } catch (err) { /* 무시 */ }
+    } else {
+      lpApplyAudioRate(a);
+      try {
+        if (a.readyState >= 1 && a.duration > 0) {
+          lpAud.pendingSeek = false;
+          a.currentTime = lpAud.ratio > 0.001 ? Math.min(a.duration - 0.4, lpAud.ratio * a.duration) : 0;
+        } else { lpAud.pendingSeek = true; }
+      } catch (err) { lpAud.pendingSeek = true; }
+    }
+    lp.playing = true; lp.paused = false;
+    lp.heard = true;
+    lp.startAt = Date.now();
+    lpWake(true);
+    lpHL(true); lpUI();
+    lpApplyAudioRate(a);
+    var pr = null;
+    try { pr = a.play(); } catch (err) { pr = null; }
+    if (pr && pr.catch) {
+      pr.catch(function () {
+        if (sid !== lp.session || !lpAud.active) { return; }
+        if (lp.playing && !lp.paused) {
+          /* 휴대폰 정책으로 막혔을 때: 같은 자리를 기기 음성으로 이어 읽는다 */
+          lpAud.active = false; lp.audioSrc = '';
+          lpMsg('성우 음성을 바로 시작하지 못해 기기 음성으로 이어 드려요.', true);
+          lpSayTts(lp.idx, false);
+        }
+      });
+    }
+    return true;
+  }
+
+  /* 재생을 멈추고 오디오 상태만 풀어 둔다 (소스는 남겨 두어 다음에 다시 받지 않게) */
+  function lpAudioRelease() {
+    lpAud.active = false;
+    lp.audioSrc = '';
+    if (lpAudio) { try { lpAudio.pause(); } catch (e) { /* 무시 */ } }
+  }
+
+  function lpAudioBroken() {
+    if (!lpAud.active) { return; }
+    var sid = lpAud.sid, back = lp.idx;
+    lpAud.failed[lpAud.key] = 1;
+    lpAud.active = false; lp.audioSrc = ''; lpAud.src = '';
+    if (sid !== lp.session) { return; }
+    if (!lp.playing || lp.paused) { return; }
+    lpMsg('성우 음성을 불러오지 못해 기기 음성으로 이어 드려요.', true);
+    lpSayTts(back, false);
+  }
+
+  function lpAudioTick() {
+    var a = lpAudio;
+    if (!a || !lpAud.active || !lp.playing || lp.paused) { return; }
+    var d = a.duration;
+    if (!(d > 0) || !isFinite(d)) { return; }
+    var r = Math.max(0, Math.min(0.999, a.currentTime / d));
+    var acc = 0, i, ni = lpAud.to;
+    for (i = 0; i < lpAud.lens.length; i++) {
+      acc += lpAud.lens[i];
+      if (r * lpAud.tot < acc) { ni = lpAud.from + i; break; }
+    }
+    if (ni !== lp.idx) {
+      lp.idx = ni;
+      lpSavePos(ni);
+      lpHL(true);
+      lpUI();
+    }
+  }
+
+  function lpAudioEnded() {
+    if (!lpAud.active) { return; }
+    var sid = lpAud.sid;
+    lpAud.active = false;
+    lp.audioSrc = '';
+    if (sid !== lp.session) { return; }
+    if (!lp.playing || lp.paused) { return; }
+    lp.idx = lpAud.to;
+    lpAfter(sid);
+  }
+
+  /* 오늘(또는 지난) AI 성우 낭독이 준비된 장 칩 목록 */
+  function lpRenderAudioChips() {
+    if (!lpEl.arow || !lpEl.achips) { return; }
+    var map = lpAudioMap || {}, keys = [], k;
+    for (k in map) { if (Object.prototype.hasOwnProperty.call(map, k) && map[k] && map[k].file) { keys.push(k); } }
+    if (!keys.length) { lpEl.arow.hidden = true; lpEl.achips.innerHTML = ''; return; }
+    keys.sort(function (x, y) {
+      var a = map[x], b = map[y];
+      var oa = (a.order != null ? a.order : 0), ob = (b.order != null ? b.order : 0);
+      if (oa !== ob) { return oa - ob; }
+      return (String(a.book || '') + ('00' + a.chapter).slice(-3)).localeCompare(String(b.book || '') + ('00' + b.chapter).slice(-3));
+    });
+    var today = lpTodayStr(), html = '', i, e, isToday, on;
+    for (i = 0; i < keys.length; i++) {
+      e = map[keys[i]];
+      on = (lp.audioSrc === keys[i]) || (lp.single && (BOOKS[lp.single.b][0] + '-' + lp.single.c) === keys[i]);
+      isToday = e.date && e.date === today;
+      html += '<button class="lp-achip' + (on ? ' on' : '') + '" type="button" data-ak="' + esc(keys[i]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        esc(e.title || ((e.book || '') + ' ' + e.chapter + '장')) + (isToday ? '<em>오늘</em>' : '') + '</button>';
+    }
+    lpEl.achips.innerHTML = html;
+    lpEl.arow.hidden = false;
+  }
+
+  function lpMarkAudioChips() {
+    if (!lpEl.achips) { return; }
+    var bs = lpEl.achips.querySelectorAll('[data-ak]'), i, k, on;
+    for (i = 0; i < bs.length; i++) {
+      k = bs[i].getAttribute('data-ak');
+      on = (lp.audioSrc === k) || (lp.single && (BOOKS[lp.single.b][0] + '-' + lp.single.c) === k);
+      bs[i].classList.toggle('on', !!on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     배경음악 — 잔잔한 펠트 피아노 (HowWorks ‘Quiet Felt Room’, CC0 1.0)
+     · 🎵 토글(기본 OFF · bgm.v1.enabled에 기억), 음량 기본 0.14(약하게·보통·조금 크게)
+     · 속독(1.5x 이상)이면 부드럽게 페이드아웃하고 자동으로 꺼 둠 — 1.25x 이하로 내리면 다시 페이드인
+     ══════════════════════════════════════════════════════════ */
+  var BGM_FILE = LP_AUDIO_DIR + 'bgm-felt-piano.mp3';
+  var BGM_SPEED_OFF = 1.5;
+  var BGM_VOLS = [0.10, 0.14, 0.20];
+  var BGM_VOL_LABEL = ['약하게', '보통', '조금 크게'];
+  var bgm = { enabled: false, vol: 0.14, el: null, playing: false, timer: 0 };
+
+  try {
+    bgm.enabled = store.getItem('bgm.v1.enabled') === '1';
+    var bgv = parseFloat(store.getItem('bgm.v1.volume'));
+    if (bgv >= 0.05 && bgv <= 0.4) { bgm.vol = bgv; }
+  } catch (e) { /* 저장소 예외 */ }
+
+  function bgmSpeedBlocked() { return (lp.rate || 1) >= BGM_SPEED_OFF; }
+
+  /* 지금 배경음악이 깔려야 하는가 — 듣는 중이고 · 토글이 켜져 있고 · 속독이 아닐 때만 */
+  function bgmWant() { return bgm.enabled && lp.playing && !lp.paused && !bgmSpeedBlocked(); }
+
+  function bgmEl() {
+    if (bgm.el) { return bgm.el; }
+    var a = new Audio();
+    a.preload = 'auto';
+    a.loop = true;
+    try { a.setAttribute('playsinline', ''); } catch (e) { /* 무시 */ }
+    a.src = BGM_FILE;
+    try { a.volume = 0; } catch (e) { /* 무시 */ }
+    bgm.el = a;
+    return a;
+  }
+
+  function bgmFadeTo(target, done) {
+    clearInterval(bgm.timer);
+    var a = bgm.el;
+    if (!a) { if (done) { done(); } return; }
+    var from = 0;
+    try { from = a.volume; } catch (e) { from = 0; }
+    if (Math.abs(target - from) < 0.006) {
+      try { a.volume = Math.max(0, Math.min(1, target)); } catch (e) { /* 무시 */ }
+      if (done) { done(); }
+      return;
+    }
+    var t0 = Date.now(), ms = 700;
+    bgm.timer = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      var v = from + (target - from) * k;
+      try { a.volume = Math.max(0, Math.min(1, v)); } catch (e) { /* 무시 */ }
+      if (k >= 1) {
+        clearInterval(bgm.timer); bgm.timer = 0;
+        if (done) { done(); }
+      }
+    }, 45);
+  }
+
+  function bgmSync() {
+    var want = bgmWant(), a = bgm.el;
+    if (want) {
+      a = bgmEl();
+      if (!bgm.playing) {
+        try { a.volume = 0; } catch (e) { /* 무시 */ }
+        bgm.playing = true;
+        var pr = null;
+        try { pr = a.play(); } catch (e) { pr = null; }
+        if (pr && pr.catch) { pr.catch(function () { bgm.playing = false; }); }
+        bgmFadeTo(bgm.vol);
+      } else {
+        bgmFadeTo(bgm.vol);
+      }
+    } else if (a && bgm.playing) {
+      bgmFadeTo(0, function () {
+        if (!bgmWant()) {
+          try { a.pause(); } catch (e) { /* 무시 */ }
+          bgm.playing = false;
+        }
+      });
+    }
+    bgmUI();
+  }
+
+  function bgmVolIndex() {
+    var i, best = 1, d = 9;
+    for (i = 0; i < BGM_VOLS.length; i++) {
+      if (Math.abs(BGM_VOLS[i] - bgm.vol) < d) { d = Math.abs(BGM_VOLS[i] - bgm.vol); best = i; }
+    }
+    return best;
+  }
+
+  function bgmUI() {
+    var b = lpEl.bgm, v = lpEl.bgmVol;
+    if (!b) { return; }
+    var on = bgm.enabled, blocked = on && bgmSpeedBlocked();
+    b.classList.toggle('on', on && !blocked);
+    b.classList.toggle('auto', blocked);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = !on ? '🎵 배경음악 OFF' : (blocked ? '🎵 속독 중 자동 꺼짐' : '🎵 배경음악 ON');
+    b.setAttribute('aria-label', !on ? '배경음악 켜기 (지금 꺼짐)' : (blocked ? '배경음악 켜 둠 — 속독 중이라 자동으로 꺼 둠' : '배경음악 끄기 (지금 켜짐)'));
+    if (v) {
+      v.hidden = !on;
+      v.textContent = '음량 ' + BGM_VOL_LABEL[bgmVolIndex()];
+    }
+    var note = $('lpBgmNote');
+    if (note) { note.hidden = !!on; }
+  }
+
+  function bgmToggle() {
+    bgm.enabled = !bgm.enabled;
+    try { store.setItem('bgm.v1.enabled', bgm.enabled ? '1' : '0'); } catch (e) { /* 무시 */ }
+    if (bgm.enabled && bgmSpeedBlocked()) {
+      lpMsg('배경음악을 켜 두었어요. 속독(1.5x 이상) 중에는 자동으로 꺼 두고, 1.25x 이하로 내리면 다시 깔아 드려요.');
+    } else if (bgm.enabled) {
+      lpMsg(lp.playing && !lp.paused ? '배경음악을 켰어요. 낭독을 방해하지 않게 은은하게 깔아 드립니다.' : '배경음악을 켰어요. 말씀을 재생하면 은은하게 함께 깔립니다.');
+    } else {
+      lpMsg('배경음악을 껐어요.');
+    }
+    bgmSync();
+  }
+
+  function bgmCycleVol() {
+    var i = (bgmVolIndex() + 1) % BGM_VOLS.length;
+    bgm.vol = BGM_VOLS[i];
+    try { store.setItem('bgm.v1.volume', String(bgm.vol)); } catch (e) { /* 무시 */ }
+    if (bgm.el && bgm.playing) { bgmFadeTo(bgm.vol); }
+    lpMsg('배경음악 음량 — ' + BGM_VOL_LABEL[i]);
+    bgmUI();
+  }
+
+  /* 기기별 한국어 최상위 자연 음성 — 신경망(Natural·Neural)·향상(Enhanced·Premium)을 먼저,
+     Google 한국의·Yuna·Sora·Heami·Sunhi·수현/규리 같은 자연 음성, 전자음(eSpeak·Compact)은 뒤로 */
   function lpScore(v) {
     var n = String(v.name || '').toLowerCase(), s = 50;
-    if (n.indexOf('natural') > -1 || n.indexOf('neural') > -1) { s -= 30; }
+    if (n.indexOf('natural') > -1 || n.indexOf('neural') > -1) { s -= 34; }
     if (n.indexOf('enhanced') > -1 || n.indexOf('premium') > -1) { s -= 26; }
-    if (n.indexOf('google') > -1) { s -= 16; }
-    if (n.indexOf('yuna') > -1 || n.indexOf('sora') > -1 || n.indexOf('suhyun') > -1) { s -= 18; }
-    if (n.indexOf('sunhi') > -1 || n.indexOf('heami') > -1) { s -= 18; }
-    if (n.indexOf('online') > -1) { s -= 12; }
+    if (n.indexOf('google') > -1) { s -= 22; }
+    if (n.indexOf('한국') > -1 || n.indexOf('korean') > -1) { s -= 5; }
+    if (/yuna|유나|sora|소라|suhyun|수현|heami|희미|sunhi|선희|gyuri|규리/.test(n)) { s -= 16; }
+    if (n.indexOf('online') > -1) { s -= 8; }
     if (n.indexOf('samsung') > -1) { s -= 8; }
-    if (v.default) { s -= 4; }
+    if (n.indexOf('espeak') > -1 || n.indexOf('compact') > -1) { s += 24; }
+    if (v.default) { s -= 3; }
     return s;
   }
 
@@ -2894,6 +3307,14 @@ textarea.ev-in{resize:none;font-family:inherit}
     }
     var v = lpVoice();
     lpEl.voiceBtn.textContent = v ? ('🎙 ' + String(v.name).replace(/\s*\(.*$/, '').slice(0, 11)) : '🎙 목소리';
+    /* 듣기 방식 배지 — AI 성우 MP3가 있는 장이면 ‘🎙️ AI 성우 낭독’, 아니면 ‘🔈 기기 음성’ (자동 선택) */
+    if (lpEl.src) {
+      var hasA = (lp.mode === 'bible') && (!!lp.audioSrc || !!lpAudioEntry(it));
+      if (hasA) { lpEl.src.hidden = false; lpEl.src.textContent = '🎙️ AI 성우 낭독'; }
+      else if (lp.mode === 'bible') { lpEl.src.hidden = false; lpEl.src.textContent = '🔈 기기 음성'; }
+      else { lpEl.src.hidden = true; }
+    }
+    lpMarkAudioChips();
     lpEl.mini.classList.toggle('on', lp.playing || lp.paused);
     document.body.classList.toggle('reading', lp.playing || lp.paused);
     lpEl.miniPlay.textContent = running ? '❚❚' : '▶';
@@ -2902,6 +3323,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (lpEl.here) { lpEl.here.hidden = lp.mode !== 'bible'; }
     lpEl.miniT.textContent = lp.broken ? '소리가 나오지 않았어요 — 눌러서 확인' : (it ? it.txt.slice(0, 70) : '재생 준비');
     lpMedia();
+    bgmSync();
   }
 
   function lpSavePos(i) {
@@ -2945,6 +3367,7 @@ textarea.ev-in{resize:none;font-family:inherit}
 
   function lpBuild(mode) {
     lp.mode = mode;
+    lp.single = null;
     if (mode === 'guide') {
       lp.items = lpGuide();
     } else {
@@ -3002,7 +3425,86 @@ textarea.ev-in{resize:none;font-family:inherit}
     } catch (e) { /* 무시 */ }
   }
 
+  /* ══════════════════════════════════════════════════════════
+     기기 음성 낭독 — 문맥 단위(chunk)로 이어 읽는다
+     · 절 번호 없이, 마침표·쉼표·콜론·세미콜론·줄표의 호흡으로 자연스럽게
+     · 연속 절 여러 개를 한 번의 발화로 묶어 cancel() 없이 매끄럽게 이어 읽는다
+     · onboundary(글자 위치) 또는 경과 시간 비율로 지금 읽는 절을 비춘다
+     ══════════════════════════════════════════════════════════ */
+  var LP_CHUNK_CHARS = 170;
+
+  function lpEndPunct(t) {
+    var s = String(t || '').replace(/\s+$/, '');
+    if (!s) { return ''; }
+    return /[.?!。？！,:;—]$/.test(s) ? s : (s + '.');
+  }
+
+  function lpCanChunk(it) {
+    return !!(it && lp.mode !== 'guide');
+  }
+
+  /* idx부터 한 번에 읽을 문맥 묶음 (170자 안팎, 같은 장 안에서만) */
+  function lpChunkAt(idx) {
+    var it = lp.items[idx] || {};
+    var out = { from: idx, to: idx, text: '', items: [], starts: [], ends: [] };
+    if (!lpCanChunk(it) || it.hd) {
+      out.text = it.sp || it.txt || '';
+      out.items = [idx]; out.starts = [0]; out.ends = [out.text.length];
+      return out;
+    }
+    var i = idx, n = lp.items.length, buf = '', cur, piece, base;
+    while (i < n) {
+      cur = lp.items[i];
+      if (!cur || cur.hd) { break; }
+      if (i > idx) {
+        if (cur.b !== it.b || cur.c !== it.c) { break; }
+        /* 성우 MP3가 준비된 장이면 TTS로 섞지 않고 여기서 끊는다 (그 장은 자동으로 MP3 재생) */
+        if (cur.b != null && lpAudioEntry(cur)) { break; }
+      }
+      piece = lpEndPunct(cur.sp || cur.txt || '');
+      if (!piece) { break; }
+      if (buf && buf.length + 1 + piece.length > LP_CHUNK_CHARS) { break; }
+      base = buf ? buf.length + 1 : 0;
+      if (buf) { buf += ' '; }
+      buf += piece;
+      out.items.push(i);
+      out.starts.push(base);
+      out.ends.push(buf.length);
+      out.to = i;
+      i++;
+    }
+    out.text = buf;
+    return out;
+  }
+
+  function lpChunkItem(chunk, ci) {
+    var k;
+    for (k = chunk.items.length - 1; k >= 0; k--) {
+      if (ci >= chunk.starts[k]) { return chunk.items[k]; }
+    }
+    return chunk.from;
+  }
+
+  /* 문맥 묶음 사이 호흡 — 한 절씩 끊을 때보다 살짝 길게, 속독에서는 짧게 */
+  function lpChunkGap() {
+    var r = Math.max(0.8, Math.min(LP_RATE_MAX, lp.rate || 1));
+    if (r >= 1.8) { return 110; }
+    if (r >= 1.5) { return 150; }
+    if (r <= 1) { return 230; }
+    return 190;
+  }
+
   function lpSay(i, chain) {
+    if (!lp.items.length) { return; }
+    if (i >= lp.items.length) { lpFinish(); return; }
+    clearTimeout(lp.timer);
+    /* AI 성우 MP3가 준비된 장이면 MP3로 재생 (배속 연동·음높이 유지). 없으면 기기 음성으로 자동 폴백 */
+    if (lpAudioStart(i)) { return; }
+    if (lpAud.active) { lpAudioRelease(); }
+    lpSayTts(i, chain);
+  }
+
+  function lpSayTts(i, chain) {
     if (!sp) { lpFail('nosupport'); return; }
     if (!lp.items.length) { return; }
     if (i >= lp.items.length) { lpFinish(); return; }
@@ -3012,91 +3514,111 @@ textarea.ev-in{resize:none;font-family:inherit}
     var uid = ++lp.utt;   /* 발화 번호 — 취소된 이전 발화의 콜백을 걸러낸다 */
     lp.idx = Math.max(0, i);
     lp.done = false;
-    var it = lp.items[lp.idx] || {};
-    /* 한 절은 긴 경우 여러 토막으로 읽되, 하이라이트·이어듣기는 절 하나로 묶는다 */
-    var parts = (it.parts && it.parts.length) ? it.parts : [it.sp || it.txt || ''];
-    var pi = 0, started = false, fresh = !chain;
+    var chunk = lpChunkAt(lp.idx);
+    if (!chunk.text) { lpFail('utter'); return; }
+    var u;
+    try { u = new SpeechSynthesisUtterance(chunk.text); } catch (e) { lpFail('utter'); return; }
+    var v = lpVoice();
+    /* 기기에 따라 voice 지정이 거부될 수 있다 — 실패해도 lang으로 계속 읽는다 */
+    if (v) {
+      try { u.voice = v; } catch (e) { /* 무시 */ }
+      u.lang = v.lang || 'ko-KR';
+    } else { u.lang = 'ko-KR'; }
+    u.rate = lpEffRate();
+    u.pitch = 0.97;
+    u.volume = 1;
+    var started = false, fresh = !chain;
+    var cps = 5.6 * u.rate;   /* 글자/초 어림값 — onboundary가 오면 그 글자 위치를 기준으로 다시 잡는다 */
+    var lastBase = 0, lastAt = Date.now();
 
-    function speakPart() {
-      if (sid !== lp.session) { return; }
-      if (pi >= parts.length) { lpAfter(sid); return; }
-      var u;
-      try { u = new SpeechSynthesisUtterance(parts[pi]); } catch (e) { lpFail('utter'); return; }
-      var v = lpVoice();
-      /* 기기에 따라 voice 지정이 거부될 수 있다 — 실패해도 lang으로 계속 읽는다 */
-      if (v) {
-        try { u.voice = v; } catch (e) { /* 무시 */ }
-        u.lang = v.lang || 'ko-KR';
-      } else { u.lang = 'ko-KR'; }
-      u.rate = lpEffRate();
-      u.pitch = 0.97;
-      u.volume = 1;
-      started = false;
-      u.onstart = function () {
-        if (sid !== lp.session || uid !== lp.utt) { return; }
-        started = true;
-        clearTimeout(lp.watch);
-        lp.heard = true; lp.playing = true; lp.paused = false; lp.startAt = Date.now(); lpUI();
-      };
-      u.onend = function () {
-        if (sid !== lp.session || uid !== lp.utt) { return; }
-        clearTimeout(lp.watch);
-        pi++;
-        /* 토막 사이도 엔진이 이벤트를 정리할 틈을 20ms 준다 */
-        lp.timer = setTimeout(function () {
-          if (sid !== lp.session || uid !== lp.utt) { return; }
-          speakPart();
-        }, 20);
-      };
-      u.onerror = function (ev) {
-        if (sid !== lp.session || uid !== lp.utt) { return; }
-        var er = (ev && ev.error) || '';
-        if (er === 'interrupted' || er === 'canceled') { return; }
-        lpFail(er);
-      };
-      lp.startAt = Date.now();
-      if (pi === 0) { lpUI(); lpHL(true); }
-      var firstPush = fresh;
-      fresh = false;
+    function markChunk(ci) {
+      var ni = lpChunkItem(chunk, ci);
+      if (ni !== lp.idx) {
+        lp.idx = ni;
+        lpSavePos(ni);
+        lpHL(true);
+        lpUI();
+      }
+    }
 
-      /* 발화가 시작되지 않으면 2.5초 뒤 조용한 안내만 (저절로 다시 읽지 않는다 — 중복 낭독 방지) */
-      function watch() {
-        clearTimeout(lp.watch);
-        lp.watch = setTimeout(function () {
-          if (sid !== lp.session || uid !== lp.utt || started) { return; }
-          var busy = false;
-          try { busy = !!(sp.speaking || sp.pending); } catch (e) { busy = false; }
-          if (busy) { return; }
-          lpMsg('음성 재생이 잠시 멈춘 것 같아요. 재생 단추를 한 번 더 눌러 주세요.', true);
-        }, 2500);
-      }
+    u.onstart = function () {
+      if (sid !== lp.session || uid !== lp.utt) { return; }
+      started = true;
+      clearTimeout(lp.watch);
+      lp.heard = true; lp.playing = true; lp.paused = false; lp.startAt = Date.now();
+      lastBase = 0; lastAt = Date.now();
+      lpUI();
+    };
+    u.onboundary = function (ev) {
+      if (sid !== lp.session || uid !== lp.utt) { return; }
+      var ci = (ev && typeof ev.charIndex === 'number') ? ev.charIndex : -1;
+      if (ci < 0) { return; }
+      lastBase = ci; lastAt = Date.now();
+      markChunk(ci);
+    };
+    /* onboundary를 주지 않는 기기: 경과 시간으로 글자 위치를 어림해 절을 비춘다 */
+    function tick() {
+      if (sid !== lp.session || uid !== lp.utt || !started) { return; }
+      if (lp.paused) { lastAt = Date.now(); return; }
+      var ci = lastBase + ((Date.now() - lastAt) / 1000) * cps;
+      if (ci > chunk.text.length - 1) { ci = chunk.text.length - 1; }
+      markChunk(ci);
+    }
+    clearInterval(lpChunkTimer);
+    lpChunkTimer = setInterval(tick, 320);
 
-      var busy = false;
-      try { busy = !!(sp.speaking || sp.pending); } catch (e) { busy = false; }
-      if (!busy) {
-        try { sp.speak(u); } catch (e) { lpFail('speak'); return; }
-        watch();
-        return;
-      }
-      if (firstPush) {
-        /* 사용자가 방금 누른 재생: 남아 있던 소리를 정리하고 시작 */
-        try { sp.cancel(); } catch (e) { /* 무시 */ }
-        lp.timer = setTimeout(function () {
-          if (sid !== lp.session || uid !== lp.utt) { return; }
-          try { sp.speak(u); } catch (e) { lpFail('speak'); return; }
-          watch();
-        }, 120);
-        return;
-      }
-      /* 절에서 절로 이어 읽기: 엔진을 끊지 않고, 잠깐 뒤 그대로 큐에 넣는다 */
+    u.onend = function () {
+      if (sid !== lp.session || uid !== lp.utt) { return; }
+      clearTimeout(lp.watch);
+      clearInterval(lpChunkTimer);
+      lp.idx = chunk.to;
+      lpAfter(sid);
+    };
+    u.onerror = function (ev) {
+      if (sid !== lp.session || uid !== lp.utt) { return; }
+      clearInterval(lpChunkTimer);
+      var er = (ev && ev.error) || '';
+      if (er === 'interrupted' || er === 'canceled') { return; }
+      lpFail(er);
+    };
+    lp.startAt = Date.now();
+    lpUI(); lpHL(true);
+
+    /* 발화가 시작되지 않으면 2.5초 뒤 조용한 안내만 (저절로 다시 읽지 않는다 — 중복 낭독 방지) */
+    function watch() {
+      clearTimeout(lp.watch);
+      lp.watch = setTimeout(function () {
+        if (sid !== lp.session || uid !== lp.utt || started) { return; }
+        var busy = false;
+        try { busy = !!(sp.speaking || sp.pending); } catch (e) { busy = false; }
+        if (busy) { return; }
+        lpMsg('음성 재생이 잠시 멈춘 것 같아요. 재생 단추를 한 번 더 눌러 주세요.', true);
+      }, 2500);
+    }
+
+    var busy = false;
+    try { busy = !!(sp.speaking || sp.pending); } catch (e) { busy = false; }
+    if (!busy) {
+      try { sp.speak(u); } catch (e) { lpFail('speak'); return; }
+      watch();
+      return;
+    }
+    if (fresh) {
+      /* 사용자가 방금 누른 재생: 남아 있던 소리를 정리하고 시작 */
+      try { sp.cancel(); } catch (e) { /* 무시 */ }
       lp.timer = setTimeout(function () {
         if (sid !== lp.session || uid !== lp.utt) { return; }
         try { sp.speak(u); } catch (e) { lpFail('speak'); return; }
         watch();
-      }, 30);
+      }, 120);
+      return;
     }
-    fresh = !chain;
-    speakPart();
+    /* 문맥 묶음에서 다음 묶음으로: 엔진을 끊지 않고, 잠깐 뒤 그대로 큐에 넣는다 */
+    lp.timer = setTimeout(function () {
+      if (sid !== lp.session || uid !== lp.utt) { return; }
+      try { sp.speak(u); } catch (e) { lpFail('speak'); return; }
+      watch();
+    }, 30);
   }
 
   function lpAfter(sid) {
@@ -3104,9 +3626,11 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (lp.idx >= lp.items.length - 1) { lpFinish(); return; }
     var it = lp.items[lp.idx], nx = lp.items[lp.idx + 1];
     lpSavePos(lp.idx + 1);
-    /* 성경 낭독은 절 단위로 호흡을 계산하고, 안내·붙여넣기 본문은 원래 간격을 따른다 */
+    /* 성경 낭독: 같은 장 안의 다음 묶음은 문맥 호흡, 장이 바뀔 때는 장 전환 호흡.
+       안내·붙여넣기 본문은 원래 간격을 따른다 */
     var bible = it.b != null;
-    var g = bible ? lpBridgeGap(it, nx) : 0;
+    var same = bible && nx && !nx.hd && nx.b === it.b && nx.c === it.c;
+    var g = bible ? (same ? lpChunkGap() : lpBridgeGap(it, nx)) : 0;
     lp.timer = setTimeout(function () {
       if (sid !== lp.session) { return; }
       if (!lp.playing || lp.paused) { return; }
@@ -3118,6 +3642,9 @@ textarea.ev-in{resize:none;font-family:inherit}
     lp.session++;
     lp.playing = false; lp.paused = false; lp.done = true;
     clearTimeout(lp.timer);
+    clearInterval(lpChunkTimer);
+    if (lpAudio) { try { lpAudio.pause(); } catch (e) { /* 무시 */ } }
+    lpAud.active = false; lp.audioSrc = '';
     try { sp.cancel(); } catch (e) { /* 무시 */ }
     lpWake(false);
     lpUI();
@@ -3130,6 +3657,9 @@ textarea.ev-in{resize:none;font-family:inherit}
     lp.session++;
     lp.playing = false; lp.paused = false; lp.broken = true;
     clearTimeout(lp.timer);
+    clearInterval(lpChunkTimer);
+    if (lpAudio) { try { lpAudio.pause(); } catch (e) { /* 무시 */ } }
+    lpAud.active = false; lp.audioSrc = '';
     try { sp.cancel(); } catch (e) { /* 무시 */ }
     lpWake(false);
     lpUI();
@@ -3138,7 +3668,6 @@ textarea.ev-in{resize:none;font-family:inherit}
   }
 
   function lpToggle() {
-    if (!sp) { lpFail('nosupport'); return; }
     lpReadVoices();
     if (lp.playing && !lp.paused) { lpPause(); return; }
     if (!lp.items.length) {
@@ -3149,6 +3678,19 @@ textarea.ev-in{resize:none;font-family:inherit}
       lpMsg(lp.mode === 'text' ? '먼저 본문을 붙여넣고 ‘읽기 시작’을 눌러 주세요.' : '읽을 문장이 없어요. 잠시 뒤 다시 눌러 주세요.', true);
       return;
     }
+    /* 멈춰 둔 AI 성우 음성은 그 자리에서 이어 듣는다 */
+    if (lp.playing && lp.paused && lpAud.active && lpAudio) {
+      lp.paused = false; lp.playing = true; lp.broken = false;
+      lpWake(true);
+      lpApplyAudioRate(lpAudio);
+      var apr = null;
+      try { apr = lpAudio.play(); } catch (err) { apr = null; }
+      if (apr && apr.catch) { apr.catch(function () { lpAudioBroken(); }); }
+      lpMsg('');
+      lpUI();
+      return;
+    }
+    if (!sp && !(lp.mode === 'bible' && lpAudioEntry(lp.items[lp.idx] || {}))) { lpFail('nosupport'); return; }
     if (lp.broken) { lp.broken = false; if (lpEl.failAudio) { lpEl.failAudio.hidden = true; } lpMsg(''); }
     lp.playing = true; lp.paused = false; lp.heard = false;
     lpWake(true);
@@ -3157,9 +3699,19 @@ textarea.ev-in{resize:none;font-family:inherit}
   }
 
   function lpPause() {
+    if (lpAud.active && lpAudio) {
+      /* AI 성우 음성은 그 자리에서 멈춰 두었다가 다시 누르면 이어서 재생 */
+      try { lpAudio.pause(); } catch (e) { /* 무시 */ }
+      lp.paused = true; lp.playing = true;
+      clearTimeout(lp.timer);
+      lpUI();
+      lpMsg('잠시 멈췄어요. 다시 누르면 이어서 들려 드려요.');
+      return;
+    }
     lp.paused = true; lp.playing = true;
     lp.session++;
     clearTimeout(lp.timer);
+    clearInterval(lpChunkTimer);
     try { sp.cancel(); } catch (e) { /* 무시 */ }
     lpWake(false);
     lpUI();
@@ -3170,6 +3722,11 @@ textarea.ev-in{resize:none;font-family:inherit}
     lp.session++;
     lp.playing = false; lp.paused = false; lp.done = false;
     clearTimeout(lp.timer);
+    clearInterval(lpChunkTimer);
+    if (lpAudio) {
+      try { lpAudio.pause(); lpAudio.currentTime = 0; } catch (e) { /* 무시 */ }
+    }
+    lpAud.active = false; lp.audioSrc = ''; lpAud.pendingSeek = false;
     try { sp.cancel(); } catch (e) { /* 무시 */ }
     lpWake(false);
     lpMsg('');
@@ -3184,17 +3741,27 @@ textarea.ev-in{resize:none;font-family:inherit}
     var was = lp.playing && !lp.paused;
     lp.idx = n; lp.done = false;
     lpSavePos(n);
-    if (was) { lpSay(n); } else { lpHL(true); lpUI(); }
+    if (was) { lpSay(n); }
+    else {
+      if (lpAud.active) { lpAudioRelease(); }
+      lpHL(true); lpUI();
+    }
   }
 
   function lpSetRate(v) {
     var was = lp.playing && !lp.paused;
     lp.rate = lpSnapRate(Math.max(0.8, Math.min(LP_RATE_MAX, v)));
     try { store.setItem('listen.rate.v1', String(lp.rate)); } catch (e) { /* 무시 */ }
-    /* 듣던 문장을 끊지 않는다 — 새 배속은 다음 절부터 적용된다 */
-    if (lp.rate >= 1.8) { lpMsg('속독 모드 ' + lpRateText(lp.rate) + ' — 문장 사이 쉼도 짧아집니다.' + (was ? ' 지금 읽는 문장이 끝나면 다음 절부터 적용됩니다.' : '')); }
-    else if (lp.rate >= 1.5) { lpMsg('빠르게 ' + lpRateText(lp.rate) + (was ? ' — 다음 절부터 적용됩니다.' : ' — 따라 읽기 어려우면 한 단계 낮춰 보세요.')); }
-    else { lpMsg((was ? '다음 절부터 ' : '') + lpRateText(lp.rate) + '로 읽습니다.'); }
+    var live = lpAud.active && lpAudio;
+    if (live) { lpApplyAudioRate(lpAudio); }
+    var tail = '';
+    if (was) { tail = live ? ' 지금 바로 바뀝니다.' : ' 지금 읽는 문장이 끝나면 다음 절부터 적용됩니다.'; }
+    if (lp.rate >= 1.8) { lpMsg('속독 모드 ' + lpRateText(lp.rate) + ' — 문장 사이 쉼도 짧아집니다.' + tail); }
+    else if (lp.rate >= 1.5) { lpMsg('빠르게 ' + lpRateText(lp.rate) + (was ? (live ? ' — 지금 바로 바뀝니다.' : ' — 다음 절부터 적용됩니다.') : ' — 따라 읽기 어려우면 한 단계 낮춰 보세요.')); }
+    else { lpMsg((was ? (live ? '' : '다음 절부터 ') : '') + lpRateText(lp.rate) + '로 읽습니다.'); }
+    if (bgm.enabled) {
+      lpMsg(lpEl.msg.textContent + (bgmSpeedBlocked() ? ' 🎵 속독 중이라 배경음악은 자동으로 꺼 둡니다.' : (was ? ' 🎵 배경음악도 은은하게 깔립니다.' : '')));
+    }
     lpUI();
   }
 
@@ -3275,6 +3842,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   function lpOpenBible(day, autoplay) {
     day = (day == null) ? todayIdx : day;
     lp.day = day;
+    lp.single = null;
     lpEl.wrap.hidden = false;
     document.body.classList.add('locked');
     lpSetTab('bible');
@@ -3289,7 +3857,9 @@ textarea.ev-in{resize:none;font-family:inherit}
     if (lpEl.failAudio) { lpEl.failAudio.hidden = true; }
     lpUI();
     var tok = ++lp.load;
-    lpBibleData(day).then(function (res) {
+    /* 성경 본문과 AI 성우 목록을 함께 불러온다 (목록이 없으면 기기 음성으로 자동 폴백) */
+    Promise.all([lpBibleData(day), lpLoadAudioManifest()]).then(function (all) {
+      var res = all[0];
       if (tok !== lp.load) { return; }
       lp.items = res.items;
       lp.total = res.total;
@@ -3310,6 +3880,51 @@ textarea.ev-in{resize:none;font-family:inherit}
       if (rb) { rb.addEventListener('click', function () { lpOpenBible(day, false); }); }
       lpMsg('본문을 불러오지 못했어요. ‘다시 시도’를 눌러 주세요.', true);
       if (lpEl.failAudio) { lpEl.failAudio.hidden = false; }
+    });
+  }
+
+  /* AI 성우 낭독이 준비된 장 하나를 낭독대로 올린다 (예: 잠언 19장) */
+  function lpOpenAudioChapter(key, autoplay) {
+    var e = lpAudioMap && lpAudioMap[key];
+    if (!e) { return; }
+    var bi = BOOKIDX[e.book];
+    var c = parseInt(e.chapter, 10);
+    if (bi == null || !(c > 0)) { return; }
+    lp.day = chDay[bstart[bi] + c - 1];
+    lp.single = { b: bi, c: c };
+    lpEl.wrap.hidden = false;
+    document.body.classList.add('locked');
+    lpSetTab('bible');
+    lpReadVoices();
+    lpStop();
+    lp.mode = 'bible';
+    lp.items = []; lp.idx = 0; lp.done = false; lp.broken = false; lp.total = 0;
+    lp.chaps = [];
+    lpHead();
+    lpEl.reader.innerHTML = '<p class="lp-load">말씀을 불러오는 중입니다…</p>';
+    lpEl.msg.textContent = '';
+    if (lpEl.failAudio) { lpEl.failAudio.hidden = true; }
+    lpUI();
+    var tok = ++lp.load;
+    loadBook(bi).then(function (data) {
+      if (tok !== lp.load) { return; }
+      if (!data || !data.chapters || !data.chapters[c - 1]) { throw new Error('no chapter'); }
+      var res = lpChapterItems(data, bi, c, 0);
+      lp.items = res.items;
+      lp.total = res.total;
+      lp.chaps = [{ b: bi, c: c, name: BOOKS[bi][0], first: 0 }];
+      lp.idx = 0;
+      lpRender();
+      lpChaps(lp.chaps);
+      lpHL(false);
+      lpUI();
+      lpEl.reader.scrollTop = 0;
+      if (autoplay) { setTimeout(function () { if (tok === lp.load) { lpToggle(); } }, 80); }
+    }).catch(function (err) {
+      if (tok !== lp.load) { return; }
+      try { console.error('본문 불러오기 실패', err); } catch (er) { /* 무시 */ }
+      lpEl.reader.innerHTML = '<p class="lp-load">본문을 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.</p>';
+      lpMsg('본문을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.', true);
     });
   }
 
@@ -3356,15 +3971,22 @@ textarea.ev-in{resize:none;font-family:inherit}
     var was = lp.playing && !lp.paused;
     lp.idx = ch.first; lp.done = false;
     lpSavePos(lp.idx);
-    if (was) { lpSay(lp.idx); } else { lpHL(true); lpUI(); }
+    if (was) { lpSay(lp.idx); } else { if (lpAud.active) { lpAudioRelease(); } lpHL(true); lpUI(); }
   });
+  if (lpEl.achips) {
+    lpEl.achips.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-ak]');
+      if (!b) { return; }
+      lpOpenAudioChapter(b.getAttribute('data-ak'), true);
+    });
+  }
   lpEl.here.addEventListener('click', function () {
     var ps = lpEl.reader.querySelectorAll('p.lp-p');
     if (ps[lp.idx]) { try { ps[lp.idx].scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* 무시 */ } }
   });
   lpEl.tabB.addEventListener('click', function () {
-    if (lp.mode === 'bible' && lp.items.length && lp.day === todayIdx) { lpSetTab('bible'); lpUI(); return; }
-    lpOpenBible(lp.day == null ? todayIdx : lp.day, false);
+    if (lp.mode === 'bible' && lp.items.length && !lp.single && lp.day === todayIdx) { lpSetTab('bible'); lpUI(); return; }
+    lpOpenBible(lp.single ? todayIdx : (lp.day == null ? todayIdx : lp.day), false);
   });
   lpEl.close.addEventListener('click', lpCloseSheet);
   lpEl.scrim.addEventListener('click', lpCloseSheet);
@@ -3387,6 +4009,8 @@ textarea.ev-in{resize:none;font-family:inherit}
     var c = ev.target.closest('[data-rate]');
     if (c) { lpSetRate(parseFloat(c.getAttribute('data-rate'))); }
   });
+  if (lpEl.bgm) { lpEl.bgm.addEventListener('click', bgmToggle); }
+  if (lpEl.bgmVol) { lpEl.bgmVol.addEventListener('click', bgmCycleVol); }
 
   lpEl.voiceBtn.addEventListener('click', function () {
     if (!lpEl.voices.hidden) { lpEl.voices.hidden = true; return; }
@@ -3413,7 +4037,7 @@ textarea.ev-in{resize:none;font-family:inherit}
     var was = lp.playing && !lp.paused;
     lp.idx = i; lp.done = false;
     lpSavePos(i);
-    if (was) { lpSay(i); } else { lpHL(true); lpUI(); }
+    if (was) { lpSay(i); } else { if (lpAud.active) { lpAudioRelease(); } lpHL(true); lpUI(); }
   });
 
   if (lpEl.fillToday) {
@@ -3501,6 +4125,10 @@ textarea.ev-in{resize:none;font-family:inherit}
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && lpEl.wrap && !lpEl.wrap.hidden) { lpCloseSheet(); }
   });
+
+  /* 처음 열 때 AI 성우 목록을 미리 받아 두고, 배경음악 토글 상태를 화면에 반영 */
+  lpLoadAudioManifest();
+  bgmUI();
 
   /* ══════════════════════════════════════════════════════════
      안드로이드 뒤로가기 — 열린 시트(날짜·듣기·기도·내 기록·공유·설치)를 먼저 닫는다
@@ -3600,6 +4228,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { return; }
     if (!lp.playing || lp.paused || lp.broken || !sp) { return; }
+    if (lpAud.active) { return; }   /* AI 성우 MP3 재생 중에는 기기 음성 되살리기를 건너뛴다 */
     var speaking = false;
     try { speaking = sp.speaking; } catch (e) { speaking = false; }
     if (!speaking) { lpSay(lp.idx); }
@@ -3608,6 +4237,7 @@ textarea.ev-in{resize:none;font-family:inherit}
   /* 멈춘 채로 돌아온 경우를 스스로 되살린다 */
   setInterval(function () {
     if (!lp.playing || lp.paused || lp.broken || !sp) { return; }
+    if (lpAud.active) { return; }   /* AI 성우 MP3 재생 중에는 기기 음성 감시를 쉰다 (ended·timeupdate가 이어 간다) */
     var speaking = false, pending = false;
     try { speaking = sp.speaking; pending = sp.pending; } catch (e) { return; }
     if (speaking || pending) { return; }

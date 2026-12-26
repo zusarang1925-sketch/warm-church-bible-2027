@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "updated": "2026-12-26",
+  "note": "따뜻한 말씀한끼 AI 성우 낭독 목록. 키는 \"책이름-장\"(예: 잠언-19). 앞으로 매일 아침 새 장을 이 chapters에 추가하면 앱이 자동으로 읽어 들입니다. mp3는 64kbps mono 24kHz, 서비스워커 캐시 제외(media/audio/*).",
+  "voice": "ko-kr-assistant-5",
+  "format": "mp3 64kbps mono 24kHz",
+  "chapters": {
+    "잠언-19": {
+      "book": "잠언",
+      "chapter": 19,
+      "title": "잠언 19장",
+      "file": "proverbs-19.mp3",
+      "seconds": 192.21,
+      "bytes": 1538485,
+      "bit_rate": 64033,
+      "verses": 29,
+      "date": "2026-12-26",
+      "order": 1,
+      "voice": "ko-kr-assistant-5",
+      "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+    },
+    "잠언-20": {
+      "book": "잠언",
+      "chapter": 20,
+      "title": "잠언 20장",
+      "file": "proverbs-20.mp3",
+      "seconds": 199.31,
+      "bytes": 1595317,
+      "bit_rate": 64033,
+      "verses": 30,
+      "date": "2026-12-26",
+      "order": 2,
+      "voice": "ko-kr-assistant-5",
+      "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+    },
+    "잠언-21": {
+      "book": "잠언",
+      "chapter": 21,
+      "title": "잠언 21장",
+      "file": "proverbs-21.mp3",
+      "seconds": 186.76,
+      "bytes": 1494901,
+      "bit_rate": 64035,
+      "verses": 31,
+      "date": "2026-12-27",
+      "order": 3,
+      "voice": "ko-kr-assistant-5",
+      "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+    },
+    "잠언-22": {
+      "book": "잠언",
+      "chapter": 22,
+      "title": "잠언 22장",
+      "file": "proverbs-22.mp3",
+      "seconds": 185.7,
+      "bytes": 1486453,
+      "bit_rate": 64036,
+      "verses": 29,
+      "date": "2026-12-27",
+      "order": 4,
+      "voice": "ko-kr-assistant-5",
+      "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+    }
+  }
+}
