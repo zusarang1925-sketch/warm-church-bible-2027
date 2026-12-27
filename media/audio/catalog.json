@@ -1,12 +1,12 @@
 {
  "schema": 2,
  "version": "1.5.23",
- "updated": "2026-12-27T10:35:00+09:00",
+ "updated": "2026-12-27T13:40:00+09:00",
  "voice": "ko-kr-assistant-5",
  "format": "mp3 48kbps mono 24kHz (잠언 19~22 64kbps)",
  "loudness": "-18.5 LUFS",
  "baseUrl": "media/audio/",
- "total": 408,
+ "total": 412,
  "note": "따뜻한 말씀한끼 AI 성우 낭독 목차(schema 2). 키는 \"책이름-장\"(예: 창세기-1). src = 항목.url || baseUrl + 항목.file. 오디오를 다른 곳(예: Cloudflare Pages https://<프로젝트>.pages.dev/)으로 옮길 때는 baseUrl 한 줄만 바꾸면 됩니다. manifest.json(v1)은 구버전 앱 호환용으로 동결.",
  "books": [
   {
@@ -262,7 +262,7 @@
   {
    "name": "골로새서",
    "chapters": 4,
-   "done": 0
+   "done": 4
   },
   {
    "name": "데살로니가전서",
@@ -6752,6 +6752,70 @@
    "verses": 23,
    "date": "2027-12-06",
    "order": 408,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "골로새서-1": {
+   "book": "골로새서",
+   "chapter": 1,
+   "title": "골로새서 1장",
+   "file": "colossians-01.mp3",
+   "url": "https://zusarang1925-sketch.github.io/-warm-church-bible-audio-1/media/audio/colossians-01.mp3",
+   "seconds": 238.49,
+   "bytes": 1431596,
+   "bit_rate": 48022,
+   "verses": 29,
+   "date": "2027-12-07",
+   "order": 409,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "골로새서-2": {
+   "book": "골로새서",
+   "chapter": 2,
+   "title": "골로새서 2장",
+   "file": "colossians-02.mp3",
+   "url": "https://zusarang1925-sketch.github.io/-warm-church-bible-audio-1/media/audio/colossians-02.mp3",
+   "seconds": 176.31,
+   "bytes": 1058492,
+   "bit_rate": 48028,
+   "verses": 23,
+   "date": "2027-12-07",
+   "order": 410,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "골로새서-3": {
+   "book": "골로새서",
+   "chapter": 3,
+   "title": "골로새서 3장",
+   "file": "colossians-03.mp3",
+   "url": "https://zusarang1925-sketch.github.io/-warm-church-bible-audio-1/media/audio/colossians-03.mp3",
+   "seconds": 182.08,
+   "bytes": 1093052,
+   "bit_rate": 48025,
+   "verses": 25,
+   "date": "2027-12-07",
+   "order": 411,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "골로새서-4": {
+   "book": "골로새서",
+   "chapter": 4,
+   "title": "골로새서 4장",
+   "file": "colossians-04.mp3",
+   "url": "https://zusarang1925-sketch.github.io/-warm-church-bible-audio-1/media/audio/colossians-04.mp3",
+   "seconds": 141.6,
+   "bytes": 850124,
+   "bit_rate": 48029,
+   "verses": 18,
+   "date": "2027-12-07",
+   "order": 412,
    "voice": "ko-kr-assistant-5",
    "parts": 1,
    "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
