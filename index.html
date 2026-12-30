@@ -441,6 +441,8 @@ a{color:inherit;text-decoration:none}
 .lp-sheet .lp-chaps{flex:0 0 auto}
 .lp-sheet .lp-paste{flex:0 0 auto;max-height:34vh;overflow-y:auto}
 .lp-sheet .lp-paste textarea{min-height:56px}
+/* ‘내 본문’ 탭이 열려 있으면 붙여넣기 칸이 주인공 — 본문 칸 최소 높이를 낮춰 시트가 넘치지 않게 한다 */
+.lp-sheet .lp-paste:not([hidden]) ~ .lp-readwrap{min-height:80px}
 .lp-sheet #lpVoices{flex:0 0 auto}
 @media (max-height:700px){
   .sheet.lp-sheet{height:98vh;max-height:98vh;height:96dvh;max-height:96dvh}
