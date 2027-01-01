@@ -1,12 +1,12 @@
 {
  "schema": 2,
  "version": "1.5.23",
- "updated": "2027-01-01T14:55:00+09:00",
+ "updated": "2027-01-01T15:43:00+09:00",
  "voice": "ko-kr-assistant-5",
  "format": "mp3 48kbps mono 24kHz (잠언 19~22 64kbps)",
  "loudness": "-18.5 LUFS",
  "baseUrl": "media/audio/",
- "total": 1148,
+ "total": 1153,
  "note": "따뜻한 말씀한끼 AI 성우 낭독 목차(schema 2). 키는 \"책이름-장\"(예: 창세기-1). src = 항목.url || baseUrl + 항목.file. 오디오를 다른 곳(예: Cloudflare Pages https://<프로젝트>.pages.dev/)으로 옮길 때는 baseUrl 한 줄만 바꾸면 됩니다. manifest.json(v1)은 구버전 앱 호환용으로 동결.",
  "books": [
   {
@@ -162,12 +162,12 @@
   {
    "name": "오바댜",
    "chapters": 1,
-   "done": 0
+   "done": 1
   },
   {
    "name": "요나",
    "chapters": 4,
-   "done": 0
+   "done": 4
   },
   {
    "name": "미가",
@@ -18592,6 +18592,86 @@
    "verses": 15,
    "date": "2027-09-30",
    "order": 1148,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "오바댜-1": {
+   "book": "오바댜",
+   "chapter": 1,
+   "title": "오바댜 1장",
+   "file": "obadiah-01.mp3",
+   "url": "https://zusarang1925-sketch.github.io/warm-church-bible-audio-4/media/audio/obadiah-01.mp3",
+   "seconds": 219.79,
+   "bytes": 1319276,
+   "bit_rate": 48019,
+   "verses": 21,
+   "date": "2027-09-30",
+   "order": 1149,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "요나-1": {
+   "book": "요나",
+   "chapter": 1,
+   "title": "요나 1장",
+   "file": "jonah-01.mp3",
+   "url": "https://zusarang1925-sketch.github.io/warm-church-bible-audio-4/media/audio/jonah-01.mp3",
+   "seconds": 160.29,
+   "bytes": 962300,
+   "bit_rate": 48027,
+   "verses": 17,
+   "date": "2027-10-01",
+   "order": 1150,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "요나-2": {
+   "book": "요나",
+   "chapter": 2,
+   "title": "요나 2장",
+   "file": "jonah-02.mp3",
+   "url": "https://zusarang1925-sketch.github.io/warm-church-bible-audio-4/media/audio/jonah-02.mp3",
+   "seconds": 82.36,
+   "bytes": 494732,
+   "bit_rate": 48055,
+   "verses": 10,
+   "date": "2027-10-01",
+   "order": 1151,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "요나-3": {
+   "book": "요나",
+   "chapter": 3,
+   "title": "요나 3장",
+   "file": "jonah-03.mp3",
+   "url": "https://zusarang1925-sketch.github.io/warm-church-bible-audio-4/media/audio/jonah-03.mp3",
+   "seconds": 81.61,
+   "bytes": 490268,
+   "bit_rate": 48059,
+   "verses": 10,
+   "date": "2027-10-01",
+   "order": 1152,
+   "voice": "ko-kr-assistant-5",
+   "parts": 1,
+   "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
+  },
+  "요나-4": {
+   "book": "요나",
+   "chapter": 4,
+   "title": "요나 4장",
+   "file": "jonah-04.mp3",
+   "url": "https://zusarang1925-sketch.github.io/warm-church-bible-audio-4/media/audio/jonah-04.mp3",
+   "seconds": 106.15,
+   "bytes": 637436,
+   "bit_rate": 48040,
+   "verses": 11,
+   "date": "2027-10-01",
+   "order": 1153,
    "voice": "ko-kr-assistant-5",
    "parts": 1,
    "scripture": "개역한글판(1961, 저작권 보호기간 만료 공용본) · 절 번호 없이 문단으로 이어 낭독"
