@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>따뜻한교회 주보 스튜디오 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
-<meta name="description" content="따뜻한교회 주보 스튜디오 — B+C 컬러 마스터 웹 주보 편집기. 절기 컬러 테마 4종, 수채화 일러스트, 1·2부/연합 예배 전환, 헌금 명단 * 마스킹, 클릭 편집, A4 양면 인쇄·PDF, 한글 편집용 저장.">
+<title>따뜻한교회 주보 스튜디오 v2 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
+<meta name="description" content="따뜻한교회 주보 스튜디오 v2 — B+C 컬러 마스터 웹 주보 편집기. 절기 컬러 테마 4종, 수채화 일러스트, 1·2부/연합 예배 전환, 헌금 명단 * 마스킹, 개별 글씨 크기·서식 편집, 단어·이름 줄바꿈 유지(keep-all), A4 양면 인쇄·PDF, 한글 편집용 저장.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D34'/%3E%3Crect x='29' y='16' width='6' height='32' fill='%23C5A059'/%3E%3Crect x='19' y='25' width='26' height='6' fill='%23C5A059'/%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
-   따뜻한교회 주보 스튜디오 — B+C 컬러 마스터 웹 주보 편집기
+   따뜻한교회 주보 스튜디오 v2 — B+C 컬러 마스터 웹 주보 편집기
    · 인쇄: A4 가로(297×210mm) 양면 반접지 4면 + 별지 1면(선택)
    · 화면: 1면씩 편집 / A4 양면 펼침 미리보기
+   · v2: ① 선택한 곳만 바꾸는 개별 서식(플로팅 미니 툴바)
+         ② word-break: keep-all 전면 적용(이름·단어 줄바꿈 쪼개짐 방지)
+         ③ 속지(2·3·4·5면) 여유 있는 매거진 레이아웃
    ========================================================================== */
 
 /* ── 웹폰트 ───────────────────────────────────────────────────────────── */
@@ -90,6 +93,7 @@ button,select,input{font-family:inherit;}
 .brand-dot{width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,#1F3D34 0 60%,#C5A059 60% 100%); box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);}
 .brand-txt{display:flex; flex-direction:column; line-height:1.2;}
 .brand-txt strong{font-size:13.5px; letter-spacing:-.01em; color:#221E18;}
+.brand-txt strong em{font-style:normal; font-size:9.5px; font-weight:800; letter-spacing:.03em; background:#1F3D34; color:#F5E9C9; border-radius:5px; padding:1.5px 5px; vertical-align:1.5px; margin-left:2px;}
 .brand-txt span{font-size:10.5px; color:#7A7264;}
 .tb-hint{
   display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; color:#2F5B47;
@@ -143,6 +147,9 @@ label.btn.file{cursor:pointer;}
 .sp-presets button{border:1px solid #CFC8B8; background:#fff; border-radius:999px; padding:3px 8px; font-size:11px; cursor:pointer;}
 .sp-presets button:hover{background:#EFEADF;}
 .sp-tip{font-size:10.5px; color:#857D6E;}
+.sp-row.sp-global{background:#F1ECE1; border:1px dashed #D3C9B4; border-radius:9px; padding:5px 10px;}
+.sp-note{font-size:10.5px; color:#6E6658;}
+.sp-note b{color:#1F3D34;}
 
 /* 면 탭 (편집 1면씩 모드) */
 #tabs{display:flex; justify-content:center; gap:6px; padding:10px 10px 2px; flex-wrap:wrap;}
@@ -155,7 +162,7 @@ label.btn.file{cursor:pointer;}
 body[data-view="spread"] #tabs{display:none;}
 
 /* ── 무대(미리보기) ─────────────────────────────────────────────────── */
-#stage{padding:14px 8px 70px; display:flex; flex-direction:column; align-items:center; gap:26px;}
+#stage{padding:14px 8px 90px; display:flex; flex-direction:column; align-items:center; gap:26px;}
 .sheet-scaler{position:relative; width:100%;}
 .sheet{
   position:absolute; left:50%; top:0; transform-origin:top center; transform:translateX(-50%);
@@ -180,23 +187,25 @@ body[data-insert="0"] .sheet-c, body[data-insert="0"] .scaler-c{display:none !im
   width:148.5mm; height:210mm; position:relative; overflow:hidden; flex:0 0 148.5mm;
   background:var(--u-bg); color:var(--u-ink);
   display:flex; flex-direction:column;
-  font-family:var(--u-fb); font-size:calc(10.5pt * var(--u-fs)); line-height:1.4;
+  font-family:var(--u-fb); font-size:calc(10.5pt * var(--u-fs)); line-height:1.5;
 }
-.page.left{padding:5.4mm 8.2mm 3.6mm 6.2mm;}
-.page.right{padding:5.4mm 6.2mm 3.6mm 8.2mm;}
+.page.left{padding:4.8mm 8.2mm 3.0mm 6.2mm;}
+.page.right{padding:4.8mm 6.2mm 3.0mm 8.2mm;}
 .page::before{
   content:""; position:absolute; top:0; left:0; right:0; height:1.5mm;
   background:linear-gradient(90deg, var(--u-accent) 0 68%, var(--u-gold) 68% 100%);
 }
+/* v2: 단어·이름이 글자 중간에서 쪼개지지 않게 — 주보 전체에 어절 단위 줄바꿈 */
+.sheet, .page, .page *{word-break:keep-all; overflow-wrap:break-word;}
 .pbody{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:hidden;}
 .pbody > *{flex:0 0 auto;}
-.page:not(.p1) .pbody{gap:1.45mm;}
+.page:not(.p1) .pbody{gap:1.9mm;}
 .pfoot{
-  flex:0 0 auto; height:3.8mm; display:flex; align-items:center; justify-content:space-between;
-  font-size:7.4pt; color:var(--u-soft); letter-spacing:.01em; line-height:1;
+  flex:0 0 auto; height:4.2mm; display:flex; align-items:center; justify-content:space-between;
+  font-size:7.4pt; color:var(--u-soft); letter-spacing:.01em; line-height:1; margin-top:0.3mm;
 }
 .pfoot .pno{
-  width:4.4mm; height:4.4mm; border-radius:50%; background:var(--u-accent); color:var(--u-badge-ink);
+  width:4.6mm; height:4.6mm; border-radius:50%; background:var(--u-accent); color:var(--u-badge-ink);
   display:inline-flex; align-items:center; justify-content:center; font-family:var(--u-ft); font-weight:700; font-size:8pt;
   margin-top:-0.6mm;
 }
@@ -208,8 +217,11 @@ body[data-insert="0"] .sheet-c, body[data-insert="0"] .scaler-c{display:none !im
   .ed:hover{background:var(--focus-bg);}
 }
 .ed.is-masked{cursor:not-allowed;}
+.ed.sel-target{outline:1.6px solid var(--focus); outline-offset:1.8px; background:var(--focus-bg);}
+.sfmt{display:inline;}
 .tf{font-family:var(--u-ft); font-weight:var(--u-ftw);}
 .nm{white-space:nowrap;}
+.nb{white-space:nowrap;}
 
 /* 삭제 버튼: 흐름에서 빠져 레이아웃 영향 없음 */
 .item{position:relative;}
@@ -235,26 +247,26 @@ body.ui-on .item:hover > .del, body.ui-on .item:focus-within > .del{display:inli
 .sec-head{position:relative;}
 
 /* 섹션 헤더 (C안 스위스 그리드 + 번호 배지) */
-.sec-head{display:flex; align-items:center; gap:2.2mm;}
+.sec-head{display:flex; align-items:center; gap:2.4mm;}
 .badge{
-  width:7.6mm; height:6.6mm; flex:0 0 7.6mm; border-radius:1.5mm; background:var(--u-accent); color:var(--u-badge-ink);
-  font-family:var(--u-ft); font-weight:700; font-size:11.5pt; display:flex; align-items:center; justify-content:center; line-height:1;
+  width:7.5mm; height:6.5mm; flex:0 0 7.5mm; border-radius:1.6mm; background:var(--u-accent); color:var(--u-badge-ink);
+  font-family:var(--u-ft); font-weight:700; font-size:11.3pt; display:flex; align-items:center; justify-content:center; line-height:1;
 }
 .sh-main{flex:1 1 auto; min-width:0; display:flex; flex-direction:column;}
-.sh-top{display:flex; align-items:center; justify-content:space-between; gap:2mm; line-height:1.1;}
-.sec-en{font-size:6.9pt; letter-spacing:.2em; color:var(--u-gold-ink); font-weight:700; text-transform:uppercase; white-space:nowrap;}
+.sh-top{display:flex; align-items:center; justify-content:space-between; gap:2mm; line-height:1.15;}
+.sec-en{font-size:6.8pt; letter-spacing:.2em; color:var(--u-gold-ink); font-weight:700; text-transform:uppercase; white-space:nowrap;}
 .sec-meta{
-  font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap; font-weight:500; line-height:1.3;
-  border:0.25mm solid var(--u-line); border-radius:9mm; padding:0.15mm 2.2mm; background:var(--u-bg);
+  font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap; font-weight:500; line-height:1.35;
+  border:0.22mm solid color-mix(in srgb, var(--u-line) 80%, transparent); border-radius:9mm; padding:0.3mm 2.4mm; background:var(--u-bg);
 }
 .sec-title{
-  margin:0.25mm 0 0; font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:14pt; line-height:1.12;
+  margin:0.3mm 0 0; font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13.4pt; line-height:1.14;
   color:var(--u-title); letter-spacing:-.005em; white-space:nowrap;
 }
 /* 미니 헤더(2·3열 블록) */
-.sec-head.mini{gap:1.5mm;}
-.sec-head.mini .badge{width:6.2mm; height:5.4mm; flex-basis:6.2mm; font-size:9.5pt; border-radius:1.2mm;}
-.sec-head.mini .sec-title{font-size:11.2pt; margin:0;}
+.sec-head.mini{gap:1.6mm;}
+.sec-head.mini .badge{width:6.2mm; height:5.4mm; flex-basis:6.2mm; font-size:9.5pt; border-radius:1.25mm;}
+.sec-head.mini .sec-title{font-size:11pt; margin:0;}
 
 /* ── 1면 겉표지 ────────────────────────────────────────────────────── */
 .p1{padding-bottom:4.4mm;}
@@ -307,149 +319,198 @@ body[data-mode="union"] .mode-two, body[data-mode="union"] .svc-two{display:none
 body[data-mode="two"] .mode-union, body[data-mode="two"] .svc-union{display:none !important;}
 
 /* ── 카드 · 공통 글자 ─────────────────────────────────────────────── */
-.card{background:var(--u-bg); border:0.25mm solid var(--u-line); border-radius:2mm;}
-.subhead{position:relative; display:flex; align-items:center; gap:1.4mm; margin:0.35mm 0 0.05mm; line-height:1.2;}
-.subhead::before{content:""; width:1.5mm; height:1.5mm; border-radius:50%; background:var(--u-gold); flex:0 0 1.5mm;}
-.subhead .sub-t{font-size:9pt; font-weight:700; color:var(--u-title); letter-spacing:.02em;}
+.card{background:var(--u-bg); border:0.25mm solid var(--u-line); border-radius:2.4mm;}
+.subhead{position:relative; display:flex; align-items:center; gap:1.5mm; margin:0.56mm 0 0.16mm; line-height:1.25;}
+.subhead::before{content:""; width:1.6mm; height:1.6mm; border-radius:50%; background:var(--u-gold); flex:0 0 1.6mm;}
+.subhead .sub-t{font-size:9.2pt; font-weight:700; color:var(--u-title); letter-spacing:.02em;}
 
-/* ── 2면: 01 예배순서 ─────────────────────────────────────────────── */
-.ocard{padding:1mm 2.8mm 1.1mm; background:var(--u-tint); border:0; border-radius:2.4mm;}
-.orow{display:flex; align-items:baseline; gap:1.6mm; padding:0.16mm 0; border-bottom:0.2mm solid var(--u-line);}
+/* ── 2면: 01 예배순서 (v2 — 10.4pt · 넉넉한 행간·행 여백) ─────────── */
+.ord-block{display:flex; flex-direction:column;}
+.ocard{padding:0.9mm 3mm 1.0mm; background:color-mix(in srgb, var(--u-tint) 60%, var(--u-bg)); border:0; border-radius:3mm;}
+.orow{display:flex; align-items:baseline; gap:1.8mm; padding:0.42mm 0; border-bottom:0.18mm solid color-mix(in srgb, var(--u-line) 55%, transparent);}
 .orow:last-child{border-bottom:0;}
-.orow .olab{flex:0 0 19.2mm; position:relative; display:block; padding-left:3.3mm; font-weight:700; font-size:calc(12pt * var(--u-fs)); color:var(--u-ink); line-height:1.26; white-space:nowrap;}
+.orow .olab{flex:0 0 19.4mm; position:relative; display:block; padding-left:3.3mm; font-weight:700; font-size:calc(10.2pt * var(--u-fs)); color:var(--u-ink); line-height:1.44; white-space:nowrap;}
 .orow .olab .st{position:absolute; left:0; top:0; width:2.9mm; font-style:normal; color:var(--u-accent); font-weight:700; text-align:left;}
-.orow .otxt{flex:1 1 auto; min-width:0; font-size:calc(12pt * var(--u-fs)); line-height:1.26; color:var(--u-ink);}
-.orow.sermon-row{background:var(--u-accent); border-radius:1.4mm; padding:1.05mm 2.2mm; margin:0.55mm 0; border-bottom:0; align-items:center;}
+.orow .otxt{flex:1 1 auto; min-width:0; font-size:calc(10.2pt * var(--u-fs)); line-height:1.44; color:var(--u-ink);}
+.orow.sermon-row{background:var(--u-accent); border-radius:1.8mm; padding:1.05mm 2.6mm 1.15mm; margin:0.7mm 0; border-bottom:0; align-items:center;}
 .orow.sermon-row .olab{color:var(--u-badge-ink);}
 .orow.sermon-row .olab .st{color:var(--u-badge-ink);}
-.orow.sermon-row .otxt{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:14.8pt; color:var(--u-badge-ink); line-height:1.2;}
+.orow.sermon-row .otxt{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:12.8pt; color:var(--u-badge-ink); line-height:1.3;}
 .orow.sermon-row .otxt .sref{font-family:var(--u-fb); font-weight:500; font-size:calc(9pt * var(--u-fs)); color:var(--u-soft); margin-left:2.2mm;}
 .orow.sermon-row .otxt .stitle{font-family:var(--u-ft); font-weight:var(--u-ftw);}
-.ord-note-row{display:flex; align-items:center; margin-top:-0.85mm; line-height:1.15;}
-.ord-note{font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); padding-left:0.4mm; line-height:1.15; display:inline-block;}
+.ord-note-row{display:flex; align-items:center; margin-top:0.3mm; line-height:1.2;}
+.ord-note{font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); padding-left:0.4mm; line-height:1.2; display:inline-block;}
 /* 1·2부 2열 순서표 */
-.orow.head2{border-bottom:0.3mm solid var(--u-accent); padding-bottom:0.7mm;}
-.orow.head2 .otxt{font-weight:700; color:var(--u-accent); font-size:calc(10.4pt * var(--u-fs));}
-.mode-two .ocard{padding-left:1.3mm; padding-right:1.3mm;}
-.orow.two{gap:0.6mm; padding:0.08mm 0;}
-.orow.two .olab, .orow.two .otxt{line-height:1.21;}
-.orow.two .olab{flex:0 0 18mm; padding-left:2.5mm;}
-.orow.two .otxt{letter-spacing:-0.03em;}
+.orow.head2{border-bottom:0.3mm solid var(--u-accent); padding-bottom:0.9mm; margin-bottom:0.35mm;}
+.orow.head2 .otxt{font-weight:700; color:var(--u-accent); font-size:calc(9.9pt * var(--u-fs)); text-align:center;}
+.mode-two .ocard{padding-left:1.6mm; padding-right:1.6mm;}
+.orow.two{gap:0.7mm; padding:0.5mm 0;}
+.orow.two .olab, .orow.two .otxt{line-height:1.42; font-size:calc(9.7pt * var(--u-fs));}
+.orow.two .olab{flex:0 0 17.2mm; padding-left:2.7mm;}
+.orow.two .otxt{letter-spacing:-0.012em;}
 .orow.two .otxt.c2{position:relative;}
-.orow.two .otxt.c2::before{content:""; position:absolute; left:-0.45mm; top:0.4mm; bottom:0.4mm; width:0.2mm; background:var(--u-line);}
+.orow.two .otxt.c2::before{content:""; position:absolute; left:-0.45mm; top:0.4mm; bottom:0.4mm; width:0.2mm; background:color-mix(in srgb, var(--u-line) 60%, transparent);}
+.orow.two.sermon2{background:color-mix(in srgb, var(--u-accent) 9%, transparent); border-radius:1.3mm; padding:0.6mm 0;}
 .orow.sermon2 .otxt{font-weight:700; color:var(--u-title);}
 .orow.two .otxt{flex:1 1 0; min-width:0;}
-
 .orow.two .otxt.sermon2txt{font-family:var(--u-ft); font-weight:var(--u-ftw); color:var(--u-title);}
 
 /* 2면 하단 2열: 02 | 03 */
-.p2-cols{display:flex; gap:3.4mm; align-items:stretch;}
+.p2-cols{display:flex; gap:3.8mm; align-items:stretch;}
 .p2-col{position:relative; display:flex; flex-direction:column; min-width:0;}
-.blk-02{flex:0 0 67.4mm;}
+.blk-02{flex:0 0 66.2mm;}
 .blk-03{flex:1 1 auto;}
-.svc-row{display:flex; align-items:baseline; gap:1.4mm; padding:0.2mm 0; line-height:1.25;}
-.svc-row .sv-n{flex:0 0 24.4mm; font-weight:700; font-size:calc(10.2pt * var(--u-fs)); color:var(--u-ink); white-space:nowrap;}
-.svc-row .sv-t{flex:1 1 auto; font-size:calc(10.2pt * var(--u-fs)); color:var(--u-ink); white-space:nowrap;}
-.svc-row .sv-p{flex:0 0 auto; font-size:calc(9.2pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap; text-align:right;}
-.grp-row{display:flex; justify-content:space-between; gap:1.4mm; padding:0.2mm 0; line-height:1.25;}
-.grp-row .gr-n{font-weight:700; font-size:calc(10.2pt * var(--u-fs));}
-.grp-row .gr-v{font-size:calc(10.2pt * var(--u-fs)); color:var(--u-soft);}
-.cal-row{display:flex; gap:1.6mm; padding:0.2mm 0; line-height:1.25;}
-.cal-row .cal-d{flex:0 0 14.4mm; font-weight:700; font-size:calc(9.6pt * var(--u-fs)); color:var(--u-accent); white-space:nowrap;}
-.cal-row .cal-t{flex:1 1 auto; font-size:calc(10.2pt * var(--u-fs));}
+.svc-row{display:flex; align-items:baseline; gap:1.4mm; padding:0.1mm 0; line-height:1.38;}
+.svc-row .sv-n{flex:0 0 23mm; font-weight:700; font-size:calc(9.3pt * var(--u-fs)); color:var(--u-ink); white-space:nowrap;}
+.svc-row .sv-t{flex:1 1 auto; font-size:calc(9.3pt * var(--u-fs)); color:var(--u-ink); white-space:nowrap;}
+.svc-row .sv-p{flex:0 0 auto; font-size:calc(8.7pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap; text-align:right;}
+.grp-row{display:flex; justify-content:space-between; gap:1.4mm; padding:0.1mm 0; line-height:1.38;}
+.grp-row .gr-n{font-weight:700; font-size:calc(9.3pt * var(--u-fs));}
+.grp-row .gr-v{font-size:calc(9.3pt * var(--u-fs)); color:var(--u-soft);}
+.cal-row{display:flex; gap:1.8mm; padding:0.1mm 0; line-height:1.38;}
+.cal-row .cal-d{flex:0 0 13.4mm; font-weight:700; font-size:calc(9.2pt * var(--u-fs)); color:var(--u-accent); white-space:nowrap;}
+.cal-row .cal-t{flex:1 1 auto; font-size:calc(9.3pt * var(--u-fs));}
 /* 03 다음주 위원 */
-.nw-list{display:flex; flex-direction:column; gap:1.05mm; margin-top:0.2mm;}
-.nw{padding-left:0; line-height:1.25;}
-.nw .nw-h{display:flex; align-items:center; gap:1.5mm;}
-.nw .nw-b{background:var(--u-accent); color:var(--u-badge-ink); font-size:7.8pt; font-weight:700; padding:0.25mm 1.6mm 0.35mm; border-radius:0.8mm; line-height:1.3; white-space:nowrap;}
+.nw-list{display:flex; flex-direction:column; gap:0.85mm; margin-top:0.45mm;}
+.nw{padding-left:0; line-height:1.3;}
+.nw .nw-h{display:flex; align-items:center; gap:1.6mm;}
+.nw .nw-b{background:var(--u-accent); color:var(--u-badge-ink); font-size:7.7pt; font-weight:700; padding:0.25mm 1.8mm 0.35mm; border-radius:0.9mm; line-height:1.3; white-space:nowrap;}
 .nw .nw-r{font-size:calc(8.9pt * var(--u-fs)); font-weight:700; color:var(--u-title); letter-spacing:.02em;}
-.nw .nw-n{font-size:calc(10.1pt * var(--u-fs)); color:var(--u-ink); line-height:1.3; margin-top:0.1mm;}
-.bible-card{margin-top:auto; background:var(--u-tint); border-radius:1.8mm; padding:1.4mm 2.4mm 1.5mm; border:0.25mm solid var(--u-line);}
-.bible-card .bc-l{font-size:calc(8pt * var(--u-fs)); font-weight:700; color:var(--u-accent); letter-spacing:.02em; line-height:1.3;}
-.bible-card .bc-row{display:flex; align-items:baseline; justify-content:space-between; gap:2mm; margin-top:0.5mm;}
-.bible-card .bc-t{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:14pt; color:var(--u-title); line-height:1.2; white-space:nowrap;}
-.bible-card .bc-s{font-size:calc(8.4pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap;}
-.bible-card .bc-g{font-size:calc(8.2pt * var(--u-fs)); color:var(--u-gold-ink); margin-top:0.4mm; letter-spacing:.02em; line-height:1.25;}
+.nw .nw-n{font-size:calc(9.5pt * var(--u-fs)); color:var(--u-ink); line-height:1.4; margin-top:0.3mm;}
+.bible-card{margin-top:auto; background:color-mix(in srgb, var(--u-tint) 70%, var(--u-bg)); border-radius:2.4mm; padding:1.4mm 2.8mm 1.5mm; border:0.22mm solid color-mix(in srgb, var(--u-line) 70%, transparent);}
+.bible-card .bc-l{font-size:calc(8pt * var(--u-fs)); font-weight:700; color:var(--u-accent); letter-spacing:.02em; line-height:1.35;}
+.bible-card .bc-row{display:flex; align-items:baseline; justify-content:space-between; gap:2mm; margin-top:0.7mm;}
+.bible-card .bc-t{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13pt; color:var(--u-title); line-height:1.2; white-space:nowrap;}
+.bible-card .bc-s{font-size:calc(8.2pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap;}
+.bible-card .bc-g{font-size:calc(8.2pt * var(--u-fs)); color:var(--u-gold-ink); margin-top:0.6mm; letter-spacing:.02em; line-height:1.3;}
 
-/* ── 3면: 교회 소식 ───────────────────────────────────────────────── */
-.news-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.5mm 1.9mm;}
-.news-card{padding:1.45mm 2.4mm 1.6mm; border-radius:2.2mm; background:var(--u-bg); background:color-mix(in srgb, var(--u-accent) 5%, var(--u-bg)); border:0;}
-.news-card .nc-h{display:flex; align-items:baseline; gap:1.1mm; line-height:1.25;}
-.news-card .n{font-size:calc(9.4pt * var(--u-fs)); font-weight:700; color:var(--u-accent); flex:0 0 auto;}
-.news-card .t{font-size:calc(9.9pt * var(--u-fs)); font-weight:700; color:var(--u-ink); line-height:1.3;}
-.news-card .b{margin:0.35mm 0 0; font-size:calc(9.9pt * var(--u-fs)); line-height:1.42; color:var(--u-ink);}
-.news-card.feat{grid-column:1 / -1; background:var(--u-accent); border-color:var(--u-accent); color:var(--u-badge-ink); padding:1.5mm 2.4mm 1.7mm;}
+/* ── 3면: 교회 소식 (v2 — 카드 여백·줄간격 확보) ──────────────────── */
+.p3 .pbody{gap:2.0mm;}
+.news-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.9mm 2.4mm;}
+.news-card{padding:1.85mm 2.7mm 2.05mm; border-radius:3mm; background:color-mix(in srgb, var(--u-accent) 4%, var(--u-bg)); border:0;}
+.news-card .nc-h{display:flex; align-items:baseline; gap:1.2mm; line-height:1.35;}
+.news-card .n{font-size:calc(9pt * var(--u-fs)); font-weight:700; color:var(--u-accent); flex:0 0 auto;}
+.news-card .t{font-size:calc(9.5pt * var(--u-fs)); font-weight:700; color:var(--u-ink); line-height:1.4;}
+.news-card .b{margin:0.75mm 0 0; font-size:calc(9.3pt * var(--u-fs)); line-height:1.5; color:var(--u-ink);}
+.news-card.feat{grid-column:1 / -1; background:var(--u-accent); border-color:var(--u-accent); color:var(--u-badge-ink); padding:2.05mm 2.7mm 2.25mm;}
 .news-card.feat .n{color:var(--u-gold);}
 .news-card.feat .t{color:var(--u-badge-ink);}
 .news-card.feat .b{color:var(--u-badge-ink); opacity:.96;}
-.news-card.key{border:0.3mm solid var(--u-gold); background:var(--u-tint);}
-.p3-mini{display:grid; grid-template-columns:1fr 1fr; gap:1.9mm;}
-.mini-card{background:var(--u-tint); border-radius:1.8mm; padding:1.2mm 2.2mm 1.4mm;}
-.mini-card .mc-t{font-size:calc(9.2pt * var(--u-fs)); font-weight:700; color:var(--u-title); line-height:1.3;}
-.mini-card .mc-b{margin-top:0.25mm; font-size:calc(9.5pt * var(--u-fs)); line-height:1.4;}
-.ng-card{display:flex; gap:2.4mm; border:0.3mm solid var(--u-gold); border-radius:2mm; padding:1.5mm 2.4mm 1.6mm; background:var(--u-bg);}
-.ng-left{flex:0 0 22mm; display:flex; flex-direction:column; justify-content:center; gap:0.3mm;}
-.ng-left .ng-en{font-size:6.3pt; letter-spacing:.14em; color:var(--u-gold-ink); font-weight:700; line-height:1.3;}
-.ng-left .ng-t{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:11.4pt; color:var(--u-title); line-height:1.2; white-space:nowrap;}
+.news-card.key{border:0.22mm solid color-mix(in srgb, var(--u-gold) 65%, transparent); background:color-mix(in srgb, var(--u-tint) 70%, var(--u-bg));}
+.p3-mini{display:grid; grid-template-columns:1fr 1fr; gap:2.6mm;}
+.mini-card{background:color-mix(in srgb, var(--u-tint) 70%, var(--u-bg)); border-radius:2.4mm; padding:1.7mm 2.6mm 1.9mm;}
+.mini-card .mc-t{font-size:calc(9.1pt * var(--u-fs)); font-weight:700; color:var(--u-title); line-height:1.35;}
+.mini-card .mc-b{margin-top:0.55mm; font-size:calc(9.3pt * var(--u-fs)); line-height:1.5;}
+.ng-card{display:flex; gap:2.8mm; border:0.22mm solid color-mix(in srgb, var(--u-gold) 65%, transparent); border-radius:2.4mm; padding:1.9mm 2.7mm 2.1mm; background:var(--u-bg);}
+.ng-left{flex:0 0 22mm; display:flex; flex-direction:column; justify-content:center; gap:0.5mm;}
+.ng-left .ng-en{font-size:6.4pt; letter-spacing:.14em; color:var(--u-gold-ink); font-weight:700; line-height:1.35;}
+.ng-left .ng-t{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:11.2pt; color:var(--u-title); line-height:1.25; white-space:nowrap;}
 .ng-body{flex:1 1 auto; min-width:0; display:flex; flex-direction:column;}
-.ng-body .ng-l{font-size:calc(7.8pt * var(--u-fs)); font-weight:700; color:var(--u-accent); letter-spacing:.04em; line-height:1.3;}
-.ng-body .ng-q-row{display:flex; align-items:baseline; gap:2mm;}
-.ng-body .ng-q{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:14.2pt; color:var(--u-title); line-height:1.25; white-space:nowrap;}
+.ng-body .ng-l{font-size:calc(7.9pt * var(--u-fs)); font-weight:700; color:var(--u-accent); letter-spacing:.04em; line-height:1.35;}
+.ng-body .ng-q-row{display:flex; align-items:baseline; gap:2.2mm;}
+.ng-body .ng-q{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13.2pt; color:var(--u-title); line-height:1.3; white-space:nowrap;}
 .ng-body .ng-ref{font-size:calc(8.3pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap;}
-.ng-body .ng-i{font-size:calc(8.3pt * var(--u-fs)); color:var(--u-ink); line-height:1.42; margin-top:0.3mm;}
-.p3-note{font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); line-height:1.3;}
-.p3-sign{margin-top:auto; text-align:center; padding-top:0.5mm; border-top:0.25mm solid var(--u-line);}
-.p3-sign .ps-m{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13pt; color:var(--u-title); line-height:1.25;}
-.p3-sign .ps-v{font-size:8pt; color:var(--u-soft); margin-top:0.4mm; line-height:1.25;}
+.ng-body .ng-i{font-size:calc(8.4pt * var(--u-fs)); color:var(--u-ink); line-height:1.52; margin-top:0.6mm;}
+.p3-note{font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); line-height:1.45; margin-top:0.2mm;}
+.p3-sign{margin-top:auto; text-align:center; padding-top:1.3mm; border-top:0.22mm solid color-mix(in srgb, var(--u-line) 70%, transparent);}
+.p3-sign .ps-m{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:12.4pt; color:var(--u-title); line-height:1.35;}
+.p3-sign .ps-v{font-size:8pt; color:var(--u-soft); margin-top:0.7mm; line-height:1.4;}
 
 /* ── 4면: 감사의 고백 · 헌금 명단 · 섬김 · 오시는 길 ─────────────── */
-.th-big{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13.4pt; color:var(--u-title); line-height:1.15; white-space:nowrap;}
-.th-verse{margin:0.15mm 0 0; font-size:calc(8.5pt * var(--u-fs)); color:var(--u-soft); line-height:1.3;}
-.thanks-list{columns:2; column-gap:4.2mm; margin-top:1.3mm;}
-.th{break-inside:avoid; display:block; margin-bottom:0.45mm; line-height:1.3; font-size:calc(10pt * var(--u-fs));}
-.th .tn{font-weight:700; color:var(--u-title);}
+.p4 .pbody{gap:1.45mm;}
+.th-big{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13.2pt; color:var(--u-title); line-height:1.15; white-space:nowrap;}
+.th-verse{margin:0.3mm 0 0; font-size:calc(8.5pt * var(--u-fs)); color:var(--u-soft); line-height:1.42;}
+.thanks-list{columns:2; column-gap:5mm; margin-top:1.1mm;}
+.th{break-inside:avoid; display:block; margin-bottom:0.86mm; line-height:1.54; font-size:calc(9.2pt * var(--u-fs));}
+.th .tn{font-weight:700; color:var(--u-title); white-space:nowrap;}
 .th .tx{color:var(--u-ink);}
-.offer-list{display:flex; flex-wrap:wrap; align-items:baseline; gap:0.7mm 3.4mm; margin-top:0.25mm;}
-.of-item{display:flex; align-items:baseline; gap:1.3mm; max-width:100%; line-height:1.3;}
-.of-item .of-l{flex:0 0 14.6mm; font-weight:700; font-size:calc(9.3pt * var(--u-fs)); color:var(--u-title); white-space:nowrap;}
-.of-item .of-n{font-size:calc(9.4pt * var(--u-fs)); color:var(--u-ink); line-height:1.3;}
+.offer-list{display:flex; flex-wrap:wrap; align-items:baseline; gap:0.8mm 3.4mm; margin-top:0.45mm;}
+.of-item{display:flex; align-items:baseline; gap:1.4mm; max-width:100%; line-height:1.44;}
+.of-item .of-l{flex:0 0 14.2mm; font-weight:700; font-size:calc(8.9pt * var(--u-fs)); color:var(--u-title); white-space:nowrap;}
+.of-item .of-n{font-size:calc(8.9pt * var(--u-fs)); color:var(--u-ink); line-height:1.44;}
 .of-item .of-n .nm{margin-right:0.8mm;}
-.of-item.online .of-n{font-weight:700; color:var(--u-accent); white-space:nowrap; font-size:calc(9pt * var(--u-fs));}
+.of-item.online .of-n{font-weight:700; color:var(--u-accent); white-space:nowrap; font-size:calc(8.7pt * var(--u-fs));}
 .mask-note{font-size:calc(7.2pt * var(--u-fs)); color:var(--u-soft); line-height:1.2; white-space:nowrap;}
 .sub-tools{margin-left:auto; display:inline-flex; align-items:center; gap:1.1mm;}
 .sub-tools .mask-note{margin-left:0;}
 .sub-tools .addchip{margin-left:0;}
 body[data-mask="0"] .mask-note{display:none;}
-.p4-band{display:flex; gap:4mm; margin-top:0.1mm;}
+.p4-band{display:flex; gap:4.4mm; margin-top:0.25mm;}
 .p4-col{position:relative; display:flex; flex-direction:column; min-width:0;}
-.blk-07{flex:0 0 60mm;}
+.blk-07{flex:0 0 59mm;}
 .blk-08{flex:1 1 auto;}
-.sv-list{display:flex; flex-direction:column; gap:0.5mm; margin-top:0.8mm;}
-.sv{display:block; line-height:1.34; font-size:calc(9.4pt * var(--u-fs));}
-.sv .svl{display:inline; font-weight:700; font-size:calc(9.1pt * var(--u-fs)); color:var(--u-title); margin-right:1.1mm;}
+.sv-list{display:flex; flex-direction:column; gap:0.8mm; margin-top:0.8mm;}
+.sv{display:block; line-height:1.48; font-size:calc(9pt * var(--u-fs));}
+.sv .svl{display:inline; font-weight:700; font-size:calc(8.9pt * var(--u-fs)); color:var(--u-title); margin-right:1.1mm;}
 .sv .svt{display:inline; color:var(--u-ink);}
-.map-row{display:flex; gap:1.8mm; margin-top:0.9mm; align-items:flex-start;}
-.map-row .map{flex:0 0 40mm; margin:0;}
-.map-row .map svg{display:block; width:40mm; height:28mm; border-radius:1.4mm;}
-.lm-text{flex:1 1 auto; min-width:0; font-size:calc(8pt * var(--u-fs)); line-height:1.4; color:var(--u-ink); word-break:keep-all;}
-.addr-block{margin-top:0.9mm; display:flex; flex-direction:column; gap:0.15mm;}
-.addr-block .addr{font-size:calc(8.9pt * var(--u-fs)); font-weight:700; line-height:1.32;}
-.addr-block .tel{font-size:calc(8.2pt * var(--u-fs)); color:var(--u-ink); line-height:1.32; white-space:nowrap;}
-.addr-block .denom2{font-size:calc(7.8pt * var(--u-fs)); color:var(--u-soft); line-height:1.32;}
-.addr-block .mapnote{font-size:calc(7.2pt * var(--u-fs)); color:var(--u-soft); line-height:1.3;}
+.map-row{display:flex; gap:2mm; margin-top:0.9mm; align-items:flex-start;}
+.map-row .map{position:relative; flex:0 0 40mm; width:40mm; height:28mm; margin:0;}
+.map-row .map svg{display:block; width:40mm; height:28mm; border-radius:1.6mm;}
+.map .mlabel{position:absolute; transform:translate(-50%,-50%); white-space:nowrap; line-height:1; font-family:'Noto Sans KR',sans-serif; font-weight:700; color:var(--u-accent); text-align:center;}
+.map .mnum{font-size:calc(4.2pt * var(--u-fs)); font-weight:700;}
+.map .mchurch{font-size:calc(3.7pt * var(--u-fs)); color:var(--u-title);}
+.map .mroad{font-size:calc(3.3pt * var(--u-fs)); letter-spacing:0.75pt; color:var(--u-soft); font-weight:700;}
+.map .mnorth{font-size:calc(2.6pt * var(--u-fs)); font-weight:400; color:var(--u-soft);}
+.lm-list{flex:1 1 auto; min-width:0; font-size:calc(8pt * var(--u-fs)); line-height:1.48; color:var(--u-ink);}
+.lm-item{display:inline;}
+.lm-n{font-weight:700; color:var(--u-accent);}
+.lm-item + .lm-item::before{content:" / "; color:var(--u-soft); font-weight:400;}
+.addr-block{margin-top:1.0mm; display:flex; flex-direction:column; gap:0.35mm;}
+.addr-block .addr{font-size:calc(8.9pt * var(--u-fs)); font-weight:700; line-height:1.4;}
+.addr-block .tel{font-size:calc(8.1pt * var(--u-fs)); color:var(--u-ink); line-height:1.4; white-space:nowrap;}
+.addr-block .denom2{font-size:calc(7.8pt * var(--u-fs)); color:var(--u-soft); line-height:1.4;}
+.addr-block .mapnote{font-size:calc(7.2pt * var(--u-fs)); color:var(--u-soft); line-height:1.42;}
 
-/* ── 5면 별지 ─────────────────────────────────────────────────────── */
-.p5 .pbody{gap:1.4mm;}
-.staff-sub{display:flex; justify-content:space-between; font-size:8.6pt; color:var(--u-soft); margin-top:-0.5mm;}
-.staff-grid{display:flex; flex-direction:column; margin-top:0.6mm;}
-.st{display:flex; gap:2mm; padding:0.85mm 0 0.9mm; border-bottom:0.2mm solid var(--u-line); line-height:1.36; align-items:baseline;}
-.st .st-no{flex:0 0 5.4mm; font-family:var(--u-ft); font-weight:700; font-size:10pt; color:var(--u-accent);}
-.st .st-l{flex:0 0 28mm; font-weight:700; font-size:calc(10pt * var(--u-fs)); color:var(--u-title);}
-.st .st-n{flex:1 1 auto; font-size:calc(10.2pt * var(--u-fs)); color:var(--u-ink);}
-.p5-note{background:var(--u-tint); border-radius:1.8mm; padding:1.5mm 2.4mm; font-size:calc(8.6pt * var(--u-fs)); color:var(--u-ink); line-height:1.4;}
-.p5-motto{margin-top:auto; text-align:center; padding-top:3mm;}
-.p5-motto .m{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:16pt; color:var(--u-title); line-height:1.3;}
-.p5-motto .v{font-size:8.6pt; color:var(--u-soft); margin-top:1mm;}
+/* ── 5면 별지 (v2 — 행간·패딩 여유) ───────────────────────────────── */
+.p5 .pbody{gap:1.7mm;}
+.staff-sub{display:flex; justify-content:space-between; font-size:8.7pt; color:var(--u-soft); margin-top:-0.3mm; line-height:1.4;}
+.staff-grid{display:flex; flex-direction:column; margin-top:0.8mm;}
+.st{display:flex; gap:2.2mm; padding:0.72mm 0 0.74mm; border-bottom:0.2mm solid color-mix(in srgb, var(--u-line) 62%, transparent); line-height:1.46; align-items:baseline;}
+.st .st-no{flex:0 0 5.4mm; font-family:var(--u-ft); font-weight:700; font-size:9.7pt; color:var(--u-accent);}
+.st .st-l{flex:0 0 27.6mm; font-weight:700; font-size:calc(9.6pt * var(--u-fs)); color:var(--u-title);}
+.st .st-n{flex:1 1 auto; font-size:calc(9.6pt * var(--u-fs)); color:var(--u-ink);}
+.p5-note{background:color-mix(in srgb, var(--u-tint) 70%, var(--u-bg)); border-radius:2.2mm; padding:1.6mm 2.8mm; font-size:calc(8.8pt * var(--u-fs)); color:var(--u-ink); line-height:1.5;}
+.p5-motto{margin-top:auto; text-align:center; padding-top:2mm;}
+.p5-motto .m{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:15.4pt; color:var(--u-title); line-height:1.32;}
+.p5-motto .v{font-size:8.6pt; color:var(--u-soft); margin-top:1.1mm; line-height:1.45;}
+
+/* ── v2: 선택한 곳 개별 서식 — 플로팅 미니 툴바 ───────────────────── */
+#selbar{
+  position:fixed; z-index:80; left:20px; top:20px;
+  display:flex; flex-direction:column; gap:5px;
+  background:rgba(255,253,248,.985); border:1px solid #C9BFA9; border-radius:12px;
+  box-shadow:0 10px 28px rgba(40,30,15,.26), 0 1px 3px rgba(0,0,0,.12);
+  padding:6px 9px 7px; max-width:min(800px, calc(100vw - 16px));
+  font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; color:#2B261E; font-size:12px;
+  line-height:1.2; word-break:keep-all;
+}
+#selbar .sb-head{display:flex; align-items:center; gap:8px; justify-content:space-between;}
+#selbar .sb-badge{
+  font-size:11.5px; font-weight:700; color:#1F3D34; background:#E7F1EA; border:1px solid #C4DCCD;
+  border-radius:999px; padding:2px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:700px;
+}
+#selbar .sb-x{border:0; background:transparent; font-size:16px; line-height:1; color:#6E6658; cursor:pointer; padding:1px 5px; border-radius:6px;}
+#selbar .sb-x:hover{background:#EFEADF; color:#1E1A14;}
+#selbar .sb-row{display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px;}
+.sb-size{display:inline-flex; align-items:center; gap:4px;}
+.sb-size output{min-width:44px; text-align:center; font-weight:800; color:#1F3D34; font-size:12.5px;}
+.sb-size input[type=range]{width:104px;}
+.sb-btn{border:1px solid #CFC8B8; background:#fff; color:#2B261E; border-radius:8px; padding:4px 8px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;}
+.sb-btn:hover{background:#F5F1E8;}
+.sb-btn[aria-pressed="true"]{background:#1F3D34; color:#F5E9C9; border-color:#1F3D34;}
+.sb-btn.sb-step{min-width:30px; padding:4px 6px; font-size:12.5px;}
+.sb-btn.sb-b{font-family:Georgia,'Times New Roman',serif; font-weight:900; min-width:28px;}
+.sb-align{display:inline-flex; border:1px solid #CFC8B8; border-radius:8px; overflow:hidden;}
+.sb-align button{border:0; background:#fff; padding:4px 6px; font-size:11.5px; font-weight:600; cursor:pointer; color:#2B261E;}
+.sb-align button + button{border-left:1px solid #E2DBCB;}
+.sb-align button:hover{background:#F5F1E8;}
+.sb-align button[aria-pressed="true"]{background:#1F3D34; color:#F5E9C9;}
+#selbar select{border:1px solid #C9C2B2; border-radius:7px; padding:3px 4px; font-size:11.5px; background:#fff; color:#2B261E; max-width:112px;}
+.sb-col{display:inline-flex; align-items:center; gap:3px; font-size:11px; color:#4A4438; white-space:nowrap;}
+.sb-col input[type=color]{width:26px; height:22px; padding:0; border:1px solid #BDB5A4; border-radius:6px; background:#fff; cursor:pointer;}
+.sb-div{width:1px; height:20px; background:#DAD3C4; display:inline-block;}
+.sb-btn.sb-reset{background:#FBF3E4; border-color:#D8C69C; color:#6B4E12;}
+.sb-btn.sb-reset:hover{background:#F4E6C8;}
 
 /* 넘침 경고 (화면 전용) */
 .page.is-over::after{
@@ -471,7 +532,7 @@ body[data-mask="0"] .mask-note{display:none;}
 @media print{
   @page{size:297mm 210mm; margin:0;}
   html,body{width:297mm; background:#fff !important;}
-  #topbar,#tabs,#toast,.addchip,.del,.no-print{display:none !important;}
+  #topbar,#tabs,#toast,#selbar,.addchip,.del,.no-print{display:none !important;}
   #stage{display:block; padding:0; margin:0; background:#fff; gap:0;}
   .sheet-scaler{width:297mm !important; height:210mm !important; margin:0 !important; padding:0 !important; overflow:visible !important;}
   .sheet{
@@ -490,6 +551,7 @@ body[data-mask="0"] .mask-note{display:none;}
   .page.is-over::after{display:none !important;}
   .ed:focus{outline:none !important; background:transparent !important;}
   .ed:hover{background:transparent !important;}
+  .ed.sel-target{outline:none !important; background:transparent !important;}
 }
 
 /* 작은 화면 */
@@ -497,20 +559,17 @@ body[data-mask="0"] .mask-note{display:none;}
   #topbar{padding:6px 8px; gap:5px 8px; font-size:12px;}
   .tb-brand .brand-txt span{display:none;}
   #stage{padding:8px 4px 50px; gap:14px;}
+  #selbar{padding:5px 7px 6px;}
+  #selbar .sb-badge{max-width:calc(100vw - 70px);}
+  .sb-size input[type=range]{width:84px;}
 }
-
-/* 한국어 어절 단위 줄바꿈(글자 중간에서 끊기지 않게) */
-.th .tx,.news-card .b,.news-card .t,.mc-b,.sv,.ng-i,.mission-text,.p5-note,.p3-note,.lm-text,.addr,.of-item .of-n,.bc-l,.grp-row,.p5-motto .ps-v,.ps-v{word-break:keep-all;}
-.p3 .pbody{gap:1.3mm;}
-
-.nb{white-space:nowrap;}
 
 </style>
 </head>
 <body class="ui-on" data-mode="union" data-mask="0" data-insert="1" data-view="edit" data-page="1">
 <header id="topbar" class="no-print">
-  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오</strong><span>B+C 컬러 마스터 웹 주보 편집기 · 2027-01-03 신년 감사 주일</span></div></div>
-  <span class="tb-hint" title="주보 위 아무 글자나 클릭해 바로 고쳐 쓰세요. 고친 내용은 이 브라우저에 자동 저장됩니다.">✎ 클릭해 바로 수정 · 자동 저장</span>
+  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오 <em>v2</em></strong><span>B+C 컬러 마스터 웹 주보 편집기 · 2027-01-03 신년 감사 주일</span></div></div>
+  <span class="tb-hint" title="주보 위 아무 글자나 클릭하거나 드래그하면 그 곳만 바꾸는 서식 바가 뜹니다. 고친 내용은 이 브라우저에 자동 저장됩니다.">✎ 클릭·드래그 → 그곳만 서식</span>
   <div class="tb-group"><span class="tb-lab">절기 테마</span><div class="seg" id="themeSeg"><button type="button" data-theme="newyear" aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#1F3D34 0 58%,#C5A059 58% 100%)"></span>신년</button><button type="button" data-theme="warm" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#B4583B 0 58%,#C2913A 58% 100%)"></span>따뜻한 평상</button><button type="button" data-theme="clean" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#1B2A4A 0 58%,#7FA6C9 58% 100%)"></span>깔끔한 평상</button><button type="button" data-theme="festive" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#7A2438 0 58%,#C09A4F 58% 100%)"></span>성탄·부활</button></div></div>
   <div class="tb-group"><span class="tb-lab">예배 형태</span><div class="seg" id="modeSeg"><button type="button" data-mode="union" aria-pressed="true">연합 예배 (1회)</button><button type="button" data-mode="two" aria-pressed="false">평상 주일 (1·2부)</button></div></div>
   <div class="tb-group"><label class="switch" title="ON = 웹 공개용(가운데 글자 *), OFF = 실명 정상 표기"><input type="checkbox" id="maskChk"><span class="track"></span><span class="sw-lab">헌금 명단 <b>*</b> 마스킹<em id="maskState">OFF · 실명 정상 표기</em></span></label></div>
@@ -544,8 +603,12 @@ body[data-mask="0"] .mask-note{display:none;}
         <option value="gb">고운바탕 (Gowun Batang)</option>
         <option value="nm">나눔명조 (Nanum Myeongjo)</option>
       </select></label>
-      <label class="sp-f"><span>본문 글자 크기 <b id="fsOut">100%</b></span><input type="range" id="rngFs" min="90" max="125" step="5" value="100"></label>
       <button type="button" id="btnFontReset" class="btn small">테마 기본 글꼴로 복원</button>
+    </div>
+    <div class="sp-row sp-global">
+      <div class="sp-title">전체 일괄 조정</div>
+      <span class="sp-note">보조 기능 · 모든 글자에 한 번에 적용 — 개별 글자는 주보에서 클릭·드래그한 뒤 뜨는 <b>서식 바</b>에서 조절하세요</span>
+      <label class="sp-f"><span>전체 배율 <b id="fsOut">100%</b></span><input type="range" id="rngFs" min="90" max="125" step="5" value="100"></label>
     </div>
     <div class="sp-row">
       <div class="sp-title">색상</div>
@@ -557,13 +620,13 @@ body[data-mask="0"] .mask-note{display:none;}
       <button type="button" id="btnColorReset" class="btn small">테마 기본색으로 복원</button>
     </div>
     <div class="sp-row">
-      <div class="sp-title">선택한 글자만</div>
+      <div class="sp-title">선택 영역 서식</div>
       <label class="sp-c"><span>글자색</span><input type="color" id="selFg" value="#B4583B"></label>
       <button type="button" id="btnSelFg" class="btn small">선택 글자색 적용</button>
       <label class="sp-c"><span>형광펜</span><input type="color" id="selBg" value="#FFE36B"></label>
       <button type="button" id="btnSelBg" class="btn small">선택 형광펜</button>
       <button type="button" id="btnSelClear" class="btn small">선택 서식 지우기</button>
-      <span class="sp-tip">주보에서 바꿀 글자를 드래그한 뒤 버튼을 누르세요.</span>
+      <span class="sp-tip">주보에서 바꿀 글자를 드래그하거나 요소를 클릭한 뒤 누르세요. (떠 있는 서식 바와 같은 기능)</span>
     </div>
   </div>
 </header>
@@ -588,10 +651,10 @@ body[data-mask="0"] .mask-note{display:none;}
     </header>
     <p class="th-verse ed" contenteditable="true" spellcheck="false">“범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라” (살전 5:18)</p>
     <div class="thanks-list" data-list="thanks">
-      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">정옥순(박신웅)</span> <span class="tx ed" contenteditable="true" spellcheck="false">2026년 마지막 주일 예배드리도록 도우신 하나님 아버지 범사에 감사드립니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false"><span class="nb">정옥순(박신웅)</span></span> <span class="tx ed" contenteditable="true" spellcheck="false">2026년 마지막 주일 예배드리도록 도우신 하나님 아버지 범사에 감사드립니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">김복임</span> <span class="tx ed" contenteditable="true" spellcheck="false">모든 것이 하나님의 은혜임에 감사드립니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">모은희</span> <span class="tx ed" contenteditable="true" spellcheck="false">새해에도 하나님의 은혜와 축복이 가득 넘치길 기도합니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
-      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">인정환(이환희)</span> <span class="tx ed" contenteditable="true" spellcheck="false">새해에도 하나님 은혜로 건강하고 행복하게 사는 삶 되게 하실 줄 믿고 감사드립니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false"><span class="nb">인정환(이환희)</span></span> <span class="tx ed" contenteditable="true" spellcheck="false">새해에도 하나님 은혜로 건강하고 행복하게 사는 삶 되게 하실 줄 믿고 감사드립니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">김경숙</span> <span class="tx ed" contenteditable="true" spellcheck="false">2027년 주님과 함께, 하나님 앞에 감사하며 살겠습니다. 가족 건강하게 해주세요.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">김근수</span> <span class="tx ed" contenteditable="true" spellcheck="false">2026년을 잘 마무리하심에 감사합니다. 그리고 학교생활을 즐겁게 해 주셔서 고맙습니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">김미경</span> <span class="tx ed" contenteditable="true" spellcheck="false">2026년이 지나고 2027년에도 찬양팀으로 섬기게 해주셔서 감사합니다. 2027년이 오게 해주셔서 감사합니다. 2027년에는 더 나은 한 해가 될 수 있게 해 주세요.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
@@ -666,9 +729,9 @@ body[data-mask="0"] .mask-note{display:none;}
       <section class="p4-col blk-07">
         <header class="sec-head mini"><span class="badge ed" contenteditable="true" spellcheck="false">07</span><h2 class="sec-title ed" contenteditable="true" spellcheck="false">섬기는 사람들</h2><button class="addchip" type="button" data-add="servant" data-tpl="servant" title="섬김 항목 추가">＋</button></header>
         <div class="sv-list" data-list="servant">
-      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">교역자</span><span class="svt ed" contenteditable="true" spellcheck="false">김형철 목사 · 김철형 목사(협동) · 최근우 목사(협동) · 박정현 전도사</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">교역자</span><span class="svt ed" contenteditable="true" spellcheck="false">김형철 목사 · 김철형 <span class="nb">목사(협동)</span> · 최근우 <span class="nb">목사(협동)</span> · 박정현 전도사</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">원로·은퇴장로</span><span class="svt ed" contenteditable="true" spellcheck="false">인정환 김상철 모석봉</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
-      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">해외선교</span><span class="svt ed" contenteditable="true" spellcheck="false">이한식(미얀마) 남윤정(필리핀) 김영진(라오스)</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">해외선교</span><span class="svt ed" contenteditable="true" spellcheck="false"><span class="nb">이한식(미얀마)</span> <span class="nb">남윤정(필리핀)</span> <span class="nb">김영진(라오스)</span></span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">국내선교</span><span class="svt ed" contenteditable="true" spellcheck="false">김종원 목사 성남노회 자립위원회 오산 영광교회 인앤아웃교회</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">반주</span><span class="svt ed" contenteditable="true" spellcheck="false">박향숙 최예지 최예현 김성영 김태환 차시우 김하라 김주림 이시후 이윤서 이은수</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
         </div>
@@ -692,20 +755,17 @@ body[data-mask="0"] .mask-note{display:none;}
   <line x1="318" y1="0" x2="318" y2="420" stroke="var(--u-line)" stroke-width="1.5"/>
   <rect x="0" y="124" width="288" height="34" fill="#fff"/>
   <rect x="318" y="124" width="282" height="34" fill="#fff"/>
-  <text x="146" y="289" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="6" fill="var(--u-soft)" font-family="Noto Sans KR, sans-serif">양벌로</text>
-  <g><circle cx="100" cy="78" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="100" y="85.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">1</text></g><g><circle cx="100" cy="216" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="100" y="223.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">2</text></g><g><circle cx="238" cy="204" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="238" y="211.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">3</text></g><g><circle cx="428" cy="196" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="428" y="203.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">6</text></g><g><circle cx="104" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="104" y="355.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">4</text></g><g><circle cx="248" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="248" y="355.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">5</text></g><g><circle cx="408" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="408" y="355.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">7</text></g><g><circle cx="506" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="506" y="355.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">8</text></g>
+  <circle cx="100" cy="78" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><circle cx="100" cy="216" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><circle cx="238" cy="204" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><circle cx="428" cy="196" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><circle cx="104" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><circle cx="248" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><circle cx="408" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><circle cx="506" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/>
   <g>
     <path d="M303,112 C282,112 268,128 268,147 C268,172 303,204 303,204 C303,204 338,172 338,147 C338,128 324,112 303,112 Z" fill="var(--u-accent)"/>
     <line x1="303" y1="131" x2="303" y2="163" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
     <line x1="291" y1="144" x2="315" y2="144" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-    <text x="303" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="var(--u-title)" font-family="Noto Sans KR, sans-serif">따뜻한교회</text>
   </g>
   <g transform="translate(566,42)">
     <path d="M0,26 L0,0 M0,0 L-7,9 M0,0 L7,9" stroke="var(--u-soft)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="0" y="42" text-anchor="middle" font-size="13" fill="var(--u-soft)" font-family="Noto Sans KR, sans-serif">N</text>
   </g>
-</svg></figure>
-          <div class="lm-list"><div class="lm-text ed" contenteditable="true" spellcheck="false">1 e편한세상 광주 양벌아파트 / 2 양벌초등학교 / 3 프리버네스트 / 4 리치마트 / 5 농협 / 6 GS25 / 7 양벌약국 / 8 광주2차APT</div></div>
+</svg><span class="mlabel mchurch ed" contenteditable="true" spellcheck="false" style="left:50.50%;top:11.43%">따뜻한교회</span><span class="mlabel mroad ed" contenteditable="true" spellcheck="false" style="left:24.33%;top:67.14%">양벌로</span><span class="mlabel mnorth ed" contenteditable="true" spellcheck="false" style="left:94.33%;top:20.48%">N</span><span class="mlabel mnum ed" contenteditable="true" spellcheck="false" style="left:16.67%;top:18.57%">1</span><span class="mlabel mnum ed" contenteditable="true" spellcheck="false" style="left:16.67%;top:51.43%">2</span><span class="mlabel mnum ed" contenteditable="true" spellcheck="false" style="left:39.67%;top:48.57%">3</span><span class="mlabel mnum ed" contenteditable="true" spellcheck="false" style="left:71.33%;top:46.67%">6</span><span class="mlabel mnum ed" contenteditable="true" spellcheck="false" style="left:17.33%;top:82.86%">4</span><span class="mlabel mnum ed" contenteditable="true" spellcheck="false" style="left:41.33%;top:82.86%">5</span><span class="mlabel mnum ed" contenteditable="true" spellcheck="false" style="left:68.00%;top:82.86%">7</span><span class="mlabel mnum ed" contenteditable="true" spellcheck="false" style="left:84.33%;top:82.86%">8</span></figure>
+          <div class="lm-list"><span class="lm-item"><span class="lm-n ed" contenteditable="true" spellcheck="false">1</span> <span class="lm-t ed" contenteditable="true" spellcheck="false">e편한세상 광주 양벌아파트</span></span><span class="lm-item"><span class="lm-n ed" contenteditable="true" spellcheck="false">2</span> <span class="lm-t ed" contenteditable="true" spellcheck="false">양벌초등학교</span></span><span class="lm-item"><span class="lm-n ed" contenteditable="true" spellcheck="false">3</span> <span class="lm-t ed" contenteditable="true" spellcheck="false">프리버네스트</span></span><span class="lm-item"><span class="lm-n ed" contenteditable="true" spellcheck="false">4</span> <span class="lm-t ed" contenteditable="true" spellcheck="false">리치마트</span></span><span class="lm-item"><span class="lm-n ed" contenteditable="true" spellcheck="false">5</span> <span class="lm-t ed" contenteditable="true" spellcheck="false">농협</span></span><span class="lm-item"><span class="lm-n ed" contenteditable="true" spellcheck="false">6</span> <span class="lm-t ed" contenteditable="true" spellcheck="false">GS25</span></span><span class="lm-item"><span class="lm-n ed" contenteditable="true" spellcheck="false">7</span> <span class="lm-t ed" contenteditable="true" spellcheck="false">양벌약국</span></span><span class="lm-item"><span class="lm-n ed" contenteditable="true" spellcheck="false">8</span> <span class="lm-t ed" contenteditable="true" spellcheck="false">광주2차APT</span></span></div>
         </div>
         <div class="addr-block">
           <div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 (양벌동 327-9)</div>
@@ -716,7 +776,7 @@ body[data-mask="0"] .mask-note{display:none;}
       </section>
     </div>
   </div>
-  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno">4</span></footer>
+  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno ed" contenteditable="true" spellcheck="false">4</span></footer>
 </section>
     <section class="page right p1" id="p1" data-pg="p1">
   <div class="pbody">
@@ -859,7 +919,7 @@ body[data-mask="0"] .mask-note{display:none;}
       </section>
     </div>
   </div>
-  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno">2</span></footer>
+  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno ed" contenteditable="true" spellcheck="false">2</span></footer>
 </section>
     <section class="page right p3" id="p3" data-pg="p3">
   <div class="pbody">
@@ -900,7 +960,7 @@ body[data-mask="0"] .mask-note{display:none;}
       <div class="ps-v ed" contenteditable="true" spellcheck="false">“그러므로 우리가 여호와를 알자 힘써 여호와를 알자” (호 6:3)</div>
     </div>
   </div>
-  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno">3</span></footer>
+  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno ed" contenteditable="true" spellcheck="false">3</span></footer>
 </section>
   </div></div>
   <div class="sheet-scaler scaler-c" data-sheet="c"><div class="sheet sheet-c">
@@ -931,7 +991,7 @@ body[data-mask="0"] .mask-note{display:none;}
       <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">13</span><span class="st-l ed" contenteditable="true" spellcheck="false">차량 봉사</span><span class="st-n ed" contenteditable="true" spellcheck="false">이경진 이강원</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">14</span><span class="st-l ed" contenteditable="true" spellcheck="false">중보기도</span><span class="st-n ed" contenteditable="true" spellcheck="false">김복임 김상철 김숙자 김성희 채희정 이강원</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
       <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">15</span><span class="st-l ed" contenteditable="true" spellcheck="false">전도대</span><span class="st-n ed" contenteditable="true" spellcheck="false">김숙자 김복임 김미현 김형철</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
-      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">16</span><span class="st-l ed" contenteditable="true" spellcheck="false">운영위원회</span><span class="st-n ed" contenteditable="true" spellcheck="false">김영운(비전) 이강원(교육 및 섬김) 이은성(예배 및 방송) 김복임(예전 및 기도)</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">16</span><span class="st-l ed" contenteditable="true" spellcheck="false">운영위원회</span><span class="st-n ed" contenteditable="true" spellcheck="false"><span class="nb">김영운(비전)</span> <span class="nb">이강원(교육 및 섬김)</span> <span class="nb">이은성(예배 및 방송)</span> <span class="nb">김복임(예전 및 기도)</span></span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
     </div>
     <div class="p5-note ed" contenteditable="true" spellcheck="false">이 명단은 연 1회 신년호 별지와 모바일 주보에 싣습니다. 매주 주보 3면은 교회 소식과 다음세대 소식에 집중합니다.</div>
     <div class="p5-motto">
@@ -939,11 +999,37 @@ body[data-mask="0"] .mask-note{display:none;}
       <div class="v ed" contenteditable="true" spellcheck="false">“그러므로 우리가 여호와를 알자 힘써 여호와를 알자” (호 6:3)</div>
     </div>
   </div>
-  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호 · 별지</span><span class="pno">5</span></footer>
+  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호 · 별지</span><span class="pno ed" contenteditable="true" spellcheck="false">5</span></footer>
 </section>
     <div class="blank-half"><span>별지 뒷면 · 여백</span></div>
   </div></div>
 </main>
+<div id="selbar" class="no-print" role="toolbar" aria-label="선택한 곳 개별 서식" hidden>
+  <div class="sb-head">
+    <span class="sb-badge" id="sbBadge">선택됨</span>
+    <button type="button" id="sbClose" class="sb-x" title="선택 해제" aria-label="선택 해제">×</button>
+  </div>
+  <div class="sb-row">
+    <div class="sb-size" role="group" aria-label="글자 크기 개별 조절">
+      <button type="button" id="sbSzDown" class="sb-btn sb-step" title="선택한 곳만 작게 (0.5pt)">A−</button>
+      <output id="sbSizeOut" for="sbSize">10pt</output>
+      <button type="button" id="sbSzUp" class="sb-btn sb-step" title="선택한 곳만 크게 (0.5pt)">A＋</button>
+      <input type="range" id="sbSize" min="4" max="48" step="0.5" value="10" aria-label="선택한 곳 글자 크기(pt) 슬라이더">
+    </div>
+    <span class="sb-div"></span>
+    <button type="button" id="sbBold" class="sb-btn sb-b" title="선택한 곳 굵게" aria-pressed="false">B</button>
+    <div class="sb-align" role="group" aria-label="정렬">
+      <button type="button" data-al="left" title="왼쪽 정렬">왼</button><button type="button" data-al="center" title="가운데 정렬">가</button><button type="button" data-al="right" title="오른쪽 정렬">오</button>
+    </div>
+    <span class="sb-div"></span>
+    <select id="sbFont" title="선택한 곳 글꼴" aria-label="선택한 곳 글꼴"><option value="">글꼴: 테마 기본</option><option value="noto">Noto Sans KR</option><option value="pretendard">Pretendard</option><option value="gd">고운돋움</option><option value="gb">고운바탕</option><option value="nm">나눔명조</option><option value="hahmlet">함렛</option></select>
+    <label class="sb-col" title="글자색 (선택한 곳만)"><span>글자</span><input type="color" id="sbFg" value="#1D2924"></label>
+    <label class="sb-col" title="형광펜 색 (선택한 곳만)"><span>형광</span><input type="color" id="sbBg" value="#FFE36B"></label>
+    <button type="button" id="sbHi" class="sb-btn" title="형광펜 칠하기">형광펜</button>
+    <span class="sb-div"></span>
+    <button type="button" id="sbReset" class="sb-btn sb-reset" title="선택한 곳의 개별 크기·글꼴·색·굵게·정렬을 지우고 기본값으로">↺ 기본값 복원</button>
+  </div>
+</div>
 <div id="tpls" hidden>
 <template id="tpl-orow"><div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">새 순서</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">내용을 입력하세요</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
 <template id="tpl-orow2"><div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">새 순서</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">1부 내용</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">2부 내용</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
@@ -963,7 +1049,11 @@ body[data-mask="0"] .mask-note{display:none;}
 'use strict';
 
 /* ══════════════════════════════════════════════════════════════════════
-   따뜻한교회 주보 스튜디오 — 편집 엔진
+   따뜻한교회 주보 스튜디오 v2 — 편집 엔진
+   · v1: 테마 4종 · 연합/1·2부 전환 · 헌금 * 마스킹 · 클릭 편집 · 항목 추가/삭제
+         · 글꼴/색상 · JSON · 한글(.hwp) 호환 저장 · A4 양면 인쇄/PDF
+   · v2: 선택한 곳(요소 또는 드래그한 글자)만 글씨 크기·글꼴·색·형광펜·굵게·정렬
+         하는 플로팅 미니 툴바(#selbar) — 다른 요소 크기·레이아웃은 그대로
    ══════════════════════════════════════════════════════════════════════ */
 var KEY = 'warmjubo-studio-v1';
 var ARTS = {
@@ -987,6 +1077,15 @@ var BODY_FONTS = {
   gb: "'Gowun Batang','Noto Sans KR',serif",
   nm: "'Nanum Myeongjo','Noto Sans KR',serif"
 };
+var SEL_FONTS = {
+  '': '',
+  noto: BODY_FONTS.noto,
+  pretendard: BODY_FONTS.pretendard,
+  gd: BODY_FONTS.gd,
+  gb: BODY_FONTS.gb,
+  nm: BODY_FONTS.nm,
+  hahmlet: TITLE_FONTS.hahmlet.css
+};
 var THEME_FONTS = {
   newyear: { t: 'hahmlet', b: 'noto' },
   warm: { t: 'gd', b: 'noto' },
@@ -995,6 +1094,7 @@ var THEME_FONTS = {
 };
 var THEMES = ['newyear', 'warm', 'clean', 'festive'];
 var PAGES = ['p1', 'p2', 'p3', 'p4', 'p5'];
+var STYLE_PROPS = ['font-size', 'font-family', 'color', 'background-color', 'font-weight', 'text-align', 'font-style'];
 
 var root = document.documentElement;
 var body = document.body;
@@ -1012,6 +1112,9 @@ var saveTimer = null, overflowTimer = null, toastTimer = null;
 var undoStack = [];
 var savedRange = null;
 var dirty = false;
+
+/* 선택 상태: 종류(none|el|text|multi) · 대상 요소들 · 선택 글자 래퍼(span.sfmt) */
+var sel = { kind: 'none', els: [], span: null, host: null };
 
 /* ── 공통 유틸 ─────────────────────────────────────────────────────── */
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -1044,6 +1147,13 @@ function hexToRgb(h) {
 }
 function rgbToHex(r, g, b) {
   return '#' + [r, g, b].map(function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? '0' : '') + v.toString(16); }).join('');
+}
+function cssColorToHex(s) {
+  s = String(s || '');
+  var m = s.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+))?/);
+  if (!m) return null;
+  if (m[4] !== undefined && parseFloat(m[4]) < 0.95) return null;   // 반투명(포커스 강조 등)은 색으로 보지 않음
+  return rgbToHex(+m[1], +m[2], +m[3]);
 }
 function mix(a, b, t) { var A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(A[0] * (1 - t) + B[0] * t, A[1] * (1 - t) + B[1] * t, A[2] * (1 - t) + B[2] * t); }
 function lum(h) { var c = hexToRgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
@@ -1078,6 +1188,9 @@ function applyMask(on) {
   var st = document.getElementById('maskState');
   if (st) st.textContent = on ? 'ON · 웹 공개용 (가운데 글자 *)' : 'OFF · 실명 정상 표기';
   state.mask = !!on;
+  // 마스킹으로 잠긴 이름을 선택 중이었다면 선택 해제
+  if (on && selActive() && sel.els.some(function (e) { return e.classList.contains('is-masked'); })) deselect();
+  else if (selActive()) { refreshSelbar(); }
 }
 function countMaskStars() {
   var n = 0;
@@ -1097,6 +1210,7 @@ function applyTheme(t, keepCustom) {
   applyFonts();
   syncColorInputs();
   scheduleOverflow();
+  if (selActive()) { refreshSelbar(); positionSelbar(); }
 }
 
 /* ── 색상(사용자 지정) ─────────────────────────────────────────────── */
@@ -1134,7 +1248,7 @@ function syncColorInputs() {
   Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el && /^#[0-9a-fA-F]{6}$/.test(map[id])) el.value = map[id]; });
 }
 
-/* ── 글꼴 ──────────────────────────────────────────────────────────── */
+/* ── 글꼴 (전체 일괄 조정 · 보조) ──────────────────────────────────── */
 function applyFonts() {
   var f = state.font || {};
   var st = root.style;
@@ -1169,6 +1283,7 @@ function setActivePage(n, skipFit) {
   PAGES.forEach(function (id) { var p = document.getElementById(id); if (p) p.classList.toggle('active', id === 'p' + n); });
   $$('.sheet').forEach(function (sh) { sh.classList.toggle('active', sh.contains(target)); });
   $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.page === String(n) ? 'true' : 'false'); });
+  deselect();
   if (!skipFit) fitScale();
 }
 function fitScale() {
@@ -1186,6 +1301,7 @@ function fitScale() {
     sh.style.transform = 'translateX(-50%) scale(' + s + ')';
     sc.style.height = Math.ceil(h * s) + 'px';
   });
+  if (selActive()) positionSelbar();
 }
 
 /* ── 넘침 검사 ─────────────────────────────────────────────────────── */
@@ -1215,13 +1331,15 @@ function snapshotPages() {
     live.forEach(function (el, i) {
       if (el._real !== undefined && cl[i]) cl[i].textContent = el._real;
     });
+    // 화면 전용 선택 표시(sel-target)는 저장하지 않는다
+    $$('.sel-target', clone).forEach(function (e) { e.classList.remove('sel-target'); });
     out[id] = clone.innerHTML;
   });
   return out;
 }
 function snapshot() {
   return {
-    v: 1, savedAt: new Date().toISOString(),
+    v: 1, ver: 2, savedAt: new Date().toISOString(),
     theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
     custom: state.custom || {}, font: state.font || { fs: 100 },
     pages: snapshotPages()
@@ -1261,6 +1379,7 @@ function applyAll() {
 }
 function restoreFrom(obj) {
   if (!obj || typeof obj !== 'object') return false;
+  deselect();
   if (obj.theme && THEMES.indexOf(obj.theme) >= 0) state.theme = obj.theme;
   if (obj.mode === 'two' || obj.mode === 'union') state.mode = obj.mode;
   state.mask = !!obj.mask;
@@ -1290,8 +1409,9 @@ function load() {
   if (el) el.textContent = '이전에 저장한 편집본을 불러왔습니다';
 }
 function resetAll() {
-  var ok = window.confirm('처음 1/3 원본 주보 상태로 되돌립니다.\n지금까지 편집한 내용(글·색·글꼴)은 사라집니다. 계속할까요?');
+  var ok = window.confirm('처음 1/3 원본 주보 상태로 되돌립니다.\n지금까지 편집한 내용(글·색·글꼴·개별 서식)은 사라집니다. 계속할까요?');
   if (!ok) return;
+  deselect();
   try { localStorage.removeItem(KEY); } catch (e) {}
   PAGES.forEach(function (id) { document.getElementById(id).innerHTML = ORIG[id]; });
   allTokens().forEach(function (el) { delete el._real; });
@@ -1317,7 +1437,7 @@ function addItem(listName, tplId) {
   if (state.mask) applyMask(true);
   scheduleSave(); scheduleOverflow();
   var first = node.querySelector('.ed:not(.is-masked)') || node.querySelector('.ed');
-  if (first && first.isContentEditable) { first.focus(); placeCaretEnd(first); }
+  if (first && first.isContentEditable) { first.focus(); placeCaretEnd(first); selectElement(first); }
   if (node.scrollIntoView) { try { node.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
   toast('항목을 추가했습니다 — 글자를 눌러 고쳐 쓰세요');
 }
@@ -1359,19 +1479,42 @@ function importJSON(file) {
 /* ── 한글(.hwp) 호환 저장 ─────────────────────────────────────────── */
 function T(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-function tr(cells, key) {
-  var out = '<tr>';
-  cells.forEach(function (c, i) {
-    if (key && i === 0) out += '<td class="k">' + esc(c) + '</td>';
-    else out += '<td>' + esc(c) + '</td>';
-  });
-  return out + '</tr>';
+/* 한글에서도 어절·이름이 글자 중간에서 쪼개지지 않게 토큰 단위 nowrap span */
+function escNw(s) {
+  var parts = String(s == null ? '' : s).trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '';
+  return parts.map(function (t) { return '<span class="nw">' + esc(t) + '</span>'; }).join(' ');
 }
-function table(head, rows) {
+function table(head, rows, nwCols) {
+  var nw = nwCols || [];
+  var cell = function (c, i) {
+    if (c && typeof c === 'object' && c.h != null) return '<td>' + c.h + '</td>';
+    return '<td>' + (nw.indexOf(i) >= 0 ? escNw(c) : esc(c)) + '</td>';
+  };
   var h = '<table>';
   if (head) h += '<tr>' + head.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
-  rows.forEach(function (r) { h += '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; });
+  rows.forEach(function (r) { h += '<tr>' + r.map(function (c, i) { return cell(c, i); }).join('') + '</tr>'; });
   return h + '</table>';
+}
+/* 개별 서식(인라인 크기·글꼴·색·굵게·형광펜)이 적용된 글자는 한글 저장본에도 그대로 반영 */
+function efmtHtml(el) {
+  var t = el ? T(el) : '';
+  if (!t) return '';
+  var st = [];
+  var fs = el.style.fontSize, col = el.style.color, fw = el.style.fontWeight, bg = el.style.backgroundColor, fam = el.style.fontFamily;
+  if (fs) st.push('font-size:' + fs);
+  if (fam) st.push('font-family:' + fam);
+  if (col) st.push('color:' + col);
+  if (bg) st.push('background-color:' + bg);
+  if (fw) st.push('font-weight:' + fw);
+  if (!st.length) return esc(t);
+  return '<span style="' + st.join(';') + '">' + esc(t) + '</span>';
+}
+function efmt(el) {
+  var t = el ? T(el) : '';
+  if (!t) return '';
+  var h = efmtHtml(el);
+  return h === esc(t) ? t : { h: h };
 }
 function hangulHTML() {
   var p1 = document.getElementById('p1'), p2 = document.getElementById('p2'), p3 = document.getElementById('p3'), p4 = document.getElementById('p4'), p5 = document.getElementById('p5');
@@ -1384,7 +1527,9 @@ function hangulHTML() {
   H.push('<!DOCTYPE html>');
   H.push('<html lang="ko"><head><meta charset="utf-8"><title>따뜻한교회 주보 — ' + esc(dateLine) + ' — 한글 편집용</title>');
   H.push('<style>');
-  H.push("body{font-family:'맑은 고딕','Malgun Gothic','Noto Sans KR',sans-serif; font-size:10.5pt; line-height:1.6; color:#111; margin:14pt;}");
+  H.push("body{font-family:'맑은 고딕','Malgun Gothic','Noto Sans KR',sans-serif; font-size:10.5pt; line-height:1.65; color:#111; margin:14pt; word-break:keep-all; overflow-wrap:break-word;}");
+  H.push('h1,h2,h3,p,th,td,li{word-break:keep-all; overflow-wrap:break-word;}');
+  H.push('.nw{white-space:nowrap;}');
   H.push('h1{font-size:19pt; margin:0 0 3pt; letter-spacing:-0.5pt;}');
   H.push('h2{font-size:15pt; margin:20pt 0 6pt; padding-bottom:3pt; border-bottom:1.5pt solid #1F3D34;}');
   H.push('h3{font-size:12pt; margin:12pt 0 3pt; color:#1F3D34;}');
@@ -1395,7 +1540,7 @@ function hangulHTML() {
   H.push('</style></head><body>');
 
   H.push('<h1>따뜻한교회 주보 — ' + esc(dateLine) + '</h1>');
-  H.push('<p class="small">한글(HWP) 편집용 저장 · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
+  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v2) · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
     ' · 헌금 명단: ' + (masked ? '가운데 글자 * 마스킹 (' + stars + '곳)' : '실명 표기') +
     ' · 저장 시각: ' + esc(clockStr()) + '</p>');
   H.push('<p class="small">이 파일은 한글의 [파일 → 불러오기]로 열어 글자와 표를 그대로 편집하는 용도입니다. 수채화 일러스트·QR이 들어간 인쇄물은 주보 스튜디오의 [A4 양면 인쇄 / PDF 저장]을 이용하세요.</p>');
@@ -1405,15 +1550,15 @@ function hangulHTML() {
   H.push(table(null, [
     ['교단', T($('.denom', p1))],
     ['비전 · 절기', T($('.vision', p1)) + ' · ' + T($('.pill', p1))],
-    ['표어', T($('.motto .m1', p1)) + ' ' + T($('.motto .m2', p1))],
-    ['성구', T($('.verse', p1))],
+    ['표어', { h: efmtHtml($('.motto .m1', p1)) + ' ' + efmtHtml($('.motto .m2', p1)) }],
+    ['성구', efmt($('.verse', p1))],
     ['예배', dateLine + ' / ' + T(two ? $('.svc-two', p1) : $('.svc-union', p1))],
-    ['강론', T($('.sermon-title', p1)) + ' — ' + T($('.sermon-ref', p1))],
-    ['사명선언서', T($('.mission-text', p1))],
+    ['강론', { h: efmtHtml($('.sermon-title', p1)) + ' — ' + efmtHtml($('.sermon-ref', p1)) }],
+    ['사명선언서', efmt($('.mission-text', p1))],
     ['따뜻한 말씀한끼 QR', T($('.qr-cap', p1)) + ' (주보 스튜디오에서 QR 인쇄)'],
     ['주소', T($('.addr', p1))],
     ['전화·팩스', T($('.tel', p1))],
-    ['한 줄 표어', T($('.slogan', p1))]
+    ['한 줄 표어', efmt($('.slogan', p1))]
   ]));
   H.push('<p class="big">' + esc(T($('.slogan', p1))) + '</p>');
 
@@ -1424,22 +1569,20 @@ function hangulHTML() {
   H.push('<p class="small">' + esc(T($('.sec-meta', ord))) + '</p>');
   if (two) {
     var h2 = $('.head2', ord);
-    var rows2 = [[T($('.olab', ord)), '']];
-    rows2 = [];
+    var rows2 = [];
     $$('.orow.two', ord).forEach(function (row) {
       if (row.classList.contains('head2')) return;
-      rows2.push([T($('.olab', row)).replace(/^\*/, '* '), T($('.c1', row)), T($('.c2', row))]);
+      rows2.push([T($('.olab', row)).replace(/^\*/, '* '), efmt($('.c1', row)), efmt($('.c2', row))]);
     });
-    H.push(table([T($('.c1', h2)), T($('.c2', h2)), ''].length ? ['순서', T($('.c1', h2)), T($('.c2', h2))] : null, rows2));
+    H.push(table(['순서', T($('.c1', h2)), T($('.c2', h2))], rows2));
   } else {
     var rows1 = [];
-    $$('.orow', ord).forEach(function (row) { rows1.push([T($('.olab', row)).replace(/^\*/, '* '), T($('.otxt', row))]); });
+    $$('.orow', ord).forEach(function (row) { rows1.push([T($('.olab', row)).replace(/^\*/, '* '), efmt($('.otxt', row))]); });
     H.push(table(['순서', '내용'], rows1));
   }
   H.push('<p class="small">' + esc(T($('.ord-note', ord))) + '</p>');
 
   H.push('<h3>02 예배 · 목장 · 교회 일정</h3>');
-  H.push('<p><b>' + esc(T($('.blk-02 .subhead:nth-of-type(1) .sub-t', p2))) + '</b></p>');
   var subs = $$('.blk-02 .sub-t', p2).map(function (e) { return T(e); });
   var svcRows = $$('.svc-row', p2).map(function (r) { return [T($('.sv-n', r)), T($('.sv-t', r)), T($('.sv-p', r))]; });
   var grpRows = $$('.grp-row', p2).map(function (r) { return [T($('.gr-n', r)), T($('.gr-v', r))]; });
@@ -1452,15 +1595,15 @@ function hangulHTML() {
   H.push(table(['날짜', '일정'], calRows));
 
   H.push('<h3>03 다음 주 예배 위원 · 주간 통독</h3>');
-  var nwRows = $$('.nw', p2).map(function (x) { return [T($('.nw-b', x)), T($('.nw-r', x)), T($('.nw-n', x))]; });
-  H.push(table(['구분', '역할', '위원'], nwRows));
+  var nwRows = $$('.nw', p2).map(function (x) { return [T($('.nw-b', x)), T($('.nw-r', x)), efmt($('.nw-n', x))]; });
+  H.push(table(['구분', '역할', '위원'], nwRows, [2]));
   H.push(table(null, [
     [T($('.bc-l', p2)), T($('.bc-t', p2)) + ' (' + T($('.bc-s', p2)) + ') — ' + T($('.bc-g', p2))]
   ]));
 
   /* 3면 */
   H.push('<h2>3면 · 교회 소식</h2>');
-  var newsRows = $$('.news-card', p3).map(function (c) { return [T($('.n', c)), T($('.t', c)), T($('.b', c))]; });
+  var newsRows = $$('.news-card', p3).map(function (c) { return [T($('.n', c)), efmt($('.t', c)), efmt($('.b', c))]; });
   H.push(table(['번호', '제목', '내용'], newsRows));
   $$('.mini-card', p3).forEach(function (c) { H.push('<p><b>' + esc(T($('.mc-t', c))) + '</b> ' + esc(T($('.mc-b', c))) + '</p>'); });
   H.push('<h3>' + esc(T($('.ng-t', p3)) + ' — ' + T($('.ng-l', p3))) + '</h3>');
@@ -1472,29 +1615,32 @@ function hangulHTML() {
   H.push('<h2>4면 · 감사의 고백 · 헌금 명단 · 섬기는 사람들 · 오시는 길</h2>');
   H.push('<h3>' + esc(T($('.badge', p4)) + ' ' + T($('.sec-title', p4)) + ' — ' + T($('.th-big', p4))) + '</h3>');
   H.push('<p class="small">' + esc(T($('.th-verse', p4))) + '</p>');
-  var thRows = $$('.th', p4).map(function (x) { return [T($('.tn', x)), T($('.tx', x))]; });
-  H.push(table(['성명', '감사의 고백'], thRows));
+  var thRows = $$('.th', p4).map(function (x) { return [efmt($('.tn', x)), efmt($('.tx', x))]; });
+  H.push(table(['성명', '감사의 고백'], thRows, [0]));
   H.push('<h3>헌금 명단' + (masked ? ' (가운데 글자 * 마스킹)' : ' (실명)') + '</h3>');
   var ofRows = $$('.of-item', p4).map(function (x) { return [T($('.of-l', x)), T($('.of-n', x))]; });
-  H.push(table(['항목', '명단'], ofRows));
+  H.push(table(['항목', '명단'], ofRows, [1]));
   if (masked) H.push('<p class="small">' + esc(T($('.mask-note', p4))) + '</p>');
   H.push('<h3>' + esc(T($('.blk-07 .badge', p4)) + ' ' + T($('.blk-07 .sec-title', p4))) + '</h3>');
-  var svRows = $$('.sv', p4).map(function (x) { return [T($('.svl', x)), T($('.svt', x))]; });
-  H.push(table(['구분', '섬기는 분'], svRows));
+  var svRows = $$('.sv', p4).map(function (x) { return [T($('.svl', x)), efmt($('.svt', x))]; });
+  H.push(table(['구분', '섬기는 분'], svRows, [1]));
   H.push('<h3>' + esc(T($('.blk-08 .badge', p4)) + ' ' + T($('.blk-08 .sec-title', p4))) + '</h3>');
+  var lmText = $$('.lm-item', p4).map(function (x) { return T($('.lm-n', x)) + ' ' + T($('.lm-t', x)); }).join(' / ');
+  var mapLabels = T($('.mchurch', p4)) + ' · ' + T($('.mroad', p4));
   H.push(table(null, [
     ['주소', T($('.addr-block .addr', p4))],
     ['전화·팩스', T($('.addr-block .tel', p4))],
     ['교단', T($('.addr-block .denom2', p4))],
-    ['주변 지형지물', T($('.lm-text', p4))],
+    ['약도', mapLabels],
+    ['주변 지형지물', lmText],
     ['안내', T($('.addr-block .mapnote', p4))]
   ]));
 
   /* 5면 */
   H.push('<h2>5면 별지 · ' + esc(T($('.p5 .sec-title', p5))) + '</h2>');
   H.push('<p class="small">' + esc(T($('.staff-sub .ssub-l', p5)) + ' · ' + T($('.staff-sub .ssub-r', p5))) + '</p>');
-  var stRows = $$('.st', p5).map(function (x) { return [T($('.st-no', x)), T($('.st-l', x)), T($('.st-n', x))]; });
-  H.push(table(['번호', '직분 · 부서', '섬김이'], stRows));
+  var stRows = $$('.st', p5).map(function (x) { return [T($('.st-no', x)), T($('.st-l', x)), efmt($('.st-n', x))]; });
+  H.push(table(['번호', '직분 · 부서', '섬김이'], stRows, [2]));
   H.push('<p class="small">' + esc(T($('.p5-note', p5))) + '</p>');
   H.push('<p style="text-align:center; font-size:13pt; margin-top:18pt;">' + esc(T($('.p5-motto .m', p5))) + '</p>');
   H.push('<p style="text-align:center;" class="small">' + esc(T($('.p5-motto .v', p5))) + '</p>');
@@ -1516,11 +1662,392 @@ function exportHangul() {
   return { filename: hangulFilename(), html: html };
 }
 
-/* ── 선택한 글자만 색칠 ────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════════
+   v2 — 개별 서식 엔진 (선택한 요소 또는 드래그한 글자만)
+   ══════════════════════════════════════════════════════════════════════ */
+var PAGE_NAMES = { p1: '1면 겉표지', p2: '2면 예배·일정', p3: '3면 교회 소식', p4: '4면 감사·헌금', p5: '5면 별지' };
+
+function txtOf(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+function shortTxt(s, n) { s = txtOf(s); return s.length > n ? s.slice(0, n) + '…' : s; }
+function edHost(node) {
+  var el = node && node.nodeType === 1 ? node : (node ? node.parentNode : null);
+  if (!el || !el.closest) return null;
+  var h = el.closest('#stage [contenteditable="true"]');
+  return h && !h.classList.contains('is-masked') ? h : null;
+}
+
+/** 지금 선택한 대상을 사람이 알아보기 쉬운 이름으로 (예: 04 교회 소식 ① 제목) */
+function describeEl(el) {
+  if (!el) return '';
+  var pg = el.closest('.page'); var pgN = pg ? PAGE_NAMES[pg.id] : '';
+  var c = el.classList;
+  var q = function (s) { return el.closest(s); };
+  var t = txtOf(el.textContent);
+  if (c.contains('pno')) return '쪽번호';
+  if (c.contains('foot-t')) return '바닥글 · ' + pgN;
+  if (c.contains('mnum')) return '08 오시는 길 · 약도 번호 ' + t;
+  if (c.contains('mchurch')) return '08 오시는 길 · 약도 지명 「따뜻한교회」';
+  if (c.contains('mroad')) return '08 오시는 길 · 약도 도로명 「양벌로」';
+  if (c.contains('mnorth')) return '08 오시는 길 · 약도 나침반 N';
+  var nc = q('.news-card');
+  if (nc) {
+    var num = txtOf((nc.querySelector('.n') || {}).textContent);
+    var part = c.contains('t') ? '제목' : c.contains('b') ? '본문' : c.contains('n') ? '번호' : '항목';
+    return '04 교회 소식 ' + num + ' ' + part;
+  }
+  if (c.contains('th-verse')) return '06 감사의 고백 · 주제 성구';
+  var th = q('.th');
+  if (th) {
+    var nm = txtOf((th.querySelector('.tn') || {}).textContent);
+    return '06 감사의 고백 ' + nm + ' · ' + (c.contains('tn') ? '이름' : '본문');
+  }
+  var of = q('.of-item');
+  if (of) {
+    var lab = txtOf((of.querySelector('.of-l') || {}).textContent);
+    if (c.contains('of-l')) return '헌금 명단 · 항목명 ' + lab;
+    if (c.contains('nm')) return '헌금 명단 ' + lab + ' · 이름 ' + shortTxt(t, 10);
+    if (of.classList.contains('online')) return '헌금 명단 · 온라인 계좌';
+    return '헌금 명단 ' + lab + ' · 내용';
+  }
+  if (c.contains('mask-note')) return '헌금 명단 · 마스킹 안내';
+  var sv = q('.sv');
+  if (sv && q('.sv-list')) {
+    var slab = txtOf((sv.querySelector('.svl') || {}).textContent);
+    return '07 섬기는 사람들 ' + slab + ' · ' + (c.contains('svl') ? '구분' : '명단');
+  }
+  var lm = q('.lm-item');
+  if (lm) return '08 오시는 길 · 주변 지형지물 ' + (c.contains('lm-n') ? '번호 ' + t : shortTxt(t, 12));
+  var ab = q('.addr-block');
+  if (ab && el !== ab) {
+    if (c.contains('addr')) return '08 오시는 길 · 주소';
+    if (c.contains('tel')) return '08 오시는 길 · 전화·팩스';
+    if (c.contains('denom2')) return '08 오시는 길 · 교단';
+    if (c.contains('mapnote')) return '08 오시는 길 · 안내 문구';
+  }
+  var sh = q('.sec-head');
+  if (sh && el !== sh) {
+    var stt = txtOf((sh.querySelector('.sec-title') || {}).textContent);
+    var prefix = stt ? shortTxt(stt, 16) : '섹션';
+    if (c.contains('badge')) return prefix + ' · 번호 배지';
+    if (c.contains('sec-en')) return prefix + ' · 영문 소제목';
+    if (c.contains('sec-meta')) return prefix + ' · 우측 칩';
+    if (c.contains('sec-title')) return prefix + ' · 제목';
+    if (c.contains('th-big')) return prefix + ' · Thank God!';
+  }
+  var orow = q('.orow');
+  if (orow) {
+    var ol = txtOf((orow.querySelector('.olab') || {}).textContent).replace(/^\*/, '').trim();
+    if (c.contains('olab')) return '01 예배순서 ' + ol + ' · 항목명';
+    var ci = c.contains('c2') ? ' (2부)' : (orow.classList.contains('two') && c.contains('c1') ? ' (1부)' : '');
+    return '01 예배순서 ' + ol + ci + ' · 내용';
+  }
+  if (c.contains('ord-note')) return '01 예배순서 · 안내문';
+  var srow = q('.svc-row');
+  if (srow) { var sn = txtOf((srow.querySelector('.sv-n') || {}).textContent); return '02 정기 예배 ' + sn + ' · ' + (c.contains('sv-n') ? '이름' : c.contains('sv-t') ? '시간' : '장소'); }
+  var grow = q('.grp-row');
+  if (grow) return '02 목장 모임 ' + (c.contains('gr-n') ? '이름' : '시간·장소');
+  var crow = q('.cal-row');
+  if (crow) { var cd = txtOf((crow.querySelector('.cal-d') || {}).textContent); return '02 1월 일정 ' + cd + ' · ' + (c.contains('cal-d') ? '날짜' : '내용'); }
+  var subh = q('.subhead');
+  if (subh && c.contains('sub-t')) return pgN + ' · 소제목 ' + shortTxt(t, 12);
+  var nw = q('.nw');
+  if (nw) {
+    var nb = txtOf((nw.querySelector('.nw-b') || {}).textContent);
+    var nr = txtOf((nw.querySelector('.nw-r') || {}).textContent);
+    return '03 다음 주 위원 ' + nb + ' ' + nr + ' · ' + (c.contains('nw-b') ? '구분' : c.contains('nw-r') ? '역할' : '명단');
+  }
+  if (c.contains('bc-l') || c.contains('bc-t') || c.contains('bc-s') || c.contains('bc-g')) return '03 주간 통독 · ' + (c.contains('bc-l') ? '라벨' : c.contains('bc-t') ? '제목' : c.contains('bc-s') ? '부제' : '한 줄');
+  var mc = q('.mini-card');
+  if (mc) return '04 ' + shortTxt(txtOf((mc.querySelector('.mc-t') || {}).textContent), 12) + ' · ' + (c.contains('mc-t') ? '제목' : '본문');
+  var ng = q('.ng-card');
+  if (ng) return '04 다음세대 소식 · ' + (c.contains('ng-en') ? '영문' : c.contains('ng-t') ? '제목' : c.contains('ng-l') ? '묵상 라벨' : c.contains('ng-q') ? '한 줄 묵상' : c.contains('ng-ref') ? '성구' : '본문');
+  if (c.contains('p3-note')) return '04 교회 소식 · 별지 안내';
+  if (c.contains('ps-m')) return '04 하단 표어';
+  if (c.contains('ps-v')) return '04 하단 성구';
+  var st = q('.staff-grid .st');
+  if (st) {
+    var sno = txtOf((st.querySelector('.st-no') || {}).textContent);
+    var slab2 = txtOf((st.querySelector('.st-l') || {}).textContent);
+    return '05 별지 ' + sno + ' ' + slab2 + ' · ' + (c.contains('st-no') ? '번호' : c.contains('st-l') ? '부서' : '명단');
+  }
+  if (q('.staff-sub')) return '05 별지 부제 · ' + (c.contains('ssub-l') ? '왼쪽' : '오른쪽');
+  if (c.contains('p5-note')) return '05 별지 · 안내 문구';
+  if (q('.p5-motto')) return '05 별지 · 하단 ' + (c.contains('m') ? '표어' : '성구');
+  if (pg && pg.id === 'p1') {
+    if (c.contains('denom')) return '1면 교단·노회';
+    if (c.contains('vision')) return '1면 2027 비전 배지';
+    if (c.contains('pill')) return '1면 절기 칩';
+    if (c.contains('m1')) return '1면 표어 1줄';
+    if (c.contains('m2')) return '1면 표어 2줄';
+    if (c.contains('verse')) return '1면 주제 성구';
+    if (c.contains('dt')) return '1면 날짜·권호';
+    if (c.contains('svc')) return '1면 예배 시간';
+    if (c.contains('sermon-badge')) return '1면 강론 라벨';
+    if (c.contains('sermon-title')) return '1면 강론 제목';
+    if (c.contains('sermon-ref')) return '1면 강론 본문';
+    if (c.contains('mission-label')) return '1면 사명선언서 라벨';
+    if (c.contains('mission-text')) return '1면 사명선언서';
+    if (c.contains('qr-cap')) return '1면 QR 캡션';
+    if (c.contains('slogan')) return '1면 한 줄 표어';
+    if (c.contains('addr')) return '1면 주소';
+    if (c.contains('tel')) return '1면 전화·팩스';
+  }
+  return pgN + ' · ' + shortTxt(t, 14);
+}
+
+function selActive() {
+  if (sel.kind === 'none') return false;
+  if (sel.span && document.contains(sel.span)) return true;
+  return sel.els.some(function (e) { return document.contains(e); });
+}
+function selTargetEl() {
+  if (sel.kind === 'text' && sel.span && document.contains(sel.span)) return sel.span;
+  return sel.els[0] || null;
+}
+function hideSelbar() { var bar = document.getElementById('selbar'); if (bar) bar.hidden = true; }
+function deselect() {
+  sel.els.forEach(function (e) { if (e && e.classList) e.classList.remove('sel-target'); });
+  sel = { kind: 'none', els: [], span: null, host: null };
+  hideSelbar();
+}
+function selectElement(el) {
+  if (!el || !document.contains(el)) { deselect(); return; }
+  if (el.classList.contains('is-masked') || el.getAttribute('contenteditable') === 'false') { deselect(); return; }
+  deselect();
+  sel = { kind: 'el', els: [el], span: null, host: el };
+  el.classList.add('sel-target');
+  showSelbar();
+}
+function getRangeInStage() {
+  var s = window.getSelection();
+  if (!s || !s.rangeCount) return null;
+  var r = s.getRangeAt(0);
+  if (!r || r.collapsed) return null;
+  if (!edHost(r.startContainer) || !edHost(r.endContainer)) return null;
+  return r;
+}
+function hostsInRange(r) {
+  var out = [];
+  $$('#stage [contenteditable="true"]').forEach(function (el) {
+    try { if (r.intersectsNode(el)) out.push(el); } catch (e) {}
+  });
+  return out;
+}
+function syncSelectionFromDOM() {
+  var r = getRangeInStage();
+  if (!r) return false;
+  var sh = edHost(r.startContainer), eh = edHost(r.endContainer);
+  if (!sh || !eh) return false;
+  var hosts = hostsInRange(r);
+  var txt = txtOf(r.toString());
+  if (!txt) return false;
+  if (sh === eh && hosts.length <= 1) {
+    var sc = r.startContainer;
+    var sp = (sc.nodeType === 1 ? sc : sc.parentNode);
+    sp = sp && sp.closest ? sp.closest('.sfmt') : null;
+    if (sp && sp.parentNode && edHost(sp) === sh) {
+      var full = document.createRange(); full.selectNodeContents(sp);
+      try {
+        if (r.compareBoundaryPoints(Range.START_TO_START, full) === 0 && r.compareBoundaryPoints(Range.END_TO_END, full) === 0) {
+          deselect(); sel = { kind: 'text', els: [sh], span: sp, host: sh }; showSelbar(); return true;
+        }
+      } catch (e) {}
+    }
+    deselect(); sel = { kind: 'text', els: [sh], span: null, host: sh }; showSelbar(); return true;
+  }
+  deselect();
+  sel = { kind: 'multi', els: hosts, span: null, host: sh };
+  hosts.forEach(function (e) { e.classList.add('sel-target'); });
+  showSelbar();
+  return true;
+}
+
+/** 드래그한 글자 부분을 span.sfmt로 감싸 그 부분만 서식 적용 (없으면 새로 만든다) */
+function ensureTextSpan() {
+  if (sel.kind === 'text' && sel.span && document.contains(sel.span) && !sel.span.classList.contains('ed')) return sel.span;
+  var r = (savedRange && !savedRange.collapsed && edHost(savedRange.startContainer) && edHost(savedRange.endContainer)) ? savedRange.cloneRange() : getRangeInStage();
+  if (!r) return null;
+  var host = edHost(r.startContainer);
+  if (!host) return null;
+  // 선택 범위가 그 요소 전체와 같으면 요소 단위로 전환
+  var rt = txtOf(r.toString()), ht = txtOf(host.textContent);
+  if (rt && rt === ht) {
+    deselect();
+    sel = { kind: 'el', els: [host], span: null, host: host };
+    host.classList.add('sel-target');
+    return host;
+  }
+  var frag;
+  try { frag = r.extractContents(); } catch (e) { return null; }
+  var span = document.createElement('span');
+  span.className = 'sfmt';
+  span.appendChild(frag);
+  r.insertNode(span);
+  var r2 = document.createRange(); r2.selectNodeContents(span);
+  var s = window.getSelection(); s.removeAllRanges(); s.addRange(r2);
+  savedRange = r2.cloneRange();
+  sel.span = span; sel.kind = 'text'; sel.host = host; sel.els = [host];
+  return span;
+}
+
+function applyTargetStyle(prop, value) {
+  if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+  var targets = [];
+  if (sel.kind === 'text') {
+    var sp = ensureTextSpan();
+    if (!sp) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+    if (sp.classList && sp.classList.contains('ed')) { targets = [sp]; }   // 전체 선택 → 요소 단위로 전환됨
+    else { targets = [sp]; }
+  } else {
+    targets = sel.els.slice();
+  }
+  targets.forEach(function (el) {
+    if (value == null || value === '') el.style.removeProperty(prop);
+    else el.style.setProperty(prop, value);
+    if (el.getAttribute && el.getAttribute('style') === '') el.removeAttribute('style');
+  });
+  finishStyleChange();
+  return true;
+}
+function currentSizePt() {
+  var el = selTargetEl();
+  if (!el) return 0;
+  return Math.round(parseFloat(getComputedStyle(el).fontSize) * 0.75 * 10) / 10;
+}
+function setTargetSize(pt) {
+  pt = Math.max(4, Math.min(72, Math.round(Number(pt) * 10) / 10));
+  if (!isFinite(pt)) return false;
+  return applyTargetStyle('font-size', pt + 'pt');
+}
+function stepSize(d) {
+  if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+  return setTargetSize(currentSizePt() + d);
+}
+function applyBold() {
+  if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+  var el = selTargetEl();
+  var bold = parseInt(getComputedStyle(el).fontWeight, 10) >= 600;
+  return applyTargetStyle('font-weight', bold ? '400' : '700');
+}
+function applyAlign(al) {
+  if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+  var host = sel.kind === 'text' ? sel.host : sel.els[0];
+  if (!host) return false;
+  // 정렬은 글자 래퍼가 아니라 그 글자가 속한 요소에 적용
+  if (sel.kind === 'text') { host.style.setProperty('text-align', al); finishStyleChange(); return true; }
+  return applyTargetStyle('text-align', al);
+}
+function applyFontKey(key) {
+  return applyTargetStyle('font-family', key && SEL_FONTS[key] ? SEL_FONTS[key] : null);
+}
+function unwrapNode(n) {
+  var p = n.parentNode; if (!p) return;
+  while (n.firstChild) p.insertBefore(n.firstChild, n);
+  p.removeChild(n);
+}
+function clearElFormat(el) {
+  STYLE_PROPS.forEach(function (p) { el.style.removeProperty(p); });
+  if (el.getAttribute('style') === '') el.removeAttribute('style');
+  $$('.sfmt', el).forEach(function (s) { STYLE_PROPS.forEach(function (p) { s.style.removeProperty(p); }); unwrapNode(s); });
+  $$('font', el).forEach(function (f) { unwrapNode(f); });
+}
+function resetTargetStyle() {
+  if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+  if (sel.kind === 'text' && sel.span && !sel.span.classList.contains('ed')) {
+    var sp = sel.span, host = sel.host, parent = sp.parentNode;
+    unwrapNode(sp);
+    scheduleSave(); scheduleOverflow();
+    if (host) selectElement(host);
+    toast('선택한 글자의 개별 서식을 기본값으로 되돌렸습니다');
+    return true;
+  }
+  sel.els.forEach(clearElFormat);
+  finishStyleChange();
+  toast('선택한 곳의 개별 서식을 기본값으로 되돌렸습니다');
+  return true;
+}
+function finishStyleChange() {
+  scheduleSave(); scheduleOverflow();
+  refreshSelbar(); positionSelbar();
+}
+
+/* ── 플로팅 미니 툴바 ─────────────────────────────────────────────── */
+function matchFontKey(familyCss) {
+  var f = String(familyCss || '');
+  if (f.indexOf('Hahmlet') >= 0) return 'hahmlet';
+  if (f.indexOf('Gowun Dodum') >= 0) return 'gd';
+  if (f.indexOf('Gowun Batang') >= 0) return 'gb';
+  if (f.indexOf('Nanum Myeongjo') >= 0) return 'nm';
+  if (f.indexOf('Pretendard') >= 0) return 'pretendard';
+  if (f.indexOf('Noto Sans KR') >= 0) return 'noto';
+  return '';
+}
+function refreshSelbar() {
+  var bar = document.getElementById('selbar');
+  if (!bar) return;
+  if (!selActive()) { bar.hidden = true; return; }
+  var el = selTargetEl();
+  var host = sel.kind === 'text' ? sel.host : (sel.els[0] || el);
+  if (!el || !host) { bar.hidden = true; return; }
+  var badge = document.getElementById('sbBadge');
+  var label = describeEl(host);
+  if (sel.kind === 'text') {
+    var tt = sel.span ? sel.span.textContent : (savedRange ? savedRange.toString() : '');
+    badge.textContent = '선택한 글자 “' + shortTxt(tt, 12) + '” · ' + label;
+  } else if (sel.kind === 'multi') {
+    badge.textContent = '선택됨: ' + sel.els.length + '개 요소 · ' + label;
+  } else {
+    badge.textContent = '선택됨: ' + label;
+  }
+  var pt = currentSizePt();
+  var out = document.getElementById('sbSizeOut'); if (out) out.textContent = pt + 'pt';
+  var rng = document.getElementById('sbSize'); if (rng) rng.value = String(Math.max(4, Math.min(48, pt)));
+  var cs = getComputedStyle(el);
+  var b = document.getElementById('sbBold'); if (b) b.setAttribute('aria-pressed', parseInt(cs.fontWeight, 10) >= 600 ? 'true' : 'false');
+  var al = getComputedStyle(host).textAlign;
+  $$('#selbar [data-al]').forEach(function (btn) {
+    var on = (btn.dataset.al === 'left' && (al === 'left' || al === 'start')) || btn.dataset.al === al;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var fg = document.getElementById('sbFg'); var fgHex = cssColorToHex(cs.color);
+  if (fg && fgHex) fg.value = fgHex;
+  var bg = document.getElementById('sbBg'); var bgHex = cssColorToHex(cs.backgroundColor);
+  if (bg) bg.value = bgHex || '#FFE36B';
+  var sFont = document.getElementById('sbFont'); if (sFont) sFont.value = matchFontKey(cs.fontFamily);
+  bar.hidden = false;
+  positionSelbar();
+}
+function selAnchorRect() {
+  if (sel.kind === 'text') {
+    if (sel.span && document.contains(sel.span)) return sel.span.getBoundingClientRect();
+    if (savedRange) { try { return savedRange.getBoundingClientRect(); } catch (e) {} }
+  }
+  var el = selTargetEl();
+  return el ? el.getBoundingClientRect() : null;
+}
+function positionSelbar() {
+  var bar = document.getElementById('selbar');
+  if (!bar || bar.hidden) return;
+  var rect = selAnchorRect();
+  if (!rect || (!rect.width && !rect.height)) return;
+  var bw = bar.offsetWidth, bh = bar.offsetHeight;
+  var vw = window.innerWidth || document.documentElement.clientWidth;
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  var left = rect.left + rect.width / 2 - bw / 2;
+  left = Math.max(8, Math.min(left, vw - bw - 8));
+  var top = rect.bottom + 10;
+  if (top + bh > vh - 8) top = rect.top - bh - 10;
+  if (top < 8) top = Math.max(8, vh - bh - 8);
+  bar.style.left = Math.round(left) + 'px';
+  bar.style.top = Math.round(top) + 'px';
+}
+function showSelbar() { refreshSelbar(); positionSelbar(); }
+
+/* ── 선택한 글자만 색칠 (v1 버튼 호환) ────────────────────────────── */
 document.addEventListener('selectionchange', function () {
-  var sel = window.getSelection();
-  if (sel && sel.rangeCount) {
-    var r = sel.getRangeAt(0);
+  var sel0 = window.getSelection();
+  if (sel0 && sel0.rangeCount) {
+    var r = sel0.getRangeAt(0);
     var n = r.commonAncestorContainer;
     var el = n.nodeType === 1 ? n : n.parentNode;
     if (el && el.closest && el.closest('#stage [contenteditable="true"]')) savedRange = r.cloneRange();
@@ -1529,17 +2056,6 @@ document.addEventListener('selectionchange', function () {
 function restoreSel() {
   if (!savedRange) return false;
   try { var s = window.getSelection(); s.removeAllRanges(); s.addRange(savedRange); return true; } catch (e) { return false; }
-}
-function execOnSel(cmd, val) {
-  if (!restoreSel()) { toast('먼저 주보에서 바꿀 글자를 드래그해 주세요'); return false; }
-  try {
-    document.execCommand('styleWithCSS', false, true);
-    var ok = document.execCommand(cmd, false, val);
-    var sel = window.getSelection();
-    if (sel && sel.rangeCount) savedRange = sel.getRangeAt(0).cloneRange();
-    scheduleSave();
-    return ok;
-  } catch (e) { return false; }
 }
 
 /* ── 이벤트 연결 ───────────────────────────────────────────────────── */
@@ -1559,6 +2075,7 @@ function wire() {
       body.dataset.mode = state.mode;
       $$('#modeSeg button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === state.mode ? 'true' : 'false'); });
       scheduleSave(); scheduleOverflow(); fitScale();
+      refreshSelbar();
       toast(state.mode === 'two' ? '평상 주일 (1·2부) 2열 예배순서로 전환했습니다' : '연합 예배 (1회) 단일 예배순서로 전환했습니다');
     });
   });
@@ -1623,15 +2140,13 @@ function wire() {
     state.custom = {}; applyColors(); syncColorInputs(); scheduleSave(); scheduleOverflow();
     toast('테마 기본색으로 복원했습니다');
   });
-  // 선택한 글자만
-  ['btnSelFg', 'btnSelBg', 'btnSelClear'].forEach(function (id) {
-    var b = document.getElementById(id);
+  // 선택 영역 서식 패널 버튼 (떠 있는 서식 바와 같은 엔진)
+  [['btnSelFg', function () { return applyTargetStyle('color', document.getElementById('selFg').value); }],
+   ['btnSelBg', function () { return applyTargetStyle('background-color', document.getElementById('selBg').value); }],
+   ['btnSelClear', function () { return resetTargetStyle(); }]].forEach(function (pair) {
+    var b = document.getElementById(pair[0]);
     b.addEventListener('mousedown', function (e) { e.preventDefault(); });
-    b.addEventListener('click', function () {
-      if (id === 'btnSelFg') { if (execOnSel('foreColor', document.getElementById('selFg').value)) toast('선택한 글자색을 바꿨습니다'); }
-      else if (id === 'btnSelBg') { if (execOnSel('hiliteColor', document.getElementById('selBg').value)) toast('선택한 글자에 형광펜을 칠했습니다'); }
-      else { if (execOnSel('removeFormat', null)) toast('선택한 글자의 서식을 지웠습니다'); }
-    });
+    b.addEventListener('click', function () { if (pair[1]()) toast('선택한 곳에 적용했습니다'); });
   });
   // 저장/초기화/JSON
   document.getElementById('btnSave').addEventListener('click', function () { save(false); });
@@ -1646,12 +2161,34 @@ function wire() {
   document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
   document.getElementById('btnHwp').addEventListener('click', exportHangul);
 
+  // ── 플로팅 서식 바 이벤트 ────────────────────────────────────────
+  var S = function (id) { return document.getElementById(id); };
+  ['sbSzDown', 'sbSzUp', 'sbBold', 'sbHi', 'sbReset', 'sbClose'].forEach(function (id) {
+    var b = S(id); if (!b) return;
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });   // 선택·포커스 유지
+  });
+  $$('#selbar [data-al]').forEach(function (b) {
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () { applyAlign(b.dataset.al); });
+  });
+  S('sbSzDown').addEventListener('click', function () { stepSize(-0.5); });
+  S('sbSzUp').addEventListener('click', function () { stepSize(0.5); });
+  S('sbSize').addEventListener('input', function (e) { setTargetSize(parseFloat(e.target.value)); });
+  S('sbBold').addEventListener('click', function () { applyBold(); });
+  S('sbFont').addEventListener('change', function (e) { applyFontKey(e.target.value); });
+  S('sbFg').addEventListener('change', function (e) { applyTargetStyle('color', e.target.value); });
+  S('sbBg').addEventListener('change', function (e) { applyTargetStyle('background-color', e.target.value); });
+  S('sbHi').addEventListener('click', function () { applyTargetStyle('background-color', S('sbBg').value); });
+  S('sbReset').addEventListener('click', function () { resetTargetStyle(); });
+  S('sbClose').addEventListener('click', function () { deselect(); });
+
   // 편집 이벤트(위임)
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (!t || !t.closest || !t.closest('#stage')) return;
     if (!state.mask && t.classList && t.classList.contains('nm')) t._real = t.textContent;
     scheduleSave(); scheduleOverflow();
+    if (selActive() && sel.kind !== 'text') refreshSelbar();
   });
   document.addEventListener('click', function (e) {
     var del = e.target.closest && e.target.closest('.item > .del');
@@ -1660,7 +2197,7 @@ function wire() {
       var item = del.parentElement;
       var parent = item.parentNode, next = item.nextSibling;
       undoStack.push({ node: item, parent: parent, next: next });
-      if (state.mask) { /* 토큰 _real은 노드에 보관되어 있음 */ }
+      if (sel.els.indexOf(item) >= 0 || (item.contains && item.contains(sel.host))) deselect();
       item.remove();
       scheduleSave(); scheduleOverflow();
       toast('항목을 삭제했습니다', { undo: true });
@@ -1668,7 +2205,40 @@ function wire() {
     }
     var add = e.target.closest && e.target.closest('.addchip');
     if (add) { e.preventDefault(); addItem(add.dataset.add, add.dataset.tpl); return; }
+    if (e.target.closest && e.target.closest('#selbar')) return;
+    var edEl = e.target.closest && e.target.closest('#stage [contenteditable="true"]');
+    if (edEl) {
+      var s0 = window.getSelection();
+      if (!s0 || s0.isCollapsed) selectElement(edEl);
+      return;
+    }
+    if (e.target.closest && (e.target.closest('#topbar') || e.target.closest('#tabs'))) return;  // 상단 도구 조작 중에는 선택 유지
+    deselect();
   });
+  document.addEventListener('mouseup', function (e) {
+    if (!e.target.closest || !e.target.closest('#stage')) return;
+    setTimeout(function () {
+      if (!syncSelectionFromDOM()) {
+        var edEl = e.target.closest('#stage [contenteditable="true"]');
+        var s0 = window.getSelection();
+        if (edEl && (!s0 || s0.isCollapsed)) selectElement(edEl);
+      }
+    }, 0);
+  });
+  document.addEventListener('keyup', function (e) {
+    if (!e.target.closest || !e.target.closest('#stage')) return;
+    if (e.shiftKey || e.key === 'Shift') {
+      if (!syncSelectionFromDOM()) {
+        var edEl = edHost(window.getSelection() ? window.getSelection().anchorNode : null);
+        if (edEl) selectElement(edEl);
+      }
+    }
+  });
+  document.addEventListener('focusin', function (e) {
+    var edEl = e.target.closest && e.target.closest('#stage [contenteditable="true"]');
+    if (edEl && sel.kind === 'none') selectElement(edEl);
+  });
+  window.addEventListener('scroll', function () { if (selActive()) positionSelbar(); }, true);
   // 줄바꿈 금지 + 붙여넣기 평문
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.closest && e.target.closest('#stage [contenteditable="true"]')) { e.preventDefault(); }
@@ -1698,10 +2268,19 @@ function init() {
   // 테스트/검증용 핸들
   window.JuboStudio = {
     state: state, save: save, snapshot: snapshot, restoreFrom: restoreFrom, applyTheme: applyTheme,
-    setMode: function (m) { state.mode = m; body.dataset.mode = m; $$('#modeSeg button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === m ? 'true' : 'false'); }); scheduleOverflow(); fitScale(); },
+    setMode: function (m) { state.mode = m; body.dataset.mode = m; $$('#modeSeg button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === m ? 'true' : 'false'); }); scheduleOverflow(); fitScale(); refreshSelbar(); },
     applyMask: applyMask, countMaskStars: countMaskStars, checkOverflow: checkOverflow, hangulHTML: hangulHTML,
     hangulFilename: hangulFilename, exportHangul: exportHangul, resetAll: resetAll, applyView: applyView, setActivePage: setActivePage,
-    fitScale: fitScale, applyColors: applyColors, applyFonts: applyFonts, snapshotPages: snapshotPages, ORIG: ORIG
+    fitScale: fitScale, applyColors: applyColors, applyFonts: applyFonts, snapshotPages: snapshotPages, ORIG: ORIG,
+    // v2 개별 서식
+    select: selectElement, deselect: deselect, applyStyle: applyTargetStyle, setSize: setTargetSize, stepSize: stepSize,
+    applyBold: applyBold, applyAlign: applyAlign, applyFontKey: applyFontKey, resetStyle: resetTargetStyle,
+    describeEl: describeEl, refreshSelbar: refreshSelbar,
+    selInfo: function () {
+      return { kind: sel.kind, count: sel.els.length, span: !!sel.span, host: sel.host ? (sel.host.id || sel.host.className) : '',
+               badge: (document.getElementById('sbBadge') || {}).textContent || '', hidden: !!document.getElementById('selbar').hidden,
+               sizePt: currentSizePt() };
+    }
   };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
