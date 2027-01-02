@@ -1,0 +1,21 @@
+{
+  "name": "따뜻한교회 주보 스튜디오",
+  "short_name": "주보 스튜디오",
+  "description": "따뜻한교회 주보 스튜디오 v4.0 — 분당우리식·황금 조합·기존 B+C 레이아웃, 자유 배치·열 너비 맞춤·한 면 자동 맞춤·찾기/바꾸기·다음 주(+7일)까지. 바탕화면에 설치해 오프라인에서도 주보를 편집하고 A4 양면으로 인쇄합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FDFBF5",
+  "theme_color": "#1F3D34",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

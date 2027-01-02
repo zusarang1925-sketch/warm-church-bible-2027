@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>따뜻한교회 주보 스튜디오 v3.3 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
-<meta name="description" content="따뜻한교회 주보 스튜디오 v3.3 — v3.2의 되돌리기·다시 실행, 너비 맞춤·배율, 저장/불러오기 위에 칸 추가·삭제와 ↑↓ 순서 이동, 심플 약도(랜드마크 4곳), 1면 사명선언서·4면 단일 QR, 워드(.doc) 저장을 더했다. 분당우리식·황금 조합·기존 B+C 레이아웃, Enter 줄바꿈, 별지 A4 양쪽 2장(✂), 절기 테마 4종, 1·2부/연합 전환, 헌금 명단 * 마스킹, 개별 서식, keep-all, A4 인쇄/PDF, 한글(.hwp) 호환 저장.">
+<title>따뜻한교회 주보 스튜디오 v4.0 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
+<meta name="description" content="따뜻한교회 주보 스튜디오 v4.0 — 바탕화면 앱(PWA) 설치·오프라인 .html 내려받기, 칸 순서 이동·추가·삭제 시 번호 자동 정렬, 주요 박스 자유 배치(위·아래·좌·우 이동·크기 조절), 열 너비 일괄 맞춤(별지 포함), 한 면 자동 맞춤, 서식 바 드래그, 찾기/바꾸기, 다음 주 날짜(+7일) 자동 올리기를 더했다. 분당우리식·황금 조합·기존 B+C 레이아웃, 되돌리기 50단계, 심플 약도, 1면 사명선언서·4면 단일 QR, 절기 테마 4종, 1·2부/연합 전환, 헌금 명단 * 마스킹, 개별 서식, keep-all, A4 양면 인쇄/PDF, 한글(.hwp)·워드(.doc) 저장.">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F3D34">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="주보 스튜디오">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D34'/%3E%3Crect x='29' y='16' width='6' height='32' fill='%23C5A059'/%3E%3Crect x='19' y='25' width='26' height='6' fill='%23C5A059'/%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
@@ -528,15 +536,15 @@ body[data-mask="0"] .mask-note{display:none;}
 .page.p4:not(.v3) .p4-band .v3-subh, .page.p4:not(.v3) .p4-band .sec-head.mini{margin-top:0;}
 
 /* ── 5면 별지 (v2 — 행간·패딩 여유) ───────────────────────────────── */
-.p5 .pbody{gap:1.7mm;}
+.p5 .pbody{gap:1.5mm;}
 .staff-sub{display:flex; justify-content:space-between; font-size:8.7pt; color:var(--u-soft); margin-top:-0.3mm; line-height:1.4;}
-.staff-grid{display:flex; flex-direction:column; margin-top:0.8mm;}
-.st{display:flex; gap:2.2mm; padding:0.72mm 0 0.74mm; border-bottom:0.2mm solid color-mix(in srgb, var(--u-line) 62%, transparent); line-height:1.46; align-items:baseline;}
+.staff-grid{display:flex; flex-direction:column; margin-top:0.55mm;}
+.st{display:flex; gap:2.2mm; padding:0.46mm 0 0.48mm; border-bottom:0.2mm solid color-mix(in srgb, var(--u-line) 62%, transparent); line-height:1.44; align-items:baseline;}
 .st .st-no{flex:0 0 5.4mm; font-family:var(--u-ft); font-weight:700; font-size:9.7pt; color:var(--u-accent);}
 .st .st-l{flex:0 0 27.6mm; font-weight:700; font-size:calc(9.6pt * var(--u-fs)); color:var(--u-title);}
 .st .st-n{flex:1 1 auto; font-size:calc(9.6pt * var(--u-fs)); color:var(--u-ink);}
-.p5-note{background:color-mix(in srgb, var(--u-tint) 70%, var(--u-bg)); border-radius:2.2mm; padding:1.6mm 2.8mm; font-size:calc(8.8pt * var(--u-fs)); color:var(--u-ink); line-height:1.5;}
-.p5-motto{margin-top:auto; text-align:center; padding-top:2mm;}
+.p5-note{background:color-mix(in srgb, var(--u-tint) 70%, var(--u-bg)); border-radius:2.2mm; padding:1.25mm 2.8mm 1.3mm; font-size:calc(8.8pt * var(--u-fs)); color:var(--u-ink); line-height:1.46;}
+.p5-motto{margin-top:auto; text-align:center; padding-top:1.5mm;}
 .p5-motto .m{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:15.4pt; color:var(--u-title); line-height:1.32;}
 .p5-motto .v{font-size:8.6pt; color:var(--u-soft); margin-top:1.1mm; line-height:1.45;}
 
@@ -636,6 +644,96 @@ body[data-mask="0"] .mask-note{display:none;}
   #selbar{padding:5px 7px 6px;}
   #selbar .sb-badge{max-width:calc(100vw - 70px);}
   .sb-size input[type=range]{width:84px;}
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   v4.0 — PWA·찾기/바꾸기·자유 배치(이동·크기)·열 너비 드래그·서식 바 손잡이
+   ══════════════════════════════════════════════════════════════════════ */
+/* ── 상단 툴바: 새 도구 그룹 ── */
+.seg.seg-tools{background:#E9E4D8;}
+.seg-tools button.tb-btn{font-weight:700; color:#1F3D34;}
+.seg-tools button.tb-btn:hover{background:#fff;}
+.seg-tools button.tb-btn[aria-pressed="true"]{background:#1F3D34; color:#F5E9C9; box-shadow:0 1px 4px rgba(0,0,0,.25);}
+.seg.seg-pwa{background:#E3EEE8; box-shadow:inset 0 0 0 1px #C9DDD1;}
+.seg-pwa button.tb-btn{font-weight:700; color:#17402F;}
+.seg-pwa button.tb-install{background:#1F3D34; color:#F5E9C9;}
+.seg-pwa button.tb-install:hover{background:#2A5144;}
+.seg-pwa button.tb-install:disabled{opacity:.55; cursor:default;}
+.seg-pwa button.tb-offline{background:#fff; color:#17402F; box-shadow:0 1px 2px rgba(0,0,0,.1);}
+.seg-pwa button.tb-offline:hover{background:#F2F8F4;}
+
+/* ── 🔍 찾기 / 바꾸기 패널 ── */
+#findpanel{
+  flex-basis:100%; margin-top:4px; padding:8px 10px 9px;
+  background:#F6F2E9; border:1px solid #DAD3C4; border-radius:12px;
+}
+#findpanel .fp-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;}
+.fp-title{font-size:11px; font-weight:800; letter-spacing:.06em; color:#8A6A22; white-space:nowrap;}
+.fp-f{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#4A4438; white-space:nowrap;}
+.fp-f input{height:30px; min-width:210px; padding:4px 10px; border:1px solid #C9C2B2; border-radius:8px; font-size:12.5px; background:#fff; color:#2B261E;}
+.fp-f input:focus{outline:2px solid #2F7A5B; outline-offset:1px;}
+.fp-count{font-size:11.5px; font-weight:700; color:#1F5B45; background:#E7F1EA; border:1px solid #C4DCCD; border-radius:999px; padding:3px 10px; white-space:nowrap;}
+.fp-count.zero{color:#8A4A3A; background:#FBEAE5; border-color:#E8C4B9;}
+
+/* ── 플로팅 서식 바: 드래그 손잡이 ── */
+#selbar .sb-grip{
+  cursor:move; touch-action:none; user-select:none; -webkit-user-select:none;
+  font-size:15px; line-height:1; color:#1F3D34; background:#F1EBDD; border:1px solid #D8CFBB;
+  border-radius:7px; padding:2px 7px 3px; flex:0 0 auto;
+}
+#selbar .sb-grip:hover{background:#E4EEDF; border-color:#9FB7AA;}
+#selbar .sb-head{justify-content:flex-start;}
+#selbar .sb-badge{flex:1 1 auto; min-width:0; text-align:left;}
+#selbar .sb-x{flex:0 0 auto;}
+#selbar.sb-dragging{box-shadow:0 16px 40px rgba(40,30,15,.42), 0 2px 6px rgba(0,0,0,.2); opacity:.97;}
+#selbar.sb-pinned{border-color:#9FB7AA;}
+
+/* ── ✥ 자유 배치 — 주요 박스 이동·크기 핸들 ── */
+body[data-free="1"] [data-fk]{position:relative; outline:1px dashed rgba(31,61,52,.38); outline-offset:2px;}
+body[data-free="1"] [data-fk]:hover{outline:1.6px dashed #1F5B45; outline-offset:2px;}
+body[data-free="1"] [data-fk].free-moved{outline-color:rgba(197,160,89,.95);}
+body[data-free="1"] [data-fk].free-sel{outline:1.8px solid #C5A059; outline-offset:2px;}
+.fhd{display:none !important;}
+body[data-free="1"] .fhd{
+  display:flex !important; position:absolute; z-index:30; align-items:center; justify-content:center;
+  margin:0; padding:0; font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-weight:800; line-height:1; box-sizing:border-box; user-select:none; -webkit-user-select:none;
+  touch-action:none; cursor:pointer; letter-spacing:0;
+}
+.fhd.fd-move{left:-11px; top:-11px; width:22px; height:22px; border-radius:50%; background:#1F3D34; color:#F5E9C9; border:1.5px solid #fff; font-size:10px; cursor:move; box-shadow:0 1px 4px rgba(0,0,0,.35);}
+.fhd.fd-w{right:-7px; top:50%; margin-top:-9px; width:14px; height:18px; border-radius:4px; background:#1F5B45; color:#F5E9C9; border:1.5px solid #fff; font-size:8px; cursor:ew-resize; box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.fhd.fd-h{bottom:-8px; left:50%; margin-left:-9px; width:18px; height:14px; border-radius:4px; background:#1F5B45; color:#F5E9C9; border:1.5px solid #fff; font-size:8px; cursor:ns-resize; box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.fhd.fd-wh{right:-8px; bottom:-8px; width:18px; height:18px; border-radius:5px; background:#C5A059; color:#1E1A14; border:1.5px solid #fff; font-size:9px; cursor:nwse-resize; box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.fhd:hover{filter:brightness(1.1);}
+body.free-dragging, body.free-dragging *{user-select:none !important; -webkit-user-select:none !important;}
+
+/* 넘침 측정 중에는 화면 전용 버튼을 잠시 숨겨(행 바깥으로 튀어나온 ×·↑↓·✥ 때문에 넘침이 잘못 잡히지 않게) */
+body.ui-measure .del, body.ui-measure .rctl, body.ui-measure .fhd{display:none !important;}
+
+/* ── 열 너비 드래그 대상 칸: 내용이 길어도 지정한 너비 그대로 모든 행이 똑같아지도록 min-width:0 ── */
+.st > *, .of-item > *, .sv > *, .orow > .olab, .orow > .otxt, .cal-row > *, .svc-row > *, .grp-row > *, .sn-q > *{min-width:0;}
+
+/* ── 열 너비 경계선 드래그 가이드 ── */
+#colguide{position:fixed; z-index:86; display:none; width:0; pointer-events:none; border-left:2px dashed #C5A059; filter:drop-shadow(0 0 1px rgba(255,255,255,.9));}
+#colguide.on{display:block;}
+#colguide .cg-tag{
+  position:absolute; top:-26px; left:0; transform:translateX(-50%); background:#1F3D34; color:#F5E9C9;
+  font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.28); font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  line-height:1.3; letter-spacing:0;
+}
+#colguide .cg-tag.below{top:auto; bottom:-26px;}
+body.col-hover #stage{cursor:col-resize !important;}
+body.col-hover #stage *{cursor:col-resize !important;}
+body.col-dragging, body.col-dragging *{cursor:col-resize !important; user-select:none !important; -webkit-user-select:none !important;}
+
+/* ── 인쇄: v4 화면 전용 요소는 절대 나오지 않음 ── */
+@media print{
+  .fhd, #colguide, #findpanel, .tb-tools, .tb-pwa{display:none !important;}
+  body[data-free="1"] [data-fk], body[data-free="1"] [data-fk]:hover, body[data-free="1"] [data-fk].free-sel{outline:none !important;}
+  body[data-free="1"] .fhd{display:none !important;}
+  #selbar .sb-grip{display:none !important;}
 }
 
 /* ==========================================================================
@@ -1108,7 +1206,7 @@ body[data-mask="0"] .mask-note{display:none;}
 </head>
 <body class="ui-on" data-layout="bundang" data-mode="union" data-mask="0" data-insert="1" data-view="edit" data-page="1">
 <header id="topbar" class="no-print">
-  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오 <em>v3.3</em></strong><span>분당우리식 · 황금 조합 · 기존 B+C — 칸 추가·↑↓ 순서 이동 · 심플 약도 · 1면 사명선언서 · 4면 단일 QR · 워드(.doc) 저장 · 2027-01-03 신년 감사 주일</span></div></div>
+  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오 <em>v4.0</em></strong><span>바탕화면 앱(PWA)·오프라인 .html · 번호 자동 정렬 · 자유 배치(이동·크기) · 열 너비 맞춤 · 한 면 자동 맞춤 · 찾기/바꾸기 · 다음 주(+7일) · 2027-01-03 신년 감사 주일</span></div></div>
   <span class="tb-hint" title="주보 위 아무 글자나 클릭하거나 드래그하면 그 곳만 바꾸는 서식 바가 뜹니다. 고친 내용은 이 브라우저에 자동 저장됩니다.">✎ 클릭·드래그 → 그곳만 서식</span>
   <div class="tb-group tb-hist"><span class="tb-lab">편집 기록</span><div class="seg seg-hist" id="histSeg"><button type="button" id="btnUndo" class="hb" title="되돌리기 (Ctrl+Z)" aria-keyshortcuts="Control+Z Meta+Z" disabled><span class="hb-ico" aria-hidden="true">↩</span> 되돌리기 <span class="hb-n" id="undoCount"></span></button><button type="button" id="btnRedo" class="hb" title="다시 실행 (Ctrl+Y)" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" disabled><span class="hb-ico" aria-hidden="true">↪</span> 다시 실행 <span class="hb-n" id="redoCount"></span></button></div></div>
   <div class="tb-group tb-zoom"><span class="tb-lab">보기 배율</span><div class="seg seg-zoom" id="zoomSeg"><button type="button" id="btnFit" class="zb" title="너비 맞춤 — 창 너비에 A4가 가로 스크롤 없이 쏙 들어오도록 자동 배율 (창 크기를 바꾸면 자동 재계산)" aria-pressed="true"><span class="zb-ico" aria-hidden="true">↔</span> 너비 맞춤</button><button type="button" id="zoomOut" class="zb zb-step" title="축소 (−10%)" aria-label="축소">−</button><button type="button" id="zoomPct" class="zb zb-pct" title="현재 배율 — 클릭하면 100%로" aria-label="현재 배율 — 클릭하면 100%">100%</button><button type="button" id="zoomIn" class="zb zb-step" title="확대 (＋10%)" aria-label="확대">＋</button></div></div>
@@ -1118,15 +1216,17 @@ body[data-mask="0"] .mask-note{display:none;}
   <div class="tb-group"><label class="switch" title="ON = 웹 공개용(가운데 글자 *), OFF = 실명 정상 표기"><input type="checkbox" id="maskChk"><span class="track"></span><span class="sw-lab">헌금 명단 <b>*</b> 마스킹<em id="maskState">OFF · 실명 정상 표기</em></span></label></div>
   <div class="tb-group"><label class="switch"><input type="checkbox" id="insertChk" checked><span class="track"></span><span class="sw-lab">별지(5면) 인쇄 포함</span></label></div>
   <div class="tb-group"><span class="tb-lab">보기</span><div class="seg" id="viewSeg"><button type="button" data-view="edit" aria-pressed="true">편집 1면씩</button><button type="button" data-view="spread" aria-pressed="false">A4 양면 펼침</button></div></div>
+  <div class="tb-group tb-tools"><span class="tb-lab">편집 도구</span><div class="seg seg-tools" id="toolSeg"><button type="button" id="btnFree" class="tb-btn" aria-pressed="false" title="자유 배치 — 켜면 주요 박스(다음세대 소식·오시는 길·설교 노트·약도·사명 선언서 등)에 ✥ 이동 손잡이와 ⇔·⇕·⤢ 크기 핸들이 생깁니다. 끌어서 위·아래·좌·우로 자유롭게 옮기고 크기를 조절하세요 — 인쇄·저장·되돌리기에 그대로 반영됩니다.">✥ 자유 배치</button><button type="button" id="btnFreeReset" class="tb-btn" title="자유 배치로 옮기거나 크기를 바꾼 박스를 모두 원래 자리·크기로 되돌립니다 (Ctrl+Z 되돌리기 가능)">↺ 배치 초기화</button><button type="button" id="btnAutoFit" class="tb-btn" title="한 면 자동 맞춤 — 지금 보고 있는 면의 내용이 한 면을 넘칠 때 누르면 글자·행간·패딩을 A4 반절 안에 딱 맞게 자동으로 줄입니다 (Ctrl+Z 되돌리기 가능)">⚡ 한 면 자동 맞춤</button><button type="button" id="btnFind" class="tb-btn" aria-expanded="false" aria-controls="findpanel" title="찾기 / 바꾸기 — 성도 이름·날짜·문구를 현재 레이아웃 1~5면(별지 포함) 전체에서 한 번에 바꿉니다">🔍 찾기/바꾸기</button><button type="button" id="btnNextWeek" class="tb-btn" title="다음 주 날짜(+7일) 자동 올리기 — 주보 안의 모든 날짜를 7일 뒤로, 권·호수를 다음 호로 바꿉니다(+7일이 해를 넘기면 권+1·1호). Ctrl+Z로 되돌릴 수 있어요">🗓️ 다음 주(+7일)</button></div></div>
+  <div class="tb-group tb-pwa"><span class="tb-lab">바탕화면 앱</span><div class="seg seg-pwa"><button type="button" id="btnInstall" class="tb-btn tb-install" title="바탕화면 앱 설치 — 이 주보 스튜디오를 컴퓨터 바탕화면에 앱처럼 설치합니다(인터넷 없이도 열림). Chrome·Edge에서 설치 안내가 뜨고, 설치 뒤에는 바탕화면 아이콘을 두 번 눌러 바로 엽니다.">💻 앱 설치</button><button type="button" id="btnOffline" class="tb-btn tb-offline" title="오프라인 앱(.html) 받기 — 지금 열린 최신 주보 스튜디오를 파일 하나(.html)로 내려받습니다. 바탕화면에 저장한 뒤 두 번 누르면 인터넷 없이도 바로 열립니다 (Ctrl+Shift+S)">📥 오프라인 앱(.html) 받기</button></div></div>
   <div class="tb-group">
     <button type="button" id="btnPrint" class="btn primary" title="화면에 보이는 모습 100% 그대로는 [인쇄 / PDF 저장]에서 그대로 나옵니다 — A4 가로 양면(짧은 쪽 넘김)으로 인쇄하거나 PDF로 저장합니다">🖨 A4 양면 인쇄 / PDF 저장</button>
     <button type="button" id="btnHwp" class="btn" title="문서 편집용 — 글자·표 안 깨지는 한글(.hwp) 호환 저장. 화면에 보이는 모습 100% 그대로는 [인쇄 / PDF 저장], 문서 편집용은 [워드(.doc) / 한글 호환 저장]을 이용해 주세요.">📄 한글(.hwp) 호환 저장</button>
     <button type="button" id="btnWord" class="btn btn-word" title="문서 편집용 — 워드(.doc) 호환 저장 (1~5면 전체·추가/이동한 칸·Enter 줄바꿈·테마색·마스킹 반영). 화면에 보이는 모습 100% 그대로는 [인쇄 / PDF 저장], 문서 편집용은 [워드(.doc) / 한글 호환 저장]을 이용해 주세요.">📄 워드(.doc) 저장</button>
     <button type="button" id="btnStyle" class="btn" aria-expanded="false" aria-controls="stylepanel">🎨 글꼴 · 색상</button>
-    <button type="button" id="btnSave" class="btn" title="지금 바로 이 브라우저에 저장 (Ctrl+S) — 다음에 열 때도 자동으로 불러옵니다">💾 저장</button>
+    <button type="button" id="btnSave" class="btn" title="지금 바로 이 브라우저에 저장 (Ctrl+S) — 다음에 열 때도 자동으로 불러옵니다. 컴퓨터 파일로 받으시려면 [📥 오프라인 앱(.html) 받기] 또는 Ctrl+Shift+S를 누르세요.">💾 저장</button>
     <button type="button" id="btnReset" class="btn" title="처음 1/3 원본 상태로 되돌립니다 (되돌리기 Ctrl+Z로 복구 가능)">↺ 초기화</button>
     <button type="button" id="btnExport" class="btn" title="현재 작업 전체(텍스트·Enter 줄바꿈·개별 서식·레이아웃·예배 형태·테마·마스킹)를 .json 파일로 내려받아 백업합니다">💾 작업 저장(.json)</button>
-    <label class="btn file" title="이전에 저장한 .json 파일(v2·v3·v3.1 포함)을 불러와 그대로 복원합니다 — 불러온 뒤에도 Ctrl+Z로 되돌릴 수 있어요">📂 불러오기<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+    <label class="btn file" title="이전에 저장한 .json 파일(v2·v3·v3.1·v3.2·v3.3 포함)을 불러와 그대로 복원합니다 — 불러온 뒤에도 Ctrl+Z로 되돌릴 수 있어요">📂 불러오기<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
     <span class="sp-tip" id="saveState">자동 저장 준비</span>
     <span class="sp-tip doc-tip" id="docTip">화면에 보이는 모습 100% 그대로는 [인쇄 / PDF 저장], 문서 편집용은 [워드(.doc) / 한글 호환 저장]을 이용해 주세요.</span>
   </div>
@@ -1172,6 +1272,17 @@ body[data-mask="0"] .mask-note{display:none;}
       <button type="button" id="btnSelBg" class="btn small">선택 형광펜</button>
       <button type="button" id="btnSelClear" class="btn small">선택 서식 지우기</button>
       <span class="sp-tip">주보에서 바꿀 글자를 드래그하거나 요소를 클릭한 뒤 누르세요. (떠 있는 서식 바와 같은 기능)</span>
+    </div>
+  </div>
+  <div id="findpanel" class="no-print" hidden>
+    <div class="fp-row">
+      <span class="fp-title">🔍 찾기 / 바꾸기</span>
+      <label class="fp-f"><span>찾을 내용</span><input type="text" id="findQ" placeholder="예: 2027년 1월 3일 · 김미현" autocomplete="off" spellcheck="false"></label>
+      <label class="fp-f"><span>바꿀 내용</span><input type="text" id="findR" placeholder="바꿀 내용을 입력하세요" autocomplete="off" spellcheck="false"></label>
+      <button type="button" id="btnFindAll" class="btn small primary">모두 바꾸기</button>
+      <span class="fp-count" id="findCount">찾을 내용을 입력하세요</span>
+      <button type="button" id="btnFindClose" class="btn small" title="닫기">닫기</button>
+      <span class="sp-tip">현재 레이아웃의 1~5면(별지 포함) 전체에서 글자를 찾아 바꿉니다. 바꾼 뒤에도 Ctrl+Z로 되돌릴 수 있어요.</span>
     </div>
   </div>
 </header>
@@ -1257,7 +1368,7 @@ body[data-mask="0"] .mask-note{display:none;}
         <div class="of-item online item"><span class="of-l ed" contenteditable="true" spellcheck="false">온라인 헌금</span><span class="of-n"><span class="on-t ed" contenteditable="true" spellcheck="false">농협 351-1042-9614-53 · 따뜻한교회</span></span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         </div>
         <div class="v3-subh"><span class="subh-t ed" contenteditable="true" spellcheck="false">섬기는 사람들</span><button class="addchip" type="button" data-add="servant" data-tpl="servant" title="섬기는 사람들 칸 추가">＋ 칸 추가</button></div>
-        <div class="sv-list sv-servants" data-list="servant">
+        <div class="sv-list sv-servants" data-list="servant" data-fk="servants">
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">교역자</span><span class="svt ed" contenteditable="true" spellcheck="false">김형철 목사 · 김철형 <span class="nb">목사(협동)</span> · 최근우 <span class="nb">목사(협동)</span> · 박정현 전도사</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">원로·은퇴장로</span><span class="svt ed" contenteditable="true" spellcheck="false">인정환 김상철 모석봉</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">해외선교</span><span class="svt ed" contenteditable="true" spellcheck="false"><span class="nb">이한식(미얀마)</span> <span class="nb">남윤정(필리핀)</span> <span class="nb">김영진(라오스)</span></span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
@@ -1265,9 +1376,9 @@ body[data-mask="0"] .mask-note{display:none;}
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">반주</span><span class="svt ed" contenteditable="true" spellcheck="false">박향숙 최예지 최예현 김성영 김태환 차시우 김하라 김주림 이시후 이윤서 이은수</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         </div>
       </div>
-      <aside class="p4-mapcard">
+      <aside class="p4-mapcard" data-fk="mapcard">
         <div class="v3-subh mapcard-h"><span class="subh-t ed" contenteditable="true" spellcheck="false">오시는 길</span></div>
-        <div class="map-row">
+        <div class="map-row" data-fk="map">
           <figure class="map"><svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="따뜻한교회 약도">
   <rect x="0" y="0" width="600" height="500" fill="var(--u-tint)"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1346,7 +1457,7 @@ body[data-mask="0"] .mask-note{display:none;}
         </section>
         <section class="sb-sec sb-contact">
           <div class="sb-c"><div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533</div><div class="tel ed" contenteditable="true" spellcheck="false">FAX 031-761-1530</div><div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 <span class="nb">(양벌동 327-9)</span></div></div>
-          <div class="sb-mission"><div class="mission-label ed" contenteditable="true" spellcheck="false">따뜻한교회 사명선언서</div><p class="mission-text ed" contenteditable="true" spellcheck="false">우리는 하나님의 부르심을 받아 말씀과 기도로 자라 예수님의 제자가 되고 복음으로 한 영혼을 살리는 예배 공동체 따뜻한 교회입니다.</p></div>
+          <div class="sb-mission" data-fk="mission"><div class="mission-label ed" contenteditable="true" spellcheck="false">따뜻한교회 사명선언서</div><p class="mission-text ed" contenteditable="true" spellcheck="false">우리는 하나님의 부르심을 받아 말씀과 기도로 자라 예수님의 제자가 되고 복음으로 한 영혼을 살리는 예배 공동체 따뜻한 교회입니다.</p></div>
         </section>
       </aside>
       <main class="bd-main">
@@ -1421,7 +1532,7 @@ body[data-mask="0"] .mask-note{display:none;}
         <article class="news-card item key"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑧</span><span class="t ed" contenteditable="true" spellcheck="false">운영위원회</span></div><p class="b ed" contenteditable="true" spellcheck="false">1월 10일 (목양실) — 결산 보고 및 예산 책정 / 교육부서 및 비전 결산해 주세요.</p><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></article>
         <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑨</span><span class="t ed" contenteditable="true" spellcheck="false">기부금 영수증</span></div><p class="b ed" contenteditable="true" spellcheck="false">신청하시기 바랍니다.</p><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></article>
     </div>
-    <div class="ng-card">
+    <div class="ng-card" data-fk="ng">
         <div class="ng-left"><div class="ng-t ed" contenteditable="true" spellcheck="false">다음세대 소식</div><div class="ng-l ed" contenteditable="true" spellcheck="false">이번 주 한 줄 묵상</div></div>
         <div class="ng-body">
           <div class="ng-q-row"><span class="ng-q ed" contenteditable="true" spellcheck="false">“하늘이 열렸다”</span><span class="ng-ref ed" contenteditable="true" spellcheck="false">요한복음 1:43~51</span></div>
@@ -1461,7 +1572,7 @@ body[data-mask="0"] .mask-note{display:none;}
         <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">2부</span><span class="nw-r ed" contenteditable="true" spellcheck="false">기도 · 헌금</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">김영운 장지안</div><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">금요</span><span class="nw-r ed" contenteditable="true" spellcheck="false">찬양 · 안내</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">박정현 김미현 김성경 신기찬 / 최근우</div><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
       </div>
-    <div class="bible-card">
+    <div class="bible-card" data-fk="bible">
         <span class="bc-l ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼 · 이번 주 성경통독</span><span class="bc-t ed" contenteditable="true" spellcheck="false">창세기 7~29장</span><span class="bc-s ed" contenteditable="true" spellcheck="false">매일 3~4장 · 주일~토</span><span class="bc-g ed" contenteditable="true" spellcheck="false">하루 한 끼, 말씀으로</span>
       </div>
   </div>
@@ -1512,6 +1623,7 @@ body[data-mask="0"] .mask-note{display:none;}
 </main>
 <div id="selbar" class="no-print" role="toolbar" aria-label="선택한 곳 개별 서식" hidden>
   <div class="sb-head">
+    <span class="sb-grip" id="sbGrip" title="잡고 끌어서 서식 바를 화면 아무 데나 옮기기 (두 번 누르면 자동 위치로)" aria-label="서식 바 옮기기 손잡이">⠿</span>
     <span class="sb-badge" id="sbBadge">선택됨</span>
     <button type="button" id="sbClose" class="sb-x" title="선택 해제" aria-label="선택 해제">×</button>
   </div>
@@ -1597,7 +1709,7 @@ body[data-mask="0"] .mask-note{display:none;}
         </section>
         <section class="sb-sec sb-contact">
           <div class="sb-c"><div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533</div><div class="tel ed" contenteditable="true" spellcheck="false">FAX 031-761-1530</div><div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 <span class="nb">(양벌동 327-9)</span></div></div>
-          <div class="sb-mission"><div class="mission-label ed" contenteditable="true" spellcheck="false">따뜻한교회 사명선언서</div><p class="mission-text ed" contenteditable="true" spellcheck="false">우리는 하나님의 부르심을 받아 말씀과 기도로 자라 예수님의 제자가 되고 복음으로 한 영혼을 살리는 예배 공동체 따뜻한 교회입니다.</p></div>
+          <div class="sb-mission" data-fk="mission"><div class="mission-label ed" contenteditable="true" spellcheck="false">따뜻한교회 사명선언서</div><p class="mission-text ed" contenteditable="true" spellcheck="false">우리는 하나님의 부르심을 받아 말씀과 기도로 자라 예수님의 제자가 되고 복음으로 한 영혼을 살리는 예배 공동체 따뜻한 교회입니다.</p></div>
         </section>
       </aside>
       <main class="bd-main">
@@ -1670,7 +1782,7 @@ body[data-mask="0"] .mask-note{display:none;}
         <article class="news-card item key"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑧</span><span class="t ed" contenteditable="true" spellcheck="false">운영위원회</span></div><p class="b ed" contenteditable="true" spellcheck="false">1월 10일 (목양실) — 결산 보고 및 예산 책정 / 교육부서 및 비전 결산해 주세요.</p><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></article>
         <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑨</span><span class="t ed" contenteditable="true" spellcheck="false">기부금 영수증</span></div><p class="b ed" contenteditable="true" spellcheck="false">신청하시기 바랍니다.</p><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></article>
     </div>
-    <div class="ng-card">
+    <div class="ng-card" data-fk="ng">
         <div class="ng-left"><div class="ng-t ed" contenteditable="true" spellcheck="false">다음세대 소식</div><div class="ng-l ed" contenteditable="true" spellcheck="false">이번 주 한 줄 묵상</div></div>
         <div class="ng-body">
           <div class="ng-q-row"><span class="ng-q ed" contenteditable="true" spellcheck="false">“하늘이 열렸다”</span><span class="ng-ref ed" contenteditable="true" spellcheck="false">요한복음 1:43~51</span></div>
@@ -1710,7 +1822,7 @@ body[data-mask="0"] .mask-note{display:none;}
         <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">2부</span><span class="nw-r ed" contenteditable="true" spellcheck="false">기도 · 헌금</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">김영운 장지안</div><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">금요</span><span class="nw-r ed" contenteditable="true" spellcheck="false">찬양 · 안내</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">박정현 김미현 김성경 신기찬 / 최근우</div><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
       </div>
-    <div class="bible-card">
+    <div class="bible-card" data-fk="bible">
         <span class="bc-l ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼 · 이번 주 성경통독</span><span class="bc-t ed" contenteditable="true" spellcheck="false">창세기 7~29장</span><span class="bc-s ed" contenteditable="true" spellcheck="false">매일 3~4장 · 주일~토</span><span class="bc-g ed" contenteditable="true" spellcheck="false">하루 한 끼, 말씀으로</span>
       </div>
   </div>
@@ -1789,7 +1901,7 @@ body[data-mask="0"] .mask-note{display:none;}
         <div class="of-item online item"><span class="of-l ed" contenteditable="true" spellcheck="false">온라인 헌금</span><span class="of-n"><span class="on-t ed" contenteditable="true" spellcheck="false">농협 351-1042-9614-53 · 따뜻한교회</span></span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         </div>
         <div class="v3-subh"><span class="subh-t ed" contenteditable="true" spellcheck="false">섬기는 사람들</span><button class="addchip" type="button" data-add="servant" data-tpl="servant" title="섬기는 사람들 칸 추가">＋ 칸 추가</button></div>
-        <div class="sv-list sv-servants" data-list="servant">
+        <div class="sv-list sv-servants" data-list="servant" data-fk="servants">
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">교역자</span><span class="svt ed" contenteditable="true" spellcheck="false">김형철 목사 · 김철형 <span class="nb">목사(협동)</span> · 최근우 <span class="nb">목사(협동)</span> · 박정현 전도사</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">원로·은퇴장로</span><span class="svt ed" contenteditable="true" spellcheck="false">인정환 김상철 모석봉</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">해외선교</span><span class="svt ed" contenteditable="true" spellcheck="false"><span class="nb">이한식(미얀마)</span> <span class="nb">남윤정(필리핀)</span> <span class="nb">김영진(라오스)</span></span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
@@ -1797,9 +1909,9 @@ body[data-mask="0"] .mask-note{display:none;}
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">반주</span><span class="svt ed" contenteditable="true" spellcheck="false">박향숙 최예지 최예현 김성영 김태환 차시우 김하라 김주림 이시후 이윤서 이은수</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         </div>
       </div>
-      <aside class="p4-mapcard">
+      <aside class="p4-mapcard" data-fk="mapcard">
         <div class="v3-subh mapcard-h"><span class="subh-t ed" contenteditable="true" spellcheck="false">오시는 길</span></div>
-        <div class="map-row">
+        <div class="map-row" data-fk="map">
           <figure class="map"><svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="따뜻한교회 약도">
   <rect x="0" y="0" width="600" height="500" fill="var(--u-tint)"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -1877,7 +1989,7 @@ body[data-mask="0"] .mask-note{display:none;}
         </section>
         <section class="sb-sec sb-contact">
           <div class="sb-c"><div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533</div><div class="tel ed" contenteditable="true" spellcheck="false">FAX 031-761-1530</div><div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 <span class="nb">(양벌동 327-9)</span></div></div>
-          <div class="sb-mission"><div class="mission-label ed" contenteditable="true" spellcheck="false">따뜻한교회 사명선언서</div><p class="mission-text ed" contenteditable="true" spellcheck="false">우리는 하나님의 부르심을 받아 말씀과 기도로 자라 예수님의 제자가 되고 복음으로 한 영혼을 살리는 예배 공동체 따뜻한 교회입니다.</p></div>
+          <div class="sb-mission" data-fk="mission"><div class="mission-label ed" contenteditable="true" spellcheck="false">따뜻한교회 사명선언서</div><p class="mission-text ed" contenteditable="true" spellcheck="false">우리는 하나님의 부르심을 받아 말씀과 기도로 자라 예수님의 제자가 되고 복음으로 한 영혼을 살리는 예배 공동체 따뜻한 교회입니다.</p></div>
         </section>
       </aside>
       <main class="gd-main">
@@ -1949,7 +2061,7 @@ body[data-mask="0"] .mask-note{display:none;}
         <article class="news-card item key"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">8</span><span class="t ed" contenteditable="true" spellcheck="false">운영위원회</span></div><p class="b ed" contenteditable="true" spellcheck="false">1월 10일 (목양실) — 결산 보고 및 예산 책정 / 교육부서 및 비전 결산해 주세요.</p><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></article>
         <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">9</span><span class="t ed" contenteditable="true" spellcheck="false">기부금 영수증</span></div><p class="b ed" contenteditable="true" spellcheck="false">신청하시기 바랍니다.</p><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></article>
     </div>
-    <div class="ng-card">
+    <div class="ng-card" data-fk="ng">
         <div class="ng-left"><div class="ng-t ed" contenteditable="true" spellcheck="false">다음세대 소식</div><div class="ng-l ed" contenteditable="true" spellcheck="false">이번 주 한 줄 묵상</div></div>
         <div class="ng-body">
           <div class="ng-q-row"><span class="ng-q ed" contenteditable="true" spellcheck="false">“하늘이 열렸다”</span><span class="ng-ref ed" contenteditable="true" spellcheck="false">요한복음 1:43~51</span></div>
@@ -2041,7 +2153,7 @@ body[data-mask="0"] .mask-note{display:none;}
             </span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="of-item online item"><span class="of-l ed" contenteditable="true" spellcheck="false">온라인 헌금</span><span class="of-n"><span class="on-t ed" contenteditable="true" spellcheck="false">농협 351-1042-9614-53 · 따뜻한교회</span></span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
     </div>
-    <section class="gd-thanks gd-thanks-p3">
+    <section class="gd-thanks gd-thanks-p3" data-fk="thanks">
       <header class="v3-head thanks-head">
         <h2 class="v3-title ed" contenteditable="true" spellcheck="false">감사의 고백</h2>
         <span class="th-big ed" contenteditable="true" spellcheck="false">Thank God!</span>
@@ -2066,7 +2178,7 @@ body[data-mask="0"] .mask-note{display:none;}
   <div class="pbody">
     <div class="p4-cols p4-cols-gd">
       <div class="p4-colL">
-        <section class="sn-card p4-sn">
+        <section class="sn-card p4-sn" data-fk="sncard">
           <header class="v3-head sn-head">
             <h2 class="v3-title ed" contenteditable="true" spellcheck="false">설교 노트</h2>
             <button class="addchip" type="button" data-add="snq" data-tpl="qn" title="나눔 질문 칸 추가">＋ 칸 추가</button>
@@ -2082,9 +2194,9 @@ body[data-mask="0"] .mask-note{display:none;}
           <div class="sn-lines"><span class="sn-lines-cap ed" contenteditable="true" spellcheck="false">오늘 들은 말씀, 한 줄 메모</span></div>
         </section>
       </div>
-      <aside class="p4-mapcard">
+      <aside class="p4-mapcard" data-fk="mapcard">
         <div class="v3-subh mapcard-h"><span class="subh-t ed" contenteditable="true" spellcheck="false">오시는 길</span></div>
-        <div class="map-row">
+        <div class="map-row" data-fk="map">
           <figure class="map"><svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="따뜻한교회 약도">
   <rect x="0" y="0" width="600" height="500" fill="var(--u-tint)"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -2118,14 +2230,14 @@ body[data-mask="0"] .mask-note{display:none;}
       </aside>
     </div>
     <div class="v3-subh servants-head"><span class="subh-t ed" contenteditable="true" spellcheck="false">섬기는 사람들</span><button class="addchip" type="button" data-add="servant" data-tpl="servant" title="섬기는 사람들 칸 추가">＋ 칸 추가</button></div>
-    <div class="sv-list sv-servants sv-servants-wide" data-list="servant">
+    <div class="sv-list sv-servants sv-servants-wide" data-list="servant" data-fk="servants">
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">교역자</span><span class="svt ed" contenteditable="true" spellcheck="false">김형철 목사 · 김철형 <span class="nb">목사(협동)</span> · 최근우 <span class="nb">목사(협동)</span> · 박정현 전도사</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">원로·은퇴장로</span><span class="svt ed" contenteditable="true" spellcheck="false">인정환 김상철 모석봉</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">해외선교</span><span class="svt ed" contenteditable="true" spellcheck="false"><span class="nb">이한식(미얀마)</span> <span class="nb">남윤정(필리핀)</span> <span class="nb">김영진(라오스)</span></span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">국내선교</span><span class="svt ed" contenteditable="true" spellcheck="false">김종원 목사 성남노회 자립위원회 오산 영광교회 인앤아웃교회</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">반주</span><span class="svt ed" contenteditable="true" spellcheck="false">박향숙 최예지 최예현 김성영 김태환 차시우 김하라 김주림 이시후 이윤서 이은수</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
     </div>
-    <div class="bible-card">
+    <div class="bible-card" data-fk="bible">
         <span class="bc-l ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼 · 이번 주 성경통독</span><span class="bc-t ed" contenteditable="true" spellcheck="false">창세기 7~29장</span><span class="bc-s ed" contenteditable="true" spellcheck="false">매일 3~4장 · 주일~토</span><span class="bc-g ed" contenteditable="true" spellcheck="false">하루 한 끼, 말씀으로</span>
       </div>
   </div>
@@ -2155,7 +2267,7 @@ body[data-mask="0"] .mask-note{display:none;}
         <div class="sermon-ref ed" contenteditable="true" spellcheck="false">요한복음 1장 43절~51절</div>
       </div>
     </div>
-    <div class="mission">
+    <div class="mission" data-fk="mission">
       <div class="mission-label ed" contenteditable="true" spellcheck="false">따뜻한교회 사명선언서</div>
       <p class="mission-text ed" contenteditable="true" spellcheck="false">우리는 하나님의 부르심을 받아 말씀과 기도로 자라 예수님의 제자가 되고 복음으로 한 영혼을 살리는 예배 공동체 따뜻한 교회입니다.</p>
     </div>
@@ -2258,7 +2370,7 @@ body[data-mask="0"] .mask-note{display:none;}
       <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">2부</span><span class="nw-r ed" contenteditable="true" spellcheck="false">기도 · 헌금</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">김영운 장지안</div><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
       <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">금요</span><span class="nw-r ed" contenteditable="true" spellcheck="false">찬양 · 안내</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">박정현 김미현 김성경 신기찬 / 최근우</div><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         </div>
-        <div class="bible-card">
+        <div class="bible-card" data-fk="bible">
           <div class="bc-l ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼 · 이번 주 성경통독</div>
           <div class="bc-row"><span class="bc-t ed" contenteditable="true" spellcheck="false">창세기 7~29장</span><span class="bc-s ed" contenteditable="true" spellcheck="false">매일 3~4장 · 주일~토</span></div>
           <div class="bc-g ed" contenteditable="true" spellcheck="false">하루 한 끼, 말씀으로</div>
@@ -2293,7 +2405,7 @@ body[data-mask="0"] .mask-note{display:none;}
       <div class="mini-card"><div class="mc-t ed" contenteditable="true" spellcheck="false">새가족 환영</div><div class="mc-b ed" contenteditable="true" spellcheck="false">따뜻한교회를 찾아오신 모든 분을 진심으로 환영합니다.</div></div>
       <div class="mini-card"><div class="mc-t ed" contenteditable="true" spellcheck="false">교우 동정</div><div class="mc-b ed" contenteditable="true" spellcheck="false">결혼 · 출산 · 입원 · 위로 소식을 교역자에게 알려 주세요.</div></div>
     </div>
-    <div class="ng-card">
+    <div class="ng-card" data-fk="ng">
       <div class="ng-left"><div class="ng-en ed" contenteditable="true" spellcheck="false">NEXT GENERATION</div><div class="ng-t ed" contenteditable="true" spellcheck="false">다음세대 소식</div></div>
       <div class="ng-body">
         <div class="ng-l ed" contenteditable="true" spellcheck="false">이번 주 한 줄 묵상</div>
@@ -2396,7 +2508,7 @@ body[data-mask="0"] .mask-note{display:none;}
       <div class="of-item online item"><span class="of-l ed" contenteditable="true" spellcheck="false">온라인 헌금</span><span class="of-n"><span class="on-t ed" contenteditable="true" spellcheck="false">농협 351-1042-9614-53 · 따뜻한교회</span></span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
     </div>
     <div class="p4-band">
-      <section class="p4-col blk-07">
+      <section class="p4-col blk-07" data-fk="servants">
         <header class="sec-head mini"><span class="badge ed" contenteditable="true" spellcheck="false">07</span><h2 class="sec-title ed" contenteditable="true" spellcheck="false">섬기는 사람들</h2><button class="addchip" type="button" data-add="servant" data-tpl="servant" title="섬기는 사람들 칸 추가">＋ 칸 추가</button></header>
         <div class="sv-list" data-list="servant">
       <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">교역자</span><span class="svt ed" contenteditable="true" spellcheck="false">김형철 목사 · 김철형 <span class="nb">목사(협동)</span> · 최근우 <span class="nb">목사(협동)</span> · 박정현 전도사</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
@@ -2406,9 +2518,9 @@ body[data-mask="0"] .mask-note{display:none;}
       <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">반주</span><span class="svt ed" contenteditable="true" spellcheck="false">박향숙 최예지 최예현 김성영 김태환 차시우 김하라 김주림 이시후 이윤서 이은수</span><button class="del" type="button" title="칸 삭제" aria-label="칸 삭제">×</button></div>
         </div>
       </section>
-      <section class="p4-col blk-08">
+      <section class="p4-col blk-08" data-fk="mapcard">
         <header class="sec-head mini"><span class="badge ed" contenteditable="true" spellcheck="false">08</span><h2 class="sec-title ed" contenteditable="true" spellcheck="false">오시는 길</h2></header>
-        <div class="map-row">
+        <div class="map-row" data-fk="map">
           <figure class="map"><svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="따뜻한교회 약도">
   <rect x="0" y="0" width="600" height="500" fill="var(--u-tint)"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -2467,14 +2579,16 @@ body[data-mask="0"] .mask-note{display:none;}
          텍스트·서식·레이아웃·예배 형태·테마·마스킹·전역 색상/글꼴 모두 한 기록으로
    · v3.3: 칸 추가·삭제 + ↑↓ 순서 이동(행 컨트롤), 심플 약도(랜드마크 4곳),
          1면 사명선언서·4면 단일 QR, ② 황금 조합 헌금 명단↔설교 노트 자리 교체, 워드(.doc) 저장
+   · v4.0: PWA 바탕화면 앱 설치·오프라인 .html 내려받기 · 칸 이동/추가/삭제 시 번호 자동 재정렬 ·
+         ✥ 자유 배치(주요 박스 이동·크기 조절) · 열 너비 경계선 드래그 일괄 맞춤 · ⚡ 한 면 자동 맞춤 ·
+         서식 바 드래그 · 🔍 찾기/바꾸기 · 🗓️ 다음 주 날짜(+7일)
    ══════════════════════════════════════════════════════════════════════ */
 var KEY = 'warmjubo-studio-v1';
-var ARTS = {
-  newyear: 'assets/theme-newyear.webp',
-  warm: 'assets/theme-warm.webp',
-  clean: 'assets/theme-clean.webp',
-  festive: 'assets/theme-festive.webp'
-};
+/* 절기 수채화 경로 — 오프라인 .html 파일에서는 파일에 심어 둔 data URI(__JUBO_ASSETS__)를 먼저 쓴다 */
+function artSrc(name) {
+  var rel = 'assets/' + 'theme-' + name + '.webp';
+  return (window.__JUBO_ASSETS__ && window.__JUBO_ASSETS__[rel]) || rel;
+}
 var TITLE_FONTS = {
   hahmlet: { css: "'Hahmlet','Nanum Myeongjo','Noto Sans KR',serif", w: 700 },
   gb: { css: "'Gowun Batang','Nanum Myeongjo','Noto Sans KR',serif", w: 700 },
@@ -2530,7 +2644,7 @@ var $$ = function (s, r) { return Array.prototype.slice.call((r || document).que
 
 var state = {
   theme: 'newyear', mode: 'union', mask: false, insert: true, view: 'edit', page: 1,
-  layout: 'bundang', custom: {}, font: { fs: 100 },
+  layout: 'bundang', custom: {}, font: { fs: 100 }, free: {},
   pages: { bundang: {}, golden: {}, classic: {} }, p5: null
 };
 /* 원본(템플릿): 레이아웃별 1~4면 + 세 레이아웃 공통 5면(별지) */
@@ -2655,7 +2769,7 @@ function applyTheme(t, keepCustom) {
   state.theme = t;
   root.dataset.theme = t;
   $$('#themeSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.theme === t ? 'true' : 'false'); });
-  $$('#stage .art-card img').forEach(function (img) { img.src = ARTS[t]; });
+  $$('#stage .art-card img').forEach(function (img) { img.src = artSrc(t); });
   if (!keepCustom) { state.custom = {}; state.font = { fs: (state.font && state.font.fs) || 100 }; }
   applyColors();
   applyFonts();
@@ -2856,6 +2970,9 @@ function fitScale() {
 /* ── 넘침 검사 ─────────────────────────────────────────────────────── */
 function checkOverflow() {
   var res = {};
+  /* 화면 전용 버튼(.del·.rctl·.fhd)은 행 바깥으로 살짝 튀어나와 있어, 마우스를 올리면 scrollWidth 가 커져
+     실제로는 넘치지 않아도 넘침으로 잘못 잡힌다. 재는 동안만 잠시 숨겨 정확히 측정한다(같은 작업 안이라 깜빡임 없음). */
+  if (body) body.classList.add('ui-measure');
   PAGES.forEach(function (id) {
     var pg = document.getElementById(id);
     if (!pg) return;
@@ -2866,6 +2983,10 @@ function checkOverflow() {
     var tab = document.querySelector('#tabs button[data-page="' + id.slice(1) + '"]');
     if (tab) tab.classList.toggle('over', over);
   });
+  /* v4.0: 별지 오른쪽 미러(#p5dup)도 왼쪽과 같은 내용이라 넘침 표시를 함께 맞춘다 */
+  var dup = document.getElementById('p5dup');
+  if (dup) dup.classList.toggle('is-over', !!res.p5 && dup.getClientRects().length > 0);
+  if (body) body.classList.remove('ui-measure');
   return res;
 }
 function scheduleOverflow() { clearTimeout(overflowTimer); overflowTimer = setTimeout(checkOverflow, 120); }
@@ -2883,10 +3004,14 @@ function pageHTML(id) {
   // v3.2: 마스킹은 화면 전용 상태 — 저장 HTML에는 실명을 그대로 담고 잠금 표시를 벗긴다
   // (새로고침·되돌리기 뒤에도 마스킹을 풀면 실명이 그대로 돌아오도록)
   $$('.nm.is-masked', clone).forEach(function (e) { e.classList.remove('is-masked'); if (e.getAttribute('contenteditable') !== 'true') e.setAttribute('contenteditable', 'true'); });
-  // 화면 전용 선택 표시(sel-target)는 저장하지 않는다
-  $$('.sel-target', clone).forEach(function (e) { e.classList.remove('sel-target'); });
+  // 화면 전용 선택 표시(sel-target · free-sel)는 저장하지 않는다
+  $$('.sel-target, .free-sel', clone).forEach(function (e) { e.classList.remove('sel-target'); e.classList.remove('free-sel'); });
   // v3.3: ↑↓ 행 컨트롤(화면 전용 버튼)은 저장·스냅샷에 넣지 않는다
   $$('.rctl', clone).forEach(function (e) { e.remove(); });
+  // v4.0: 자유 배치 손잡이(화면 전용)도 저장·스냅샷에 넣지 않는다
+  $$('.fhd', clone).forEach(function (e) { e.remove(); });
+  // v4.0: 절기 수채화(art)의 src 는 테마를 적용할 때 다시 채우므로 저장본·오프라인 파일에서 덜어 낸다
+  $$('img.art', clone).forEach(function (e) { e.removeAttribute('src'); });
   // v3.1: Enter 뒤 입력하지 않았을 때 남는 꼬리 <br>(자리표시용, 화면 변화 없음)은 정리해 저장
   $$('.ed', clone).forEach(function (e) {
     var last = e.lastChild;
@@ -2914,12 +3039,15 @@ function captureCurrent() {
 function snapshotPages() { captureCurrent(); return domPages(); }
 function snapshot() {
   captureCurrent();
-  return {
-    v: 1, ver: 3, appVer: '3.3', savedAt: new Date().toISOString(), layout: state.layout,
+  var snap = {
+    v: 4, ver: 4, appVer: '4.0', savedAt: new Date().toISOString(), layout: state.layout,
     theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
-    custom: state.custom || {}, font: state.font || { fs: 100 },
+    custom: state.custom || {}, font: state.font || { fs: 100 }, free: histClone(state.free),
     layouts: state.pages, p5: state.p5, pages: domPages()
   };
+  /* 오프라인 .html 파일에서 연 경우: 그 파일의 저장본인지 구분하는 id */
+  if (window.__JUBO_BOOT__ && window.__JUBO_BOOT__.id) snap.bootId = window.__JUBO_BOOT__.id;
+  return snap;
 }
 function save(silent) {
   try {
@@ -2976,16 +3104,20 @@ function applyLayoutDOM(l, withP5) {
     if (ORIG[l][id].cls) el.className = ORIG[l][id].cls;
     var saved = state.pages[l] && state.pages[l][id];
     var html = saved ? saved : ORIG[l][id].html;
-    if (html) el.innerHTML = html;
+    if (html) { el.innerHTML = html; hydrateAssets(el); }
     cleanRestoredMask(el);
   });
   if (withP5 !== false) {
     var p5 = state.p5 || ORIG.p5;
-    if (p5) document.getElementById('p5').innerHTML = p5;
+    if (p5) { document.getElementById('p5').innerHTML = p5; hydrateAssets(document.getElementById('p5')); }
     cleanRestoredMask(document.getElementById('p5'));
   }
   allTokens().forEach(function (el) { delete el._real; delete el._realHTML; });
+  migrateFreeTargets();       /* v3.3 이하 저장본에도 자유 배치 대상(data-fk)을 붙인다 */
   decorateRows();
+  renumberAll(true);          /* 별지·소식 번호를 1부터 자동 정렬 (구버전 저장본의 꼬인 번호도 바로잡음) */
+  applyFreeAll();             /* 저장된 자유 배치 좌표·크기 반영 */
+  syncFreeHandles();          /* 자유 배치가 켜져 있으면 손잡이 다시 붙임 */
 }
 function syncLayoutButtons() {
   $$('#layoutSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.layout === state.layout ? 'true' : 'false'); });
@@ -3002,7 +3134,7 @@ function renderP5Dup() {
   dup.innerHTML = html;
   dup.setAttribute('aria-hidden', 'true');
   $$('[id]', dup).forEach(function (e) { e.removeAttribute('id'); });
-  $$('.addchip, .del, .rctl, button', dup).forEach(function (e) { e.remove(); });
+  $$('.addchip, .del, .rctl, .fhd, button', dup).forEach(function (e) { e.remove(); });
   $$('[contenteditable]', dup).forEach(function (e) { e.setAttribute('contenteditable', 'false'); e.removeAttribute('tabindex'); });
   $$('.sel-target', dup).forEach(function (e) { e.classList.remove('sel-target'); });
   $$('.is-masked', dup).forEach(function (e) { e.classList.remove('is-masked'); });
@@ -3077,6 +3209,7 @@ function restoreFrom(obj) {
   state.custom = obj.custom && typeof obj.custom === 'object' ? histClone(obj.custom) : {};
   state.font = obj.font && typeof obj.font === 'object' ? histClone(obj.font) : { fs: 100 };
   if (!state.font.fs) state.font.fs = 100;
+  state.free = obj.free && typeof obj.free === 'object' ? histClone(obj.free) : {};
   // 레이아웃별 편집본 1~4면
   var pages = { bundang: {}, golden: {}, classic: {} };
   if (obj.layouts && typeof obj.layouts === 'object') {
@@ -3116,9 +3249,17 @@ function restoreFrom(obj) {
 function load() {
   var raw = null;
   try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
-  if (!raw) { applyAll(); return; }
   var obj = null;
-  try { obj = JSON.parse(raw); } catch (e) { obj = null; }
+  try { obj = raw ? JSON.parse(raw) : null; } catch (e) { obj = null; }
+  var boot = window.__JUBO_BOOT__ || null;
+  /* 오프라인 .html 파일: 이 파일에서 저장한 편집본(bootId 같음)이면 그것을, 아니면 파일에 담긴 최신 상태를 연다 */
+  if (obj && boot && boot.id && obj.bootId && obj.bootId !== boot.id) obj = null;
+  if (!obj && boot) {
+    restoreFrom(boot);
+    var elb = document.getElementById('saveState');
+    if (elb) elb.textContent = '오프라인 파일에 담긴 편집본을 열었습니다';
+    return;
+  }
   if (!obj) { applyAll(); return; }
   var legacy = restoreFrom(obj);
   // v2 이전 저장본을 불러왔으면: 편집본은 ③ 기존 B+C에 그대로 보관되어 있다
@@ -3136,6 +3277,7 @@ function resetAll() {
   try { localStorage.removeItem(KEY); } catch (e) {}
   state.pages = { bundang: {}, golden: {}, classic: {} };
   state.p5 = null;
+  state.free = {};
   applyLayoutDOM(state.layout, true);
   state.theme = 'newyear'; state.mode = 'union'; state.mask = false; state.insert = true; state.custom = {}; state.font = { fs: 100 };
   applyAll();
@@ -3173,9 +3315,9 @@ function histCapture() {
     });
   });
   var snap = {
-    v: 1, ver: 3, appVer: '3.3',
+    v: 4, ver: 4, appVer: '4.0',
     layout: state.layout, theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
-    custom: histClone(state.custom), font: histClone(state.font || { fs: 100 }),
+    custom: histClone(state.custom), font: histClone(state.font || { fs: 100 }), free: histClone(state.free),
     layouts: pages, p5: state.p5
   };
   return histShare(snap, hist[histPos] ? hist[histPos].snap : null);
@@ -3197,6 +3339,7 @@ function histSameSnap(a, b) {
   if (a.layout !== b.layout || a.theme !== b.theme || a.mode !== b.mode || !!a.mask !== !!b.mask || !!a.insert !== !!b.insert) return false;
   if (JSON.stringify(a.custom || {}) !== JSON.stringify(b.custom || {})) return false;
   if (JSON.stringify(a.font || {}) !== JSON.stringify(b.font || {})) return false;
+  if (JSON.stringify(a.free || {}) !== JSON.stringify(b.free || {})) return false;
   if ((a.p5 || '') !== (b.p5 || '')) return false;
   for (var i = 0; i < LAYOUTS.length; i++) {
     var l = LAYOUTS[i];
@@ -3482,10 +3625,11 @@ function moveRow(item, dir) {
   else list.insertBefore(item, ref.nextSibling);
   if (state.mask) applyMask(true);
   decorateRows(list);
+  renumberList(list);          /* v4.0: 순서를 바꾸면 번호를 1부터 자동으로 다시 매긴다 */
   if (item.closest('#p5')) renderP5Dup();
   scheduleSave(); scheduleOverflow();
   histPush('순서 이동');
-  toast((dir < 0 ? '위로' : '아래로') + ' 옮겼습니다 — Ctrl+Z로 되돌릴 수 있어요', { ms: 1700 });
+  toast((dir < 0 ? '위로' : '아래로') + ' 옮겼습니다 — 번호를 자동으로 다시 매겼어요 · Ctrl+Z 되돌리기', { ms: 2200 });
   return true;
 }
 
@@ -3504,14 +3648,22 @@ function addItem(listName, tplId) {
   var node = tpl.content.firstElementChild.cloneNode(true);
   list.appendChild(node);
   decorateRows(list);
+  renumberList(list);          /* v4.0: 새 칸을 맨 아래에 더하면 번호를 1…N 으로 다시 매긴다 (17 이 아니라 순서대로) */
   if (state.mask) applyMask(true);
   if (node.closest && node.closest('#p5')) renderP5Dup();
   scheduleSave(); scheduleOverflow();
-  var first = node.querySelector('.ed:not(.is-masked)') || node.querySelector('.ed');
+  /* v4.0: 번호 칸(.st-no·.n·.sn-qn)은 자동 번호라 건너뛰고, 첫 내용 칸(제목·부서·질문·항목)에 커서를 둔다 */
+  var first = null;
+  $$('.ed', node).forEach(function (e) {
+    if (first) return;
+    if (e.classList.contains('is-masked') || e.classList.contains('st-no') || e.classList.contains('n') || e.classList.contains('sn-qn')) return;
+    first = e;
+  });
+  if (!first) first = node.querySelector('.ed:not(.is-masked)') || node.querySelector('.ed');
   if (first && first.isContentEditable) { first.focus(); placeCaretEnd(first); selectElement(first); }
   histPush('항목 추가');
   if (node.scrollIntoView) { try { node.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
-  toast('항목을 추가했습니다 — 글자를 눌러 고쳐 쓰세요');
+  toast('항목을 추가했습니다 — 번호를 자동으로 다시 매겼어요 · 글자를 눌러 고쳐 쓰세요');
 }
 function undoLast() {
   /* v3.1 이하의 삭제 토스트 「되돌리기」 버튼 → v3.2 통합 되돌리기로 연결 */
@@ -3527,9 +3679,15 @@ function downloadBlob(content, filename, mime) {
   document.body.appendChild(a); a.click();
   setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
 }
+function bulletinDateStr() {
+  var p1 = document.getElementById('p1');
+  var dt = T($('.dt', p1));
+  var m = dt.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m ? (m[1] + '-' + pad2(+m[2]) + '-' + pad2(+m[3])) : '2027-01-03';
+}
 function exportJSON() {
   var snap = snapshot();
-  downloadBlob(JSON.stringify(snap, null, 1), '따뜻한교회-주보-2027-01-03-편집저장.json', 'application/json;charset=utf-8');
+  downloadBlob(JSON.stringify(snap, null, 1), '따뜻한교회-주보-' + bulletinDateStr() + '-편집저장.json', 'application/json;charset=utf-8');
   toast('작업 파일(.json)로 저장했습니다 — 어디서든 📂 불러오기로 그대로 복원할 수 있어요', { ms: 3200 });
 }
 function importJSON(file) {
@@ -4016,8 +4174,6 @@ function exportWord() {
 /* ══════════════════════════════════════════════════════════════════════
    v2 — 개별 서식 엔진 (선택한 요소 또는 드래그한 글자만)
    ══════════════════════════════════════════════════════════════════════ */
-var PAGE_NAMES = { p1: '1면 겉표지', p2: '2면 예배·일정', p3: '3면 교회 소식', p4: '4면 감사·헌금', p5: '5면 별지' };
-
 function txtOf(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 function shortTxt(s, n) { s = txtOf(s); return s.length > n ? s.slice(0, n) + '…' : s; }
 function edHost(node) {
@@ -4472,22 +4628,6 @@ function selAnchorRect() {
   var el = selTargetEl();
   return el ? el.getBoundingClientRect() : null;
 }
-function positionSelbar() {
-  var bar = document.getElementById('selbar');
-  if (!bar || bar.hidden) return;
-  var rect = selAnchorRect();
-  if (!rect || (!rect.width && !rect.height)) return;
-  var bw = bar.offsetWidth, bh = bar.offsetHeight;
-  var vw = window.innerWidth || document.documentElement.clientWidth;
-  var vh = window.innerHeight || document.documentElement.clientHeight;
-  var left = rect.left + rect.width / 2 - bw / 2;
-  left = Math.max(8, Math.min(left, vw - bw - 8));
-  var top = rect.bottom + 10;
-  if (top + bh > vh - 8) top = rect.top - bh - 10;
-  if (top < 8) top = Math.max(8, vh - bh - 8);
-  bar.style.left = Math.round(left) + 'px';
-  bar.style.top = Math.round(top) + 'px';
-}
 function showSelbar() { refreshSelbar(); positionSelbar(); }
 
 /* ── 선택한 글자만 색칠 (v1 버튼 호환) ────────────────────────────── */
@@ -4503,6 +4643,1078 @@ document.addEventListener('selectionchange', function () {
 function restoreSel() {
   if (!savedRange) return false;
   try { var s = window.getSelection(); s.removeAllRanges(); s.addRange(savedRange); return true; } catch (e) { return false; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v4.0 — 번호 자동 정렬 · 자유 배치 · 열 너비 맞춤 · 한 면 자동 맞춤 ·
+          서식 바 드래그 · 찾기/바꾸기 · 다음 주(+7일) · PWA/오프라인 저장
+   ══════════════════════════════════════════════════════════════════════ */
+var v4ClickGuard = 0;
+
+/* ── 1) 번호 자동 재정렬 ──────────────────────────────────────────────
+   별지 제직 명단(1,2,3…) · 교회 소식(①,②,③… 또는 1,2,3…) · 설교 노트 질문(1,2,3…)
+   [data-list] 안의 .item 을 ↑/↓ 이동 · ＋ 추가 · × 삭제 할 때마다 1부터 다시 매긴다. */
+var CIRCLED1 = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+var CIRCLED2 = '㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟';
+function circledNum(n) {
+  if (n >= 1 && n <= 20) return CIRCLED1.charAt(n - 1);
+  if (n >= 21 && n <= 35) return CIRCLED2.charAt(n - 21);
+  return String(n);
+}
+var NUM_LIST_RULES = {
+  staff: { el: '.st-no', style: 'plain' },
+  news: { el: '.n', style: 'auto' },
+  snq: { el: '.sn-qn', style: 'plain' }
+};
+function renumberList(list) {
+  if (!list || !list.getAttribute) return false;
+  var name = list.getAttribute('data-list');
+  var rule = name && NUM_LIST_RULES[name];
+  if (!rule) return false;
+  if (list.closest && list.closest('#p5dup')) return false;
+  var items = listItems(list);
+  var style = rule.style;
+  if (style === 'auto') {
+    var fEl = items[0] ? items[0].querySelector(rule.el) : null;
+    var ft = fEl ? txtOf(fEl.textContent) : '';
+    style = /^[①-⑳㉑-㉟]/.test(ft) ? 'circled' : 'plain';
+  }
+  var changed = false;
+  items.forEach(function (it, i) {
+    var n = it.querySelector(rule.el);
+    if (!n) return;
+    var want = style === 'circled' ? circledNum(i + 1) : String(i + 1);
+    if (n.textContent !== want) { n.textContent = want; changed = true; }
+  });
+  return changed;
+}
+function renumberAll(persist) {
+  var any = false;
+  $$('#stage [data-list]').forEach(function (list) {
+    if (list.closest('#p5dup')) return;
+    if (renumberList(list)) any = true;
+  });
+  if (any) {
+    renderP5Dup();
+    if (persist) scheduleSave();
+  }
+  return any;
+}
+/* 지금 열린 면의 목록 하나만 다시 매김 (테스트/도구용) */
+function renumberListByName(name) {
+  return renumberList(document.querySelector('#stage [data-list="' + name + '"]'));
+}
+
+/* ── 2) 플로팅 서식 바: 드래그 이동 + 자동 회피 배치 ──────────────────
+   · 제목줄 ⠿ 손잡이를 끌면 화면 아무 데나 옮길 수 있다 (위치는 이 브라우저에 기억).
+   · 손잡이를 두 번 누르면 자동 위치로 돌아간다.
+   · 자동 위치는 편집 중인 글자/칸을 최대한 가리지 않는 쪽(아래→위→오른쪽→왼쪽)을 고른다. */
+var SELBAR_KEY = 'warmjubo-studio-selbar-v1';
+var selbarPos = { pinned: false, left: null, top: null };
+function loadSelbarPos() {
+  try {
+    var o = JSON.parse(localStorage.getItem(SELBAR_KEY) || 'null');
+    if (o && o.pinned && isFinite(o.left) && isFinite(o.top)) selbarPos = { pinned: true, left: +o.left, top: +o.top };
+  } catch (e) {}
+}
+function saveSelbarPos() {
+  try { localStorage.setItem(SELBAR_KEY, JSON.stringify(selbarPos)); } catch (e) {}
+}
+function clampSelbar(left, top) {
+  var bar = document.getElementById('selbar');
+  var bw = (bar && bar.offsetWidth) || 320, bh = (bar && bar.offsetHeight) || 80;
+  var vw = window.innerWidth || document.documentElement.clientWidth;
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  return { left: Math.round(Math.max(8, Math.min(left, vw - bw - 8))), top: Math.round(Math.max(8, Math.min(top, vh - bh - 8))) };
+}
+function setSelbarPos(left, top) {
+  var c = clampSelbar(left, top);
+  selbarPos.left = c.left; selbarPos.top = c.top;
+  var bar = document.getElementById('selbar');
+  if (bar) { bar.style.left = c.left + 'px'; bar.style.top = c.top + 'px'; }
+  return c;
+}
+function resetSelbarPos() {
+  selbarPos = { pinned: false, left: null, top: null };
+  saveSelbarPos();
+  var bar = document.getElementById('selbar');
+  if (bar) bar.classList.remove('sb-pinned');
+  positionSelbar();
+}
+function overlapArea(a, b) {
+  var w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  var h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  return (w > 0 && h > 0) ? w * h : 0;
+}
+function positionSelbar() {
+  var bar = document.getElementById('selbar');
+  if (!bar || bar.hidden) return;
+  if (selbarPos.pinned && selbarPos.left != null) {
+    var c = clampSelbar(selbarPos.left, selbarPos.top);
+    selbarPos.left = c.left; selbarPos.top = c.top;
+    bar.style.left = c.left + 'px'; bar.style.top = c.top + 'px';
+    bar.classList.add('sb-pinned');
+    return;
+  }
+  bar.classList.remove('sb-pinned');
+  var rect = selAnchorRect();
+  if (!rect || (!rect.width && !rect.height)) return;
+  var bw = bar.offsetWidth, bh = bar.offsetHeight;
+  var vw = window.innerWidth || document.documentElement.clientWidth;
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  var anchor = { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+  var midX = rect.left + rect.width / 2 - bw / 2;
+  var cands = [
+    { left: midX, top: rect.bottom + 10 },                                          /* 아래 */
+    { left: midX, top: rect.top - bh - 10 },                                         /* 위 */
+    { left: rect.right + 12, top: rect.top + rect.height / 2 - bh / 2 },             /* 오른쪽 */
+    { left: rect.left - bw - 12, top: rect.top + rect.height / 2 - bh / 2 }          /* 왼쪽 */
+  ];
+  var best = null, bestScore = Infinity;
+  cands.forEach(function (cd, i) {
+    var l = Math.max(8, Math.min(cd.left, vw - bw - 8));
+    var t = Math.max(8, Math.min(cd.top, vh - bh - 8));
+    var box = { left: l, top: t, right: l + bw, bottom: t + bh };
+    var cut = (Math.abs(l - cd.left) > 0.5 || Math.abs(t - cd.top) > 0.5) ? 1 : 0;  /* 화면 밖으로 밀려 잘린 후보는 감점 */
+    var ov = overlapArea(anchor, box);
+    var score = ov * 4 + cut * 40000 + i * 50;                                       /* 겹침 최소 → 아래·위 우선 */
+    if (score < bestScore) { bestScore = score; best = box; }
+  });
+  if (!best) best = { left: 8, top: vh - bh - 12 };
+  bar.style.left = Math.round(best.left) + 'px';
+  bar.style.top = Math.round(best.top) + 'px';
+}
+function wireSelbarDrag() {
+  var grip = document.getElementById('sbGrip');
+  var bar = document.getElementById('selbar');
+  if (!grip || !bar) return;
+  grip.addEventListener('dblclick', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    resetSelbarPos();
+    toast('서식 바를 자동 위치로 되돌렸습니다');
+  });
+  grip.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation();
+    var r = bar.getBoundingClientRect();
+    var sx = e.clientX, sy = e.clientY, baseL = r.left, baseT = r.top;
+    selbarPos.pinned = true;
+    bar.classList.add('sb-dragging');
+    document.body.classList.add('sb-dragging');
+    try { grip.setPointerCapture(e.pointerId); } catch (e0) {}
+    function onMove(ev) {
+      setSelbarPos(baseL + (ev.clientX - sx), baseT + (ev.clientY - sy));
+    }
+    function onUp() {
+      window.removeEventListener('pointermove', onMove, true);
+      window.removeEventListener('pointerup', onUp, true);
+      window.removeEventListener('pointercancel', onUp, true);
+      bar.classList.remove('sb-dragging');
+      document.body.classList.remove('sb-dragging');
+      bar.classList.add('sb-pinned');
+      saveSelbarPos();
+    }
+    window.addEventListener('pointermove', onMove, true);
+    window.addEventListener('pointerup', onUp, true);
+    window.addEventListener('pointercancel', onUp, true);
+  });
+}
+
+/* ── 3) ✥ 자유 배치 — 주요 박스 이동·크기 조절 ─────────────────────────
+   data-fk 가 붙은 주요 박스(사명 선언서·다음세대 소식·오시는 길·설교 노트·약도·감사의 고백·통독 카드)를
+   ✥ 손잡이로 위·아래·좌·우 자유롭게 옮기고, ⇔(너비) · ⇕(높이) · ⤢(가로세로) 핸들로 크기를 바꾼다.
+   좌표·크기(px, A4 100% 기준)는 state.free[레이아웃][fk] 에 저장되고 인라인 스타일로 반영되므로
+   저장 HTML · JSON · Undo/Redo · 인쇄 · #p5dup 미러에 그대로 따라간다. */
+var FREE_TARGETS = {
+  bundang: [
+    ['mission', '#p1 .sb-mission', '사명 선언서'],
+    ['ng', '#p2 .ng-card', '다음세대 소식'],
+    ['bible', '#p3 .bible-card', '주간 통독 카드'],
+    ['mapcard', '#p4 .p4-mapcard', '오시는 길 카드'],
+    ['map', '#p4 .p4-mapcard .map-row', '약도'],
+    ['servants', '#p4 .sv-servants', '섬기는 사람들']
+  ],
+  golden: [
+    ['mission', '#p1 .sb-mission', '사명 선언서'],
+    ['ng', '#p2 .ng-card', '다음세대 소식'],
+    ['thanks', '#p3 .gd-thanks', '감사의 고백 박스'],
+    ['sncard', '#p4 .p4-sn', '설교 노트(강론) 박스'],
+    ['mapcard', '#p4 .p4-mapcard', '오시는 길 카드'],
+    ['map', '#p4 .p4-mapcard .map-row', '약도'],
+    ['servants', '#p4 .sv-servants-wide', '섬기는 사람들'],
+    ['bible', '#p4 .bible-card', '주간 통독 카드']
+  ],
+  classic: [
+    ['mission', '#p1 .mission', '사명 선언서'],
+    ['bible', '#p2 .bible-card', '주간 통독 카드'],
+    ['ng', '#p3 .ng-card', '다음세대 소식'],
+    ['servants', '#p4 .p4-band .blk-07', '섬기는 사람들'],
+    ['mapcard', '#p4 .p4-band .blk-08', '오시는 길'],
+    ['map', '#p4 .p4-band .blk-08 .map-row', '약도']
+  ]
+};
+function freeTargetName(fk) {
+  var arr = FREE_TARGETS[state.layout] || [];
+  for (var i = 0; i < arr.length; i++) if (arr[i][0] === fk) return arr[i][2];
+  return fk;
+}
+/* v3.3 이하 저장본(HTML에 data-fk 없음)도 자유 배치 대상으로 자동 인식 */
+function migrateFreeTargets() {
+  (FREE_TARGETS[state.layout] || []).forEach(function (t) {
+    var el = document.querySelector(t[1]);
+    if (el && el.getAttribute('data-fk') !== t[0]) el.setAttribute('data-fk', t[0]);
+  });
+}
+var FREE_PROPS = ['position', 'left', 'top', 'z-index', 'width', 'height', 'flex', 'box-sizing'];
+function clearFreeStyle(el) {
+  FREE_PROPS.forEach(function (prop) { el.style.removeProperty(prop); });
+  if (el.getAttribute('style') === '') el.removeAttribute('style');
+  el.classList.remove('free-moved');
+}
+function applyFreeBox(el, box) {
+  if (!el) return;
+  clearFreeStyle(el);
+  if (!box) return;
+  var hasX = typeof box.x === 'number' && isFinite(box.x) && Math.abs(box.x) > 0.01;
+  var hasY = typeof box.y === 'number' && isFinite(box.y) && Math.abs(box.y) > 0.01;
+  var hasW = typeof box.w === 'number' && isFinite(box.w) && box.w > 0;
+  var hasH = typeof box.h === 'number' && isFinite(box.h) && box.h > 0;
+  if (!hasX && !hasY && !hasW && !hasH) return;
+  el.classList.add('free-moved');
+  el.style.position = 'relative';
+  if (hasX) el.style.left = Math.round(box.x * 10) / 10 + 'px';
+  if (hasY) el.style.top = Math.round(box.y * 10) / 10 + 'px';
+  if (hasX || hasY) el.style.zIndex = '4';
+  var pd = el.parentElement ? getComputedStyle(el.parentElement) : null;
+  var flexRow = pd && /flex/.test(pd.display) && pd.flexDirection.indexOf('row') === 0;
+  var flexCol = pd && /flex/.test(pd.display) && pd.flexDirection.indexOf('column') === 0;
+  if (hasW) {
+    el.style.boxSizing = 'border-box';
+    if (flexRow) el.style.flex = '0 0 ' + Math.round(box.w) + 'px';
+    else el.style.width = Math.round(box.w) + 'px';
+  }
+  if (hasH) {
+    el.style.boxSizing = 'border-box';
+    if (flexCol) el.style.flex = '0 0 ' + Math.round(box.h) + 'px';
+    el.style.height = Math.round(box.h) + 'px';
+  }
+}
+function applyFreeAll() {
+  var map = (state.free && state.free[state.layout]) || {};
+  $$('#stage [data-fk]').forEach(function (el) {
+    if (el.closest('#p5dup')) return;
+    var fk = el.getAttribute('data-fk');
+    applyFreeBox(el, map[fk] || null);
+  });
+}
+var FREE_HANDLES_HTML = '<span class="fhd fd-move no-print" data-fh="move" contenteditable="false" aria-hidden="true" title="잡고 끌어서 옮기기 (위·아래·좌·우 자유 이동)">✥</span>' +
+  '<span class="fhd fd-w no-print" data-fh="w" contenteditable="false" aria-hidden="true" title="끌어서 너비 조절">⇔</span>' +
+  '<span class="fhd fd-h no-print" data-fh="h" contenteditable="false" aria-hidden="true" title="끌어서 높이 조절">⇕</span>' +
+  '<span class="fhd fd-wh no-print" data-fh="wh" contenteditable="false" aria-hidden="true" title="끌어서 너비·높이 함께 조절">⤢</span>';
+var freeOn = false;
+function syncFreeHandles() {
+  $$('#stage .fhd').forEach(function (h) { if (h.parentNode) h.parentNode.removeChild(h); });
+  if (!freeOn) return;
+  $$('#stage [data-fk]').forEach(function (el) {
+    if (el.closest('#p5dup')) return;
+    var tmp = document.createElement('span');
+    tmp.innerHTML = FREE_HANDLES_HTML;
+    while (tmp.firstChild) el.appendChild(tmp.firstChild);
+  });
+}
+function setFreeMode(on) {
+  freeOn = !!on;
+  if (body) body.dataset.free = freeOn ? '1' : '0';
+  var b = document.getElementById('btnFree');
+  if (b) b.setAttribute('aria-pressed', freeOn ? 'true' : 'false');
+  syncFreeHandles();
+  if (freeOn) {
+    var n = $$('#stage [data-fk]').filter(function (el) { return !el.closest('#p5dup'); }).length;
+    if (n) toast('자유 배치 켜짐 — ✥ 손잡이로 옮기고 ⇔ ⇕ ⤢ 핸들로 크기를 조절하세요 (' + n + '개 박스)', { ms: 3000 });
+    else toast('자유 배치 켜짐 — 이 면에는 대상 박스가 없습니다. 1~4면의 주요 박스(사명 선언서·다음세대 소식·오시는 길·설교 노트·약도 등)에서 ✥ 손잡이를 끌어 보세요', { ms: 3600 });
+  } else {
+    toast('자유 배치 꺼짐 — 옮긴 위치와 크기는 그대로 남고, 손잡이만 숨깁니다', { ms: 2200 });
+  }
+  return freeOn;
+}
+function sheetScale(el) {
+  var sh = el && el.closest ? el.closest('.sheet') : null;
+  if (!sh) return 1;
+  var r = sh.getBoundingClientRect();
+  return (r.width / sh.offsetWidth) || 1;
+}
+function getFreeBox(fk) {
+  if (!state.free) state.free = {};
+  if (!state.free[state.layout]) state.free[state.layout] = {};
+  return state.free[state.layout][fk];
+}
+function setFreeBox(fk, box) {
+  if (!state.free) state.free = {};
+  if (!state.free[state.layout]) state.free[state.layout] = {};
+  if (!box || (!box.x && !box.y && !box.w && !box.h)) delete state.free[state.layout][fk];
+  else state.free[state.layout][fk] = box;
+}
+function startFreeDrag(hd, e) {
+  var el = hd.closest('[data-fk]');
+  if (!el) return;
+  e.preventDefault(); e.stopPropagation();
+  var fk = el.getAttribute('data-fk');
+  var mode = hd.getAttribute('data-fh') || 'move';
+  var sc = sheetScale(el);
+  var cur = getFreeBox(fk) || {};
+  var start = { x: e.clientX, y: e.clientY, bx: cur.x || 0, by: cur.y || 0, w: cur.w || el.offsetWidth, h: cur.h || el.offsetHeight };
+  var moved = false;
+  histFlushBefore(null);
+  el.classList.add('free-sel');
+  document.body.classList.add('free-dragging');
+  document.body.style.cursor = (mode === 'w' ? 'ew-resize' : mode === 'h' ? 'ns-resize' : mode === 'wh' ? 'nwse-resize' : 'move');
+  function onMove(ev) {
+    var dx = (ev.clientX - start.x) / sc, dy = (ev.clientY - start.y) / sc;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 1.2) return;
+    moved = true;
+    var box = { x: start.bx, y: start.by };
+    if (cur.w) box.w = cur.w;
+    if (cur.h) box.h = cur.h;
+    if (mode === 'move') { box.x = Math.round((start.bx + dx) * 10) / 10; box.y = Math.round((start.by + dy) * 10) / 10; }
+    if (mode === 'w' || mode === 'wh') box.w = Math.max(28, Math.round(start.w + dx));
+    if (mode === 'h' || mode === 'wh') box.h = Math.max(16, Math.round(start.h + dy));
+    setFreeBox(fk, box);
+    applyFreeBox(el, box);
+    scheduleOverflow();
+  }
+  function onUp() {
+    window.removeEventListener('pointermove', onMove, true);
+    window.removeEventListener('pointerup', onUp, true);
+    window.removeEventListener('pointercancel', onUp, true);
+    document.body.classList.remove('free-dragging');
+    document.body.style.cursor = '';
+    el.classList.remove('free-sel');
+    if (moved) {
+      if (el.closest('#p5')) renderP5Dup();
+      scheduleSave(); scheduleOverflow();
+      histPush(mode === 'move' ? '자유 이동' : '크기 조절');
+      toast((mode === 'move' ? '박스를 옮겼습니다' : '박스 크기를 조절했습니다') + ' — ' + freeTargetName(fk) + ' · Ctrl+Z 되돌리기', { ms: 2300 });
+    }
+  }
+  window.addEventListener('pointermove', onMove, true);
+  window.addEventListener('pointerup', onUp, true);
+  window.addEventListener('pointercancel', onUp, true);
+  v4ClickGuard = Date.now();
+}
+function resetFreeLayout(silent) {
+  var had = state.free && Object.keys(state.free).some(function (l) { return state.free[l] && Object.keys(state.free[l]).length; });
+  if (!had) { if (!silent) toast('옮기거나 크기를 바꾼 박스가 없습니다'); return false; }
+  histFlushBefore(null);
+  state.free = {};
+  applyFreeAll();
+  renderP5Dup();
+  scheduleSave(); scheduleOverflow();
+  histPush('배치 초기화');
+  if (!silent) toast('모든 박스를 원래 자리·크기로 되돌렸습니다 — Ctrl+Z 되돌리기');
+  return true;
+}
+
+/* ── 4) 열 너비 경계선 드래그 — 표의 모든 행 너비를 한 번에 똑같이 ────────
+   별지 제직 명단(.st-l 경계) · 헌금 명단(.of-l) · 섬기는 사람들(.svl) · 예배 순서표(.olab·1부/2부 경계)
+   같은 반복 목록에서 왼쪽 칸 오른쪽 경계선을 좌우로 끌면 그 목록의 모든 행에 똑같이 적용된다.
+   너비는 각 행 칸의 인라인 flex-basis 로 들어가 저장 HTML·JSON·Undo/Redo·#p5dup 미러에 그대로 남는다. */
+var COL_LISTS = { staff: 1, offer: 1, servant: 1, 'order-u': 1, 'order-t': 1, snq: 1, cal: 1, svc: 1, grp: 1 };
+var colHover = null;
+function colRowKids(row) {
+  return Array.prototype.filter.call(row.children, function (c) {
+    if (c.nodeType !== 1) return false;
+    if (c.classList.contains('del') || c.classList.contains('rctl') || c.classList.contains('fhd')) return false;
+    if (c.tagName === 'BUTTON') return false;
+    var cs = getComputedStyle(c);
+    return cs.position !== 'absolute' && cs.display !== 'none';
+  });
+}
+function colListFor(target) {
+  var list = target && target.closest ? target.closest('#stage [data-list]') : null;
+  if (!list || list.closest('#p5dup')) return null;
+  var name = list.getAttribute('data-list');
+  if (!COL_LISTS[name]) return null;
+  var items = listItems(list);
+  if (!items.length) return null;
+  if (!/flex/.test(getComputedStyle(items[0]).display)) return null;    /* 행이 flex 표일 때만 */
+  if (colRowKids(items[0]).length < 2) return null;
+  return list;
+}
+function findColBoundary(e) {
+  var t = e.target;
+  if (!t || !t.closest) return null;
+  if (t.closest('#topbar') || t.closest('#selbar') || t.closest('#colguide')) return null;
+  var list = colListFor(t);
+  if (!list) return null;
+  var row = t.closest('.item');
+  if (!row || !list.contains(row)) row = listItems(list)[0];
+  var rr = row.getBoundingClientRect();
+  var kids = colRowKids(row);
+  if (kids.length < 2) return null;
+  var y = e.clientY;
+  if (y < rr.top - 2 || y > rr.bottom + 2) {
+    /* 행 사이 여백에 있으면 가장 가까운 행의 경계선으로 붙인다 */
+    var best = null, bd = 1e9;
+    listItems(list).forEach(function (it) {
+      var r = it.getBoundingClientRect();
+      var d = (y < r.top) ? r.top - y : (y > r.bottom ? y - r.bottom : 0);
+      if (d < bd) { bd = d; best = it; }
+    });
+    if (!best || bd > 6) return null;
+    row = best; kids = colRowKids(row); rr = row.getBoundingClientRect();
+  }
+  for (var i = 0; i < kids.length - 1; i++) {
+    var r2 = kids[i].getBoundingClientRect();
+    if (Math.abs(e.clientX - r2.right) <= 6 && y >= rr.top - 4 && y <= rr.bottom + 4) {
+      return { list: list, row: row, idx: i, clientX: r2.right, kids: kids };
+    }
+  }
+  return null;
+}
+function showColGuide(hit) {
+  var g = document.getElementById('colguide');
+  if (!g) return;
+  if (!hit) { g.classList.remove('on'); document.body.classList.remove('col-hover'); return; }
+  var lr = hit.list.getBoundingClientRect();
+  g.style.left = Math.round(hit.clientX) + 'px';
+  g.style.top = Math.round(lr.top) + 'px';
+  g.style.height = Math.max(20, Math.round(lr.height)) + 'px';
+  var tag = g.querySelector('.cg-tag');
+  if (tag) { tag.textContent = '↔ 끌어서 열 너비 맞추기'; tag.classList.toggle('below', lr.top < 40); }
+  g.classList.add('on');
+  document.body.classList.add('col-hover');
+}
+function hideColGuide() { showColGuide(null); }
+function startColDrag(hit, e) {
+  e.preventDefault(); e.stopPropagation();
+  var list = hit.list, idx = hit.idx;
+  var sc = sheetScale(list);
+  var base = [];
+  listItems(list).forEach(function (r) {
+    var kids = colRowKids(r);
+    var k = kids[idx];
+    if (k) base.push({ row: r, kids: kids, k: k, w: k.getBoundingClientRect().width / sc });
+  });
+  if (!base.length) return;
+  /* 최대 너비: 각 행에서 고정 칸(늘어나지 않는 칸)을 뺀 나머지에서 내용 칸 최소 34px 확보 */
+  var maxW = 1e9;
+  base.forEach(function (x) {
+    var rr = x.row.getBoundingClientRect().width / sc;
+    var fixed = 0;
+    x.kids.forEach(function (kid, j) {
+      if (j === idx) return;
+      var cs = getComputedStyle(kid);
+      var grow = parseFloat(cs.flexGrow) || 0;
+      var shrink = parseFloat(cs.flexShrink);
+      if (isNaN(shrink)) shrink = 1;
+      if (grow > 0 || shrink !== 0) return;                /* 늘거나 줄어드는 내용 칸은 남는 폭을 채우므로 제외 */
+      fixed += kid.getBoundingClientRect().width / sc;
+    });
+    var room = rr - fixed - 34;
+    if (room < maxW) maxW = room;
+  });
+  maxW = Math.max(24, maxW);
+  var startX = e.clientX;
+  var curW = base[0].w;
+  document.body.classList.add('col-dragging');
+  function onMove(ev) {
+    var dx = (ev.clientX - startX) / sc;
+    curW = Math.max(8, Math.min(maxW, base[0].w + dx));
+    base.forEach(function (x) { x.k.style.flex = '0 0 ' + (Math.round(curW * 10) / 10) + 'px'; });
+    var rect = base[0].k.getBoundingClientRect();
+    var g = document.getElementById('colguide');
+    if (g) {
+      g.style.left = Math.round(rect.right) + 'px';
+      var tag = g.querySelector('.cg-tag');
+      if (tag) { tag.textContent = '↔ ' + Math.round(curW) + 'px'; tag.classList.toggle('below', rect.top < 40); }
+      g.classList.add('on');
+    }
+    if (list.closest('#p5')) renderP5Dup();
+    scheduleOverflow();
+  }
+  function onUp() {
+    window.removeEventListener('pointermove', onMove, true);
+    window.removeEventListener('pointerup', onUp, true);
+    window.removeEventListener('pointercancel', onUp, true);
+    document.body.classList.remove('col-dragging');
+    var changed = Math.abs(curW - base[0].w) > 0.5;
+    if (changed) {
+      if (list.closest('#p5')) renderP5Dup();
+      scheduleSave(); scheduleOverflow();
+      histPush('열 너비 조절');
+      toast('열 너비를 ' + Math.round(curW) + 'px로 맞췄습니다 — 이 표의 모든 행에 똑같이 적용 · Ctrl+Z 되돌리기', { ms: 2600 });
+    }
+    hideColGuide();
+  }
+  window.addEventListener('pointermove', onMove, true);
+  window.addEventListener('pointerup', onUp, true);
+  window.addEventListener('pointercancel', onUp, true);
+  v4ClickGuard = Date.now();
+}
+
+/* ── 5) ⚡ 한 면 자동 맞춤 — 넘칠 때 글자·행간·패딩을 A4 반절 안에 딱 맞게 자동 축소 ── */
+function pageOverPx(pg) {
+  if (!pg) return 0;
+  var pb = pg.querySelector('.pbody');
+  if (!pb) return 0;
+  return Math.max(0, pb.scrollHeight - pb.clientHeight);
+}
+function pageChildrenZoom(pg) {
+  var pb = pg.querySelector('.pbody');
+  if (!pb) return 1;
+  var k = 1;
+  Array.prototype.forEach.call(pb.children, function (c) {
+    if (c.style && c.style.zoom) { var v = parseFloat(c.style.zoom); if (isFinite(v) && v > 0 && v < k) k = v; }
+  });
+  return k;
+}
+function setPageZoom(pg, k) {
+  var pb = pg.querySelector('.pbody');
+  if (!pb) return;
+  Array.prototype.forEach.call(pb.children, function (c) {
+    if (k >= 0.999) c.style.removeProperty('zoom');
+    else c.style.zoom = String(Math.round(k * 1000) / 1000);
+    if (c.getAttribute('style') === '') c.removeAttribute('style');
+  });
+}
+function fitOnePage(pg) {
+  if (!pg || !pg.getClientRects().length) return null;
+  var over0 = pageOverPx(pg);
+  if (over0 <= 1) return null;
+  var startK = pageChildrenZoom(pg);
+  var lo = 0.52, hi = startK, bestK = null;
+  for (var it = 0; it < 14; it++) {
+    var mid = (lo + hi) / 2;
+    setPageZoom(pg, mid);
+    if (pageOverPx(pg) <= 1) { bestK = mid; lo = mid; } else { hi = mid; }
+  }
+  if (bestK == null) bestK = 0.52;
+  bestK = Math.floor(bestK * 100) / 100;
+  setPageZoom(pg, bestK);
+  return { k: bestK, overBefore: over0, overAfter: pageOverPx(pg) };
+}
+function autoFitVisible() {
+  histFlushBefore(null);
+  var done = [], failed = [];
+  PAGES.forEach(function (id) {
+    var pg = document.getElementById(id);
+    if (!pg || !pg.getClientRects().length) return;          /* 지금 화면에 보이는 면만 */
+    var res = fitOnePage(pg);
+    if (res) { if (res.overAfter <= 1) done.push({ id: id, k: res.k }); else failed.push(id); }
+  });
+  if (!done.length && !failed.length) { toast('지금 화면에 넘치는 면이 없습니다 — 넘칠 때 눌러 주세요'); return { fitted: [], failed: [] }; }
+  if (done.some(function (d) { return d.id === 'p5'; })) renderP5Dup();
+  checkOverflow();
+  scheduleSave();
+  histPush('한 면 자동 맞춤');
+  if (done.length) {
+    var nm = done.map(function (d) { return d.id.toUpperCase() + ' ' + Math.round(d.k * 100) + '%'; }).join(', ');
+    toast('한 면에 맞게 자동 조정했습니다 (' + nm + (failed.length ? ' · ' + failed.join(',') + '은 더 줄여야 해요' : '') + ') — Ctrl+Z 되돌리기', { ms: 3600 });
+  } else if (failed.length) {
+    toast('자동으로 줄였지만 아직 넘칩니다 — 항목을 줄이거나 글자를 조금 더 줄여 주세요', { ms: 3000 });
+  }
+  return { fitted: done, failed: failed };
+}
+
+/* ── 6) 🔍 찾기 / 바꾸기 — 현재 레이아웃 1~5면(별지 포함) 전체 글자 일괄 변경 ── */
+function countOccurrences(hay, needle) {
+  if (!needle) return 0;
+  var n = 0, i = 0;
+  while ((i = hay.indexOf(needle, i)) >= 0) { n++; i += needle.length; }
+  return n;
+}
+function findTextHosts() {
+  var out = [];
+  ['p1', 'p2', 'p3', 'p4', 'p5'].forEach(function (id) {
+    var pg = document.getElementById(id);
+    if (!pg) return;
+    $$('.ed', pg).forEach(function (el) { out.push(el); });
+  });
+  return out;
+}
+function countFind(q) {
+  q = String(q == null ? '' : q);
+  if (!q) return 0;
+  var n = 0;
+  findTextHosts().forEach(function (el) { n += countOccurrences(el.textContent, q); });
+  return n;
+}
+function textNodesOf(root) {
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  var nodes = [], node;
+  while ((node = walker.nextNode())) nodes.push(node);
+  return nodes;
+}
+function replaceInTextNodes(root, q, r) {
+  var n = 0;
+  textNodesOf(root).forEach(function (t) {
+    if (t.nodeValue.indexOf(q) < 0) return;
+    n += countOccurrences(t.nodeValue, q);
+    t.nodeValue = t.nodeValue.split(q).join(r);
+  });
+  return n;
+}
+function updateFindCount() {
+  var qEl = document.getElementById('findQ'), cEl = document.getElementById('findCount');
+  if (!qEl || !cEl) return 0;
+  var q = qEl.value;
+  var n = q ? countFind(q) : 0;
+  cEl.textContent = q ? (n ? n + '곳에서 찾았습니다' : '찾는 내용이 없습니다') : '찾을 내용을 입력하세요';
+  cEl.classList.toggle('zero', !!(q && !n));
+  return n;
+}
+function findAllReplace(q, r) {
+  q = String(q == null ? '' : q);
+  r = String(r == null ? '' : r);
+  if (!q) { toast('찾을 내용을 입력해 주세요'); return 0; }
+  histFlushBefore(null);
+  var wasMasked = !!state.mask;
+  if (wasMasked) applyMask(false);       /* 마스킹 중이면 실명에서 찾아 바꾸고 다시 마스킹 */
+  var count = 0, touchedP5 = false;
+  ['p1', 'p2', 'p3', 'p4', 'p5'].forEach(function (id) {
+    var pg = document.getElementById(id);
+    if (!pg) return;
+    $$('.ed', pg).forEach(function (el) {
+      var c = replaceInTextNodes(el, q, r);
+      if (c) {
+        count += c;
+        if (el.classList.contains('nm')) { el._real = el.textContent; el._realHTML = el.innerHTML; }
+        if (id === 'p5') touchedP5 = true;
+      }
+    });
+  });
+  if (touchedP5) renderP5Dup();
+  if (wasMasked) applyMask(true);
+  if (count) {
+    scheduleSave(); scheduleOverflow();
+    histPush('찾기·바꾸기');
+    toast(count + '곳을 「' + shortTxt(q, 16) + '」 → 「' + shortTxt(r, 16) + '」로 바꿨습니다 — Ctrl+Z 되돌리기', { ms: 3200 });
+  } else {
+    toast('「' + shortTxt(q, 16) + '」을(를) 찾지 못했습니다');
+  }
+  updateFindCount();
+  return count;
+}
+function openFindPanel(open) {
+  var p = document.getElementById('findpanel'), b = document.getElementById('btnFind');
+  if (!p) return;
+  if (open == null) open = p.hasAttribute('hidden');
+  if (open) {
+    p.removeAttribute('hidden');
+    var q = document.getElementById('findQ');
+    if (q) { try { q.focus(); q.select(); } catch (e) {} }
+  } else p.setAttribute('hidden', '');
+  if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.classList.toggle('on', open); }
+  updateFindCount();
+  fitScale();
+}
+
+/* ── 7) 🗓️ 다음 주 날짜(+7일) 자동 올리기 — 날짜 +7일 · 권/호 다음 호 ── */
+function nextWeekPlan() {
+  var p1 = document.getElementById('p1');
+  var dtEl = p1 && p1.querySelector('.dt');
+  var src = dtEl ? dtEl.textContent : '';
+  var m = src.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  if (!m) return null;
+  var oldD = new Date(+m[1], +m[2] - 1, +m[3]);
+  var newD = new Date(oldD.getTime()); newD.setDate(newD.getDate() + 7);
+  var yearRoll = newD.getFullYear() !== oldD.getFullYear();
+  var plan = {
+    old: { y: +m[1], mo: +m[2], d: +m[3] },
+    nu: { y: newD.getFullYear(), mo: newD.getMonth() + 1, d: newD.getDate() },
+    yearRoll: yearRoll,
+    moRoll: newD.getMonth() !== oldD.getMonth(),
+    newMo: newD.getMonth() + 1,
+    issue: false
+  };
+  var txt = (p1 ? p1.textContent : '') + ' ' + (document.getElementById('p5') ? document.getElementById('p5').textContent : '');
+  var im = txt.match(/제\s*(\d+)\s*권\s*(\d+)\s*호/);
+  if (im) {
+    plan.issue = true;
+    plan.oldVol = +im[1]; plan.oldNo = +im[2];
+    plan.newVol = yearRoll ? (+im[1] + 1) : +im[1];
+    plan.newNo = yearRoll ? 1 : (+im[2] + 1);
+  }
+  return plan;
+}
+/* 날짜 문자열 +7일 · 권/호 다음 호 · (달이 바뀌면) 「N월 교회 일정」 제목 */
+function advanceDateStrings(s, plan, counter) {
+  if (!s) return s;
+  s = s.replace(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/g, function (all, y, mo, d) {
+    var dt = new Date(+y, +mo - 1, +d);
+    if (isNaN(dt.getTime())) return all;
+    dt.setDate(dt.getDate() + 7);
+    if (counter) counter.dates++;
+    return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일';
+  });
+  if (plan.issue) {
+    s = s.replace(/제\s*(\d+)\s*권\s*(\d+)\s*호/g, function (all, v, n) {
+      if (+v === plan.oldVol && +n === plan.oldNo) {
+        if (counter) counter.issues++;
+        return '제' + plan.newVol + '권 ' + plan.newNo + '호';
+      }
+      return all;
+    });
+  }
+  if (plan.moRoll) {
+    s = s.replace(/(\d{1,2})\s*월\s*교회\s*일정/g, function (all, mo) {
+      if (+mo === plan.old.mo) { if (counter) counter.months++; return plan.newMo + '월 교회 일정'; }
+      return all;
+    });
+  }
+  return s;
+}
+function replaceTextNodesFn(root, fn) {
+  textNodesOf(root).forEach(function (t) {
+    var v = fn(t.nodeValue);
+    if (v !== t.nodeValue) t.nodeValue = v;
+  });
+}
+function nextWeekPlus7() {
+  var plan = nextWeekPlan();
+  if (!plan) { toast('주보에서 「2027년 1월 3일」 같은 날짜를 찾지 못해 다음 주로 넘기지 못했습니다'); return null; }
+  histFlushBefore(null);
+  var wasMasked = !!state.mask;
+  if (wasMasked) applyMask(false);
+  var counter = { dates: 0, issues: 0, months: 0 };
+  ['p1', 'p2', 'p3', 'p4', 'p5'].forEach(function (id) {
+    var pg = document.getElementById(id);
+    if (!pg) return;
+    $$('.ed', pg).forEach(function (el) {
+      var before = el.textContent;
+      var after = advanceDateStrings(before, plan, counter);
+      if (after !== before) {
+        replaceTextNodesFn(el, function (s) { return advanceDateStrings(s, plan, null); });
+        if (el.classList.contains('nm')) { el._real = el.textContent; el._realHTML = el.innerHTML; }
+      }
+    });
+  });
+  /* 다른 레이아웃도 같은 날짜·호수로 — 이미 편집해 둔 면은 그 내용을 살려 바꾸고, 손대지 않은 면은 원본에서 복사해 반영한다.
+     (원본 템플릿 ORIG 는 건드리지 않으므로 Ctrl+Z 되돌리기·초기화 때 다른 레이아웃도 깨끗하게 함께 되돌아간다) */
+  LAYOUTS.forEach(function (l) {
+    if (l === state.layout) return;                      /* 지금 레이아웃은 화면 DOM 을 고쳤고 captureCurrent 가 저장한다 */
+    if (!state.pages[l]) state.pages[l] = {};
+    LAYOUT_PAGES.forEach(function (id) {
+      if (typeof state.pages[l][id] === 'string') state.pages[l][id] = advanceDateStrings(state.pages[l][id], plan, null);
+      else if (ORIG[l] && ORIG[l][id] && typeof ORIG[l][id].html === 'string') state.pages[l][id] = advanceDateStrings(ORIG[l][id].html, plan, null);
+    });
+  });
+  if (wasMasked) applyMask(true);
+  renderP5Dup();
+  scheduleSave(); scheduleOverflow();
+  histPush('다음 주(+7일)');
+  var niceDate = plan.nu.y + '년 ' + plan.nu.mo + '월 ' + plan.nu.d + '일';
+  var msg = '다음 주로 올렸습니다 — ' + niceDate + (plan.issue ? ' · 제' + plan.newVol + '권 ' + plan.newNo + '호' : '') + ' (날짜 ' + counter.dates + '곳' + (plan.issue ? ' · 호수 ' + counter.issues + '곳' : '') + ') · Ctrl+Z 되돌리기';
+  toast(msg, { ms: 4200 });
+  return { plan: plan, counter: counter, dateText: niceDate, issueText: plan.issue ? ('제' + plan.newVol + '권 ' + plan.newNo + '호') : '' };
+}
+
+/* ── 8) 💻 바탕화면 앱(PWA) 설치 · 📥 오프라인 앱(.html) 내려받기 ────────
+   · manifest.webmanifest + sw.js(오프라인 캐시 v4.0) + 💻 앱 설치 버튼
+   · Ctrl+S: 브라우저에 저장 + 안내 토스트 / Ctrl+Shift+S: 오프라인 .html 파일 내려받기 */
+var deferredInstallPrompt = null;
+var pwaState = { canInstall: false, installed: false, standalone: false, sw: 'none' };
+function isStandalone() {
+  try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+  catch (e) { return false; }
+}
+function updateInstallButton() {
+  var b = document.getElementById('btnInstall');
+  if (!b) return;
+  if (pwaState.standalone || pwaState.installed) {
+    b.textContent = '✅ 앱으로 실행 중';
+    b.disabled = true;
+    b.title = '지금 바탕화면 앱(설치된 앱)으로 실행 중입니다 — 바탕화면 아이콘을 두 번 눌러 열 수 있어요';
+  } else {
+    b.textContent = '💻 앱 설치';
+    b.disabled = false;
+    b.title = pwaState.canInstall
+      ? '바탕화면 앱 설치 — 누르면 설치 창이 뜹니다. 설치 뒤 바탕화면 아이콘을 두 번 눌러 바로 열 수 있어요 (인터넷 없이도 열림)'
+      : '바탕화면 앱 설치 — Chrome·Edge 주소창 오른쪽의 설치 아이콘 또는 메뉴(⋮) → 「앱으로 설치」를 눌러도 됩니다';
+  }
+}
+function installApp() {
+  var b = document.getElementById('btnInstall');
+  if (pwaState.standalone || pwaState.installed) {
+    toast('이미 앱으로 실행 중입니다 — 바탕화면 아이콘을 두 번 눌러 여세요');
+    return 'already';
+  }
+  if (deferredInstallPrompt) {
+    var dp = deferredInstallPrompt;
+    try {
+      dp.prompt();
+      if (dp.userChoice && dp.userChoice.then) {
+        dp.userChoice.then(function (ch) {
+          if (ch && ch.outcome === 'accepted') toast('바탕화면 앱 설치를 시작했습니다 — 설치가 끝나면 바탕화면 아이콘으로 열 수 있어요', { ms: 4500 });
+          else toast('앱 설치를 취소했습니다 — 나중에 [💻 앱 설치] 또는 주소창 오른쪽 설치 아이콘으로 다시 할 수 있어요', { ms: 4200 });
+        });
+      }
+      deferredInstallPrompt = null; pwaState.canInstall = false; updateInstallButton();
+      return 'prompted';
+    } catch (e) {
+      toast('설치 창을 띄우지 못했습니다 — Chrome·Edge 주소창 오른쪽 설치 아이콘을 눌러 주세요', { ms: 5200 });
+      return 'error';
+    }
+  }
+  toast('지금 브라우저에서는 자동 설치 창이 없습니다. Chrome·Edge 주소창 오른쪽의 설치 아이콘(모니터↓) 또는 메뉴(⋮) → 「앱으로 설치」를 누르면 바탕화면에 깔립니다. 파일을 바로 연 경우에는 설치 대신 [📥 오프라인 앱(.html) 받기]를 쓰세요.', { ms: 6800 });
+  return 'guide';
+}
+function initPWA() {
+  pwaState.standalone = isStandalone();
+  updateInstallButton();
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    pwaState.canInstall = true;
+    updateInstallButton();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstallPrompt = null; pwaState.canInstall = false; pwaState.installed = true;
+    updateInstallButton();
+    toast('바탕화면 앱으로 설치했습니다 — 이제 바탕화면의 「주보 스튜디오」 아이콘을 두 번 눌러 바로 열 수 있어요', { ms: 5200 });
+  });
+  var b = document.getElementById('btnInstall');
+  if (b) b.addEventListener('click', function () { installApp(); });
+  /* 서비스워커 등록 — https(또는 localhost)에서만. 오프라인 파일(file://)에서는 건너뛴다 */
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    try {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
+        pwaState.sw = 'registered';
+        window.__juboSW = reg;
+      }).catch(function (err) { pwaState.sw = 'error: ' + ((err && err.message) || err); });
+    } catch (e) { pwaState.sw = 'error'; }
+  }
+}
+/* 경로 문자열을 조각으로 이어 붙인다 — 내려받은 HTML 안에서 경로가 data URI 로 치환될 때 이 코드는 건드리지 않기 위함 */
+var ASSET_DIR = 'assets/';
+var OFFLINE_ASSETS = [ASSET_DIR + 'theme-newyear.webp', ASSET_DIR + 'theme-warm.webp', ASSET_DIR + 'theme-clean.webp', ASSET_DIR + 'theme-festive.webp', ASSET_DIR + 'logo-color.webp', ASSET_DIR + 'qr.png'];
+var OFFLINE_SOFT_FONTS = [
+  ["'Pretendard','Pretendard Variable','Noto Sans KR',sans-serif", "'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"],
+  ["'Hahmlet','Nanum Myeongjo','Noto Sans KR',serif", "'Hahmlet','Nanum Myeongjo','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',serif"],
+  ["'Gowun Dodum','Noto Sans KR',sans-serif", "'Gowun Dodum','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"],
+  ["'Gowun Batang','Nanum Myeongjo','Noto Sans KR',serif", "'Gowun Batang','Nanum Myeongjo','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',serif"],
+  ["'Nanum Myeongjo','Gowun Batang','Noto Sans KR',serif", "'Nanum Myeongjo','Gowun Batang','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',serif"],
+  ["'Nanum Myeongjo','Noto Sans KR',serif", "'Nanum Myeongjo','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',serif"],
+  ["'Gowun Batang','Noto Sans KR',serif", "'Gowun Batang','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',serif"]
+];
+var OFFLINE_GFONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+  '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Hahmlet:wght@500;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n' +
+  '<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">\n';
+function blobToDataURL(blob) {
+  return new Promise(function (res, rej) {
+    var r = new FileReader();
+    r.onload = function () { res(String(r.result)); };
+    r.onerror = function () { rej(new Error('파일을 읽지 못했습니다')); };
+    r.readAsDataURL(blob);
+  });
+}
+/* 오프라인 파일에 담을 그림은 캔버스로 한 번 가볍게 줄인다 (테마 수채화 960px·품질 0.78, 로고 600px) */
+var OFFLINE_SHRINK = {};
+OFFLINE_SHRINK[ASSET_DIR + 'theme-newyear.webp'] = [960, 0.78];
+OFFLINE_SHRINK[ASSET_DIR + 'theme-warm.webp'] = [960, 0.78];
+OFFLINE_SHRINK[ASSET_DIR + 'theme-clean.webp'] = [960, 0.78];
+OFFLINE_SHRINK[ASSET_DIR + 'theme-festive.webp'] = [960, 0.78];
+OFFLINE_SHRINK[ASSET_DIR + 'logo-color.webp'] = [600, 0.88];
+OFFLINE_SHRINK[ASSET_DIR + 'qr.png'] = null;
+function shrinkDataURI(uri, maxW, quality) {
+  return new Promise(function (resolve) {
+    try {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) { resolve(uri); return; }
+          var k = Math.min(1, maxW / w);
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+          var ctx = cv.getContext('2d');
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          var out = cv.toDataURL('image/webp', quality || 0.8);
+          if (!/^data:image\/webp/.test(out)) { resolve(uri); return; }   /* webp 인코딩 미지원이면 원본 그대로 */
+          resolve(out.length < uri.length ? out : uri);
+        } catch (e) { resolve(uri); }
+      };
+      img.onerror = function () { resolve(uri); };
+      img.src = uri;
+    } catch (e) { resolve(uri); }
+  });
+}
+function assetMime(rel) {
+  if (/\.webp$/i.test(rel)) return 'image/webp';
+  if (/\.png$/i.test(rel)) return 'image/png';
+  if (/\.jpe?g$/i.test(rel)) return 'image/jpeg';
+  if (/\.svg$/i.test(rel)) return 'image/svg+xml';
+  return 'application/octet-stream';
+}
+function fetchAssetDataURI(rel) {
+  var spec = OFFLINE_SHRINK[rel];
+  return fetch(rel, { cache: 'force-cache' }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.blob();
+  }).then(function (blob) {
+    return blobToDataURL(blob).then(function (uri) {
+      /* 서버가 webp 를 application/octet-stream 으로 보내도 그림으로 바로 열리도록 MIME 을 바로잡는다 */
+      uri = uri.replace(/^data:[^;,]*/, 'data:' + assetMime(rel));
+      if (!spec) return uri;
+      return shrinkDataURI(uri, spec[0], spec[1]);
+    });
+  });
+}
+/* 오프라인 파일에서 되살린 HTML 속의 img src="assets/…" 를 파일에 심어 둔 data URI 로 바꿔 끼운다 */
+function hydrateAssets(root) {
+  var map = window.__JUBO_ASSETS__;
+  if (!map) return;
+  $$('img[src]', root || document).forEach(function (im) {
+    var src = im.getAttribute('src');
+    if (src && map[src]) im.setAttribute('src', map[src]);
+  });
+}
+/* 지금 열린 최신 화면 + 편집 상태를 파일 하나(.html)로 만든다.
+   그림은 data URI로 심고, 글꼴은 Google Fonts 링크로 바꾸며, 현재 편집 상태는 __JUBO_BOOT__ 로 함께 담는다.
+   (이 파일을 바탕화면에 저장해 두 번 누르면 인터넷 없이도 그대로 열리고, 그 뒤 편집도 이 파일 안에 저장된다) */
+function buildOfflineHTML() {
+  var alreadyInline = /^data:/i.test((document.querySelector('#stage img.art') || {}).src || '');
+  var boot = snapshot();
+  delete boot.pages;
+  boot.appVer = '4.0';
+  boot.id = 'off-' + Date.now() + '-' + Math.floor(Math.random() * 1e9).toString(36);
+  var clone = document.documentElement.cloneNode(true);
+  /* 1) 마스킹 중이어도 파일에는 실명을 담는다 (화면에서 * 로 가린 이름은 _realHTML 로 복원) */
+  var liveNm = $$('#stage .nm'), clNm = $$('#stage .nm', clone);
+  liveNm.forEach(function (el, i) {
+    var c = clNm[i]; if (!c) return;
+    if (el._realHTML !== undefined) c.innerHTML = el._realHTML;
+    else if (el._real !== undefined) c.textContent = el._real;
+  });
+  /* 2) 화면 전용 표시·손잡이·임시 상태는 모두 걷어 낸다 */
+  $$('.is-masked', clone).forEach(function (e) { e.classList.remove('is-masked'); if (e.getAttribute('contenteditable') !== 'true') e.setAttribute('contenteditable', 'true'); });
+  $$('.sel-target, .free-sel', clone).forEach(function (e) { e.classList.remove('sel-target'); e.classList.remove('free-sel'); });
+  $$('.fhd, .rctl', clone).forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
+  var cbody = clone.querySelector('body');
+  if (cbody) { cbody.dataset.free = '0'; cbody.className = cbody.className.replace(/\s*(col-hover|col-dragging|free-dragging|sb-dragging|zoom-wide)\b/g, '').trim(); }
+  var csel = clone.querySelector('#selbar'); if (csel) csel.setAttribute('hidden', '');
+  var ctoast = clone.querySelector('#toast'); if (ctoast) { ctoast.classList.remove('show'); ctoast.innerHTML = ''; }
+  var oldBoot = clone.querySelector('#jubo-boot'); if (oldBoot && oldBoot.parentNode) oldBoot.parentNode.removeChild(oldBoot);
+  var man = clone.querySelector('link[rel="manifest"]'); if (man && man.parentNode) man.parentNode.removeChild(man);
+  /* 3) 문자열로 만들고 글꼴을 정리한다 */
+  var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  html = html.replace(/@font-face\{[^}]*fonts\/[^}]*\}\n?/g, '');
+  OFFLINE_SOFT_FONTS.forEach(function (pair) { html = html.split(pair[0]).join(pair[1]); });
+  if (html.indexOf('fonts.googleapis.com') < 0) html = html.replace('<style>', OFFLINE_GFONTS + '<style>');
+  var SC_OPEN = '<scr' + 'ipt', SC_CLOSE = '</scr' + 'ipt>';   /* HTML 안에 그대로 적으면 스크립트가 거기서 끊기므로 나눠 쓴다 */
+  function escScriptJson(o) {
+    return JSON.stringify(o).replace(/<\/script/gi, '<\\/script').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  }
+  if (alreadyInline) {
+    /* 이미 오프라인 파일에서 다시 내려받는 경우: 그림은 이미 data URI 로 들어 있으므로 그대로 둔다 */
+    var keepMap = window.__JUBO_ASSETS__ ? ('window.__JUBO_ASSETS__=' + escScriptJson(window.__JUBO_ASSETS__) + ';') : '';
+    var bt0 = SC_OPEN + ' id="jubo-boot">' + keepMap + 'window.__JUBO_BOOT__=' + escScriptJson(boot) + ';' + SC_CLOSE + '\n';
+    return Promise.resolve(html.replace('<script>', bt0 + '<script>'));
+  }
+  return Promise.all(OFFLINE_ASSETS.map(function (rel) {
+    /* 그림 하나를 못 읽어도(예: file:// 로 바로 연 경우) 나머지로 파일을 만들고, 그 그림만 상대 경로로 남긴다 */
+    return fetchAssetDataURI(rel).catch(function () { return null; });
+  })).then(function (uris) {
+    var assets = {}, missing = 0;
+    var out = html;
+    OFFLINE_ASSETS.forEach(function (rel, i) { if (uris[i]) { assets[rel] = uris[i]; out = out.split(rel).join(uris[i]); } else missing++; });
+    if (missing) window.__juboOfflineMissing = missing;
+    /* 부트 스크립트는 그림 치환 뒤에 넣는다 — 부트 안의 상대경로 그림은 __JUBO_ASSETS__ 로 열 때 바꿔 끼운다 */
+    var bt = SC_OPEN + ' id="jubo-boot">window.__JUBO_ASSETS__=' + escScriptJson(assets) + ';window.__JUBO_BOOT__=' + escScriptJson(boot) + ';' + SC_CLOSE + '\n';
+    return out.replace('<script>', bt + '<script>');
+  });
+}
+function exportOffline() {
+  toast('오프라인 앱(.html) 파일을 만드는 중…', { ms: 9000 });
+  window.__juboOfflineMissing = 0;
+  return buildOfflineHTML().then(function (html) {
+    downloadBlob(html, '따뜻한교회-주보스튜디오.html', 'text/html;charset=utf-8');
+    var miss = window.__juboOfflineMissing || 0;
+    if (miss) toast('오프라인 파일을 내려받았습니다. 다만 그림 ' + miss + '개를 파일에 담지 못했어요 — 인터넷 주소(https://…)로 연 페이지에서 다시 받아 주시면 그림까지 모두 담깁니다', { ms: 6500 });
+    else toast('오프라인 앱 파일을 내려받았습니다 — 바탕화면에 저장한 뒤 두 번 누르면 인터넷 없이도 바로 열립니다', { ms: 5400 });
+    window.__juboOfflineMissing = 0;
+    return { filename: '따뜻한교회-주보스튜디오.html', size: html.length, missing: miss };
+  }).catch(function (err) {
+    toast('오프라인 파일을 만들지 못했습니다 (' + ((err && err.message) || err) + ') — 인터넷 연결을 확인하거나 [💾 작업 저장(.json)]을 이용해 주세요', { ms: 5200 });
+    return { error: String((err && err.message) || err) };
+  });
+}
+function saveWithGuide() {
+  var ok = save(true);
+  if (ok) {
+    toast('작업 내용이 브라우저에 저장됐어요. 컴퓨터 파일로 받으시려면 [📥 오프라인 앱(.html) 받기] 또는 Ctrl+Shift+S를 누르세요.', { ms: 5600 });
+  } else {
+    toast('저장하지 못했습니다 — 저장 공간을 확인해 주세요', { ms: 3600 });
+  }
+  return ok;
+}
+
+/* ── v4 도구 연결 ── */
+function wireV4() {
+  /* 열 너비 가이드 요소 */
+  if (!document.getElementById('colguide')) {
+    var g = document.createElement('div');
+    g.id = 'colguide'; g.className = 'no-print'; g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<span class="cg-tag">↔ 끌어서 열 너비 맞추기</span>';
+    document.body.appendChild(g);
+  }
+  var bFree = document.getElementById('btnFree');
+  if (bFree) bFree.addEventListener('click', function () { setFreeMode(!freeOn); });
+  var bRes = document.getElementById('btnFreeReset');
+  if (bRes) bRes.addEventListener('click', function () { resetFreeLayout(false); });
+  var bFit = document.getElementById('btnAutoFit');
+  if (bFit) bFit.addEventListener('click', function () { autoFitVisible(); });
+  var bFind = document.getElementById('btnFind');
+  if (bFind) bFind.addEventListener('click', function () { openFindPanel(); });
+  var bFindClose = document.getElementById('btnFindClose');
+  if (bFindClose) bFindClose.addEventListener('click', function () { openFindPanel(false); });
+  var bFindAll = document.getElementById('btnFindAll');
+  if (bFindAll) bFindAll.addEventListener('click', function () {
+    var q = document.getElementById('findQ').value, r = document.getElementById('findR').value;
+    findAllReplace(q, r);
+  });
+  var fq = document.getElementById('findQ'), fr = document.getElementById('findR');
+  if (fq) {
+    fq.addEventListener('input', function () { updateFindCount(); });
+    fq.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (fr) fr.focus(); }
+    });
+  }
+  if (fr) fr.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); findAllReplace(fq ? fq.value : '', fr.value); }
+  });
+  var bNext = document.getElementById('btnNextWeek');
+  if (bNext) bNext.addEventListener('click', function () { nextWeekPlus7(); });
+  var bOff = document.getElementById('btnOffline');
+  if (bOff) bOff.addEventListener('click', function () { exportOffline(); });
+
+  /* 서식 바 손잡이 드래그 */
+  wireSelbarDrag();
+
+  /* 자유 배치 핸들 끌기 */
+  document.addEventListener('pointerdown', function (e) {
+    var hd = e.target && e.target.closest ? e.target.closest('.fhd') : null;
+    if (hd) startFreeDrag(hd, e);
+  });
+
+  /* 열 너비 경계선: 마우스를 올리면 가이드, 누르고 끌면 모든 행 너비 일괄 조절 */
+  document.addEventListener('pointermove', function (e) {
+    if (document.body.classList.contains('free-dragging') || document.body.classList.contains('col-dragging') || document.body.classList.contains('sb-dragging')) return;
+    if (e.pointerType && e.pointerType === 'touch') return;
+    var hit = findColBoundary(e);
+    colHover = hit;
+    showColGuide(hit);
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.pointerType && e.pointerType === 'touch') return;
+    var hit = findColBoundary(e);
+    if (!hit) return;
+    v4ClickGuard = Date.now();
+    startColDrag(hit, e);
+  });
+  window.addEventListener('scroll', function () { hideColGuide(); }, true);
+  window.addEventListener('resize', function () { if (selActive()) positionSelbar(); });
 }
 
 /* ── 이벤트 연결 ───────────────────────────────────────────────────── */
@@ -4627,7 +5839,7 @@ function wire() {
     b.addEventListener('click', function () { if (pair[1]()) toast('선택한 곳에 적용했습니다'); });
   });
   // 저장/초기화/JSON
-  document.getElementById('btnSave').addEventListener('click', function () { save(false); });
+  document.getElementById('btnSave').addEventListener('click', function () { saveWithGuide(); });
   document.getElementById('btnReset').addEventListener('click', resetAll);
   document.getElementById('btnExport').addEventListener('click', exportJSON);
   document.getElementById('fileImport').addEventListener('change', function (e) {
@@ -4692,6 +5904,8 @@ function wire() {
     histDebounce('type', lb, HIST_TYPE_MS);
   });
   document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.fhd')) return;                       /* 자유 배치 손잡이 클릭은 무시 */
+    if (v4ClickGuard && Date.now() - v4ClickGuard < 450 && e.target.closest && e.target.closest('#stage')) return;  /* 열 너비 드래그 직후 클릭 무시 */
     var rmv = e.target.closest && e.target.closest('.rctl button');
     if (rmv) {
       e.preventDefault();
@@ -4704,11 +5918,13 @@ function wire() {
       e.preventDefault();
       histFlushBefore(null);
       var item = del.parentElement;
+      var pList = item.parentElement;
       if (sel.els.indexOf(item) >= 0 || (item.contains && item.contains(sel.host))) deselect();
       item.remove();
+      if (pList) { renumberList(pList); if (pList.closest && pList.closest('#p5')) renderP5Dup(); }   /* v4.0: 삭제 뒤 번호 자동 정렬 */
       scheduleSave(); scheduleOverflow();
       histPush('항목 삭제');
-      toast('항목을 삭제했습니다', { undo: true });
+      toast('항목을 삭제했습니다 — 번호를 자동으로 다시 매겼어요', { undo: true });
       return;
     }
     var add = e.target.closest && e.target.closest('.addchip');
@@ -4725,6 +5941,7 @@ function wire() {
   });
   document.addEventListener('mouseup', function (e) {
     if (!e.target.closest || !e.target.closest('#stage')) return;
+    if (v4ClickGuard && Date.now() - v4ClickGuard < 450) return;                    /* 열 너비 드래그 직후 선택 처리 무시 */
     setTimeout(function () {
       if (!syncSelectionFromDOM()) {
         var edEl = e.target.closest('#stage [contenteditable="true"]');
@@ -4766,7 +5983,12 @@ function wire() {
       histDebounce('type', '줄바꿈', HIST_TYPE_MS);
       return;
     }
-    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); save(false); }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+      e.preventDefault();
+      if (e.shiftKey) { exportOffline(); return; }                                /* v4.0: Ctrl+Shift+S = 오프라인 앱(.html) 내려받기 */
+      saveWithGuide();                                                            /* v4.0: Ctrl+S = 브라우저 저장 + 파일 내려받기 안내 */
+      return;
+    }
   });
   // 브라우저 우클릭 메뉴·모바일 키보드의 실행 취소(historyUndo)도 우리 기록으로
   document.addEventListener('beforeinput', function (e) {
@@ -4796,14 +6018,19 @@ function wire() {
 /* ── 시작 ──────────────────────────────────────────────────────────── */
 function init() {
   loadZoom();
+  loadSelbarPos();
   wire();
+  wireV4();
   load();
   decorateRows();
   watchP5();
   renderP5Dup();
+  applyFreeAll();
+  syncFreeHandles();
   fitScale();
   scheduleOverflow();
   histSeed();
+  initPWA();
   // 폰트 로딩 후 레이아웃 재검사
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { scheduleOverflow(); fitScale(); });
   // 테스트/검증용 핸들
@@ -4819,8 +6046,43 @@ function init() {
     decorateRows: decorateRows, moveRow: moveRow,
     fitScale: fitScale, applyColors: applyColors, applyFonts: applyFonts, snapshotPages: snapshotPages, ORIG: ORIG,
     renderP5Dup: renderP5Dup, insertLineBreak: insertEditableLineBreak,
+    // v4.0 — 번호 자동 정렬 · 자유 배치 · 열 너비 · 한 면 자동 맞춤 · 찾기/바꾸기 · 다음 주 · PWA/오프라인
+    renumberAll: renumberAll, renumberList: renumberList, renumberListByName: renumberListByName,
+    toggleFree: setFreeMode, isFreeOn: function () { return freeOn; },
+    freeState: function () { return histClone(state.free); },
+    resetFree: resetFreeLayout, applyFreeAll: applyFreeAll,
+    autoFit: autoFitVisible, fitOnePage: fitOnePage, setPageZoom: setPageZoom, pageZoom: function (id) { return pageChildrenZoom(document.getElementById(id)); }, pageOver: function (id) { return pageOverPx(document.getElementById(id)); },
+    findReplace: findAllReplace, countFind: countFind, updateFindCount: updateFindCount, openFind: openFindPanel,
+    nextWeek: nextWeekPlus7, nextWeekPlan: nextWeekPlan,
+    buildOfflineHTML: buildOfflineHTML, exportOffline: exportOffline, installApp: installApp,
+    pwa: function () { return { canInstall: pwaState.canInstall, installed: pwaState.installed, standalone: pwaState.standalone, sw: pwaState.sw }; },
+    selbarPos: function () { var b = document.getElementById('selbar'); var r = b.getBoundingClientRect(); return { pinned: selbarPos.pinned, left: Math.round(r.left), top: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), hidden: b.hidden }; },
+    resetSelbarPos: resetSelbarPos,
+    colBoundaryXY: function (listName, idx) {
+      var list = document.querySelector('#stage [data-list="' + listName + '"]');
+      if (!list) return null;
+      var it = listItems(list)[0]; if (!it) return null;
+      var kids = colRowKids(it); var k = kids[idx || 0]; if (!k) return null;
+      var r = k.getBoundingClientRect(); var rr = it.getBoundingClientRect();
+      return { x: Math.round(r.right), y: Math.round((rr.top + rr.bottom) / 2), w: Math.round(r.width), h: Math.round(rr.height) };
+    },
+    freeHandleXY: function (fk, which) {
+      var el = document.querySelector('#stage [data-fk="' + fk + '"]:not(#p5dup *)');
+      if (!el) return null;
+      var h = el.querySelector(':scope > .fhd[data-fh="' + (which || 'move') + '"]');
+      if (!h) return null;
+      var r = h.getBoundingClientRect();
+      return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), w: Math.round(r.width), h: Math.round(r.height) };
+    },
+    freeBoxRect: function (fk) {
+      var el = document.querySelector('#stage [data-fk="' + fk + '"]:not(#p5dup *)');
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      var sc = sheetScale(el);
+      return { left: Math.round(r.left), top: Math.round(r.top), right: Math.round(r.right), bottom: Math.round(r.bottom), w: +(r.width / sc).toFixed(1), h: +(r.height / sc).toFixed(1), sc: +sc.toFixed(4), inline: el.getAttribute('style') || '' };
+    },
     // v3.2 되돌리기 / 다시 실행
-    version: '3.3', undo: undo, redo: redo, undoLast: undoLast, histFlush: histFlush,
+    version: '4.0', undo: undo, redo: redo, undoLast: undoLast, histFlush: histFlush,
     histCommit: function (label) { histFlushBefore(null); return histPush(label || '편집'); },
     canUndo: function () { return histPos > 0; }, canRedo: function () { return histPos < hist.length - 1; },
     // v3.2 너비 맞춤 / 수동 배율
