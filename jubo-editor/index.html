@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>따뜻한교회 주보 스튜디오 v3.1 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
-<meta name="description" content="따뜻한교회 주보 스튜디오 v3.1 — 분당우리식(울트라 클린)·황금 조합(수채화 배너+원형 번호+설교 노트)·기존 B+C 레이아웃 원클릭 전환. Enter키 줄바꿈, 별지 A4 양쪽 2장+가운데 절취선(✂), 절기 컬러 테마 4종, 1·2부/연합 예배 전환, 헌금 명단 * 마스킹, 개별 글씨 크기·서식 편집, 단어·이름 줄바꿈 유지(keep-all), A4 양면 인쇄·PDF, 한글 편집용 저장.">
+<title>따뜻한교회 주보 스튜디오 v3.2 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
+<meta name="description" content="따뜻한교회 주보 스튜디오 v3.2 — 되돌리기(Undo)·다시 실행(Redo) 50단계, 분당우리식(울트라 클린)·황금 조합(수채화 배너+원형 번호+설교 노트)·기존 B+C 레이아웃 원클릭 전환. Enter키 줄바꿈, 별지 A4 양쪽 2장+가운데 절취선(✂), 절기 컬러 테마 4종, 1·2부/연합 예배 전환, 헌금 명단 * 마스킹, 개별 글씨 크기·서식 편집, 단어·이름 줄바꿈 유지(keep-all), A4 양면 인쇄·PDF, 한글 편집용 저장.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D34'/%3E%3Crect x='29' y='16' width='6' height='32' fill='%23C5A059'/%3E%3Crect x='19' y='25' width='26' height='6' fill='%23C5A059'/%3E%3C/svg%3E">
 <style>
@@ -99,9 +99,9 @@ button,select,input{font-family:inherit;}
   display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; color:#2F5B47;
   background:#E7F1EA; border:1px solid #C4DCCD; border-radius:999px; padding:3px 10px; white-space:nowrap;
 }
-.tb-group{display:inline-flex; align-items:center; gap:6px; padding-left:10px; border-left:1px solid #DAD4C7;}
+.tb-group{display:inline-flex; flex-wrap:wrap; max-width:100%; align-items:center; gap:6px; padding-left:10px; border-left:1px solid #DAD4C7;}
 .tb-lab{font-size:10.5px; letter-spacing:.04em; color:#857D6E; white-space:nowrap;}
-.seg{display:inline-flex; background:#EBE6DB; border-radius:9px; padding:2px; gap:2px;}
+.seg{display:inline-flex; flex-wrap:wrap; max-width:100%; background:#EBE6DB; border-radius:9px; padding:2px; gap:2px;}
 .seg button{
   border:0; background:transparent; border-radius:7px; padding:5px 9px; font-size:12px; font-weight:600;
   color:#5C5548; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; line-height:1.1;
@@ -109,6 +109,28 @@ button,select,input{font-family:inherit;}
 .seg button:hover{background:rgba(255,255,255,.55);}
 .seg button[aria-pressed="true"]{background:#fff; color:#1E1A14; box-shadow:0 1px 3px rgba(0,0,0,.14);}
 .seg button .sw{width:11px; height:11px; border-radius:50%; display:inline-block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);}
+/* v3.2 되돌리기·다시 실행 버튼 */
+.seg.seg-hist{background:#E3EEE8; box-shadow:inset 0 0 0 1px #C9DDD1;}
+.seg-hist button.hb{font-weight:700; color:#1F3D34; gap:3px;}
+.seg-hist button.hb .hb-ico{font-size:12.5px; line-height:1;}
+.seg-hist button.hb .hb-n{font-size:10px; font-weight:800; color:#2E6B52; background:#fff; border-radius:999px; padding:0 5px; line-height:1.5; display:inline-block;}
+.seg-hist button.hb .hb-n:empty{display:none;}
+.seg-hist button.hb:hover:not(:disabled){background:#fff;}
+.seg-hist button.hb:disabled{opacity:.38; cursor:default; background:transparent; box-shadow:none;}
+.seg-hist button.hb:active:not(:disabled){transform:translateY(1px);}
+@media (max-width:720px){ .seg-hist button.hb{padding:5px 7px; font-size:11.5px;} }
+/* v3.2 너비 맞춤·보기 배율 버튼 */
+.seg.seg-zoom{background:#E9E4D8;}
+.seg-zoom button.zb{font-weight:700; color:#2B261E; gap:3px;}
+.seg-zoom button.zb .zb-ico{font-size:12.5px; line-height:1;}
+.seg-zoom button.zb[aria-pressed="true"]{background:#1F3D34; color:#F5E9C9;}
+.seg-zoom button.zb[aria-pressed="true"]:hover{background:#2A5144;}
+.seg-zoom button.zb-step{min-width:24px; justify-content:center; font-size:14px; padding:3px 6px;}
+.seg-zoom button.zb-pct{min-width:48px; justify-content:center; font-variant-numeric:tabular-nums;}
+.seg-zoom button.zb:disabled{opacity:.35; cursor:default;}
+/* 수동 확대가 창보다 넓을 때 — 왼쪽 정렬하고 페이지 가로 스크롤 */
+body.zoom-wide #stage{align-items:flex-start;}
+@media (max-width:720px){ .seg-zoom button.zb{padding:5px 7px; font-size:11.5px;} }
 .switch{display:inline-flex; align-items:center; gap:7px; cursor:pointer; user-select:none;}
 .switch input{position:absolute; opacity:0; width:0; height:0;}
 .switch .track{width:34px; height:19px; border-radius:999px; background:#C9C2B4; position:relative; transition:background .15s; flex:none;}
@@ -551,6 +573,9 @@ body[data-mask="0"] .mask-note{display:none;}
   @page{size:297mm 210mm; margin:0;}
   html,body{width:297mm; background:#fff !important;}
   #topbar,#tabs,#toast,#selbar,.addchip,.del,.no-print{display:none !important;}
+  /* v3.2: 화면 배율(너비 맞춤·수동 확대/축소)은 인쇄에 영향 없음 — 항상 100% A4 원본 크기 */
+  body.zoom-wide #stage, body[data-zoom="manual"] #stage{align-items:initial !important;}
+  body.zoom-wide .sheet-scaler, body[data-zoom="manual"] .sheet-scaler{width:297mm !important; margin:0 !important;}
   #stage{display:block; padding:0; margin:0; background:#fff; gap:0;}
   .sheet-scaler{width:297mm !important; height:210mm !important; margin:0 !important; padding:0 !important; overflow:visible !important;}
   .sheet{
@@ -572,7 +597,14 @@ body[data-mask="0"] .mask-note{display:none;}
 
 /* 작은 화면 */
 @media (max-width:720px){
-  #topbar{padding:6px 8px; gap:5px 8px; font-size:12px;}
+  #topbar{padding:6px 8px; gap:5px 8px; font-size:12px; max-width:100vw; box-sizing:border-box;}
+  /* v3.2: 좀은 창에서도 가로 넘침 0 — 상단 묶음 안의 버튼도 줄바꿈 */
+  .tb-group{flex-wrap:wrap; max-width:100%; min-width:0; padding-left:8px;}
+  .seg{flex-wrap:wrap; max-width:100%;}
+  .tb-brand{max-width:100%;}
+  .tb-brand .brand-txt strong{font-size:12.5px;}
+  .switch .sw-lab{white-space:normal;}
+  #stylepanel{box-sizing:border-box; max-width:100%;}
   .tb-brand .brand-txt span{display:none;}
   #stage{padding:8px 4px 50px; gap:14px;}
   #selbar{padding:5px 7px 6px;}
@@ -1021,8 +1053,10 @@ body[data-mask="0"] .mask-note{display:none;}
 </head>
 <body class="ui-on" data-layout="bundang" data-mode="union" data-mask="0" data-insert="1" data-view="edit" data-page="1">
 <header id="topbar" class="no-print">
-  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오 <em>v3.1</em></strong><span>분당우리식 · 황금 조합 · 기존 B+C — 레이아웃 원클릭 전환 · Enter 줄바꿈 · 별지 A4 양쪽 2장(절취선) · 2027-01-03 신년 감사 주일</span></div></div>
+  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오 <em>v3.2</em></strong><span>분당우리식 · 황금 조합 · 기존 B+C — 레이아웃 원클릭 전환 · Enter 줄바꿈 · 별지 A4 양쪽 2장(절취선) · ↩ 되돌리기/↪ 다시 실행 · 2027-01-03 신년 감사 주일</span></div></div>
   <span class="tb-hint" title="주보 위 아무 글자나 클릭하거나 드래그하면 그 곳만 바꾸는 서식 바가 뜹니다. 고친 내용은 이 브라우저에 자동 저장됩니다.">✎ 클릭·드래그 → 그곳만 서식</span>
+  <div class="tb-group tb-hist"><span class="tb-lab">편집 기록</span><div class="seg seg-hist" id="histSeg"><button type="button" id="btnUndo" class="hb" title="되돌리기 (Ctrl+Z)" aria-keyshortcuts="Control+Z Meta+Z" disabled><span class="hb-ico" aria-hidden="true">↩</span> 되돌리기 <span class="hb-n" id="undoCount"></span></button><button type="button" id="btnRedo" class="hb" title="다시 실행 (Ctrl+Y)" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" disabled><span class="hb-ico" aria-hidden="true">↪</span> 다시 실행 <span class="hb-n" id="redoCount"></span></button></div></div>
+  <div class="tb-group tb-zoom"><span class="tb-lab">보기 배율</span><div class="seg seg-zoom" id="zoomSeg"><button type="button" id="btnFit" class="zb" title="너비 맞춤 — 창 너비에 A4가 가로 스크롤 없이 쏙 들어오도록 자동 배율 (창 크기를 바꾸면 자동 재계산)" aria-pressed="true"><span class="zb-ico" aria-hidden="true">↔</span> 너비 맞춤</button><button type="button" id="zoomOut" class="zb zb-step" title="축소 (−10%)" aria-label="축소">−</button><button type="button" id="zoomPct" class="zb zb-pct" title="현재 배율 — 클릭하면 100%로" aria-label="현재 배율 — 클릭하면 100%">100%</button><button type="button" id="zoomIn" class="zb zb-step" title="확대 (＋10%)" aria-label="확대">＋</button></div></div>
   <div class="tb-group tb-layout"><span class="tb-lab">레이아웃</span><div class="seg seg-layout" id="layoutSeg"><button type="button" data-layout="bundang" aria-pressed="true" title="분당우리식 — 사이드바 + 점선 예배순서 · 울트라 클린">① 분당우리식</button><button type="button" data-layout="golden" aria-pressed="false" title="황금 조합 — 수채화 배너 + 원형 번호 소식 + 설교 노트">② 황금 조합</button><button type="button" data-layout="classic" aria-pressed="false" title="v2 기존 B+C 레이아웃 그대로">③ 기존 B+C</button></div></div>
   <div class="tb-group"><span class="tb-lab">절기 테마</span><div class="seg" id="themeSeg"><button type="button" data-theme="newyear" aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#1F3D34 0 58%,#C5A059 58% 100%)"></span>신년</button><button type="button" data-theme="warm" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#B4583B 0 58%,#C2913A 58% 100%)"></span>따뜻한 평상</button><button type="button" data-theme="clean" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#1B2A4A 0 58%,#7FA6C9 58% 100%)"></span>깔끔한 평상</button><button type="button" data-theme="festive" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#7A2438 0 58%,#C09A4F 58% 100%)"></span>성탄·부활</button></div></div>
   <div class="tb-group"><span class="tb-lab">예배 형태</span><div class="seg" id="modeSeg"><button type="button" data-mode="union" aria-pressed="true">연합 예배 (1회)</button><button type="button" data-mode="two" aria-pressed="false">평상 주일 (1·2부)</button></div></div>
@@ -1033,10 +1067,10 @@ body[data-mask="0"] .mask-note{display:none;}
     <button type="button" id="btnPrint" class="btn primary" title="A4 가로 양면(짧은 쪽 넘김)으로 인쇄하거나 PDF로 저장합니다">🖨 A4 양면 인쇄 / PDF 저장</button>
     <button type="button" id="btnHwp" class="btn" title="글자·표 안 깨지는 한글 편집용 저장 (수채화 인쇄는 「A4 양면 인쇄/PDF」 추천)">📄 한글(.hwp) 호환 저장</button>
     <button type="button" id="btnStyle" class="btn" aria-expanded="false" aria-controls="stylepanel">🎨 글꼴 · 색상</button>
-    <button type="button" id="btnSave" class="btn" title="지금 바로 이 브라우저에 저장 (Ctrl+S)">💾 저장</button>
-    <button type="button" id="btnReset" class="btn" title="처음 1/3 원본 상태로 되돌립니다">↺ 초기화</button>
-    <button type="button" id="btnExport" class="btn">⬇ JSON 내보내기</button>
-    <label class="btn file">⬆ JSON 불러오기<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+    <button type="button" id="btnSave" class="btn" title="지금 바로 이 브라우저에 저장 (Ctrl+S) — 다음에 열 때도 자동으로 불러옵니다">💾 저장</button>
+    <button type="button" id="btnReset" class="btn" title="처음 1/3 원본 상태로 되돌립니다 (되돌리기 Ctrl+Z로 복구 가능)">↺ 초기화</button>
+    <button type="button" id="btnExport" class="btn" title="현재 작업 전체(텍스트·Enter 줄바꿈·개별 서식·레이아웃·예배 형태·테마·마스킹)를 .json 파일로 내려받아 백업합니다">💾 작업 저장(.json)</button>
+    <label class="btn file" title="이전에 저장한 .json 파일(v2·v3·v3.1 포함)을 불러와 그대로 복원합니다 — 불러온 뒤에도 Ctrl+Z로 되돌릴 수 있어요">📂 불러오기<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
     <span class="sp-tip" id="saveState">자동 저장 준비</span>
   </div>
   <div id="stylepanel" hidden>
@@ -2385,6 +2419,8 @@ body[data-mask="0"] .mask-note{display:none;}
          · 글꼴/색상 · JSON · 한글(.hwp) 호환 저장 · A4 양면 인쇄/PDF
    · v2: 선택한 곳(요소 또는 드래그한 글자)만 글씨 크기·글꼴·색·형광펜·굵게·정렬
          하는 플로팅 미니 툴바(#selbar) — 다른 요소 크기·레이아웃은 그대로
+   · v3.2: 통합 되돌리기(Undo) / 다시 실행(Redo) — 50단계, 타이핑 디바운스 묶음,
+         텍스트·서식·레이아웃·예배 형태·테마·마스킹·전역 색상/글꼴 모두 한 기록으로
    ══════════════════════════════════════════════════════════════════════ */
 var KEY = 'warmjubo-studio-v1';
 var ARTS = {
@@ -2655,21 +2691,119 @@ function setActivePage(n, skipFit) {
   deselect();
   if (!skipFit) fitScale();
 }
+/* ── v3.2: 화면 보기 배율 — ↔ 너비 맞춤(자동) + 수동 50~150%(10% 단위) ──
+   화면 표시용 transform:scale 만 바꾼다. 인쇄(@media print)는 항상 100% A4 원본 크기.
+   보기 설정이므로 Undo/Redo 히스토리에는 넣지 않고 별도 저장 키에 가볍게 기억한다. */
+var ZOOM_KEY = 'warmjubo-studio-view-v1';
+var ZOOM_MIN = 50, ZOOM_MAX = 150, ZOOM_STEP = 10;
+var viewZoom = { fit: true, pct: 100, applied: null };
+function loadZoom() {
+  try {
+    var o = JSON.parse(localStorage.getItem(ZOOM_KEY) || 'null');
+    if (o && typeof o === 'object') {
+      viewZoom.fit = o.fit !== false;
+      var p = parseInt(o.pct, 10);
+      if (isFinite(p)) viewZoom.pct = zoomClamp(p);
+    }
+  } catch (e) {}
+}
+function saveZoom() {
+  try { localStorage.setItem(ZOOM_KEY, JSON.stringify({ fit: !!viewZoom.fit, pct: viewZoom.pct })); } catch (e) {}
+}
+function zoomClamp(p) {
+  p = Math.round(Number(p));
+  if (!isFinite(p)) p = 100;
+  /* 버튼은 10% 단위로 움직이고, 75%·125% 같은 값도 그대로 둘 수 있게 정수 % 로만 다듬는다 */
+  return Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, p));
+}
+function setZoomManual(pct) {
+  viewZoom.fit = false;
+  viewZoom.pct = zoomClamp(pct);
+  saveZoom(); fitScale();
+  return viewZoom.pct;
+}
+function setZoomFit(on) {
+  viewZoom.fit = on !== false;
+  if (!viewZoom.fit) {
+    var cur = viewZoom.applied != null ? viewZoom.applied : 100;
+    viewZoom.pct = zoomClamp(Math.round(cur / ZOOM_STEP) * ZOOM_STEP);
+  }
+  saveZoom(); fitScale();
+  return viewZoom.fit;
+}
+function zoomStep(dir) {
+  var cur = viewZoom.applied != null ? viewZoom.applied : zoomClamp(viewZoom.pct);
+  var next = dir > 0 ? Math.ceil((cur + 0.001) / ZOOM_STEP) * ZOOM_STEP : Math.floor((cur - 0.001) / ZOOM_STEP) * ZOOM_STEP;
+  if (next === cur) next = cur + dir * ZOOM_STEP;
+  next = zoomClamp(next);
+  if (next === cur) return false;
+  setZoomManual(next);
+  return true;
+}
+function syncZoomUI() {
+  var bf = document.getElementById('btnFit'), zp = document.getElementById('zoomPct');
+  var pct = viewZoom.applied != null ? viewZoom.applied : Math.round(viewZoom.pct);
+  if (bf) { bf.setAttribute('aria-pressed', viewZoom.fit ? 'true' : 'false'); bf.classList.toggle('on', viewZoom.fit); }
+  if (zp) {
+    zp.textContent = pct + '%';
+    zp.title = (viewZoom.fit ? '너비 맞춤 자동 배율 ' + pct + '%' : '현재 배율 ' + pct + '%') + ' — 클릭하면 100%로';
+    zp.setAttribute('aria-label', '현재 배율 ' + pct + '% — 클릭하면 100%');
+  }
+  body.dataset.zoom = viewZoom.fit ? 'fit' : 'manual';
+  body.dataset.zoomPct = String(pct);
+  var zo = document.getElementById('zoomOut'), zi = document.getElementById('zoomIn');
+  if (zo) zo.disabled = pct <= ZOOM_MIN;
+  if (zi) zi.disabled = pct >= ZOOM_MAX;
+  if (selActive()) positionSelbar();
+}
 function fitScale() {
   var vw = Math.max(document.documentElement.clientWidth || 360, 320);
   var gap = vw < 700 ? 8 : 30;
-  var maxS = state.view === 'edit' ? 1.65 : 1.3;
+  var maxS = ZOOM_MAX / 100;
+  var manualS = zoomClamp(viewZoom.pct) / 100;
+  var applied = null, anyWide = false;
   $$('.sheet-scaler').forEach(function (sc) {
     var sh = sc.querySelector('.sheet');
     if (!sh) return;
-    if (getComputedStyle(sh).display === 'none') { sc.style.height = '0px'; return; }
+    if (getComputedStyle(sh).display === 'none') {
+      sc.style.height = '0px'; sc.style.width = ''; sc.classList.remove('zoom-wide-scaler');
+      return;
+    }
     var w = sh.offsetWidth, h = sh.offsetHeight;
     if (!w || !h) return;
-    var s = Math.min((vw - gap * 2) / w, maxS);
-    if (s < 0.2) s = 0.2;
-    sh.style.transform = 'translateX(-50%) scale(' + s + ')';
+    var s;
+    if (viewZoom.fit) {
+      /* 창 너비에서 좌우 여백을 뺀 공간에 현재 시트(가로 A4 297mm / 편집 1면씩은 148.5mm)가
+         가로 스크롤 없이 한눈에 들어오는 배율을 자동 계산 */
+      s = Math.min((vw - gap * 2) / w, maxS);
+      if (s < 0.2) s = 0.2;
+      s = Math.floor(s * 1000) / 1000;
+    } else {
+      s = manualS;
+    }
+    var scaledW = w * s;
+    if (!viewZoom.fit && scaledW > vw - 16) {
+      /* 수동 확대가 창보다 넓으면 왼쪽 정렬 + 페이지 가로 스크롤 (왼쪽이 잘리지 않도록) */
+      anyWide = true;
+      sc.classList.add('zoom-wide-scaler');
+      sh.style.left = '0px';
+      sh.style.transformOrigin = 'top left';
+      sh.style.transform = 'scale(' + s + ')';
+      sc.style.width = Math.ceil(scaledW) + 'px';
+    } else {
+      sc.classList.remove('zoom-wide-scaler');
+      sh.style.left = '';
+      sh.style.transformOrigin = '';
+      sh.style.transform = 'translateX(-50%) scale(' + s + ')';
+      sc.style.width = '';
+    }
     sc.style.height = Math.ceil(h * s) + 'px';
+    applied = Math.round(s * 100);
   });
+  if (applied == null) applied = viewZoom.fit ? null : Math.round(manualS * 100);
+  viewZoom.applied = applied;
+  if (body) body.classList.toggle('zoom-wide', anyWide);
+  syncZoomUI();
   if (selActive()) positionSelbar();
 }
 
@@ -2700,6 +2834,9 @@ function pageHTML(id) {
     if (el._realHTML !== undefined && cl[i]) cl[i].innerHTML = el._realHTML;
     else if (el._real !== undefined && cl[i]) cl[i].textContent = el._real;
   });
+  // v3.2: 마스킹은 화면 전용 상태 — 저장 HTML에는 실명을 그대로 담고 잠금 표시를 벗긴다
+  // (새로고침·되돌리기 뒤에도 마스킹을 풀면 실명이 그대로 돌아오도록)
+  $$('.nm.is-masked', clone).forEach(function (e) { e.classList.remove('is-masked'); if (e.getAttribute('contenteditable') !== 'true') e.setAttribute('contenteditable', 'true'); });
   // 화면 전용 선택 표시(sel-target)는 저장하지 않는다
   $$('.sel-target', clone).forEach(function (e) { e.classList.remove('sel-target'); });
   // v3.1: Enter 뒤 입력하지 않았을 때 남는 꼬리 <br>(자리표시용, 화면 변화 없음)은 정리해 저장
@@ -2730,7 +2867,7 @@ function snapshotPages() { captureCurrent(); return domPages(); }
 function snapshot() {
   captureCurrent();
   return {
-    v: 1, ver: 3, appVer: '3.1', savedAt: new Date().toISOString(), layout: state.layout,
+    v: 1, ver: 3, appVer: '3.2', savedAt: new Date().toISOString(), layout: state.layout,
     theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
     custom: state.custom || {}, font: state.font || { fs: 100 },
     layouts: state.pages, p5: state.p5, pages: domPages()
@@ -2774,6 +2911,15 @@ function applyAll() {
 }
 
 /* ── v3 레이아웃 전환 (① 분당우리식 · ② 황금 조합 · ③ 기존 B+C) ────────── */
+function cleanRestoredMask(el) {
+  /* v3.2: 복원한 HTML의 .nm 에 남아 있을 수 있는 화면 전용 마스킹 표시를 벗긴다.
+     바로 뒤 applyAll → applyMask 가 실명을 읽어(_real) 다시 마스킹하므로 마스킹 해제도 정상 동작한다 */
+  if (!el) return;
+  $$('.nm', el).forEach(function (n) {
+    n.classList.remove('is-masked');
+    if (n.getAttribute('contenteditable') !== 'true') n.setAttribute('contenteditable', 'true');
+  });
+}
 function applyLayoutDOM(l, withP5) {
   if (!ORIG[l]) l = 'bundang';
   LAYOUT_PAGES.forEach(function (id) {
@@ -2783,10 +2929,12 @@ function applyLayoutDOM(l, withP5) {
     var saved = state.pages[l] && state.pages[l][id];
     var html = saved ? saved : ORIG[l][id].html;
     if (html) el.innerHTML = html;
+    cleanRestoredMask(el);
   });
   if (withP5 !== false) {
     var p5 = state.p5 || ORIG.p5;
     if (p5) document.getElementById('p5').innerHTML = p5;
+    cleanRestoredMask(document.getElementById('p5'));
   }
   allTokens().forEach(function (el) { delete el._real; delete el._realHTML; });
 }
@@ -2855,6 +3003,7 @@ function updateTabs() {
 function switchLayout(l) {
   if (LAYOUTS.indexOf(l) < 0) l = 'bundang';
   if (l === state.layout) { syncLayoutButtons(); return false; }
+  histFlushBefore(null);
   deselect();
   captureCurrent();
   state.layout = l;
@@ -2863,7 +3012,9 @@ function switchLayout(l) {
   applyLayoutDOM(l, false);   // 5면(별지)은 세 레이아웃 공통이라 그대로 둔다
   applyAll();
   setActivePage(state.page, true);
+  renderP5Dup();
   scheduleSave();
+  histPush('레이아웃');
   return true;
 }
 function restoreFrom(obj) {
@@ -2873,8 +3024,9 @@ function restoreFrom(obj) {
   if (obj.mode === 'two' || obj.mode === 'union') state.mode = obj.mode;
   state.mask = !!obj.mask;
   state.insert = obj.insert !== false;
-  state.custom = obj.custom && typeof obj.custom === 'object' ? obj.custom : {};
-  state.font = obj.font && typeof obj.font === 'object' ? obj.font : { fs: 100 };
+  /* v3.2: 스냅샷 개체를 그대로 물려주면 뒤의 편집이 저장된 기록까지 바꿔 버리므로 복사해서 둔다 */
+  state.custom = obj.custom && typeof obj.custom === 'object' ? histClone(obj.custom) : {};
+  state.font = obj.font && typeof obj.font === 'object' ? histClone(obj.font) : { fs: 100 };
   if (!state.font.fs) state.font.fs = 100;
   // 레이아웃별 편집본 1~4면
   var pages = { bundang: {}, golden: {}, classic: {} };
@@ -2930,6 +3082,7 @@ function load() {
 function resetAll() {
   var ok = window.confirm('처음 1/3 원본 주보 상태로 되돌립니다.\n지금까지 편집한 내용(글·색·글꼴·개별 서식)은 사라집니다. 계속할까요?');
   if (!ok) return;
+  histFlushBefore(null);
   deselect();
   try { localStorage.removeItem(KEY); } catch (e) {}
   state.pages = { bundang: {}, golden: {}, classic: {} };
@@ -2937,8 +3090,298 @@ function resetAll() {
   applyLayoutDOM(state.layout, true);
   state.theme = 'newyear'; state.mode = 'union'; state.mask = false; state.insert = true; state.custom = {}; state.font = { fs: 100 };
   applyAll();
+  renderP5Dup();
+  histPush('초기화');
   toast('처음 원본 상태로 되돌렸습니다');
   var el = document.getElementById('saveState'); if (el) el.textContent = '초기화됨';
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v3.2 — 통합 되돌리기(Undo) / 다시 실행(Redo) 히스토리
+   · hist[histPos] 가 지금 화면. hist[0] 은 이 세션의 시작 상태.
+   · 글자 입력은 HIST_TYPE_MS 동안 묶어 한 단계로(연속 타이핑·Enter·붙여넣기·삭제).
+   · 서식·레이아웃·예배 형태·테마·마스킹·전역 색상/글꼴은 한 동작 = 한 단계.
+   · 최대 MAX_HISTORY 단계(50) — 오래된 기록부터 버린다.
+   · 바꾸지 않은 면 HTML 문자열은 이전 스냅샷과 공유해 메모리를 가볍게 유지.
+   ══════════════════════════════════════════════════════════════════════ */
+var MAX_HISTORY = 50;
+var HIST_TYPE_MS = 420;
+var hist = [];
+var histPos = -1;
+var isRestoring = false;
+var histPending = null;   /* { key, label, timer } — 디바운스로 아직 한 단계로 확정되지 않은 편집 */
+
+function histClone(o) { try { return JSON.parse(JSON.stringify(o || {})); } catch (e) { return {}; } }
+
+/* 지금 화면의 전체 상태를 스냅샷으로 — 1~4면(레이아웃별)·별지(5면)·전역 상태 모두 */
+function histCapture() {
+  captureCurrent();
+  var pages = {};
+  LAYOUTS.forEach(function (l) {
+    pages[l] = {};
+    LAYOUT_PAGES.forEach(function (id) {
+      if (state.pages[l] && typeof state.pages[l][id] === 'string') pages[l][id] = state.pages[l][id];
+    });
+  });
+  var snap = {
+    v: 1, ver: 3, appVer: '3.2',
+    layout: state.layout, theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
+    custom: histClone(state.custom), font: histClone(state.font || { fs: 100 }),
+    layouts: pages, p5: state.p5
+  };
+  return histShare(snap, hist[histPos] ? hist[histPos].snap : null);
+}
+/* 바뀌지 않은 HTML 문자열은 이전 스냅샷의 것을 그대로 참조(메모리 절약) */
+function histShare(o, prev) {
+  if (!prev) return o;
+  if (prev.p5 === o.p5) o.p5 = prev.p5;
+  LAYOUTS.forEach(function (l) {
+    if (!prev.layouts || !prev.layouts[l]) return;
+    LAYOUT_PAGES.forEach(function (id) {
+      if (o.layouts[l] && prev.layouts[l][id] === o.layouts[l][id]) o.layouts[l][id] = prev.layouts[l][id];
+    });
+  });
+  return o;
+}
+function histSameSnap(a, b) {
+  if (!a || !b) return false;
+  if (a.layout !== b.layout || a.theme !== b.theme || a.mode !== b.mode || !!a.mask !== !!b.mask || !!a.insert !== !!b.insert) return false;
+  if (JSON.stringify(a.custom || {}) !== JSON.stringify(b.custom || {})) return false;
+  if (JSON.stringify(a.font || {}) !== JSON.stringify(b.font || {})) return false;
+  if ((a.p5 || '') !== (b.p5 || '')) return false;
+  for (var i = 0; i < LAYOUTS.length; i++) {
+    var l = LAYOUTS[i];
+    for (var j = 0; j < LAYOUT_PAGES.length; j++) {
+      var id = LAYOUT_PAGES[j];
+      var av = (a.layouts && a.layouts[l] && a.layouts[l][id]) || '';
+      var bv = (b.layouts && b.layouts[l] && b.layouts[l][id]) || '';
+      if (av !== bv) return false;
+    }
+  }
+  return true;
+}
+
+/* ── 선택·커서 위치를 스냅샷과 함께 기억해 두었다가 복원 직후 되살린다 ── */
+function histSelDesc() {
+  if (!selActive()) return null;
+  var host = (sel.kind === 'text' && sel.span && !sel.span.classList.contains('ed')) ? sel.host : (sel.els[0] || null);
+  if (!host || !document.contains(host)) return null;
+  var pg = host.closest ? host.closest('.page') : null;
+  if (!pg || !pg.id) return null;
+  var eds = $$('.ed', pg);
+  var idx = eds.indexOf(host);
+  if (idx < 0) return null;
+  var d = { kind: sel.kind, page: pg.id, idx: idx };
+  if (sel.kind === 'text') {
+    if (sel.span && !sel.span.classList.contains('ed')) {
+      d.spanIdx = $$('.sfmt', host).indexOf(sel.span);
+      d.spanText = sel.span.textContent || '';
+    } else d.spanIdx = -1;
+  }
+  return d;
+}
+function histCaret() {
+  var s = window.getSelection();
+  if (!s || !s.rangeCount) return null;
+  var r = s.getRangeAt(0);
+  if (!r.collapsed) return null;
+  var host = edHost(r.startContainer);
+  if (!host) return null;
+  var pg = host.closest ? host.closest('.page') : null;
+  if (!pg || !pg.id) return null;
+  var idx = $$('.ed', pg).indexOf(host);
+  if (idx < 0) return null;
+  try {
+    var pre = document.createRange();
+    pre.selectNodeContents(host); pre.setEnd(r.startContainer, r.startOffset);
+    var frag = pre.cloneContents(), total = 0;
+    (function w(n) {
+      if (n.nodeType === 3) total += n.nodeValue.length;
+      else if (n.nodeType === 1 && n.tagName === 'BR') total += 1;
+      else for (var c = n.firstChild; c; c = c.nextSibling) w(c);
+    })(frag);
+    return { page: pg.id, idx: idx, off: total };
+  } catch (e) { return null; }
+}
+function histPlaceCaret(host, off) {
+  if (!host || !host.isContentEditable) return;
+  try {
+    var r = document.createRange(), remain = Math.max(0, off | 0), placed = false;
+    (function w(n) {
+      if (placed) return;
+      if (n.nodeType === 3) {
+        if (remain <= n.nodeValue.length) { r.setStart(n, remain); placed = true; }
+        else remain -= n.nodeValue.length;
+        return;
+      }
+      if (n.nodeType === 1 && n.tagName === 'BR') { if (remain <= 0) { r.setStartBefore(n); placed = true; } else remain -= 1; return; }
+      for (var c = n.firstChild; c && !placed; c = c.nextSibling) w(c);
+    })(host);
+    if (!placed) { r.selectNodeContents(host); r.collapse(false); } else r.collapse(true);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { host.focus({ preventScroll: true }); } catch (e0) { try { host.focus(); } catch (e1) {} }
+    s.removeAllRanges(); s.addRange(r);
+  } catch (e) {}
+}
+function histRestoreSel(d) {
+  if (!d) { deselect(); return; }
+  var pg = document.getElementById(d.page);
+  if (!pg) { deselect(); return; }
+  var host = $$('.ed', pg)[d.idx];
+  if (!host || host.classList.contains('is-masked') || host.getAttribute('contenteditable') === 'false') { deselect(); return; }
+  if (d.kind === 'text') {
+    deselect();
+    sel = { kind: 'text', els: [host], span: null, host: host };
+    if (d.spanIdx >= 0) {
+      var sp = $$('.sfmt', host)[d.spanIdx];
+      if (sp && document.contains(sp)) {
+        sel.span = sp;
+        var rr = document.createRange(); rr.selectNodeContents(sp); savedRange = rr.cloneRange();
+        try { var s0 = window.getSelection(); s0.removeAllRanges(); s0.addRange(rr); } catch (e) {}
+      }
+    }
+    if (!sel.span && d.spanText) {
+      /* 개별 서식이 생기기 전 스냅샷이면 — 같은 글자 구간을 텍스트 선택으로 되살린다 */
+      var tw = document.createTreeWalker(host, NodeFilter.SHOW_TEXT), n, hit = null;
+      while ((n = tw.nextNode())) { var ix = n.nodeValue.indexOf(d.spanText); if (ix >= 0) { hit = { n: n, ix: ix }; break; } }
+      if (hit) {
+        var r2 = document.createRange(); r2.setStart(hit.n, hit.ix); r2.setEnd(hit.n, hit.ix + d.spanText.length);
+        savedRange = r2.cloneRange();
+        try { var s2 = window.getSelection(); s2.removeAllRanges(); s2.addRange(r2); } catch (e) {}
+      }
+    }
+    showSelbar();
+    return;
+  }
+  selectElement(host);
+}
+
+/* ── 기록 추가 ── */
+function histPush(label) {
+  if (isRestoring) return false;
+  var snap = histCapture();
+  var prev = hist[histPos];
+  var selD = null, car = null;
+  try { selD = histSelDesc(); car = histCaret(); } catch (e) {}
+  if (prev && histSameSnap(prev.snap, snap)) {
+    if (label) prev.label = label;
+    if (!prev.sel && selD) prev.sel = selD;
+    if (!prev.caret && car) prev.caret = car;
+    histUpdateUI();
+    return false;
+  }
+  if (histPos < hist.length - 1) hist.length = histPos + 1;   /* 되돌린 뒤 새 편집 → Redo 가지 치기 */
+  hist.push({ snap: snap, label: label || '편집', sel: selD, caret: car, t: Date.now() });
+  while (hist.length > MAX_HISTORY + 1) hist.shift();          /* 최대 50단계 — 가장 오래된 기록부터 */
+  histPos = hist.length - 1;
+  histUpdateUI();
+  return true;
+}
+/* 디바운스 — 같은 key(타이핑·슬라이더)가 이어지면 한 단계로 묶고, 다른 key 가 끼면 먼저 확정 */
+function histDebounce(key, label, ms) {
+  if (isRestoring) return;
+  if (histPending && histPending.key !== key) histFlush();
+  if (!histPending) histPending = { key: key, label: label || '편집', timer: null };
+  else if (label) histPending.label = label;
+  clearTimeout(histPending.timer);
+  histPending.timer = setTimeout(function () {
+    if (!histPending) return;
+    var lb = histPending.label;
+    histPending = null;
+    histPush(lb);
+  }, ms || HIST_TYPE_MS);
+}
+function histFlush() {
+  if (!histPending) return;
+  clearTimeout(histPending.timer);
+  var lb = histPending.label;
+  histPending = null;
+  histPush(lb);
+}
+/* 다른 종류의 편집을 시작하기 전에 — 대기 중인 타이핑을 먼저 별도 단계로 확정 */
+function histFlushBefore(key) {
+  if (!histPending) return;
+  if (key && histPending.key === key) return;
+  histFlush();
+}
+
+/* ── 되돌리기 / 다시 실행 ── */
+function histApply(entry, dirLabel, dir, curSel, curCaret) {
+  isRestoring = true;
+  try {
+    deselect();
+    restoreFrom(entry.snap);
+    renderP5Dup();
+    fitScale();
+    checkOverflow();
+    /* 선택·서식 바·커서 되살리기 — 지금 서 있던 자리를 우선으로 */
+    try {
+      var useSel = curSel || entry.sel;
+      var useCar = dir === 'redo' ? (entry.caret || (curSel ? curCaret : null)) : (curSel ? curCaret : (curCaret || entry.caret));
+      if (useSel) histRestoreSel(useSel);
+      if (useCar) {
+        var pg = document.getElementById(useCar.page);
+        var host = pg ? $$('.ed', pg)[useCar.idx] : null;
+        if (host && host.isContentEditable) {
+          histPlaceCaret(host, useCar.off);
+          if (!selActive() || sel.els[0] !== host) selectElement(host);
+          else { refreshSelbar(); positionSelbar(); }
+        }
+      }
+    } catch (e) {}
+  } finally {
+    isRestoring = false;
+  }
+  try { save(true); } catch (e) {}
+  histUpdateUI();
+  if (dirLabel) toast(dirLabel + ' — ' + (entry.label || '편집'), { ms: 1500 });
+}
+function undo() {
+  if (isRestoring) return false;
+  histFlush();
+  if (histPos <= 0) { histUpdateUI(); return false; }
+  var curSel = null, curCaret = null;
+  try { curSel = histSelDesc(); curCaret = histCaret(); } catch (e) {}
+  histPos--;
+  var target = hist[histPos];
+  histApply(target, '되돌렸습니다', 'undo', curSel, curCaret);
+  return true;
+}
+function redo() {
+  if (isRestoring) return false;
+  histFlush();
+  if (histPos >= hist.length - 1) { histUpdateUI(); return false; }
+  var curSel = null, curCaret = null;
+  try { curSel = histSelDesc(); curCaret = histCaret(); } catch (e) {}
+  histPos++;
+  var target = hist[histPos];
+  histApply(target, '다시 실행했습니다', 'redo', curSel, curCaret);
+  return true;
+}
+/* 버튼 · 단계 수 표시 · disabled 동기화 */
+function histUpdateUI() {
+  var uN = histPos > 0 ? histPos : 0;
+  var rN = hist.length - 1 - histPos;
+  if (rN < 0) rN = 0;
+  var bu = document.getElementById('btnUndo'), br = document.getElementById('btnRedo');
+  if (bu) {
+    bu.disabled = !(uN > 0);
+    bu.setAttribute('aria-disabled', uN > 0 ? 'false' : 'true');
+    bu.title = '되돌리기 (Ctrl+Z)';
+  }
+  if (br) {
+    br.disabled = !(rN > 0);
+    br.setAttribute('aria-disabled', rN > 0 ? 'false' : 'true');
+    br.title = '다시 실행 (Ctrl+Y)';
+  }
+  var uc = document.getElementById('undoCount'); if (uc) uc.textContent = uN > 0 ? '(' + uN + ')' : '';
+  var rc = document.getElementById('redoCount'); if (rc) rc.textContent = rN > 0 ? '(' + rN + ')' : '';
+  var hs = document.getElementById('histSeg'); if (hs) hs.dataset.undo = String(uN), hs.dataset.redo = String(rN);
+}
+function histSeed() {
+  hist = []; histPos = -1; histPending = null;
+  histPush('시작');
+  histUpdateUI();
 }
 
 /* ── 항목 추가 / 삭제 ──────────────────────────────────────────────── */
@@ -2952,22 +3395,20 @@ function addItem(listName, tplId) {
   var list = document.querySelector('[data-list="' + listName + '"]');
   var tpl = document.getElementById('tpl-' + tplId);
   if (!list || !tpl) return;
+  histFlushBefore(null);
   var node = tpl.content.firstElementChild.cloneNode(true);
   list.appendChild(node);
   if (state.mask) applyMask(true);
   scheduleSave(); scheduleOverflow();
   var first = node.querySelector('.ed:not(.is-masked)') || node.querySelector('.ed');
   if (first && first.isContentEditable) { first.focus(); placeCaretEnd(first); selectElement(first); }
+  histPush('항목 추가');
   if (node.scrollIntoView) { try { node.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
   toast('항목을 추가했습니다 — 글자를 눌러 고쳐 쓰세요');
 }
 function undoLast() {
-  var u = undoStack.pop();
-  if (!u) return;
-  if (u.next && u.next.parentNode === u.parent) u.parent.insertBefore(u.node, u.next);
-  else u.parent.appendChild(u.node);
-  scheduleSave(); scheduleOverflow();
-  toast('삭제를 되돌렸습니다');
+  /* v3.1 이하의 삭제 토스트 「되돌리기」 버튼 → v3.2 통합 되돌리기로 연결 */
+  undo();
 }
 
 /* ── JSON 내보내기 / 불러오기 ──────────────────────────────────────── */
@@ -2982,14 +3423,19 @@ function downloadBlob(content, filename, mime) {
 function exportJSON() {
   var snap = snapshot();
   downloadBlob(JSON.stringify(snap, null, 1), '따뜻한교회-주보-2027-01-03-편집저장.json', 'application/json;charset=utf-8');
-  toast('편집본을 JSON 파일로 내려받았습니다');
+  toast('작업 파일(.json)로 저장했습니다 — 어디서든 📂 불러오기로 그대로 복원할 수 있어요', { ms: 3200 });
 }
 function importJSON(file) {
   var rd = new FileReader();
   rd.onload = function () {
     try {
       var obj = JSON.parse(String(rd.result));
-      if (restoreFrom(obj) && obj.pages) { save(true); toast('불러왔습니다 — ' + (obj.savedAt ? obj.savedAt.slice(0, 16).replace('T', ' ') : '편집본')); }
+      histFlushBefore(null);
+      if (restoreFrom(obj) && obj.pages) {
+        renderP5Dup(); save(true);
+        histPush('불러오기');
+        toast('불러왔습니다 — ' + (obj.savedAt ? obj.savedAt.slice(0, 16).replace('T', ' ') : '편집본'));
+      }
       else toast('이 파일은 주보 편집 저장 파일이 아닙니다');
     } catch (e) { toast('JSON 파일을 읽지 못했습니다'); }
   };
@@ -3079,7 +3525,7 @@ function hangulHTML() {
   H.push('</style></head><body>');
 
   H.push('<h1>따뜻한교회 주보 — ' + esc(dateLine) + '</h1>');
-  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v3.1) · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
+  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v3.2) · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
     ' · 헌금 명단: ' + (masked ? '가운데 글자 * 마스킹 (' + stars + '곳)' : '실명 표기') +
     ' · 저장 시각: ' + esc(clockStr()) + '</p>');
   H.push('<p class="small">이 파일은 한글의 [파일 → 불러오기]로 열어 글자와 표를 그대로 편집하는 용도입니다. 수채화 일러스트·QR이 들어간 인쇄물은 주보 스튜디오의 [A4 양면 인쇄 / PDF 저장]을 이용하세요.</p>');
@@ -3214,7 +3660,7 @@ function hangulHTMLV3() {
   H.push('</style></head><body>');
 
   H.push('<h1>따뜻한교회 주보 — ' + esc(dateLine) + '</h1>');
-  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v3.1 · 레이아웃 ' + esc(layName) + ') · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
+  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v3.2 · 레이아웃 ' + esc(layName) + ') · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
     ' · 헌금 명단: ' + (masked ? '가운데 글자 * 마스킹 (' + stars + '곳)' : '실명 표기') +
     ' · 저장 시각: ' + esc(clockStr()) + '</p>');
   H.push('<p class="small">이 파일은 한글의 [파일 → 불러오기]로 열어 글자와 표를 그대로 편집하는 용도입니다. 수채화 배너·QR이 들어간 인쇄물은 주보 스튜디오의 [A4 양면 인쇄 / PDF 저장]을 이용하세요.</p>');
@@ -3668,8 +4114,9 @@ function ensureTextSpan() {
   return span;
 }
 
-function applyTargetStyle(prop, value) {
+function applyTargetStyle(prop, value, coalesce) {
   if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+  histFlushBefore(coalesce ? 'style' : null);
   var targets = [];
   if (sel.kind === 'text') {
     var sp = ensureTextSpan();
@@ -3684,7 +4131,7 @@ function applyTargetStyle(prop, value) {
     else el.style.setProperty(prop, value);
     if (el.getAttribute && el.getAttribute('style') === '') el.removeAttribute('style');
   });
-  finishStyleChange();
+  finishStyleChange(coalesce);
   return true;
 }
 function currentSizePt() {
@@ -3692,10 +4139,10 @@ function currentSizePt() {
   if (!el) return 0;
   return Math.round(parseFloat(getComputedStyle(el).fontSize) * 0.75 * 10) / 10;
 }
-function setTargetSize(pt) {
+function setTargetSize(pt, coalesce) {
   pt = Math.max(4, Math.min(72, Math.round(Number(pt) * 10) / 10));
   if (!isFinite(pt)) return false;
-  return applyTargetStyle('font-size', pt + 'pt');
+  return applyTargetStyle('font-size', pt + 'pt', coalesce);
 }
 function stepSize(d) {
   if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
@@ -3709,6 +4156,7 @@ function applyBold() {
 }
 function applyAlign(al) {
   if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+  histFlushBefore(null);
   var host = sel.kind === 'text' ? sel.host : sel.els[0];
   if (!host) return false;
   // 정렬은 글자 래퍼가 아니라 그 글자가 속한 요소에 적용
@@ -3731,11 +4179,13 @@ function clearElFormat(el) {
 }
 function resetTargetStyle() {
   if (!selActive()) { toast('먼저 주보에서 바꿀 곳을 클릭하거나 글자를 드래그해 주세요'); return false; }
+  histFlushBefore(null);
   if (sel.kind === 'text' && sel.span && !sel.span.classList.contains('ed')) {
     var sp = sel.span, host = sel.host, parent = sp.parentNode;
     unwrapNode(sp);
     scheduleSave(); scheduleOverflow();
     if (host) selectElement(host);
+    histPush('서식 복원');
     toast('선택한 글자의 개별 서식을 기본값으로 되돌렸습니다');
     return true;
   }
@@ -3744,9 +4194,11 @@ function resetTargetStyle() {
   toast('선택한 곳의 개별 서식을 기본값으로 되돌렸습니다');
   return true;
 }
-function finishStyleChange() {
+function finishStyleChange(coalesce) {
   scheduleSave(); scheduleOverflow();
   refreshSelbar(); positionSelbar();
+  if (coalesce) histDebounce('style', '서식', 380);
+  else { histFlushBefore(null); histPush('서식'); }
 }
 
 /* ── 플로팅 미니 툴바 ─────────────────────────────────────────────── */
@@ -3850,33 +4302,41 @@ function wire() {
   // 테마
   $$('#themeSeg button').forEach(function (b) {
     b.addEventListener('click', function () {
+      histFlushBefore(null);
       applyTheme(b.dataset.theme, false);
       scheduleSave(); fitScale();
+      histPush('절기 테마');
       toast('절기 테마: ' + b.textContent.trim());
     });
   });
   // 예배 형태
   $$('#modeSeg button').forEach(function (b) {
     b.addEventListener('click', function () {
+      histFlushBefore(null);
       state.mode = b.dataset.mode === 'two' ? 'two' : 'union';
       body.dataset.mode = state.mode;
       $$('#modeSeg button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === state.mode ? 'true' : 'false'); });
       scheduleSave(); scheduleOverflow(); fitScale();
       refreshSelbar();
+      histPush('예배 형태');
       toast(state.mode === 'two' ? '평상 주일 (1·2부) 2열 예배순서로 전환했습니다' : '연합 예배 (1회) 단일 예배순서로 전환했습니다');
     });
   });
   // 마스킹
   document.getElementById('maskChk').addEventListener('change', function (e) {
+    histFlushBefore(null);
     applyMask(e.target.checked); scheduleSave();
+    histPush('마스킹');
     toast(e.target.checked ? '헌금 명단을 * 마스킹했습니다 (웹 공개용)' : '실명 정상 표기로 되돌렸습니다');
   });
   // 별지
   document.getElementById('insertChk').addEventListener('change', function (e) {
+    histFlushBefore(null);
     state.insert = e.target.checked;
     body.dataset.insert = state.insert ? '1' : '0';
     if (!state.insert && state.page === 5) setActivePage(1);
     scheduleSave(); fitScale();
+    histPush('별지 포함');
   });
   // 보기
   $$('#viewSeg button').forEach(function (b) {
@@ -3896,35 +4356,49 @@ function wire() {
     fitScale();
   });
   document.getElementById('selTitleFont').addEventListener('change', function (e) {
+    histFlushBefore(null);
     state.font.t = e.target.value; applyFonts(); scheduleSave(); scheduleOverflow();
+    histPush('글꼴');
   });
   document.getElementById('selBodyFont').addEventListener('change', function (e) {
+    histFlushBefore(null);
     state.font.b = e.target.value; applyFonts(); scheduleSave(); scheduleOverflow();
+    histPush('글꼴');
   });
   document.getElementById('rngFs').addEventListener('input', function (e) {
+    histFlushBefore('fs');
     state.font.fs = parseInt(e.target.value, 10) || 100; applyFonts(); scheduleOverflow(); scheduleSave();
+    histDebounce('fs', '전체 배율', 420);
   });
   document.getElementById('btnFontReset').addEventListener('click', function () {
+    histFlushBefore(null);
     var fs = (state.font && state.font.fs) || 100;
     state.font = { fs: fs }; applyFonts(); scheduleSave(); scheduleOverflow();
+    histPush('글꼴 복원');
     toast('테마 기본 글꼴로 복원했습니다');
   });
   ['colBg', 'colAccent', 'colTitle', 'colInk'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', function (e) {
+      histFlushBefore('color');
       var key = { colBg: 'bg', colAccent: 'accent', colTitle: 'title', colInk: 'ink' }[id];
       state.custom[key] = e.target.value;
       applyColors(); scheduleSave(); scheduleOverflow();
+      histDebounce('color', '색상', 420);
     });
   });
   $$('[data-bgpreset]').forEach(function (b) {
     b.addEventListener('click', function () {
+      histFlushBefore(null);
       state.custom.bg = b.dataset.bgpreset;
       applyColors(); syncColorInputs(); scheduleSave(); scheduleOverflow();
+      histPush('바탕색');
       toast('바탕색: ' + b.textContent);
     });
   });
   document.getElementById('btnColorReset').addEventListener('click', function () {
+    histFlushBefore(null);
     state.custom = {}; applyColors(); syncColorInputs(); scheduleSave(); scheduleOverflow();
+    histPush('색상 복원');
     toast('테마 기본색으로 복원했습니다');
   });
   // 선택 영역 서식 패널 버튼 (떠 있는 서식 바와 같은 엔진)
@@ -3960,7 +4434,7 @@ function wire() {
   });
   S('sbSzDown').addEventListener('click', function () { stepSize(-0.5); });
   S('sbSzUp').addEventListener('click', function () { stepSize(0.5); });
-  S('sbSize').addEventListener('input', function (e) { setTargetSize(parseFloat(e.target.value)); });
+  S('sbSize').addEventListener('input', function (e) { setTargetSize(parseFloat(e.target.value), true); });
   S('sbBold').addEventListener('click', function () { applyBold(); });
   S('sbFont').addEventListener('change', function (e) { applyFontKey(e.target.value); });
   S('sbFg').addEventListener('change', function (e) { applyTargetStyle('color', e.target.value); });
@@ -3968,6 +4442,22 @@ function wire() {
   S('sbHi').addEventListener('click', function () { applyTargetStyle('background-color', S('sbBg').value); });
   S('sbReset').addEventListener('click', function () { resetTargetStyle(); });
   S('sbClose').addEventListener('click', function () { deselect(); });
+  // v3.2 되돌리기 / 다시 실행 버튼
+  var bu = document.getElementById('btnUndo'), br = document.getElementById('btnRedo');
+  if (bu) bu.addEventListener('click', function () { undo(); });
+  if (br) br.addEventListener('click', function () { redo(); });
+  // v3.2 보기 배율 — 너비 맞춤 · − · 배율(클릭=100%) · ＋
+  var bf = document.getElementById('btnFit');
+  if (bf) bf.addEventListener('click', function () {
+    if (viewZoom.fit) { setZoomFit(false); toast('수동 배율 ' + viewZoom.pct + '% — −/＋로 조절하세요'); }
+    else { setZoomFit(true); toast('너비 맞춤 — ' + (viewZoom.applied != null ? viewZoom.applied + '%' : '자동')); }
+  });
+  var zo = document.getElementById('zoomOut');
+  if (zo) zo.addEventListener('click', function () { if (zoomStep(-1)) toast('보기 배율 ' + viewZoom.applied + '%'); });
+  var zi = document.getElementById('zoomIn');
+  if (zi) zi.addEventListener('click', function () { if (zoomStep(1)) toast('보기 배율 ' + viewZoom.applied + '%'); });
+  var zp = document.getElementById('zoomPct');
+  if (zp) zp.addEventListener('click', function () { setZoomManual(100); toast('보기 배율 100%'); });
 
   // 편집 이벤트(위임)
   document.addEventListener('input', function (e) {
@@ -3977,17 +4467,21 @@ function wire() {
     if (t.closest && t.closest('#p5')) renderP5Dup();   // 별지 왼쪽 편집 → 오른쪽 사본 실시간 복제
     scheduleSave(); scheduleOverflow();
     if (selActive() && sel.kind !== 'text') refreshSelbar();
+    // v3.2: 입력 종류에 맞는 이름으로 420ms 묶음 — 연속 타이핑은 한 단계
+    var it = e.inputType || '';
+    var lb = /LineBreak|Paragraph/i.test(it) ? '줄바꿈' : (/Paste|insertHTML/i.test(it) ? '붙여넣기' : (/^delete/i.test(it) ? '삭제' : '입력'));
+    histDebounce('type', lb, HIST_TYPE_MS);
   });
   document.addEventListener('click', function (e) {
     var del = e.target.closest && e.target.closest('.item > .del');
     if (del) {
       e.preventDefault();
+      histFlushBefore(null);
       var item = del.parentElement;
-      var parent = item.parentNode, next = item.nextSibling;
-      undoStack.push({ node: item, parent: parent, next: next });
       if (sel.els.indexOf(item) >= 0 || (item.contains && item.contains(sel.host))) deselect();
       item.remove();
       scheduleSave(); scheduleOverflow();
+      histPush('항목 삭제');
       toast('항목을 삭제했습니다', { undo: true });
       return;
     }
@@ -4028,13 +4522,34 @@ function wire() {
   });
   window.addEventListener('scroll', function () { if (selActive()) positionSelbar(); }, true);
   // v3.1: Enter = 줄바꿈(<br>) — Ctrl/⌘+S 저장은 그대로
+  // v3.2: Ctrl/⌘+Z 되돌리기 · Ctrl+Y / Ctrl+Shift+Z / ⌘+Shift+Z 다시 실행
+  //       일반 input·textarea·select 안에서는 브라우저 기본 동작을 그대로 둔다
+  var histKeyGuard = 0;
   document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    var inField = !!(t && t.closest && (t.closest('input, textarea, select') || (t.isContentEditable && !t.closest('#stage'))));
+    var mod = e.ctrlKey || e.metaKey;
+    var k = (e.key || '').toLowerCase();
+    if (mod && !e.altKey && !inField) {
+      if (k === 'z' && !e.shiftKey) { e.preventDefault(); histKeyGuard = Date.now(); undo(); return; }
+      if ((k === 'z' && e.shiftKey) || (k === 'y' && !e.shiftKey)) { e.preventDefault(); histKeyGuard = Date.now(); redo(); return; }
+    }
     if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && e.target.closest && e.target.closest('#stage [contenteditable="true"]')) {
       e.preventDefault();
       insertEditableLineBreak();
+      histDebounce('type', '줄바꿈', HIST_TYPE_MS);
       return;
     }
     if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); save(false); }
+  });
+  // 브라우저 우클릭 메뉴·모바일 키보드의 실행 취소(historyUndo)도 우리 기록으로
+  document.addEventListener('beforeinput', function (e) {
+    if (!e.inputType) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select')) return;
+    if (Date.now() - histKeyGuard < 120) return;
+    if (e.inputType === 'historyUndo') { e.preventDefault(); undo(); }
+    else if (e.inputType === 'historyRedo') { e.preventDefault(); redo(); }
   });
   // 붙여넣기: 서식 없이 평문만 — 줄바꿈은 <br>로 살려서 붙인다
   document.addEventListener('paste', function (e) {
@@ -4045,6 +4560,7 @@ function wire() {
     txt = txt.replace(/\r\n?/g, '\n').replace(/\n+$/, '');
     var html = txt.split('\n').map(function (seg) { return esc(seg); }).join('<br>');
     try { document.execCommand('insertHTML', false, html); } catch (err) {}
+    histDebounce('type', '붙여넣기', HIST_TYPE_MS);
   });
   window.addEventListener('resize', function () { fitScale(); });
   window.addEventListener('beforeunload', function () { if (dirty) { try { save(true); } catch (e) {} } });
@@ -4053,12 +4569,14 @@ function wire() {
 
 /* ── 시작 ──────────────────────────────────────────────────────────── */
 function init() {
+  loadZoom();
   wire();
   load();
   watchP5();
   renderP5Dup();
   fitScale();
   scheduleOverflow();
+  histSeed();
   // 폰트 로딩 후 레이아웃 재검사
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { scheduleOverflow(); fitScale(); });
   // 테스트/검증용 핸들
@@ -4071,6 +4589,18 @@ function init() {
     hangulFilename: hangulFilename, exportHangul: exportHangul, resetAll: resetAll, applyView: applyView, setActivePage: setActivePage,
     fitScale: fitScale, applyColors: applyColors, applyFonts: applyFonts, snapshotPages: snapshotPages, ORIG: ORIG,
     renderP5Dup: renderP5Dup, insertLineBreak: insertEditableLineBreak,
+    // v3.2 되돌리기 / 다시 실행
+    version: '3.2', undo: undo, redo: redo, undoLast: undoLast, histFlush: histFlush,
+    histCommit: function (label) { histFlushBefore(null); return histPush(label || '편집'); },
+    canUndo: function () { return histPos > 0; }, canRedo: function () { return histPos < hist.length - 1; },
+    // v3.2 너비 맞춤 / 수동 배율
+    zoom: function () { return { fit: viewZoom.fit, pct: viewZoom.pct, applied: viewZoom.applied, wide: body.classList.contains('zoom-wide') }; },
+    setZoomFit: setZoomFit, setZoomManual: setZoomManual, zoomStep: zoomStep,
+    history: function () {
+      return { pos: histPos, len: hist.length, undo: histPos > 0 ? histPos : 0, redo: hist.length - 1 - histPos,
+               max: MAX_HISTORY, pending: histPending ? histPending.key : null, restoring: isRestoring,
+               labels: hist.map(function (x) { return x.label; }) };
+    },
     // v2 개별 서식
     select: selectElement, deselect: deselect, applyStyle: applyTargetStyle, setSize: setTargetSize, stepSize: stepSize,
     applyBold: applyBold, applyAlign: applyAlign, applyFontKey: applyFontKey, resetStyle: resetTargetStyle,
