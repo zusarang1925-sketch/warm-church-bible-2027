@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>따뜻한교회 주보 스튜디오 v4.0 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
-<meta name="description" content="따뜻한교회 주보 스튜디오 v4.0 — 바탕화면 앱(PWA) 설치·오프라인 .html 내려받기, 칸 순서 이동·추가·삭제 시 번호 자동 정렬, 주요 박스 자유 배치(위·아래·좌·우 이동·크기 조절), 열 너비 일괄 맞춤(별지 포함), 한 면 자동 맞춤, 서식 바 드래그, 찾기/바꾸기, 다음 주 날짜(+7일) 자동 올리기를 더했다. 분당우리식·황금 조합·기존 B+C 레이아웃, 되돌리기 50단계, 심플 약도, 1면 사명선언서·4면 단일 QR, 절기 테마 4종, 1·2부/연합 전환, 헌금 명단 * 마스킹, 개별 서식, keep-all, A4 양면 인쇄/PDF, 한글(.hwp)·워드(.doc) 저장.">
+<title>따뜻한 주보함 — 따뜻한교회 주보 스튜디오 (v4.1)</title>
+<meta name="description" content="따뜻한 주보함 v4.1 — 따뜻한교회 주보 스튜디오. 주별 자동 보관과 원클릭 복원(📚 지난 주보 보관함 · 보관함 전체 JSON 백업), 서비스워커 자동 업데이트(🔄 새 버전 배너 · [지금 업데이트]), 바탕화면 설치 3단계 안내(Chrome·Edge·오프라인 .html), 번호 자동 정렬, 자유 배치(이동·크기 조절), 열 너비 일괄 맞춤, 한 면 자동 맞춤, 찾기/바꾸기, 다음 주 날짜(+7일) 자동 올리기. 분당우리식·황금 조합·기존 B+C 레이아웃, 되돌리기 50단계, 심플 약도, 1면 사명선언서·4면 단일 QR, 절기 테마 4종, 1·2부/연합 전환, 헌금 명단 * 마스킹, 개별 서식, keep-all, A4 양면 인쇄/PDF, 한글(.hwp)·워드(.doc) 저장.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1F3D34">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="주보 스튜디오">
+<meta name="apple-mobile-web-app-title" content="따뜻한 주보함">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -736,6 +736,149 @@ body.col-dragging, body.col-dragging *{cursor:col-resize !important; user-select
   #selbar .sb-grip{display:none !important;}
 }
 
+
+/* ══════════════════════════════════════════════════════════════════════
+   v4.1 — 따뜻한 주보함 · 📚 지난 주보 보관함 · 🔄 자동 업데이트 · 💻 설치 3단계 안내
+   ══════════════════════════════════════════════════════════════════════ */
+/* ── 버전 · 최신 확인 버튼 (브랜드 옆) ── */
+.ver-btn{
+  border:1px solid #C9DDD1; background:#E3EEE8; color:#17402F; border-radius:999px;
+  padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; line-height:1.2;
+  transition:background .15s;
+}
+.ver-btn:hover{background:#D3E7DB;}
+.ver-btn.checking{opacity:.6; cursor:progress;}
+.ver-btn .vb-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:#2E6B52; margin-right:4px; vertical-align:0.5px;}
+
+/* ── 🔄 새 버전 업데이트 배너 (상단 툴바 첫 줄) ── */
+#updatebanner{
+  flex-basis:100%; order:-1; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
+  background:linear-gradient(90deg,#1B3A30 0%,#2E6B52 58%,#8A6A22 100%); color:#FFF8E6;
+  border-radius:12px; padding:8px 12px; box-shadow:0 3px 12px rgba(20,30,20,.28);
+  font-size:13px; font-weight:700; line-height:1.3;
+}
+#updatebanner .ub-txt{flex:1 1 260px; min-width:200px; letter-spacing:-.005em;}
+#updatebanner .ub-go{
+  border:0; background:#F0D68C; color:#2A2315; border-radius:9px; padding:6px 15px;
+  font-weight:800; font-size:12.5px; cursor:pointer; white-space:nowrap; box-shadow:0 1px 3px rgba(0,0,0,.25);
+}
+#updatebanner .ub-go:hover{background:#F7E2A5;}
+#updatebanner .ub-go:active{transform:translateY(1px);}
+#updatebanner .ub-x{
+  border:0; background:rgba(255,255,255,.16); color:#FFF8E6; border-radius:8px; width:26px; height:26px;
+  font-size:15px; line-height:1; cursor:pointer; flex:0 0 auto;
+}
+#updatebanner .ub-x:hover{background:rgba(255,255,255,.3);}
+
+/* ── 📚 지난 주보 보관함 버튼 + ◀ 지난 주보 ── */
+.tb-group.tb-archive{padding-left:10px;}
+.seg.seg-archive{background:#F3ECDA; box-shadow:inset 0 0 0 1px #E1D3AE;}
+.seg-archive button.tb-btn{font-weight:700; color:#5B4310;}
+.seg-archive button.tb-arc{background:#966F33; color:#FFF6DC; box-shadow:0 1px 3px rgba(90,60,10,.28);}
+.seg-archive button.tb-arc:hover{background:#A57C3A;}
+.seg-archive button.tb-arc.on{background:#7A5A24;}
+.seg-archive button.tb-arc .arc-n{
+  display:inline-block; min-width:17px; text-align:center; background:#FFF6DC; color:#5B4310;
+  border-radius:999px; padding:0 5px; font-size:10.5px; font-weight:800; line-height:1.6; font-variant-numeric:tabular-nums;
+}
+.seg-archive button.tb-arc .arc-n.zero{opacity:.55;}
+.seg-archive button.tb-prev{background:#fff; color:#1F3D34; box-shadow:0 1px 2px rgba(0,0,0,.1);}
+.seg-archive button.tb-prev:hover:not(:disabled){background:#FFFDF5;}
+.seg-archive button.tb-prev:disabled{opacity:.38; cursor:default; box-shadow:none; background:transparent;}
+
+/* ── 📚 보관함 패널 (상단 툴바 안, 찾기/바꾸기 패널과 같은 결) ── */
+#archivepanel{
+  flex-basis:100%; margin-top:4px; padding:9px 10px 10px;
+  background:#F8F3E6; border:1px solid #DCCFAE; border-radius:12px;
+}
+#archivepanel .ap-head{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;}
+#archivepanel .ap-title{font-size:12.5px; font-weight:800; letter-spacing:.02em; color:#5B4310; white-space:nowrap;}
+#archivepanel .ap-count{font-size:11px; font-weight:700; color:#5B4310; background:#F3E6BF; border:1px solid #E1D3AE; border-radius:999px; padding:2px 9px; white-space:nowrap;}
+#archivepanel .btn.primary{background:#1F3D34; border-color:#1F3D34; color:#F5E9C9;}
+#archivepanel .btn.file{cursor:pointer;}
+.arc-list{margin-top:8px; display:flex; flex-direction:column; gap:6px; max-height:min(44vh, 360px); overflow:auto; padding-right:2px;}
+.arc-list::-webkit-scrollbar{width:9px;}
+.arc-list::-webkit-scrollbar-thumb{background:#D6CBB2; border-radius:9px;}
+.arc-card{
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; background:#fff; border:1px solid #E2D9C6;
+  border-radius:10px; padding:8px 10px; box-shadow:0 1px 2px rgba(60,45,20,.06);
+}
+.arc-card.arc-cur{border-color:#9FB7AA; background:#F4FAF6;}
+.arc-main{flex:1 1 340px; min-width:0; display:flex; flex-direction:column; gap:2px;}
+.arc-l1{display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px;}
+.arc-date{font-size:14px; font-weight:800; color:#1F3D34; letter-spacing:.01em; font-variant-numeric:tabular-nums;}
+.arc-issue{font-size:11.5px; font-weight:700; color:#5B4310; background:#F6ECD2; border-radius:999px; padding:1px 8px; white-space:nowrap;}
+.arc-layout{font-size:11px; font-weight:700; color:#3A5A4B; background:#E7F1EA; border-radius:999px; padding:1px 8px; white-space:nowrap;}
+.arc-now{font-size:10.5px; font-weight:800; color:#1F5B45; white-space:nowrap;}
+.arc-l2{font-size:12px; color:#3A352C; overflow-wrap:break-word;}
+.arc-l3{font-size:10.5px; color:#857D6E;}
+.arc-acts{display:flex; gap:5px; flex-wrap:wrap; flex:0 0 auto;}
+.arc-acts .btn{font-size:11.5px; padding:5px 9px;}
+.arc-acts .arc-del{color:#8A3A2A; border-color:#E3C3B8;}
+.arc-acts .arc-del:hover{background:#FBEAE5;}
+.arc-empty{
+  padding:14px 10px; text-align:center; color:#7A7264; font-size:12px; line-height:1.55;
+  background:#fff; border:1px dashed #DCCFAE; border-radius:10px;
+}
+
+/* ── 💻 설치 3단계 안내 모달 ── */
+#installguide{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:18px;}
+#installguide .ig-back{position:absolute; inset:0; background:rgba(22,19,14,.58); backdrop-filter:blur(2px);}
+#installguide .ig-card{
+  position:relative; width:min(700px, 94vw); max-height:90vh; overflow:auto;
+  background:#FDFBF5; border:1px solid #D8CFBB; border-radius:18px;
+  box-shadow:0 26px 70px rgba(0,0,0,.42); padding:16px 18px 14px;
+  font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; color:#2B261E;
+}
+#installguide .ig-head{display:flex; align-items:flex-start; gap:10px;}
+#installguide .ig-ico{
+  flex:0 0 auto; width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#1F3D34 0 60%,#C5A059 60% 100%); font-size:21px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+}
+#installguide .ig-ht{flex:1 1 auto; min-width:0;}
+#installguide .ig-ht h2{margin:0 0 3px; font-size:17px; font-weight:800; letter-spacing:-.01em; color:#1F3D34;}
+#installguide .ig-ht p{margin:0; font-size:12px; line-height:1.5; color:#6E6658;}
+#installguide .ig-x{
+  flex:0 0 auto; border:0; background:#EFEADF; color:#5C5548; width:30px; height:30px; border-radius:9px;
+  font-size:18px; line-height:1; cursor:pointer;
+}
+#installguide .ig-x:hover{background:#E3DCCB; color:#1E1A14;}
+#installguide .ig-steps{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:8px;}
+#installguide .ig-steps li{
+  display:flex; align-items:flex-start; gap:10px; background:#fff; border:1px solid #E5DCC9; border-radius:12px; padding:10px 12px;
+}
+#installguide .ig-n{
+  flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:#1F3D34; color:#F5E9C9;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; margin-top:1px;
+}
+#installguide .ig-steps strong{display:block; font-size:13px; font-weight:800; color:#1E1A14; margin-bottom:2px;}
+#installguide .ig-steps p{margin:0; font-size:12px; line-height:1.55; color:#4A4438;}
+#installguide .ig-steps b{color:#1F3D34; font-weight:800; background:#EAF2EC; border-radius:4px; padding:0 3px;}
+#installguide .ig-alt{
+  margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
+  background:#F6EFDD; border:1px dashed #D9C79A; border-radius:12px; padding:10px 12px;
+}
+#installguide .ig-alt-t{flex:1 1 320px; min-width:0;}
+#installguide .ig-alt-t strong{display:block; font-size:12.5px; font-weight:800; color:#5B4310; margin-bottom:2px;}
+#installguide .ig-alt-t p{margin:0; font-size:11.5px; line-height:1.55; color:#5C5548;}
+#installguide .ig-alt-t b{color:#1F3D34;}
+#installguide .ig-alt .btn.primary{background:#1F3D34; border-color:#1F3D34; color:#F5E9C9; padding:8px 13px; font-size:12.5px;}
+#installguide .ig-alt .btn.primary:hover{background:#2A5144;}
+#installguide .ig-foot{display:flex; justify-content:flex-end; margin-top:10px;}
+#installguide .ig-foot .btn{padding:7px 18px; font-size:12.5px;}
+
+@media (max-width:720px){
+  #archivepanel .sp-tip{display:none;}
+  .arc-card{padding:8px;}
+  .arc-acts{flex:1 1 100%;}
+  #installguide .ig-card{padding:13px 13px 11px;}
+  #installguide .ig-ht h2{font-size:15px;}
+  #updatebanner{font-size:12px; padding:7px 9px;}
+}
+@media print{
+  #updatebanner, #archivepanel, #installguide, .ver-btn, .tb-archive, .tb-archive *{display:none !important;}
+}
+
 /* ==========================================================================
    따뜻한교회 주보 스튜디오 v3 — 레이아웃 ① 분당우리식(울트라 클린) · ② 황금 조합
    (v2 「③ 기존 B+C」 스타일은 style.css 에 그대로 보존; 여기서는 .page.v3 페이지에만
@@ -1206,8 +1349,11 @@ body.col-dragging, body.col-dragging *{cursor:col-resize !important; user-select
 </head>
 <body class="ui-on" data-layout="bundang" data-mode="union" data-mask="0" data-insert="1" data-view="edit" data-page="1">
 <header id="topbar" class="no-print">
-  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오 <em>v4.0</em></strong><span>바탕화면 앱(PWA)·오프라인 .html · 번호 자동 정렬 · 자유 배치(이동·크기) · 열 너비 맞춤 · 한 면 자동 맞춤 · 찾기/바꾸기 · 다음 주(+7일) · 2027-01-03 신년 감사 주일</span></div></div>
+  <div id="updatebanner" role="status" aria-live="polite" hidden><span class="ub-txt">🔄 새 버전이 준비됐어요! 저장된 주보는 그대로 유지됩니다.</span><button type="button" id="btnUpdateNow" class="ub-go" title="새 버전으로 바로 바꾸고 화면을 새로 엽니다 — 저장된 주보와 보관함은 그대로 남아요">지금 업데이트</button><button type="button" id="btnUpdateLater" class="ub-x" aria-label="나중에" title="나중에">×</button></div>
+  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한 주보함 <em>v4.1</em></strong><span>따뜻한교회 주보 스튜디오 · 지난 주보 보관함 · 자동 업데이트 · 자유 배치 · 찾기/바꾸기 · 다음 주(+7일) · 2027-01-03 신년 감사 주일</span></div></div>
+  <button type="button" id="btnVersion" class="ver-btn" title="버전 v4.1 · 최신 확인 — 인터넷에 새 버전이 있으면 상단에 [지금 업데이트] 안내가 뜹니다. 누르면 지금 바로 새 버전을 확인합니다.">버전 v4.1 · 최신 확인</button>
   <span class="tb-hint" title="주보 위 아무 글자나 클릭하거나 드래그하면 그 곳만 바꾸는 서식 바가 뜹니다. 고친 내용은 이 브라우저에 자동 저장됩니다.">✎ 클릭·드래그 → 그곳만 서식</span>
+  <div class="tb-group tb-archive"><span class="tb-lab">지난 주보</span><div class="seg seg-archive"><button type="button" id="btnArchive" class="tb-btn tb-arc" aria-expanded="false" aria-controls="archivepanel" title="📚 지난 주보 보관함 — 주별로 보관된 지난 주보를 열어(복원) 다시 편집하거나 JSON으로 받습니다. 저장·인쇄·다음 주(+7일) 때 지금 주보가 자동으로 보관됩니다.">📚 주보 보관함 <span class="arc-n zero" id="archiveCount">0</span></button><button type="button" id="btnPrevJubo" class="tb-btn tb-prev" disabled aria-disabled="true" title="지난 주보 — 보관함에 저장된 이전 주 주보를 한 번에 엽니다 (Ctrl+Z로 되돌리기)">◀ 지난 주보</button></div></div>
   <div class="tb-group tb-hist"><span class="tb-lab">편집 기록</span><div class="seg seg-hist" id="histSeg"><button type="button" id="btnUndo" class="hb" title="되돌리기 (Ctrl+Z)" aria-keyshortcuts="Control+Z Meta+Z" disabled><span class="hb-ico" aria-hidden="true">↩</span> 되돌리기 <span class="hb-n" id="undoCount"></span></button><button type="button" id="btnRedo" class="hb" title="다시 실행 (Ctrl+Y)" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" disabled><span class="hb-ico" aria-hidden="true">↪</span> 다시 실행 <span class="hb-n" id="redoCount"></span></button></div></div>
   <div class="tb-group tb-zoom"><span class="tb-lab">보기 배율</span><div class="seg seg-zoom" id="zoomSeg"><button type="button" id="btnFit" class="zb" title="너비 맞춤 — 창 너비에 A4가 가로 스크롤 없이 쏙 들어오도록 자동 배율 (창 크기를 바꾸면 자동 재계산)" aria-pressed="true"><span class="zb-ico" aria-hidden="true">↔</span> 너비 맞춤</button><button type="button" id="zoomOut" class="zb zb-step" title="축소 (−10%)" aria-label="축소">−</button><button type="button" id="zoomPct" class="zb zb-pct" title="현재 배율 — 클릭하면 100%로" aria-label="현재 배율 — 클릭하면 100%">100%</button><button type="button" id="zoomIn" class="zb zb-step" title="확대 (＋10%)" aria-label="확대">＋</button></div></div>
   <div class="tb-group tb-layout"><span class="tb-lab">레이아웃</span><div class="seg seg-layout" id="layoutSeg"><button type="button" data-layout="bundang" aria-pressed="true" title="분당우리식 — 사이드바 + 점선 예배순서 · 울트라 클린">① 분당우리식</button><button type="button" data-layout="golden" aria-pressed="false" title="황금 조합 — 수채화 배너 + 원형 번호 소식 + 설교 노트">② 황금 조합</button><button type="button" data-layout="classic" aria-pressed="false" title="v2 기존 B+C 레이아웃 그대로">③ 기존 B+C</button></div></div>
@@ -1284,6 +1430,18 @@ body.col-dragging, body.col-dragging *{cursor:col-resize !important; user-select
       <button type="button" id="btnFindClose" class="btn small" title="닫기">닫기</button>
       <span class="sp-tip">현재 레이아웃의 1~5면(별지 포함) 전체에서 글자를 찾아 바꿉니다. 바꾼 뒤에도 Ctrl+Z로 되돌릴 수 있어요.</span>
     </div>
+  </div>
+  <div id="archivepanel" class="no-print" hidden>
+    <div class="ap-head">
+      <span class="ap-title">📚 지난 주보 보관함</span>
+      <span class="ap-count" id="archiveTotal">0주 보관 중</span>
+      <button type="button" id="btnArchiveNow" class="btn small primary" title="지금 편집 중인 주보를 보관함에 바로 보관합니다 (같은 날짜·호수는 덮어씀)">＋ 현재 주보 보관</button>
+      <button type="button" id="btnArchiveExport" class="btn small" title="보관함의 지난 주보 전체를 .json 파일 하나로 내려받습니다 — PC를 옮겨도 그대로 복원됩니다">⬇ 보관함 전체 JSON 내보내기</button>
+      <label class="btn small file" title="다른 PC에서 내보낸 보관함 .json 파일을 불러와 합칩니다">📂 보관함 JSON 불러오기<input type="file" id="archiveImport" accept=".json,application/json" hidden></label>
+      <button type="button" id="btnArchiveClose" class="btn small" title="닫기">닫기</button>
+      <span class="sp-tip">💾 저장 · 🖨 인쇄 · 🗓️ 다음 주(+7일) 때 지금 주보가 자동으로 보관됩니다 · 최대 52주(1년) · 같은 날짜·호수는 덮어씀</span>
+    </div>
+    <div id="archiveList" class="arc-list" role="list" aria-label="보관된 지난 주보 목록"></div>
   </div>
 </header>
 <nav id="tabs" class="no-print" aria-label="면 선택">
@@ -1646,6 +1804,26 @@ body.col-dragging, body.col-dragging *{cursor:col-resize !important; user-select
     <button type="button" id="sbHi" class="sb-btn" title="형광펜 칠하기">형광펜</button>
     <span class="sb-div"></span>
     <button type="button" id="sbReset" class="sb-btn sb-reset" title="선택한 곳의 개별 크기·글꼴·색·굵게·정렬을 지우고 기본값으로">↺ 기본값 복원</button>
+  </div>
+</div>
+<div id="installguide" class="no-print" hidden role="dialog" aria-modal="true" aria-labelledby="igTitle">
+  <div class="ig-back" data-ig-close="1"></div>
+  <div class="ig-card" role="document">
+    <header class="ig-head">
+      <span class="ig-ico" aria-hidden="true">💻</span>
+      <div class="ig-ht"><h2 id="igTitle">따뜻한 주보함 — 바탕화면에 앱으로 설치하기</h2><p>아래 3단계면 끝! 설치하면 바탕화면 아이콘을 두 번 눌러 인터넷 없이도 바로 열립니다. 저장된 주보와 보관함은 그대로 남아요.</p></div>
+      <button type="button" id="btnInstallClose" class="ig-x" aria-label="설치 안내 닫기" title="닫기">×</button>
+    </header>
+    <ol class="ig-steps">
+      <li><span class="ig-n">1</span><div><strong>Chrome (크롬) — 주소창 오른쪽의 설치 아이콘</strong><p>주소창 오른쪽의 <b>설치 아이콘</b>(모니터에 ↓ 화살표 모양)을 누르고 <b>[설치]</b>를 누릅니다. 아이콘이 안 보이면 주소창의 <b>⋮ → 저장 및 공유 → 앱으로 설치</b>를 누르세요.</p></div></li>
+      <li><span class="ig-n">2</span><div><strong>Edge (엣지) — ⋯ → 앱 → 이 사이트를 앱으로 설치</strong><p>오른쪽 위 <b>⋯</b> 메뉴를 누르고 <b>앱 → 이 사이트를 앱으로 설치</b> → <b>[설치]</b>를 누릅니다.</p></div></li>
+      <li><span class="ig-n">3</span><div><strong>바탕화면 아이콘으로 열기</strong><p>설치가 끝나면 바탕화면에 생긴 <b>따뜻한 주보함</b> 아이콘을 두 번 눌러 엽니다. 이제 인터넷이 없어도 열리고, 고친 내용은 이 컴퓨터에 그대로 저장됩니다.</p></div></li>
+    </ol>
+    <div class="ig-alt">
+      <div class="ig-alt-t"><strong>혹시 설치 아이콘이 안 보이나요?</strong><p id="igNote">그럴 때는 <b>오프라인 앱(.html)</b>을 내려받아 바탕화면에 저장한 뒤, 두 번 눌러 열면 됩니다 — 설치한 앱과 똑같이 인터넷 없이 열리고, 편집 내용도 그 파일에 저장됩니다.</p></div>
+      <button type="button" id="igOffline" class="btn primary">📥 오프라인 앱(.html) 받기</button>
+    </div>
+    <footer class="ig-foot"><button type="button" id="igOk" class="btn">확인</button></footer>
   </div>
 </div>
 <div id="tpls" hidden>
@@ -2582,8 +2760,12 @@ body.col-dragging, body.col-dragging *{cursor:col-resize !important; user-select
    · v4.0: PWA 바탕화면 앱 설치·오프라인 .html 내려받기 · 칸 이동/추가/삭제 시 번호 자동 재정렬 ·
          ✥ 자유 배치(주요 박스 이동·크기 조절) · 열 너비 경계선 드래그 일괄 맞춤 · ⚡ 한 면 자동 맞춤 ·
          서식 바 드래그 · 🔍 찾기/바꾸기 · 🗓️ 다음 주 날짜(+7일)
+   · v4.1: 「따뜻한 주보함」 — 📚 지난 주보 보관함(주별 자동 보관·원클릭 복원·JSON 백업) ·
+         🔄 자동 업데이트(서비스워커 waiting 감지 → 새 버전 배너 → 지금 업데이트) ·
+         💻 바탕화면 설치 3단계 안내 모달 · 버전 v4.1 · 최신 확인
    ══════════════════════════════════════════════════════════════════════ */
 var KEY = 'warmjubo-studio-v1';
+var APP_VER = '4.1';
 /* 절기 수채화 경로 — 오프라인 .html 파일에서는 파일에 심어 둔 data URI(__JUBO_ASSETS__)를 먼저 쓴다 */
 function artSrc(name) {
   var rel = 'assets/' + 'theme-' + name + '.webp';
@@ -3040,7 +3222,7 @@ function snapshotPages() { captureCurrent(); return domPages(); }
 function snapshot() {
   captureCurrent();
   var snap = {
-    v: 4, ver: 4, appVer: '4.0', savedAt: new Date().toISOString(), layout: state.layout,
+    v: 4, ver: 4, appVer: APP_VER, savedAt: new Date().toISOString(), layout: state.layout,
     theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
     custom: state.custom || {}, font: state.font || { fs: 100 }, free: histClone(state.free),
     layouts: state.pages, p5: state.p5, pages: domPages()
@@ -3283,6 +3465,7 @@ function resetAll() {
   applyAll();
   renderP5Dup();
   histPush('초기화');
+  archiveSyncUI();
   toast('처음 원본 상태로 되돌렸습니다');
   var el = document.getElementById('saveState'); if (el) el.textContent = '초기화됨';
 }
@@ -3315,7 +3498,7 @@ function histCapture() {
     });
   });
   var snap = {
-    v: 4, ver: 4, appVer: '4.0',
+    v: 4, ver: 4, appVer: APP_VER,
     layout: state.layout, theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
     custom: histClone(state.custom), font: histClone(state.font || { fs: 100 }), free: histClone(state.free),
     layouts: pages, p5: state.p5
@@ -3526,6 +3709,7 @@ function histApply(entry, dirLabel, dir, curSel, curCaret) {
   }
   try { save(true); } catch (e) {}
   histUpdateUI();
+  try { archiveSyncUI(); } catch (e) {}
   if (dirLabel) toast(dirLabel + ' — ' + (entry.label || '편집'), { ms: 1500 });
 }
 function undo() {
@@ -3693,16 +3877,23 @@ function exportJSON() {
 function importJSON(file) {
   var rd = new FileReader();
   rd.onload = function () {
-    try {
-      var obj = JSON.parse(String(rd.result));
-      histFlushBefore(null);
-      if (restoreFrom(obj) && obj.pages) {
-        renderP5Dup(); save(true);
-        histPush('불러오기');
-        toast('불러왔습니다 — ' + (obj.savedAt ? obj.savedAt.slice(0, 16).replace('T', ' ') : '편집본'));
-      }
-      else toast('이 파일은 주보 편집 저장 파일이 아닙니다');
-    } catch (e) { toast('JSON 파일을 읽지 못했습니다'); }
+    var obj = null;
+    try { obj = JSON.parse(String(rd.result)); } catch (e) { obj = null; }
+    /* v4.1: 파일을 검증한 뒤에 상태를 바꿋다 — 잘못된 JSON·보관함 파일을 넣었을 때
+       지금 편집 중인 주보가 끄볼리지 않도록. (보관함 파일은 [📂 보관함 JSON 불러오기]로 넣는다) */
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj) || obj.snap || Array.isArray(obj.items) || (!obj.layouts && !obj.pages && !obj.p5)) {
+      toast('이 파일은 주보 편집 저장 파일이 아닙니다');
+      return;
+    }
+    histFlushBefore(null);
+    var res = restoreFrom(obj);
+    if (res) {
+      renderP5Dup(); save(true);
+      histPush('불러오기');
+      archiveSyncUI();
+      toast('불러왔습니다 — ' + (obj.savedAt ? String(obj.savedAt).slice(0, 16).replace('T', ' ') : '편집본'));
+    }
+    else toast('이 파일은 주보 편집 저장 파일이 아닙니다');
   };
   rd.readAsText(file, 'utf-8');
 }
@@ -5374,6 +5565,8 @@ function nextWeekPlus7() {
   var plan = nextWeekPlan();
   if (!plan) { toast('주보에서 「2027년 1월 3일」 같은 날짜를 찾지 못해 다음 주로 넘기지 못했습니다'); return null; }
   histFlushBefore(null);
+  /* v4.1: 🗓️ 다음 주(+7일)로 넘기기 직전 — 지금(이번 주) 주보를 보관함에 먼저 자동 스냅샷 저장 */
+  var archived = archiveAuto('next', true);
   var wasMasked = !!state.mask;
   if (wasMasked) applyMask(false);
   var counter = { dates: 0, issues: 0, months: 0 };
@@ -5403,10 +5596,11 @@ function nextWeekPlus7() {
   renderP5Dup();
   scheduleSave(); scheduleOverflow();
   histPush('다음 주(+7일)');
+  archiveSyncUI();
   var niceDate = plan.nu.y + '년 ' + plan.nu.mo + '월 ' + plan.nu.d + '일';
-  var msg = '다음 주로 올렸습니다 — ' + niceDate + (plan.issue ? ' · 제' + plan.newVol + '권 ' + plan.newNo + '호' : '') + ' (날짜 ' + counter.dates + '곳' + (plan.issue ? ' · 호수 ' + counter.issues + '곳' : '') + ') · Ctrl+Z 되돌리기';
-  toast(msg, { ms: 4200 });
-  return { plan: plan, counter: counter, dateText: niceDate, issueText: plan.issue ? ('제' + plan.newVol + '권 ' + plan.newNo + '호') : '' };
+  var msg = '다음 주로 올렸습니다 — ' + niceDate + (plan.issue ? ' · 제' + plan.newVol + '권 ' + plan.newNo + '호' : '') + ' (날짜 ' + counter.dates + '곳' + (plan.issue ? ' · 호수 ' + counter.issues + '곳' : '') + ')' + (archived ? ' · 이번 주보는 보관함에 자동 보관' : '') + ' · Ctrl+Z 되돌리기';
+  toast(msg, { ms: 4600 });
+  return { plan: plan, counter: counter, dateText: niceDate, issueText: plan.issue ? ('제' + plan.newVol + '권 ' + plan.newNo + '호') : '', archived: archived ? archived.id : '' };
 }
 
 /* ── 8) 💻 바탕화면 앱(PWA) 설치 · 📥 오프라인 앱(.html) 내려받기 ────────
@@ -5456,7 +5650,8 @@ function installApp() {
       return 'error';
     }
   }
-  toast('지금 브라우저에서는 자동 설치 창이 없습니다. Chrome·Edge 주소창 오른쪽의 설치 아이콘(모니터↓) 또는 메뉴(⋮) → 「앱으로 설치」를 누르면 바탕화면에 깔립니다. 파일을 바로 연 경우에는 설치 대신 [📥 오프라인 앱(.html) 받기]를 쓰세요.', { ms: 6800 });
+  /* v4.1: 자동 설치 창이 없으면 따라 하기 쉬운 3단계 설치 안내 모달을 띄운다 */
+  showInstallGuide(true);
   return 'guide';
 }
 function initPWA() {
@@ -5471,19 +5666,14 @@ function initPWA() {
   window.addEventListener('appinstalled', function () {
     deferredInstallPrompt = null; pwaState.canInstall = false; pwaState.installed = true;
     updateInstallButton();
-    toast('바탕화면 앱으로 설치했습니다 — 이제 바탕화면의 「주보 스튜디오」 아이콘을 두 번 눌러 바로 열 수 있어요', { ms: 5200 });
+    showInstallGuide(false);
+    toast('바탕화면 앱으로 설치했습니다 — 이제 바탕화면의 「따뜻한 주보함」 아이콘을 두 번 눌러 바로 열 수 있어요', { ms: 5200 });
   });
   var b = document.getElementById('btnInstall');
   if (b) b.addEventListener('click', function () { installApp(); });
-  /* 서비스워커 등록 — https(또는 localhost)에서만. 오프라인 파일(file://)에서는 건너뛴다 */
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    try {
-      navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
-        pwaState.sw = 'registered';
-        window.__juboSW = reg;
-      }).catch(function (err) { pwaState.sw = 'error: ' + ((err && err.message) || err); });
-    } catch (e) { pwaState.sw = 'error'; }
-  }
+  /* v4.1: 서비스워커 등록 + 자동 업데이트 확인(시작·30분·포커스) — https 또는 localhost 에서만.
+     오프라인 파일(file://)에서는 등록하지 않는다 (콘솔 오류 없음) */
+  initUpdateChecks();
 }
 /* 경로 문자열을 조각으로 이어 붙인다 — 내려받은 HTML 안에서 경로가 data URI 로 치환될 때 이 코드는 건드리지 않기 위함 */
 var ASSET_DIR = 'assets/';
@@ -5576,7 +5766,7 @@ function buildOfflineHTML() {
   var alreadyInline = /^data:/i.test((document.querySelector('#stage img.art') || {}).src || '');
   var boot = snapshot();
   delete boot.pages;
-  boot.appVer = '4.0';
+  boot.appVer = APP_VER;
   boot.id = 'off-' + Date.now() + '-' + Math.floor(Math.random() * 1e9).toString(36);
   var clone = document.documentElement.cloneNode(true);
   /* 1) 마스킹 중이어도 파일에는 실명을 담는다 (화면에서 * 로 가린 이름은 _realHTML 로 복원) */
@@ -5593,6 +5783,16 @@ function buildOfflineHTML() {
   var cbody = clone.querySelector('body');
   if (cbody) { cbody.dataset.free = '0'; cbody.className = cbody.className.replace(/\s*(col-hover|col-dragging|free-dragging|sb-dragging|zoom-wide)\b/g, '').trim(); }
   var csel = clone.querySelector('#selbar'); if (csel) csel.setAttribute('hidden', '');
+  /* v4.1: 열려 있던 패널(글꼴·색상 / 찾기 / 보관함)과 설치 안내·업데이트 배너는 접은 상태로 담는다 */
+  ['#stylepanel', '#findpanel', '#archivepanel', '#installguide', '#updatebanner'].forEach(function (sel) {
+    var p = clone.querySelector(sel); if (p) p.setAttribute('hidden', '');
+  });
+  [['#btnStyle'], ['#btnFind'], ['#btnArchive']].forEach(function (a) {
+    var bb = clone.querySelector(a[0]); if (bb) { bb.setAttribute('aria-expanded', 'false'); bb.classList.remove('on'); }
+  });
+  var alist = clone.querySelector('#archiveList'); if (alist) alist.innerHTML = '';
+  var cgd = clone.querySelector('#colguide'); if (cgd) cgd.classList.remove('on');
+  if (cbody) { cbody.dataset.update = '0'; cbody.dataset.guide = '0'; }
   var ctoast = clone.querySelector('#toast'); if (ctoast) { ctoast.classList.remove('show'); ctoast.innerHTML = ''; }
   var oldBoot = clone.querySelector('#jubo-boot'); if (oldBoot && oldBoot.parentNode) oldBoot.parentNode.removeChild(oldBoot);
   var man = clone.querySelector('link[rel="manifest"]'); if (man && man.parentNode) man.parentNode.removeChild(man);
@@ -5640,13 +5840,611 @@ function exportOffline() {
   });
 }
 function saveWithGuide() {
+  /* v4.1: 💾 저장할 때도 현재 주보를 보관함에 자동 스냅샷 저장(같은 날짜·호수는 덮어씀) */
+  var arch = archiveAuto('save', true);
   var ok = save(true);
   if (ok) {
-    toast('작업 내용이 브라우저에 저장됐어요. 컴퓨터 파일로 받으시려면 [📥 오프라인 앱(.html) 받기] 또는 Ctrl+Shift+S를 누르세요.', { ms: 5600 });
+    toast('작업 내용이 브라우저에 저장됐어요' + (arch ? ' · 지난 주보 보관함에도 자동 보관' : '') + '. 컴퓨터 파일로 받으시려면 [📥 오프라인 앱(.html) 받기] 또는 Ctrl+Shift+S를 누르세요.', { ms: 5600 });
   } else {
     toast('저장하지 못했습니다 — 저장 공간을 확인해 주세요', { ms: 3600 });
   }
   return ok;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v4.1 — 📚 지난 주보 보관함 (주별 자동 보관 · 원클릭 복원 · JSON 백업)
+   · localStorage 키 'warmjubo-archive-v1' — 버전이 올라가도 절대 지워지지 않는다.
+   · 같은 날짜·호수 스냅샷은 새 항목을 만들지 않고 같은 카드를 덮어쓴다(중복 폭증 방지).
+   · 최대 52주(1년) 보관. 저장 공간이 모자라면 가장 오래된 보관본부터 정리한다.
+   ══════════════════════════════════════════════════════════════════ */
+var ARCHIVE_KEY = 'warmjubo-archive-v1';
+var ARCHIVE_MAX = 52;
+var LAYOUT_LABELS = { bundang: '① 분당우리식', golden: '② 황금 조합', classic: '③ 기존 B+C' };
+var ARC_SRC_LABEL = {
+  manual: '직접 보관', save: '저장 때 자동 보관', print: '인쇄 때 자동 보관', next: '다음 주(+7일) 전 자동 보관',
+  prev: '지난 주보 열기 전 자동 보관', beforeOpen: '보관본 열기 전 자동 보관', import: 'JSON에서 불러옴'
+};
+var archive = { items: [], updatedAt: null };
+var archiveReady = false;
+
+function archiveLoad() {
+  if (archiveReady) return archive;
+  archiveReady = true;
+  var o = null;
+  try { o = JSON.parse(localStorage.getItem(ARCHIVE_KEY) || 'null'); } catch (e) { o = null; }
+  if (o && typeof o === 'object' && Array.isArray(o.items)) {
+    archive.items = o.items.filter(function (it) {
+      return it && typeof it === 'object' && it.snap && typeof it.snap === 'object' && (it.snap.layouts || it.snap.pages);
+    });
+    archive.updatedAt = o.updatedAt || null;
+  } else {
+    archive.items = [];
+  }
+  archive.items.forEach(function (it) {
+    if (!it.key) it.key = archiveKey({ date: it.date, issue: it.issue });
+    if (!it.id) it.id = archiveId(it.key);
+    if (!it.layoutName && it.layout) it.layoutName = LAYOUT_LABELS[it.layout] || '';
+  });
+  archiveSort(archive.items);
+  return archive;
+}
+function archiveKey(meta) {
+  var d = (meta && meta.date) || '', i = (meta && meta.issue) || '';
+  if (d || i) return (d || 'nodate') + '|' + (i || 'noissue');
+  return 'x|' + ((meta && meta.sermon) || '') + '|' + ((meta && meta.layout) || '');
+}
+function archiveId(key) {
+  var h = 5381, s = String(key || '');
+  for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return 'arc-' + h.toString(36);
+}
+function archiveSort(list) {
+  var arr = list || archive.items;
+  arr.sort(function (a, b) {
+    var da = a.date || '', db = b.date || '';
+    if (da !== db) { if (!da) return 1; if (!db) return -1; return da < db ? 1 : -1; }
+    var sa = a.savedAt || '', sb = b.savedAt || '';
+    return sa < sb ? 1 : (sa > sb ? -1 : 0);
+  });
+  return arr;
+}
+/* 보관용 스냅샷 — pages 는 layouts[layout] 과 같은 내용이라 중복을 덜어 내고, 오프라인 파일 id 도 뺀다 */
+function archiveSlim(snap) {
+  var s;
+  try { s = JSON.parse(JSON.stringify(snap || {})); } catch (e) { s = {}; }
+  delete s.pages;
+  delete s.bootId;
+  delete s.savedAt;
+  s.appVer = APP_VER;
+  if (!s.layouts || typeof s.layouts !== 'object') s.layouts = { bundang: {}, golden: {}, classic: {} };
+  if (!s.free) s.free = {};
+  return s;
+}
+function fmtSavedAt(iso) {
+  var d = new Date(iso);
+  if (!iso || isNaN(d.getTime())) return '';
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+/* 지금 편집 중인 주보의 날짜·호수·강론 제목·절기·레이아웃을 읽는다 */
+function bulletinMeta() {
+  var p1 = document.getElementById('p1');
+  var dtTxt = txtOf($('.dt', p1) ? $('.dt', p1).textContent : '');
+  var p1Txt = txtOf(p1 ? p1.textContent : '');
+  var m = dtTxt.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/) || p1Txt.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  var date = m ? (m[1] + '-' + pad2(+m[2]) + '-' + pad2(+m[3])) : '';
+  var im = dtTxt.match(/제\s*(\d+)\s*권\s*(\d+)\s*호/) || p1Txt.match(/제\s*(\d+)\s*권\s*(\d+)\s*호/);
+  if (!im) { var p5e = document.getElementById('p5'); if (p5e) im = txtOf(p5e.textContent).match(/제\s*(\d+)\s*권\s*(\d+)\s*호/); }
+  var issue = im ? ('제' + im[1] + '권 ' + im[2] + '호') : '';
+  var sermon = '';
+  var sEl = $('#p1 .sermon-title') || $('#p1 .orow.sermon-row .stitle') || $('#stage .sn-title');
+  if (sEl) sermon = txtOf(sEl.textContent);
+  if (!sermon) { var s2 = $('#p1 .orow.sermon2 .otxt.c1'); if (s2) sermon = txtOf(s2.textContent); }
+  sermon = sermon.replace(/^강론\s*/, '').replace(/[「」『』"]/g, '').trim();
+  if (sermon.length > 40) sermon = sermon.slice(0, 40) + '…';
+  var oEl = null;
+  if (state.mode === 'two') oEl = $('#p1 .pill.mode-two');
+  else oEl = $('#p1 .pill.mode-union');
+  if (!oEl) oEl = $('#p1 .pill');
+  var occasion = oEl ? txtOf(oEl.textContent) : '';
+  var meta = { date: date, issue: issue, sermon: sermon, occasion: occasion, layout: state.layout, layoutName: LAYOUT_LABELS[state.layout] || '' };
+  meta.key = archiveKey(meta);
+  return meta;
+}
+/* 보관함 목록을 localStorage 에 안전하게 쓴다 — 공간이 모자라면 보호 대상(방금 넣은 것)을 빼고 오래된 것부터 정리 */
+function archiveSaveList(items, protectId) {
+  var payload = { v: 1, app: 'warmjubo-archive', appVer: APP_VER, updatedAt: new Date().toISOString(), items: items.slice() };
+  var dropped = 0;
+  for (var guard = 0; guard < 140; guard++) {
+    try {
+      localStorage.setItem(ARCHIVE_KEY, JSON.stringify(payload));
+      return { ok: true, dropped: dropped, items: payload.items, updatedAt: payload.updatedAt };
+    } catch (e) {
+      var j = -1;
+      for (var i = payload.items.length - 1; i >= 0; i--) {
+        if (payload.items[i].id !== protectId) { j = i; break; }
+      }
+      if (j < 0) return { ok: false, dropped: dropped, error: e, items: payload.items };
+      payload.items.splice(j, 1); dropped++;
+    }
+  }
+  return { ok: false, dropped: dropped, items: payload.items };
+}
+function archivePut(snap, source, meta, silent) {
+  archiveLoad();
+  meta = meta || bulletinMeta();
+  var key = meta.key || archiveKey(meta);
+  var items = archive.items.slice(), existing = null;
+  for (var i = 0; i < items.length; i++) if (items[i].key === key) { existing = items[i]; items.splice(i, 1); break; }
+  var id = existing ? existing.id : archiveId(key);
+  if (!existing) { var n = 1; while (items.some(function (x) { return x.id === id; })) { id = archiveId(key + '#' + (n++)); } }
+  var lay = meta.layout || state.layout;
+  var entry = {
+    id: id, key: key,
+    date: meta.date || '', issue: meta.issue || '', sermon: meta.sermon || '', occasion: meta.occasion || '',
+    layout: lay, layoutName: LAYOUT_LABELS[lay] || '',
+    savedAt: new Date().toISOString(), source: source || 'manual', snap: archiveSlim(snap || snapshot())
+  };
+  items.unshift(entry);
+  archiveSort(items);
+  while (items.length > ARCHIVE_MAX) items.pop();
+  var res = archiveSaveList(items, entry.id);
+  if (!res.ok) {
+    if (!silent) toast('보관함 저장 공간이 부족해 이 주보를 보관하지 못했습니다 — 보관함에서 오래된 주보를 지우거나 [⬇ 보관함 전체 JSON 내보내기]로 백업해 두세요', { ms: 5600 });
+    return null;
+  }
+  archive.items = res.items;
+  archive.updatedAt = res.updatedAt;
+  archiveSyncUI();
+  if (res.dropped > 0 && !silent) toast('보관함 저장 공간을 지키기 위해 가장 오래된 보관본 ' + res.dropped + '주를 정리했습니다 (최근 ' + archive.items.length + '주 보관 중)', { ms: 4600 });
+  return entry;
+}
+function archiveAuto(source, silent) {
+  try { return archivePut(snapshot(), source, null, silent); } catch (e) { return null; }
+}
+function isArchiveOpen() { var p = document.getElementById('archivepanel'); return !!p && !p.hasAttribute('hidden'); }
+/* ◀ 지난 주보 — 지금 편집 중인 주보를 뺀 나머지 중에서 바로 전 주(더 이른 날짜)를 고른다 */
+function archivePrevCandidate() {
+  archiveLoad();
+  var cur = bulletinMeta();
+  var pool = archive.items.filter(function (it) { return it.key !== cur.key; });
+  if (!pool.length) return null;
+  if (cur.date) {
+    var earlier = pool.filter(function (it) { return it.date && it.date < cur.date; });
+    if (earlier.length) {
+      earlier.sort(function (a, b) { if (a.date !== b.date) return a.date < b.date ? 1 : -1; return (a.savedAt || '') < (b.savedAt || '') ? 1 : -1; });
+      return earlier[0];
+    }
+  }
+  var bySaved = pool.slice().sort(function (a, b) { return (a.savedAt || '') < (b.savedAt || '') ? 1 : -1; });
+  return bySaved[0];
+}
+function archiveFind(id) {
+  archiveLoad();
+  for (var i = 0; i < archive.items.length; i++) if (archive.items[i].id === id) return archive.items[i];
+  return null;
+}
+function archiveSyncUI() {
+  archiveLoad();
+  var n = archive.items.length;
+  var c = document.getElementById('archiveCount');
+  if (c) { c.textContent = String(n); c.classList.toggle('zero', n === 0); }
+  var tot = document.getElementById('archiveTotal');
+  if (tot) tot.textContent = n + '주 보관 중';
+  var b = document.getElementById('btnPrevJubo');
+  if (b) {
+    var cand = archivePrevCandidate();
+    b.disabled = !cand;
+    b.setAttribute('aria-disabled', cand ? 'false' : 'true');
+    var curD = bulletinMeta().date;
+    b.title = cand ? ((cand.date && curD && cand.date < curD ? '지난 주보 열기 — ' : '보관함의 다른 주보 열기 — ') + (cand.date || '날짜 없음') + (cand.issue ? ' · ' + cand.issue : '') + ' · Ctrl+Z로 되돌리기')
+      : '지난 주보 — 보관함에 이전 주보가 있으면 열 수 있습니다 (저장·인쇄·다음 주 때 자동 보관) · Ctrl+Z로 되돌리기';
+    b.dataset.arcId = cand ? cand.id : '';
+  }
+}
+function archiveRenderPanel() {
+  archiveLoad();
+  archiveSyncUI();
+  var list = document.getElementById('archiveList');
+  if (!list) return;
+  if (!archive.items.length) {
+    list.innerHTML = '<div class="arc-empty">아직 보관된 주보가 없습니다 — 위의 <b>＋ 현재 주보 보관</b>을 누르거나, 💾 저장 · 🖨 인쇄 · 🗓️ 다음 주(+7일) 때 자동으로 보관됩니다.</div>';
+    return;
+  }
+  var curKey = bulletinMeta().key;
+  list.innerHTML = archive.items.map(function (it) {
+    var isCur = it.key === curKey;
+    var l1 = '<strong class="arc-date">' + esc(it.date || '날짜 없음') + '</strong>' +
+      (it.issue ? '<span class="arc-issue">' + esc(it.issue) + '</span>' : '') +
+      '<span class="arc-layout">' + esc(it.layoutName || LAYOUT_LABELS[it.layout] || it.layout || '') + '</span>' +
+      (isCur ? '<span class="arc-now">● 지금 편집 중</span>' : '');
+    var l2 = (it.sermon ? '강론 「' + esc(it.sermon) + '」' : '강론 제목 없음') + (it.occasion ? ' · ' + esc(it.occasion) : '');
+    var l3 = '저장 ' + esc(fmtSavedAt(it.savedAt)) + ' · ' + esc(ARC_SRC_LABEL[it.source] || '보관');
+    return '<article class="arc-card' + (isCur ? ' arc-cur' : '') + '" data-arc-id="' + esc(it.id) + '" role="listitem">' +
+      '<div class="arc-main"><div class="arc-l1">' + l1 + '</div><div class="arc-l2">' + l2 + '</div><div class="arc-l3">' + l3 + '</div></div>' +
+      '<div class="arc-acts">' +
+        '<button type="button" class="btn small primary" data-arc-act="open" title="이 보관본을 지금 편집 화면으로 엽니다 — 지금 주보는 Ctrl+Z로 되돌릴 수 있어요">열기(복원)</button>' +
+        '<button type="button" class="btn small" data-arc-act="json" title="이 보관본을 .json 파일로 내려받습니다">JSON 받기</button>' +
+        '<button type="button" class="btn small arc-del" data-arc-act="del" title="이 보관본을 보관함에서 삭제합니다">삭제</button>' +
+      '</div></article>';
+  }).join('');
+}
+function openArchivePanel(open) {
+  var p = document.getElementById('archivepanel'), b = document.getElementById('btnArchive');
+  if (!p) return;
+  if (open == null) open = p.hasAttribute('hidden');
+  if (open) { p.removeAttribute('hidden'); archiveRenderPanel(); }
+  else p.setAttribute('hidden', '');
+  if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.classList.toggle('on', open); }
+  fitScale();
+  return open;
+}
+function archiveManual() {
+  var e = archivePut(snapshot(), 'manual');
+  if (e) {
+    toast('현재 주보를 보관함에 보관했습니다 — ' + (e.date || '날짜 없음') + (e.issue ? ' · ' + e.issue : '') + (e.sermon ? ' · 「' + e.sermon + '」' : '') + ' (모두 ' + archive.items.length + '주)', { ms: 3800 });
+    if (isArchiveOpen()) archiveRenderPanel();
+  }
+  return e;
+}
+/* 보관본을 지금 편집 화면으로 연다 — 지금 편집 중인 주보는 먼저 보관하고 히스토리에도 남기므로 Ctrl+Z로 그대로 되돌릴 수 있다 */
+function archiveRestore(entry, via) {
+  archiveLoad();
+  if (!entry || !entry.snap) return false;
+  histFlushBefore(null);
+  var curMeta = bulletinMeta();
+  if (entry.key !== curMeta.key) archivePut(snapshot(), via === 'prev' ? 'prev' : 'beforeOpen', curMeta, true);
+  /* 지금 상태가 이미 기록의 맨 위에 있으면 새 기록을 만들지 않는다(라벨 훼손 방지) */
+  try {
+    var curSnap = histCapture();
+    if (!hist[histPos] || !histSameSnap(hist[histPos].snap, curSnap)) histPush('보관 전');
+  } catch (e0) { histPush('보관 전'); }
+  var okr = false;
+  try { okr = !!restoreFrom(entry.snap); } catch (e) { okr = false; }
+  if (!okr) { toast('보관본을 여는 데 문제가 있어 열지 못했습니다'); return false; }
+  renderP5Dup();
+  fitScale(); checkOverflow(); scheduleOverflow();
+  save(true);
+  histPush(via === 'prev' ? '지난 주보 열기' : '보관함 복원');
+  archiveSyncUI();
+  if (isArchiveOpen()) archiveRenderPanel();
+  toast((via === 'prev' ? '지난 주보를 열었습니다 — ' : '보관함에서 열었습니다 — ') + (entry.date || '날짜 없음') + (entry.issue ? ' · ' + entry.issue : '') + (entry.sermon ? ' · 「' + entry.sermon + '」' : '') + ' · Ctrl+Z로 되돌리기', { ms: 4400 });
+  return true;
+}
+function archiveDownloadEntry(entry) {
+  if (!entry || !entry.snap) return null;
+  var fn = '따뜻한주보-' + (entry.date || '날짜없음') + (entry.issue ? '-' + entry.issue.replace(/\s+/g, '') : '') + '.json';
+  var snap = histClone(entry.snap);
+  snap.savedAt = entry.savedAt || new Date().toISOString();
+  snap.appVer = APP_VER;
+  downloadBlob(JSON.stringify(snap, null, 1), fn, 'application/json;charset=utf-8');
+  toast('보관본을 JSON 파일로 받았습니다 — ' + fn, { ms: 3200 });
+  return fn;
+}
+function archiveExportAll() {
+  archiveLoad();
+  var now = new Date();
+  var fn = '따뜻한주보-보관함-' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + '.json';
+  var out = { v: 1, app: 'warmjubo-archive', appVer: APP_VER, exportedAt: now.toISOString(), count: archive.items.length, items: archive.items };
+  downloadBlob(JSON.stringify(out), fn, 'application/json;charset=utf-8');
+  if (archive.items.length) toast('보관함 ' + archive.items.length + '주를 파일 하나로 내보냈습니다 — PC를 옮겨도 [📂 보관함 JSON 불러오기]로 그대로 복원됩니다', { ms: 4200 });
+  else toast('보관함이 비어 있어요 — 먼저 [＋ 현재 주보 보관]을 눌러 주세요', { ms: 3000 });
+  return fn;
+}
+/* HTML 문자열에서 class 토큰이 정확히 cls 인 첫 요소의 글자만 꺼낸다 (sn-title-row 같은 비슷한 이름은 제외) */
+function extractClassText(html, cls) {
+  var re = /class="([^"]*)"[^>]*>([\s\S]*?)<\//g, m;
+  while ((m = re.exec(html))) {
+    if (m[1].split(/\s+/).indexOf(cls) >= 0) return txtOf(m[2].replace(/<[^>]+>/g, ' '));
+  }
+  return '';
+}
+/* 스냅샷(HTML) 하나에서 날짜·호수·강론 제목 읽기 — 단일 보관본 JSON을 보관함에 넣을 때 사용 */
+function metaFromSnap(snap) {
+  var lay = snap.layout && LAYOUTS.indexOf(snap.layout) >= 0 ? snap.layout : 'bundang';
+  var parts = [];
+  if (snap.layouts && snap.layouts[lay]) {
+    LAYOUT_PAGES.forEach(function (id) { if (snap.layouts[lay][id]) parts.push(snap.layouts[lay][id]); });
+  } else if (snap.pages) {
+    LAYOUT_PAGES.forEach(function (id) { if (snap.pages[id]) parts.push(snap.pages[id]); });
+  }
+  var html = parts.join(' ') + ' ' + (snap.p5 || '');
+  var plain = html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  var m = plain.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  var date = m ? (m[1] + '-' + pad2(+m[2]) + '-' + pad2(+m[3])) : '';
+  var im = plain.match(/제\s*(\d+)\s*권\s*(\d+)\s*호/);
+  var issue = im ? ('제' + im[1] + '권 ' + im[2] + '호') : '';
+  var sm = extractClassText(html, 'sermon-title') || extractClassText(html, 'sn-title') || extractClassText(html, 'stitle');
+  var sermon = sm.replace(/^강론\s*/, '').replace(/[「」『』"]/g, '').trim();
+  if (sermon.length > 40) sermon = sermon.slice(0, 40) + '…';
+  return { date: date, issue: issue, sermon: sermon, layout: lay };
+}
+function archiveImportFile(file) {
+  if (!file) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    var obj = null;
+    try { obj = JSON.parse(String(rd.result)); } catch (e) { obj = null; }
+    if (!obj || typeof obj !== 'object') { toast('보관함 JSON 파일을 읽지 못했습니다'); return; }
+    archiveLoad();
+    var incoming = [];
+    if (Array.isArray(obj.items)) {
+      obj.items.forEach(function (it) {
+        if (it && typeof it === 'object' && it.snap && typeof it.snap === 'object' && (it.snap.layouts || it.snap.pages)) incoming.push(it);
+      });
+    } else if (obj.layouts || obj.pages) {
+      /* 카드의 [JSON 받기] · [💾 작업 저장(.json)] 처럼 한 주보만 담긴 파일도 보관함에 넣을 수 있다 */
+      var one = archiveSlim(obj);
+      var mt = metaFromSnap(one);
+      incoming.push({ date: mt.date, issue: mt.issue, sermon: mt.sermon, layout: mt.layout, savedAt: new Date().toISOString(), source: 'import', snap: one });
+    }
+    if (!incoming.length) { toast('이 파일에는 보관함에 넣을 주보가 없습니다'); return; }
+    var items = archive.items.slice(), added = 0, updated = 0;
+    incoming.forEach(function (it) {
+      var snap = archiveSlim(it.snap);
+      var lay = (it.layout && LAYOUTS.indexOf(it.layout) >= 0) ? it.layout : (snap.layout && LAYOUTS.indexOf(snap.layout) >= 0 ? snap.layout : 'bundang');
+      var meta = (it.date || it.issue) ? { date: it.date || '', issue: it.issue || '', sermon: it.sermon || '' } : metaFromSnap(snap);
+      var key = archiveKey(meta);
+      var entry = {
+        id: archiveId(key), key: key, date: meta.date || '', issue: meta.issue || '',
+        sermon: (it.sermon || meta.sermon || ''), occasion: it.occasion || '',
+        layout: lay, layoutName: LAYOUT_LABELS[lay] || '',
+        savedAt: it.savedAt || new Date().toISOString(), source: 'import', snap: snap
+      };
+      var ix = -1;
+      for (var i = 0; i < items.length; i++) if (items[i].key === key) { ix = i; break; }
+      if (ix >= 0) {
+        if ((entry.savedAt || '') >= (items[ix].savedAt || '')) { entry.id = items[ix].id; items[ix] = entry; updated++; }
+      } else {
+        var id = archiveId(key), n = 1;
+        while (items.some(function (x) { return x.id === id; })) { id = archiveId(key + '#' + (n++)); }
+        entry.id = id; items.push(entry); added++;
+      }
+    });
+    archiveSort(items);
+    while (items.length > ARCHIVE_MAX) items.pop();
+    var res = archiveSaveList(items, null);
+    if (!res.ok) { toast('보관함 저장 공간이 부족해 불러오지 못했습니다'); return; }
+    archive.items = res.items; archive.updatedAt = res.updatedAt;
+    archiveSyncUI(); if (isArchiveOpen()) archiveRenderPanel();
+    toast('보관함 JSON을 불러왔습니다 — 새로 ' + added + '주 · 갱신 ' + updated + '주 (모두 ' + archive.items.length + '주 보관 중)' + (res.dropped ? ' · 용량 때문에 오래된 ' + res.dropped + '주 정리' : ''), { ms: 4800 });
+  };
+  rd.readAsText(file, 'utf-8');
+}
+function archiveDelete(entry) {
+  if (!entry) return false;
+  var lab = (entry.date || '날짜 없음') + (entry.issue ? ' · ' + entry.issue : '');
+  var ok = true;
+  try { ok = window.confirm('보관함에서 「' + lab + '」 보관본을 삭제할까요?\n삭제한 보관본은 되돌릴 수 없습니다. (지금 편집 중인 주보는 그대로 남습니다)'); } catch (e) { ok = true; }
+  if (!ok) return false;
+  archiveLoad();
+  var items = archive.items.filter(function (x) { return x.id !== entry.id; });
+  var res = archiveSaveList(items, null);
+  if (!res.ok) { toast('보관본을 삭제하지 못했습니다'); return false; }
+  archive.items = res.items; archive.updatedAt = res.updatedAt;
+  archiveSyncUI(); if (isArchiveOpen()) archiveRenderPanel();
+  toast('보관함에서 「' + lab + '」 보관본을 삭제했습니다 (모두 ' + archive.items.length + '주)', { ms: 3000 });
+  return true;
+}
+function initArchive() {
+  archiveLoad();
+  archiveSyncUI();
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v4.1 — 🔄 자동 업데이트 (서비스워커 waiting 감지 → 배너 → 지금 업데이트)
+   · 앱 시작 + 30분마다 + 창 포커스(visibilitychange) 때 registration.update()
+   · 새 서비스워커가 waiting 이면 배너 표시 → [지금 업데이트] → SKIP_WAITING → 새로고침
+   · localStorage(warmjubo-studio-v1 · warmjubo-archive-v1)는 절대 지우지 않는다
+   ══════════════════════════════════════════════════════════════════ */
+var UPDATE_EVERY_MS = 30 * 60 * 1000;
+var SW_UPDATE = { reg: null, waiting: null, checking: false, lastCheck: 0, reloadPending: false, supported: false, timer: null };
+function swAllowed() {
+  return ('serviceWorker' in navigator) && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '[::1]');
+}
+function isUpdateBannerShown() {
+  var b = document.getElementById('updatebanner');
+  return !!b && !b.hasAttribute('hidden');
+}
+function showUpdateBanner() {
+  var b = document.getElementById('updatebanner');
+  if (!b) return false;
+  b.removeAttribute('hidden');
+  body.dataset.update = '1';
+  return true;
+}
+function hideUpdateBanner() {
+  var b = document.getElementById('updatebanner');
+  if (b) b.setAttribute('hidden', '');
+  body.dataset.update = '0';
+}
+function markWaiting(w) {
+  if (!w) return;
+  SW_UPDATE.waiting = w;
+  showUpdateBanner();
+}
+function initServiceWorker() {
+  SW_UPDATE.supported = swAllowed();
+  if (!SW_UPDATE.supported) return;
+  try {
+    navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
+      pwaState.sw = 'registered';
+      window.__juboSW = reg;
+      SW_UPDATE.reg = reg;
+      if (reg.waiting && navigator.serviceWorker.controller) markWaiting(reg.waiting);
+      reg.addEventListener('updatefound', function () {
+        var nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', function () {
+          if (nw.state === 'installed') {
+            /* 이미 화면을 제어하는 옛 서비스워커가 있을 때만 = 새 버전이 준비된 것 */
+            if (navigator.serviceWorker.controller) markWaiting(nw);
+          }
+        });
+      });
+      if (!SW_UPDATE._ccBound) {
+        SW_UPDATE._ccBound = true;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (SW_UPDATE.reloadPending) { SW_UPDATE.reloadPending = false; try { location.reload(); } catch (e) {} }
+        });
+      }
+      /* 앱 시작 시 + 30분마다 + 창 포커스 시 최신 버전 확인 */
+      setTimeout(function () { checkForUpdate(false); }, 2500);
+      if (SW_UPDATE.timer) clearInterval(SW_UPDATE.timer);
+      SW_UPDATE.timer = setInterval(function () { checkForUpdate(false); }, UPDATE_EVERY_MS);
+    }).catch(function (err) { pwaState.sw = 'error: ' + ((err && err.message) || err); });
+  } catch (e) { pwaState.sw = 'error'; }
+}
+function checkForUpdate(manual) {
+  var now = Date.now();
+  if (!manual && now - SW_UPDATE.lastCheck < 60000) return Promise.resolve({ ok: false, skipped: true });
+  SW_UPDATE.lastCheck = now;
+  var reg = SW_UPDATE.reg || (window.__juboSW || null);
+  if (!reg) {
+    if (manual) {
+      if (!SW_UPDATE.supported) toast('이 오프라인 파일에서는 자동 업데이트 확인을 쓸 수 없습니다 — 최신 파일은 [📥 오프라인 앱(.html) 받기]로 다시 받아 주세요', { ms: 5200 });
+      else toast('업데이트를 확인할 준비가 아직 안 됐습니다 — 잠시 후 다시 눌러 주세요', { ms: 3200 });
+    }
+    return Promise.resolve({ ok: false, reason: 'no-reg' });
+  }
+  if (SW_UPDATE.checking) {
+    /* 이미 확인 중 — 자동 확인이면 그냥 건너봐고, 수동 클릭([버전 v4.1 · 최신 확인])이면
+       진행 중인 확인이 끝난 뒤 새로 한 번 더 확인해 결과를 알려 준다 (버튼이 묻히지 않게) */
+    if (!manual) return Promise.resolve({ ok: false, reason: 'busy' });
+    var prev = SW_UPDATE.promise || Promise.resolve();
+    return prev.then(function () { return checkForUpdate(true); }, function () { return checkForUpdate(true); });
+  }
+  SW_UPDATE.checking = true;
+  var bVer = document.getElementById('btnVersion');
+  if (bVer) bVer.classList.add('checking');
+  if (manual) toast('최신 버전을 확인하는 중…', { ms: 1400 });
+  var p = reg.update().then(function () {
+    return new Promise(function (res) { setTimeout(res, 900); });   /* 새 워커가 installed(waiting) 가 될 때까지 잠깐 */
+  }).then(function () {
+    SW_UPDATE.checking = false; SW_UPDATE.promise = null;
+    if (bVer) bVer.classList.remove('checking');
+    var w = reg.waiting || SW_UPDATE.waiting;
+    if (w) {
+      markWaiting(w);
+      if (manual) toast('새 버전이 준비됐어요 — 위의 [지금 업데이트]를 눌러 주세요 (저장된 주보는 그대로)', { ms: 4200 });
+      return { ok: true, update: true };
+    }
+    if (manual) toast('지금 최신 버전(v' + APP_VER + ')입니다', { ms: 2600 });
+    return { ok: true, update: false };
+  }).catch(function (err) {
+    SW_UPDATE.checking = false; SW_UPDATE.promise = null;
+    if (bVer) bVer.classList.remove('checking');
+    if (manual) toast('업데이트를 확인하지 못했습니다 — 인터넷 연결을 확인해 주세요', { ms: 3600 });
+    return { ok: false, error: String((err && err.message) || err) };
+  });
+  SW_UPDATE.promise = p;
+  return p;
+}
+function applyUpdateNow() {
+  var reg = SW_UPDATE.reg || window.__juboSW || null;
+  var w = SW_UPDATE.waiting || (reg && reg.waiting) || null;
+  SW_UPDATE.reloadPending = true;
+  var sent = false;
+  try { if (w && w.postMessage) { w.postMessage({ type: 'SKIP_WAITING' }); sent = true; } } catch (e) { sent = false; }
+  /* 새 서비스워커가 활성화되면 controllerchange 가 새로고침을 부른다 — 그 신호가 없으면 잠시 뒤 직접 새로고침 */
+  setTimeout(function () {
+    if (!SW_UPDATE.reloadPending) return;
+    SW_UPDATE.reloadPending = false;
+    try { location.reload(); } catch (e) {}
+  }, sent ? 3500 : 250);
+  return sent;
+}
+function initUpdateChecks() {
+  /* 창 포커스(visibilitychange) 시 최신 확인 — 60초 안의 중복 호출은 checkForUpdate 가 걸러 낸다 */
+  if (!SW_UPDATE._visBound) {
+    SW_UPDATE._visBound = true;
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') checkForUpdate(false);
+    });
+    window.addEventListener('focus', function () { checkForUpdate(false); });
+  }
+  initServiceWorker();
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v4.1 — 💻 바탕화면 설치 3단계 안내 모달
+   ══════════════════════════════════════════════════════════════════ */
+function installGuideOpen() { var g = document.getElementById('installguide'); return !!g && !g.hasAttribute('hidden'); }
+function showInstallGuide(on) {
+  var g = document.getElementById('installguide');
+  if (!g) return false;
+  var open = on !== false;
+  var note = document.getElementById('igNote');
+  if (note) {
+    note.innerHTML = (location.protocol === 'file:')
+      ? '지금은 <b>오프라인 앱(.html)</b> 파일로 열려 있어 브라우저 설치 창을 쓸 수 없습니다. 이 파일을 바탕화면에 두고 두 번 눌러 열면 설치한 앱과 똑같이 인터넷 없이 열립니다.'
+      : '그럴 때는 <b>오프라인 앱(.html)</b>을 내려받아 바탕화면에 저장한 뒤, 두 번 눌러 열면 됩니다 — 설치한 앱과 똑같이 인터넷 없이 열리고, 편집 내용도 그 파일에 저장됩니다.';
+  }
+  if (open) {
+    g.removeAttribute('hidden');
+    body.dataset.guide = '1';
+    var ok = document.getElementById('igOk');
+    if (ok) { try { ok.focus({ preventScroll: true }); } catch (e0) { try { ok.focus(); } catch (e1) {} } }
+  } else {
+    g.setAttribute('hidden', '');
+    body.dataset.guide = '0';
+  }
+  return open;
+}
+
+/* ── v4.1 연결 ── */
+function wireV41() {
+  var bArc = document.getElementById('btnArchive');
+  if (bArc) bArc.addEventListener('click', function () { openArchivePanel(); });
+  var bArcClose = document.getElementById('btnArchiveClose');
+  if (bArcClose) bArcClose.addEventListener('click', function () { openArchivePanel(false); });
+  var bNow = document.getElementById('btnArchiveNow');
+  if (bNow) bNow.addEventListener('click', function () { archiveManual(); });
+  var bExp = document.getElementById('btnArchiveExport');
+  if (bExp) bExp.addEventListener('click', function () { archiveExportAll(); });
+  var imp = document.getElementById('archiveImport');
+  if (imp) imp.addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (f) archiveImportFile(f);
+    e.target.value = '';
+  });
+  var list = document.getElementById('archiveList');
+  if (list) list.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-arc-act]') : null;
+    if (!btn) return;
+    var card = btn.closest('.arc-card');
+    var entry = archiveFind(card && card.getAttribute('data-arc-id'));
+    if (!entry) return;
+    var act = btn.getAttribute('data-arc-act');
+    if (act === 'open') archiveRestore(entry, 'panel');
+    else if (act === 'json') archiveDownloadEntry(entry);
+    else if (act === 'del') archiveDelete(entry);
+  });
+  var bPrev = document.getElementById('btnPrevJubo');
+  if (bPrev) bPrev.addEventListener('click', function () {
+    var cand = archivePrevCandidate();
+    if (!cand) { toast('보관함에 지난 주보가 없습니다'); return; }
+    archiveRestore(cand, 'prev');
+  });
+  var bVer = document.getElementById('btnVersion');
+  if (bVer) bVer.addEventListener('click', function () { checkForUpdate(true); });
+  var bUpNow = document.getElementById('btnUpdateNow');
+  if (bUpNow) bUpNow.addEventListener('click', function () { applyUpdateNow(); });
+  var bUpLater = document.getElementById('btnUpdateLater');
+  if (bUpLater) bUpLater.addEventListener('click', function () {
+    hideUpdateBanner();
+    toast('나중에 업데이트할 수 있어요 — [버전 v4.1 · 최신 확인]을 누르거나 다음에 열 때 다시 안내합니다', { ms: 3800 });
+  });
+  var ig = document.getElementById('installguide');
+  if (ig) ig.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-ig-close]') || t.closest('#btnInstallClose') || t.closest('#igOk')) showInstallGuide(false);
+  });
+  var igOff = document.getElementById('igOffline');
+  if (igOff) igOff.addEventListener('click', function () { showInstallGuide(false); exportOffline(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && installGuideOpen()) { showInstallGuide(false); }
+  });
 }
 
 /* ── v4 도구 연결 ── */
@@ -5848,7 +6646,11 @@ function wire() {
     e.target.value = '';
   });
   // 인쇄 / 한글
-  document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
+  document.getElementById('btnPrint').addEventListener('click', function () {
+    /* v4.1: 인쇄 / PDF 저장 직전에도 보관함에 자동 보관 */
+    archiveAuto('print', true);
+    window.print();
+  });
   document.getElementById('btnHwp').addEventListener('click', exportHangul);
   var bword = document.getElementById('btnWord');
   if (bword) bword.addEventListener('click', exportWord);
@@ -6021,7 +6823,9 @@ function init() {
   loadSelbarPos();
   wire();
   wireV4();
+  wireV41();
   load();
+  initArchive();
   decorateRows();
   watchP5();
   renderP5Dup();
@@ -6082,7 +6886,7 @@ function init() {
       return { left: Math.round(r.left), top: Math.round(r.top), right: Math.round(r.right), bottom: Math.round(r.bottom), w: +(r.width / sc).toFixed(1), h: +(r.height / sc).toFixed(1), sc: +sc.toFixed(4), inline: el.getAttribute('style') || '' };
     },
     // v3.2 되돌리기 / 다시 실행
-    version: '4.0', undo: undo, redo: redo, undoLast: undoLast, histFlush: histFlush,
+    version: APP_VER, undo: undo, redo: redo, undoLast: undoLast, histFlush: histFlush,
     histCommit: function (label) { histFlushBefore(null); return histPush(label || '편집'); },
     canUndo: function () { return histPos > 0; }, canRedo: function () { return histPos < hist.length - 1; },
     // v3.2 너비 맞춤 / 수동 배율
@@ -6101,6 +6905,32 @@ function init() {
       return { kind: sel.kind, count: sel.els.length, span: !!sel.span, host: sel.host ? (sel.host.id || sel.host.className) : '',
                badge: (document.getElementById('sbBadge') || {}).textContent || '', hidden: !!document.getElementById('selbar').hidden,
                sizePt: currentSizePt() };
+    },
+    // v4.1 — 📚 지난 주보 보관함 · 🔄 자동 업데이트 · 💻 설치 3단계 안내
+    archive: {
+      KEY: ARCHIVE_KEY, MAX: ARCHIVE_MAX,
+      list: function () { archiveLoad(); return archive.items.map(function (it) { return { id: it.id, key: it.key, date: it.date, issue: it.issue, sermon: it.sermon, occasion: it.occasion, layout: it.layout, layoutName: it.layoutName, savedAt: it.savedAt, source: it.source }; }); },
+      detail: function (id) { archiveLoad(); var e = archiveFind(id); return e ? histClone({ id: e.id, key: e.key, date: e.date, issue: e.issue, sermon: e.sermon, layout: e.layout, savedAt: e.savedAt, source: e.source, snap: e.snap }) : null; },
+      count: function () { archiveLoad(); return archive.items.length; },
+      meta: bulletinMeta, key: archiveKey,
+      put: function (source) { return archiveManual(); },
+      putFromSnap: function (snap, source, meta) { var e = archivePut(snap || snapshot(), source || 'manual', meta || null); if (isArchiveOpen()) archiveRenderPanel(); return e ? e.id : null; },
+      auto: archiveAuto, restore: archiveRestore, prev: archivePrevCandidate, remove: archiveDelete,
+      open: openArchivePanel, render: archiveRenderPanel, sync: archiveSyncUI,
+      exportAll: archiveExportAll, downloadEntry: function (id) { return archiveDownloadEntry(archiveFind(id)); },
+      importText: function (txt) { var f = new File([txt], 'archive.json', { type: 'application/json' }); archiveImportFile(f); },
+      rawSize: function () { try { return (localStorage.getItem(ARCHIVE_KEY) || '').length; } catch (e) { return -1; } },
+      load: archiveLoad
+    },
+    update: {
+      check: checkForUpdate, apply: applyUpdateNow, banner: isUpdateBannerShown, showBanner: showUpdateBanner, hideBanner: hideUpdateBanner,
+      state: function () { return { supported: SW_UPDATE.supported, hasReg: !!SW_UPDATE.reg, waiting: !!SW_UPDATE.waiting, checking: SW_UPDATE.checking, lastCheck: SW_UPDATE.lastCheck, reloadPending: SW_UPDATE.reloadPending, everyMs: UPDATE_EVERY_MS, sw: pwaState.sw }; },
+      resetThrottle: function () { SW_UPDATE.lastCheck = 0; },
+      setWaitingForTest: function (w) { markWaiting(w || { postMessage: function () {} }); }
+    },
+    install: {
+      guideOpen: installGuideOpen, showGuide: showInstallGuide,
+      steps: function () { return $$('#installguide .ig-steps li').map(function (li) { return txtOf(li.textContent); }); }
     }
   };
 }
