@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>따뜻한교회 주보 스튜디오 v3 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
-<meta name="description" content="따뜻한교회 주보 스튜디오 v3 — 분당우리식(울트라 클린)·황금 조합(수채화 배너+원형 번호+설교 노트)·기존 B+C 레이아웃 원클릭 전환. 절기 컬러 테마 4종, 1·2부/연합 예배 전환, 헌금 명단 * 마스킹, 개별 글씨 크기·서식 편집, 단어·이름 줄바꿈 유지(keep-all), A4 양면 인쇄·PDF, 한글 편집용 저장.">
+<title>따뜻한교회 주보 스튜디오 v3.1 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
+<meta name="description" content="따뜻한교회 주보 스튜디오 v3.1 — 분당우리식(울트라 클린)·황금 조합(수채화 배너+원형 번호+설교 노트)·기존 B+C 레이아웃 원클릭 전환. Enter키 줄바꿈, 별지 A4 양쪽 2장+가운데 절취선(✂), 절기 컬러 테마 4종, 1·2부/연합 예배 전환, 헌금 명단 * 마스킹, 개별 글씨 크기·서식 편집, 단어·이름 줄바꿈 유지(keep-all), A4 양면 인쇄·PDF, 한글 편집용 저장.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D34'/%3E%3Crect x='29' y='16' width='6' height='32' fill='%23C5A059'/%3E%3Crect x='19' y='25' width='26' height='6' fill='%23C5A059'/%3E%3C/svg%3E">
 <style>
@@ -175,12 +175,24 @@ body[data-view="spread"] #tabs{display:none;}
 body[data-view="edit"] .sheet{width:148.5mm;}
 body[data-view="edit"] .sheet:not(.active){display:none;}
 body[data-view="edit"] .page:not(.active){display:none;}
-body[data-view="edit"] .blank-half{display:none;}
-body[data-view="spread"] .blank-half{display:block;}
+body[data-view="edit"] .cut-line{display:none;}
 body[data-insert="0"] .sheet-c, body[data-insert="0"] .scaler-c{display:none !important;}
 
-.blank-half{width:148.5mm; height:210mm; background:repeating-linear-gradient(135deg,#FBFAF7 0 10px,#F4F1EA 10px 20px); display:flex; align-items:center; justify-content:center;}
-.blank-half span{font-size:9pt; color:#A79F8F; letter-spacing:.08em;}
+/* v3.1 — 별지(5면) A4 양쪽 2장: 왼쪽 원본(#p5) + 오른쪽 자동 복제(#p5dup) + 가운데 절취선(✂) */
+.p5-dup{pointer-events:none; user-select:none;}
+.p5-dup .ed:hover{background:transparent !important;}
+.p5-dup .addchip, .p5-dup .del{display:none !important;}
+.cut-line{
+  position:absolute; top:0; bottom:0; left:50%; width:0; z-index:6; pointer-events:none;
+  border-left:0.5pt dashed #B7B0A2;
+}
+.cut-line .scissors{
+  position:absolute; left:50%; transform:translateX(-50%); width:4.6mm; height:4.6mm; border-radius:50%;
+  background:#fff; color:#8E8779; text-align:center; font-size:7.2pt; line-height:4.6mm;
+  font-family:'Noto Sans KR','Noto Sans CJK KR','DejaVu Sans',sans-serif; box-shadow:0 0 0 0.35mm #fff;
+}
+.cut-line .sc-top{top:1.4mm;}
+.cut-line .sc-bot{bottom:1.4mm; transform:translateX(-50%) rotate(180deg);}
 
 /* ── 페이지(반접지 1면 = 148.5×210mm) ─────────────────────────────── */
 .page{
@@ -212,6 +224,8 @@ body[data-insert="0"] .sheet-c, body[data-insert="0"] .scaler-c{display:none !im
 
 /* 편집(공통) */
 .ed{outline:none; border-radius:1.2px; transition:background .1s;}
+/* v3.1: Enter로 줄바꿈(<br>)이 들어간 칸은 자동 줄바꿈도 자연스럽게 허용 */
+.ed:has(br){white-space:normal !important;}
 .ed:focus{outline:1.3px dashed var(--focus); outline-offset:1.6px; background:var(--focus-bg);}
 @media (hover:hover){
   .ed:hover{background:var(--focus-bg);}
@@ -460,6 +474,10 @@ body[data-mask="0"] .mask-note{display:none;}
 .addr-block .tel{font-size:calc(8.1pt * var(--u-fs)); color:var(--u-ink); line-height:1.4; white-space:nowrap;}
 .addr-block .denom2{font-size:calc(7.8pt * var(--u-fs)); color:var(--u-soft); line-height:1.4;}
 .addr-block .mapnote{font-size:calc(7.2pt * var(--u-fs)); color:var(--u-soft); line-height:1.42;}
+/* v3.1: ③ 기존 B+C 4면 — TEL/FAX 2줄 고정에 맞춰 간격을 살짝 조여 넘침 0 유지 */
+.page.p4:not(.v3) .pbody{gap:0.9mm;}
+.page.p4:not(.v3) .map-row{margin-top:0.4mm;}
+.page.p4:not(.v3) .addr-block{margin-top:0.4mm; gap:0.2mm;}
 
 /* ── 5면 별지 (v2 — 행간·패딩 여유) ───────────────────────────────── */
 .p5 .pbody{gap:1.7mm;}
@@ -543,11 +561,9 @@ body[data-mask="0"] .mask-note{display:none;}
   .sheet:last-child{break-after:auto; page-break-after:auto;}
   body[data-view="edit"] .sheet{width:297mm !important; display:flex !important;}
   body[data-view="edit"] .page{display:flex !important;}
-  body[data-view="edit"] .blank-half{display:block !important;}
+  body[data-view="edit"] .cut-line, .cut-line{display:block !important;}
   body[data-insert="0"] .sheet-c, body[data-insert="0"] .scaler-c{display:none !important;}
   .page{box-shadow:none !important;}
-  .blank-half{background:#fff !important;}
-  .blank-half span{display:none !important;}
   .page.is-over::after{display:none !important;}
   .ed:focus{outline:none !important; background:transparent !important;}
   .ed:hover{background:transparent !important;}
@@ -1005,7 +1021,7 @@ body[data-mask="0"] .mask-note{display:none;}
 </head>
 <body class="ui-on" data-layout="bundang" data-mode="union" data-mask="0" data-insert="1" data-view="edit" data-page="1">
 <header id="topbar" class="no-print">
-  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오 <em>v3</em></strong><span>분당우리식 · 황금 조합 · 기존 B+C — 레이아웃 원클릭 전환 · 2027-01-03 신년 감사 주일</span></div></div>
+  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오 <em>v3.1</em></strong><span>분당우리식 · 황금 조합 · 기존 B+C — 레이아웃 원클릭 전환 · Enter 줄바꿈 · 별지 A4 양쪽 2장(절취선) · 2027-01-03 신년 감사 주일</span></div></div>
   <span class="tb-hint" title="주보 위 아무 글자나 클릭하거나 드래그하면 그 곳만 바꾸는 서식 바가 뜹니다. 고친 내용은 이 브라우저에 자동 저장됩니다.">✎ 클릭·드래그 → 그곳만 서식</span>
   <div class="tb-group tb-layout"><span class="tb-lab">레이아웃</span><div class="seg seg-layout" id="layoutSeg"><button type="button" data-layout="bundang" aria-pressed="true" title="분당우리식 — 사이드바 + 점선 예배순서 · 울트라 클린">① 분당우리식</button><button type="button" data-layout="golden" aria-pressed="false" title="황금 조합 — 수채화 배너 + 원형 번호 소식 + 설교 노트">② 황금 조합</button><button type="button" data-layout="classic" aria-pressed="false" title="v2 기존 B+C 레이아웃 그대로">③ 기존 B+C</button></div></div>
   <div class="tb-group"><span class="tb-lab">절기 테마</span><div class="seg" id="themeSeg"><button type="button" data-theme="newyear" aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#1F3D34 0 58%,#C5A059 58% 100%)"></span>신년</button><button type="button" data-theme="warm" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#B4583B 0 58%,#C2913A 58% 100%)"></span>따뜻한 평상</button><button type="button" data-theme="clean" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#1B2A4A 0 58%,#7FA6C9 58% 100%)"></span>깔끔한 평상</button><button type="button" data-theme="festive" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#7A2438 0 58%,#C09A4F 58% 100%)"></span>성탄·부활</button></div></div>
@@ -1191,7 +1207,7 @@ body[data-mask="0"] .mask-note{display:none;}
         </div>
         <div class="addr-block">
           <div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 (양벌동 327-9)</div>
-          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533 · FAX 031-761-1530</div>
+          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533<br>FAX 031-761-1530</div>
         </div>
         <div class="qr-row"><div class="qr-wrap"><img class="qr" src="assets/qr.png" alt="따뜻한 말씀한끼 QR 코드"><div class="qr-cap ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼</div></div><div class="qr-help"><div class="qr-note ed" contenteditable="true" spellcheck="false">휴대폰 카메라로 비춰 주세요</div><div class="qr-note2 ed" contenteditable="true" spellcheck="false">성경통독 앱 · 따뜻한 말씀한끼</div></div></div>
       </aside>
@@ -1403,7 +1419,8 @@ body[data-mask="0"] .mask-note{display:none;}
   </div>
   <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호 · 별지</span><span class="pno ed" contenteditable="true" spellcheck="false">5</span></footer>
 </section>
-    <div class="blank-half"><span>별지 뒷면 · 여백</span></div>
+    <div class="cut-line" aria-hidden="true"><span class="scissors sc-top">✂</span><span class="scissors sc-bot">✂</span></div>
+    <section class="page left p5 p5-dup" id="p5dup" aria-hidden="true" data-dup="1"></section>
   </div></div>
 </main>
 <div id="selbar" class="no-print" role="toolbar" aria-label="선택한 곳 개별 서식" hidden>
@@ -1726,7 +1743,7 @@ body[data-mask="0"] .mask-note{display:none;}
         </div>
         <div class="addr-block">
           <div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 (양벌동 327-9)</div>
-          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533 · FAX 031-761-1530</div>
+          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533<br>FAX 031-761-1530</div>
         </div>
         <div class="qr-row"><div class="qr-wrap"><img class="qr" src="assets/qr.png" alt="따뜻한 말씀한끼 QR 코드"><div class="qr-cap ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼</div></div><div class="qr-help"><div class="qr-note ed" contenteditable="true" spellcheck="false">휴대폰 카메라로 비춰 주세요</div><div class="qr-note2 ed" contenteditable="true" spellcheck="false">성경통독 앱 · 따뜻한 말씀한끼</div></div></div>
       </aside>
@@ -2026,7 +2043,7 @@ body[data-mask="0"] .mask-note{display:none;}
         </div>
         <div class="addr-block">
           <div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 (양벌동 327-9)</div>
-          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533 · FAX 031-761-1530</div>
+          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533<br>FAX 031-761-1530</div>
         </div>
         <div class="qr-row"><div class="qr-wrap"><img class="qr" src="assets/qr.png" alt="따뜻한 말씀한끼 QR 코드"><div class="qr-cap ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼</div></div><div class="qr-help"><div class="qr-note ed" contenteditable="true" spellcheck="false">휴대폰 카메라로 비춰 주세요</div><div class="qr-note2 ed" contenteditable="true" spellcheck="false">성경통독 앱 · 따뜻한 말씀한끼</div></div></div>
       </aside>
@@ -2347,7 +2364,7 @@ body[data-mask="0"] .mask-note{display:none;}
         </div>
         <div class="addr-block">
           <div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 (양벌동 327-9)</div>
-          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533 · FAX 031-761-1530</div>
+          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533<br>FAX 031-761-1530</div>
           <div class="denom2 ed" contenteditable="true" spellcheck="false">대한예수교장로회 합동 · 성남노회</div>
           <div class="mapnote ed" contenteditable="true" spellcheck="false">①~⑧은 주변 지형지물이며, 약도는 실제 축척과 다릅니다.</div>
         </div>
@@ -2514,15 +2531,22 @@ function maskText(s) {
   });
 }
 function allTokens() { return $$('#stage .nm'); }
+function maskTextNodes(el) {
+  for (var c = el.firstChild; c; c = c.nextSibling) {
+    if (c.nodeType === 3) c.nodeValue = maskText(c.nodeValue);
+    else if (c.nodeType === 1 && c.tagName !== 'BR') maskTextNodes(c);
+  }
+}
 function applyMask(on) {
   allTokens().forEach(function (el) {
     if (on) {
-      if (el._real === undefined) el._real = el.textContent;
-      el.textContent = maskText(el._real);
+      if (!el.classList.contains('is-masked')) { el._real = el.textContent; el._realHTML = el.innerHTML; }
+      maskTextNodes(el);                            // 줄바꿈(<br>)은 그대로 두고 글자만 가운데 * 처리
       el.setAttribute('contenteditable', 'false');
       el.classList.add('is-masked');
     } else {
-      if (el._real !== undefined) el.textContent = el._real;
+      if (el._realHTML !== undefined) el.innerHTML = el._realHTML;
+      else if (el._real !== undefined) el.textContent = el._real;
       el.setAttribute('contenteditable', 'true');
       el.classList.remove('is-masked');
     }
@@ -2673,10 +2697,19 @@ function pageHTML(id) {
   var clone = pg.cloneNode(true);
   var live = $$('.nm', pg), cl = $$('.nm', clone);
   live.forEach(function (el, i) {
-    if (el._real !== undefined && cl[i]) cl[i].textContent = el._real;
+    if (el._realHTML !== undefined && cl[i]) cl[i].innerHTML = el._realHTML;
+    else if (el._real !== undefined && cl[i]) cl[i].textContent = el._real;
   });
   // 화면 전용 선택 표시(sel-target)는 저장하지 않는다
   $$('.sel-target', clone).forEach(function (e) { e.classList.remove('sel-target'); });
+  // v3.1: Enter 뒤 입력하지 않았을 때 남는 꼬리 <br>(자리표시용, 화면 변화 없음)은 정리해 저장
+  $$('.ed', clone).forEach(function (e) {
+    var last = e.lastChild;
+    while (last && last.nodeType === 1 && last.tagName === 'BR' && last.previousSibling &&
+           !(last.previousSibling.nodeType === 1 && last.previousSibling.tagName === 'BR')) {
+      e.removeChild(last); last = e.lastChild;
+    }
+  });
   return clone.innerHTML;
 }
 function domPages() {
@@ -2697,7 +2730,7 @@ function snapshotPages() { captureCurrent(); return domPages(); }
 function snapshot() {
   captureCurrent();
   return {
-    v: 1, ver: 3, savedAt: new Date().toISOString(), layout: state.layout,
+    v: 1, ver: 3, appVer: '3.1', savedAt: new Date().toISOString(), layout: state.layout,
     theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
     custom: state.custom || {}, font: state.font || { fs: 100 },
     layouts: state.pages, p5: state.p5, pages: domPages()
@@ -2755,10 +2788,65 @@ function applyLayoutDOM(l, withP5) {
     var p5 = state.p5 || ORIG.p5;
     if (p5) document.getElementById('p5').innerHTML = p5;
   }
-  allTokens().forEach(function (el) { delete el._real; });
+  allTokens().forEach(function (el) { delete el._real; delete el._realHTML; });
 }
 function syncLayoutButtons() {
   $$('#layoutSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.layout === state.layout ? 'true' : 'false'); });
+}
+
+/* ── v3.1: 별지(5면) A4 양쪽 2장 — 왼쪽 원본(#p5)을 오른쪽 복제본(#p5dup)에 실시간 미러링 ── */
+function renderP5Dup() {
+  var src = document.getElementById('p5');
+  var dup = document.getElementById('p5dup');
+  if (!src || !dup) return;
+  var html = src.innerHTML;
+  if (dup._lastHtml === html) return;
+  dup._lastHtml = html;
+  dup.innerHTML = html;
+  dup.setAttribute('aria-hidden', 'true');
+  $$('[id]', dup).forEach(function (e) { e.removeAttribute('id'); });
+  $$('.addchip, .del, button', dup).forEach(function (e) { e.remove(); });
+  $$('[contenteditable]', dup).forEach(function (e) { e.setAttribute('contenteditable', 'false'); e.removeAttribute('tabindex'); });
+  $$('.sel-target', dup).forEach(function (e) { e.classList.remove('sel-target'); });
+  $$('.is-masked', dup).forEach(function (e) { e.classList.remove('is-masked'); });
+}
+function watchP5() {
+  var src = document.getElementById('p5');
+  if (!src || !window.MutationObserver) return;
+  var mo = new MutationObserver(function () { renderP5Dup(); });
+  mo.observe(src, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'class'] });
+}
+
+/* ── v3.1: Enter키 줄바꿈 — 모든 편집 칸에서 <br>로 깔끔하게 줄을 내린다 ── */
+function liftCaretOutOfToken(host, r) {
+  /* .nb(괄호 토큰)·.sfmt(글자 서식) 안에서 Enter를 누르면 <br>이 nowrap span 안에 갇히지 않도록 span 밖으로 빼낸다 */
+  var node = r.startContainer;
+  var el = node && node.nodeType === 1 ? node : (node ? node.parentNode : null);
+  if (!el || !el.closest) return r;
+  var wrap = el.closest('.nb, .sfmt');
+  if (!wrap || wrap === host || !host.contains(wrap)) return r;
+  var after = document.createRange();
+  after.setStart(r.startContainer, r.startOffset);
+  after.setEnd(wrap, wrap.childNodes.length);
+  var frag = after.extractContents();
+  var parent = wrap.parentNode, next = wrap.nextSibling;
+  parent.insertBefore(frag, next);
+  var idx = Array.prototype.indexOf.call(parent.childNodes, wrap) + 1;
+  if (!wrap.textContent && !wrap.querySelector('br,img')) { parent.removeChild(wrap); idx--; }
+  var nr = document.createRange();
+  nr.setStart(parent, idx); nr.collapse(true);
+  var s = window.getSelection(); if (s) { s.removeAllRanges(); s.addRange(nr); }
+  return nr;
+}
+function insertEditableLineBreak() {
+  var s = window.getSelection();
+  if (!s || !s.rangeCount) return false;
+  var r = s.getRangeAt(0);
+  var host = edHost(r.startContainer) || edHost(r.endContainer);
+  if (!host) return false;
+  if (!r.collapsed) { try { r.deleteContents(); } catch (e) {} r = s.getRangeAt(0); }
+  r = liftCaretOutOfToken(host, r);
+  try { return document.execCommand('insertLineBreak'); } catch (e) { return false; }
 }
 function updateTabs() {
   var names = TABS_BY[state.layout] || TABS_BY.bundang;
@@ -2909,13 +2997,31 @@ function importJSON(file) {
 }
 
 /* ── 한글(.hwp) 호환 저장 ─────────────────────────────────────────── */
-function T(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
-function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-/* 한글에서도 어절·이름이 글자 중간에서 쪼개지지 않게 토큰 단위 nowrap span */
+/* v3.1: Enter로 넣은 줄바꿈(<br>)을 텍스트에서 '\n'으로 살려 둔다 (저장·인쇄·한글 모두 보존) */
+function T(el) {
+  if (!el) return '';
+  var out = '';
+  (function walk(n) {
+    if (n.nodeType === 3) { out += n.nodeValue.replace(/[\s\u00a0]+/g, ' '); return; }
+    if (n.nodeType !== 1) return;
+    if (n.tagName === 'BR') { out += '\n'; return; }
+    for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+  })(el);
+  return out.replace(/\u200B/g, '')
+    .split('\n').map(function (l) { return l.replace(/^ +| +$/g, ''); })
+    .join('\n').replace(/\n+$/, '').trim();
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\r?\n/g, '<br>');
+}
+/* 한글에서도 어절·이름이 글자 중간에서 쪼개지지 않게 토큰 단위 nowrap span (줄바꿈은 <br>로 유지) */
 function escNw(s) {
-  var parts = String(s == null ? '' : s).trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return '';
-  return parts.map(function (t) { return '<span class="nw">' + esc(t) + '</span>'; }).join(' ');
+  var lines = String(s == null ? '' : s).replace(/\r\n?/g, '\n').split('\n');
+  return lines.map(function (line) {
+    var parts = line.trim().split(/\s+/).filter(Boolean);
+    return parts.map(function (t) { return '<span class="nw">' + esc(t) + '</span>'; }).join(' ');
+  }).join('<br>');
 }
 function table(head, rows, nwCols) {
   var nw = nwCols || [];
@@ -2973,7 +3079,7 @@ function hangulHTML() {
   H.push('</style></head><body>');
 
   H.push('<h1>따뜻한교회 주보 — ' + esc(dateLine) + '</h1>');
-  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v2) · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
+  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v3.1) · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
     ' · 헌금 명단: ' + (masked ? '가운데 글자 * 마스킹 (' + stars + '곳)' : '실명 표기') +
     ' · 저장 시각: ' + esc(clockStr()) + '</p>');
   H.push('<p class="small">이 파일은 한글의 [파일 → 불러오기]로 열어 글자와 표를 그대로 편집하는 용도입니다. 수채화 일러스트·QR이 들어간 인쇄물은 주보 스튜디오의 [A4 양면 인쇄 / PDF 저장]을 이용하세요.</p>');
@@ -2997,7 +3103,7 @@ function hangulHTML() {
 
   /* 2면 */
   H.push('<h2>2면 · 예배 순서와 일정</h2>');
-  var ord = two ? $('.mode-two', p2) : $('.mode-union', p2);
+  var ord = two ? $('.ord-block.mode-two', p2) : $('.ord-block.mode-union', p2);
   H.push('<h3>' + esc(T($('.badge', ord)) + ' ' + T($('.sec-title', ord))) + '</h3>');
   H.push('<p class="small">' + esc(T($('.sec-meta', ord))) + '</p>');
   if (two) {
@@ -3108,7 +3214,7 @@ function hangulHTMLV3() {
   H.push('</style></head><body>');
 
   H.push('<h1>따뜻한교회 주보 — ' + esc(dateLine) + '</h1>');
-  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v3 · 레이아웃 ' + esc(layName) + ') · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
+  H.push('<p class="small">한글(HWP) 편집용 저장 (주보 스튜디오 v3.1 · 레이아웃 ' + esc(layName) + ') · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
     ' · 헌금 명단: ' + (masked ? '가운데 글자 * 마스킹 (' + stars + '곳)' : '실명 표기') +
     ' · 저장 시각: ' + esc(clockStr()) + '</p>');
   H.push('<p class="small">이 파일은 한글의 [파일 → 불러오기]로 열어 글자와 표를 그대로 편집하는 용도입니다. 수채화 배너·QR이 들어간 인쇄물은 주보 스튜디오의 [A4 양면 인쇄 / PDF 저장]을 이용하세요.</p>');
@@ -3126,7 +3232,7 @@ function hangulHTMLV3() {
     ['절기', T(two ? $('.pill.mode-two', p1) : $('.pill.mode-union', p1))],
     ['예배', T($('.v3-mtitle', p1)) + ' · ' + (two ? metaTwo : T($('.v3-mmeta .svc-union', p1)))]
   ]));
-  var ord = two ? $('.mode-two', p1) : $('.mode-union', p1);
+  var ord = two ? $('.ord-block.mode-two', p1) : $('.ord-block.mode-union', p1);
   H.push('<h3>예배 순서 — ' + esc(T($('.v3-mtitle', p1))) + (two ? ' (1·2부)' : '') + '</h3>');
   if (two) {
     var hd2 = $('.head2', ord);
@@ -3867,7 +3973,8 @@ function wire() {
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (!t || !t.closest || !t.closest('#stage')) return;
-    if (!state.mask && t.classList && t.classList.contains('nm')) t._real = t.textContent;
+    if (!state.mask && t.classList && t.classList.contains('nm')) { t._real = t.textContent; t._realHTML = t.innerHTML; }
+    if (t.closest && t.closest('#p5')) renderP5Dup();   // 별지 왼쪽 편집 → 오른쪽 사본 실시간 복제
     scheduleSave(); scheduleOverflow();
     if (selActive() && sel.kind !== 'text') refreshSelbar();
   });
@@ -3920,18 +4027,24 @@ function wire() {
     if (edEl && sel.kind === 'none') selectElement(edEl);
   });
   window.addEventListener('scroll', function () { if (selActive()) positionSelbar(); }, true);
-  // 줄바꿈 금지 + 붙여넣기 평문
+  // v3.1: Enter = 줄바꿈(<br>) — Ctrl/⌘+S 저장은 그대로
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target.closest && e.target.closest('#stage [contenteditable="true"]')) { e.preventDefault(); }
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && e.target.closest && e.target.closest('#stage [contenteditable="true"]')) {
+      e.preventDefault();
+      insertEditableLineBreak();
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); save(false); }
   });
+  // 붙여넣기: 서식 없이 평문만 — 줄바꿈은 <br>로 살려서 붙인다
   document.addEventListener('paste', function (e) {
     var t = e.target;
     if (!t || !t.closest || !t.closest('#stage [contenteditable="true"]')) return;
     e.preventDefault();
-    var txt = (e.clipboardData || window.clipboardData).getData('text/plain');
-    txt = txt.replace(/\s*\n\s*/g, ' ');
-    try { document.execCommand('insertText', false, txt); } catch (err) {}
+    var txt = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+    txt = txt.replace(/\r\n?/g, '\n').replace(/\n+$/, '');
+    var html = txt.split('\n').map(function (seg) { return esc(seg); }).join('<br>');
+    try { document.execCommand('insertHTML', false, html); } catch (err) {}
   });
   window.addEventListener('resize', function () { fitScale(); });
   window.addEventListener('beforeunload', function () { if (dirty) { try { save(true); } catch (e) {} } });
@@ -3942,6 +4055,8 @@ function wire() {
 function init() {
   wire();
   load();
+  watchP5();
+  renderP5Dup();
   fitScale();
   scheduleOverflow();
   // 폰트 로딩 후 레이아웃 재검사
@@ -3955,6 +4070,7 @@ function init() {
     applyMask: applyMask, countMaskStars: countMaskStars, checkOverflow: checkOverflow, hangulHTML: hangulHTML,
     hangulFilename: hangulFilename, exportHangul: exportHangul, resetAll: resetAll, applyView: applyView, setActivePage: setActivePage,
     fitScale: fitScale, applyColors: applyColors, applyFonts: applyFonts, snapshotPages: snapshotPages, ORIG: ORIG,
+    renderP5Dup: renderP5Dup, insertLineBreak: insertEditableLineBreak,
     // v2 개별 서식
     select: selectElement, deselect: deselect, applyStyle: applyTargetStyle, setSize: setTargetSize, stepSize: stepSize,
     applyBold: applyBold, applyAlign: applyAlign, applyFontKey: applyFontKey, resetStyle: resetTargetStyle,
