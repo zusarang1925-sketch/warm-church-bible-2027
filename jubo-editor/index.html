@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="newyear">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>따뜻한교회 주보 스튜디오 · 2027년 1월 3일 신년 감사 주일 웹 주보 편집기</title>
+<meta name="description" content="따뜻한교회 주보 스튜디오 — B+C 컬러 마스터 웹 주보 편집기. 절기 컬러 테마 4종, 수채화 일러스트, 1·2부/연합 예배 전환, 헌금 명단 * 마스킹, 클릭 편집, A4 양면 인쇄·PDF, 한글 편집용 저장.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D34'/%3E%3Crect x='29' y='16' width='6' height='32' fill='%23C5A059'/%3E%3Crect x='19' y='25' width='26' height='6' fill='%23C5A059'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   따뜻한교회 주보 스튜디오 — B+C 컬러 마스터 웹 주보 편집기
+   · 인쇄: A4 가로(297×210mm) 양면 반접지 4면 + 별지 1면(선택)
+   · 화면: 1면씩 편집 / A4 양면 펼침 미리보기
+   ========================================================================== */
+
+/* ── 웹폰트 ───────────────────────────────────────────────────────────── */
+@font-face{font-family:'Noto Sans KR';src:url(fonts/NotoSansKR-400.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Noto Sans KR';src:url(fonts/NotoSansKR-500.woff2) format('woff2');font-weight:500;font-display:swap;}
+@font-face{font-family:'Noto Sans KR';src:url(fonts/NotoSansKR-700.woff2) format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Hahmlet';src:url(fonts/Hahmlet-500.woff2) format('woff2');font-weight:500;font-display:swap;}
+@font-face{font-family:'Hahmlet';src:url(fonts/Hahmlet-700.woff2) format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Gowun Dodum';src:url(fonts/GowunDodum-Regular.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Gowun Batang';src:url(fonts/GowunBatang-Regular.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Gowun Batang';src:url(fonts/GowunBatang-Bold.woff2) format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Nanum Myeongjo';src:url(fonts/NanumMyeongjo-Regular.woff2) format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Nanum Myeongjo';src:url(fonts/NanumMyeongjo-Bold.woff2) format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Nanum Myeongjo';src:url(fonts/NanumMyeongjo-ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url(fonts/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-display:swap;}
+
+/* ── 테마 팔레트 ─────────────────────────────────────────────────────── */
+:root{
+  --bg:#FDFBF5; --ink:#1D2924; --soft:#55635B; --title:#1F3D34; --accent:#1F3D34;
+  --gold:#C5A059; --gold-ink:#8A6A22; --tint:#F2EEE0; --tint2:#E7E1CB; --line:#DCD5C1;
+  --badge-ink:#F5E6BC; --focus:#2F7A5B; --focus-bg:rgba(197,160,89,.16);
+  --ft:"Hahmlet","Nanum Myeongjo","Noto Sans KR",serif; --ftw:700;
+  --fb:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+:root[data-theme="warm"]{
+  --bg:#FBF6EF; --ink:#2C2320; --soft:#6A574E; --title:#8F3F26; --accent:#B4583B;
+  --gold:#C2913A; --gold-ink:#8A6416; --tint:#F7E9DD; --tint2:#EFD9C7; --line:#E4D3C2;
+  --badge-ink:#FFF5EA; --focus:#B4583B; --focus-bg:rgba(180,88,59,.14);
+  --ft:"Gowun Dodum","Noto Sans KR",sans-serif; --ftw:400;
+  --fb:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+:root[data-theme="clean"]{
+  --bg:#FFFFFF; --ink:#14203A; --soft:#4B5871; --title:#1B2A4A; --accent:#1B2A4A;
+  --gold:#5B8FB9; --gold-ink:#2F5D86; --tint:#EDF2F7; --tint2:#DBE6F1; --line:#D2DCE8;
+  --badge-ink:#FFFFFF; --focus:#3F6E96; --focus-bg:rgba(63,110,150,.13);
+  --ft:"Pretendard","Pretendard Variable","Noto Sans KR",sans-serif; --ftw:700;
+  --fb:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+:root[data-theme="festive"]{
+  --bg:#FFFBF5; --ink:#2D1F24; --soft:#6B555C; --title:#7A2438; --accent:#7A2438;
+  --gold:#C09A4F; --gold-ink:#8E6A22; --tint:#F9EEE1; --tint2:#F0DCC9; --line:#E7D5C3;
+  --badge-ink:#F8E7C2; --focus:#A04058; --focus-bg:rgba(192,154,79,.18);
+  --ft:"Hahmlet","Nanum Myeongjo","Noto Sans KR",serif; --ftw:700;
+  --fb:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+/* 사용자 편집(색·글꼴·배율)이 덮어쓰는 변수 — JS가 :root 인라인 스타일로 설정 */
+:root{
+  --u-bg:var(--bg); --u-ink:var(--ink); --u-soft:var(--soft); --u-title:var(--title);
+  --u-accent:var(--accent); --u-gold:var(--gold); --u-gold-ink:var(--gold-ink);
+  --u-tint:var(--tint); --u-tint2:var(--tint2); --u-line:var(--line); --u-badge-ink:var(--badge-ink);
+  --u-ft:var(--ft); --u-ftw:var(--ftw); --u-fb:var(--fb); --u-fs:1;
+}
+
+/* ── 기본 ─────────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{color-scheme:light;}
+body{
+  background:#E6E2DA; color:var(--u-ink);
+  font-family:var(--u-fb);
+  -webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+button,select,input{font-family:inherit;}
+[hidden]{display:none !important;}
+
+/* ── 상단 컨트롤 바 (인쇄 시 숨김) ──────────────────────────────────── */
+#topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(250,248,243,.96); backdrop-filter:blur(8px);
+  border-bottom:1px solid #D9D3C6; box-shadow:0 2px 10px rgba(40,32,20,.06);
+  padding:7px 14px 7px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
+  font-size:12.5px;
+}
+.tb-brand{display:flex; align-items:center; gap:8px; margin-right:2px;}
+.brand-dot{width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,#1F3D34 0 60%,#C5A059 60% 100%); box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);}
+.brand-txt{display:flex; flex-direction:column; line-height:1.2;}
+.brand-txt strong{font-size:13.5px; letter-spacing:-.01em; color:#221E18;}
+.brand-txt span{font-size:10.5px; color:#7A7264;}
+.tb-hint{
+  display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; color:#2F5B47;
+  background:#E7F1EA; border:1px solid #C4DCCD; border-radius:999px; padding:3px 10px; white-space:nowrap;
+}
+.tb-group{display:inline-flex; align-items:center; gap:6px; padding-left:10px; border-left:1px solid #DAD4C7;}
+.tb-lab{font-size:10.5px; letter-spacing:.04em; color:#857D6E; white-space:nowrap;}
+.seg{display:inline-flex; background:#EBE6DB; border-radius:9px; padding:2px; gap:2px;}
+.seg button{
+  border:0; background:transparent; border-radius:7px; padding:5px 9px; font-size:12px; font-weight:600;
+  color:#5C5548; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; line-height:1.1;
+}
+.seg button:hover{background:rgba(255,255,255,.55);}
+.seg button[aria-pressed="true"]{background:#fff; color:#1E1A14; box-shadow:0 1px 3px rgba(0,0,0,.14);}
+.seg button .sw{width:11px; height:11px; border-radius:50%; display:inline-block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);}
+.switch{display:inline-flex; align-items:center; gap:7px; cursor:pointer; user-select:none;}
+.switch input{position:absolute; opacity:0; width:0; height:0;}
+.switch .track{width:34px; height:19px; border-radius:999px; background:#C9C2B4; position:relative; transition:background .15s; flex:none;}
+.switch .track::after{content:""; position:absolute; top:2px; left:2px; width:15px; height:15px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.3); transition:transform .15s;}
+.switch input:checked + .track{background:#2E6B52;}
+.switch input:checked + .track::after{transform:translateX(15px);}
+.switch input:focus-visible + .track{outline:2px solid #3F6E96; outline-offset:2px;}
+.switch .sw-lab{font-size:12px; font-weight:600; color:#3A352C; white-space:nowrap;}
+.switch .sw-lab em{font-style:normal; font-weight:600; font-size:10.5px; color:#7A7264; margin-left:3px;}
+.switch input:checked ~ .sw-lab em{color:#9A4A1E;}
+.btn{
+  border:1px solid #CFC8B8; background:#fff; color:#2B261E; border-radius:8px; padding:6px 10px;
+  font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; line-height:1.15; display:inline-flex; align-items:center; gap:4px;
+}
+.btn:hover{background:#F5F1E8;}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:#1F3D34; border-color:#1F3D34; color:#F5E9C9;}
+.btn.primary:hover{background:#2A5144;}
+.btn.small{padding:4px 8px; font-size:11.5px;}
+.btn.on{background:#1F3D34; color:#F5E9C9; border-color:#1F3D34;}
+label.btn.file{cursor:pointer;}
+
+/* 글꼴·색상 패널 */
+#stylepanel{
+  flex-basis:100%; display:flex; flex-direction:column; gap:6px; margin-top:4px; padding:8px 10px 9px;
+  background:#F6F2E9; border:1px solid #DAD3C4; border-radius:12px;
+}
+.sp-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;}
+.sp-title{font-size:11px; font-weight:800; letter-spacing:.08em; color:#8A6A22; min-width:58px;}
+.sp-f,.sp-c{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#4A4438; white-space:nowrap;}
+.sp-f select, .sp-f input[type=range]{font-size:12px;}
+.sp-f select{border:1px solid #C9C2B2; border-radius:7px; padding:4px 6px; background:#fff; color:#2B261E; max-width:190px;}
+.sp-f b{color:#1F3D34;}
+.sp-c input[type=color]{width:30px; height:24px; padding:0; border:1px solid #BDB5A4; border-radius:6px; background:#fff; cursor:pointer;}
+.sp-presets{display:inline-flex; align-items:center; gap:4px; font-size:11px; color:#6B6558;}
+.sp-presets button{border:1px solid #CFC8B8; background:#fff; border-radius:999px; padding:3px 8px; font-size:11px; cursor:pointer;}
+.sp-presets button:hover{background:#EFEADF;}
+.sp-tip{font-size:10.5px; color:#857D6E;}
+
+/* 면 탭 (편집 1면씩 모드) */
+#tabs{display:flex; justify-content:center; gap:6px; padding:10px 10px 2px; flex-wrap:wrap;}
+#tabs button{
+  border:1px solid #CFC8B8; background:#FBF9F4; color:#3B352C; border-radius:999px; padding:6px 14px;
+  font-size:12.5px; font-weight:600; cursor:pointer; position:relative;
+}
+#tabs button[aria-pressed="true"]{background:#1F3D34; color:#F5E9C9; border-color:#1F3D34;}
+#tabs button.over::after{content:"넘침"; position:absolute; top:-7px; right:-6px; background:#B3261E; color:#fff; font-size:9px; font-weight:700; border-radius:999px; padding:1px 5px;}
+body[data-view="spread"] #tabs{display:none;}
+
+/* ── 무대(미리보기) ─────────────────────────────────────────────────── */
+#stage{padding:14px 8px 70px; display:flex; flex-direction:column; align-items:center; gap:26px;}
+.sheet-scaler{position:relative; width:100%;}
+.sheet{
+  position:absolute; left:50%; top:0; transform-origin:top center; transform:translateX(-50%);
+  width:297mm; height:210mm; display:flex; background:#fff;
+  box-shadow:0 10px 34px rgba(40,30,15,.22), 0 0 0 1px rgba(0,0,0,.05);
+}
+.sheet .fold-guide{display:none;}
+
+/* 보기 모드: 편집 1면씩 */
+body[data-view="edit"] .sheet{width:148.5mm;}
+body[data-view="edit"] .sheet:not(.active){display:none;}
+body[data-view="edit"] .page:not(.active){display:none;}
+body[data-view="edit"] .blank-half{display:none;}
+body[data-view="spread"] .blank-half{display:block;}
+body[data-insert="0"] .sheet-c, body[data-insert="0"] .scaler-c{display:none !important;}
+
+.blank-half{width:148.5mm; height:210mm; background:repeating-linear-gradient(135deg,#FBFAF7 0 10px,#F4F1EA 10px 20px); display:flex; align-items:center; justify-content:center;}
+.blank-half span{font-size:9pt; color:#A79F8F; letter-spacing:.08em;}
+
+/* ── 페이지(반접지 1면 = 148.5×210mm) ─────────────────────────────── */
+.page{
+  width:148.5mm; height:210mm; position:relative; overflow:hidden; flex:0 0 148.5mm;
+  background:var(--u-bg); color:var(--u-ink);
+  display:flex; flex-direction:column;
+  font-family:var(--u-fb); font-size:calc(10.5pt * var(--u-fs)); line-height:1.4;
+}
+.page.left{padding:5.4mm 8.2mm 3.6mm 6.2mm;}
+.page.right{padding:5.4mm 6.2mm 3.6mm 8.2mm;}
+.page::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:1.5mm;
+  background:linear-gradient(90deg, var(--u-accent) 0 68%, var(--u-gold) 68% 100%);
+}
+.pbody{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:hidden;}
+.pbody > *{flex:0 0 auto;}
+.page:not(.p1) .pbody{gap:1.45mm;}
+.pfoot{
+  flex:0 0 auto; height:3.8mm; display:flex; align-items:center; justify-content:space-between;
+  font-size:7.4pt; color:var(--u-soft); letter-spacing:.01em; line-height:1;
+}
+.pfoot .pno{
+  width:4.4mm; height:4.4mm; border-radius:50%; background:var(--u-accent); color:var(--u-badge-ink);
+  display:inline-flex; align-items:center; justify-content:center; font-family:var(--u-ft); font-weight:700; font-size:8pt;
+  margin-top:-0.6mm;
+}
+
+/* 편집(공통) */
+.ed{outline:none; border-radius:1.2px; transition:background .1s;}
+.ed:focus{outline:1.3px dashed var(--focus); outline-offset:1.6px; background:var(--focus-bg);}
+@media (hover:hover){
+  .ed:hover{background:var(--focus-bg);}
+}
+.ed.is-masked{cursor:not-allowed;}
+.tf{font-family:var(--u-ft); font-weight:var(--u-ftw);}
+.nm{white-space:nowrap;}
+
+/* 삭제 버튼: 흐름에서 빠져 레이아웃 영향 없음 */
+.item{position:relative;}
+.item > .del{
+  position:absolute; top:-1.6mm; right:-1.6mm; width:4.4mm; height:4.4mm; padding:0; border-radius:50%;
+  border:1px solid #D08A7A; background:#fff; color:#A8331F; font-size:9pt; line-height:1; cursor:pointer;
+  display:none; align-items:center; justify-content:center; z-index:6; box-shadow:0 1px 3px rgba(0,0,0,.15);
+}
+body.ui-on .item:hover > .del, body.ui-on .item:focus-within > .del{display:inline-flex;}
+.item > .del:hover{background:#B3261E; color:#fff;}
+/* 추가 버튼 */
+.addchip{
+  position:static; transform:none; margin-left:auto; align-self:center; flex:0 0 auto;
+  border:0.22mm dashed color-mix(in srgb, var(--u-accent) 55%, transparent); background:transparent;
+  color:color-mix(in srgb, var(--u-accent) 85%, transparent);
+  font-size:7.6pt; font-weight:700; border-radius:999px; padding:0.25mm 1.9mm; cursor:pointer; line-height:1.35;
+  display:inline-flex; align-items:center; gap:1px; z-index:5; white-space:nowrap; opacity:.82;
+}
+.subhead > .addchip{margin-left:auto; padding:0.1mm 1.5mm; font-size:7.2pt; line-height:1.3;}
+.sec-head > .addchip{padding:0.15mm 1.7mm; font-size:7.4pt; line-height:1.3;}
+.sec-head.mini > .addchip{padding:0.2mm 1.4mm;}
+.addchip:hover{opacity:1; background:var(--u-accent); color:var(--u-badge-ink); border-style:solid; border-color:var(--u-accent);}
+.sec-head{position:relative;}
+
+/* 섹션 헤더 (C안 스위스 그리드 + 번호 배지) */
+.sec-head{display:flex; align-items:center; gap:2.2mm;}
+.badge{
+  width:7.6mm; height:6.6mm; flex:0 0 7.6mm; border-radius:1.5mm; background:var(--u-accent); color:var(--u-badge-ink);
+  font-family:var(--u-ft); font-weight:700; font-size:11.5pt; display:flex; align-items:center; justify-content:center; line-height:1;
+}
+.sh-main{flex:1 1 auto; min-width:0; display:flex; flex-direction:column;}
+.sh-top{display:flex; align-items:center; justify-content:space-between; gap:2mm; line-height:1.1;}
+.sec-en{font-size:6.9pt; letter-spacing:.2em; color:var(--u-gold-ink); font-weight:700; text-transform:uppercase; white-space:nowrap;}
+.sec-meta{
+  font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap; font-weight:500; line-height:1.3;
+  border:0.25mm solid var(--u-line); border-radius:9mm; padding:0.15mm 2.2mm; background:var(--u-bg);
+}
+.sec-title{
+  margin:0.25mm 0 0; font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:14pt; line-height:1.12;
+  color:var(--u-title); letter-spacing:-.005em; white-space:nowrap;
+}
+/* 미니 헤더(2·3열 블록) */
+.sec-head.mini{gap:1.5mm;}
+.sec-head.mini .badge{width:6.2mm; height:5.4mm; flex-basis:6.2mm; font-size:9.5pt; border-radius:1.2mm;}
+.sec-head.mini .sec-title{font-size:11.2pt; margin:0;}
+
+/* ── 1면 겉표지 ────────────────────────────────────────────────────── */
+.p1{padding-bottom:4.4mm;}
+.p1::before{height:2.1mm;}
+.p1 .pbody{gap:0; align-items:stretch;}
+.cover-top{display:flex; justify-content:space-between; align-items:flex-start;}
+.cover-top .logo{height:11.6mm; width:auto; display:block;}
+.cover-top .denom{font-size:7.8pt; color:var(--u-soft); text-align:right; line-height:1.55; padding-top:0.8mm; letter-spacing:.01em;}
+.cover-occasion{display:flex; justify-content:center; align-items:center; gap:2.6mm; margin-top:1.6mm;}
+.cover-occasion::before,.cover-occasion::after{content:""; width:10mm; height:0.22mm; background:var(--u-gold); flex:0 0 auto;}
+.cover-occasion .vision{font-family:var(--u-ft); font-weight:var(--u-ftw); color:var(--u-gold-ink); font-size:8.6pt; letter-spacing:.24em; white-space:nowrap;}
+.cover-occasion .pill{
+  border:0.3mm solid var(--u-accent); color:var(--u-accent); border-radius:9mm; padding:0.55mm 4.2mm 0.75mm;
+  font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:10.4pt; letter-spacing:.02em; white-space:nowrap; line-height:1.25;
+}
+.motto .m1,.motto .m2{display:block;}
+.motto{
+  margin:1.2mm 0 0; text-align:center; font-family:var(--u-ft); font-weight:var(--u-ftw);
+  color:var(--u-title); font-size:26.5pt; line-height:1.14; letter-spacing:-.005em; white-space:nowrap;
+}
+.verse{margin:1mm 0 0; text-align:center; font-size:8.5pt; color:var(--u-soft); line-height:1.35; white-space:nowrap;}
+.art-card{margin:2.2mm 0 0; border:0; background:transparent; border-radius:0; overflow:visible;}
+.art-card img{display:block; width:100%; height:auto;}
+.cover-mid{display:flex; justify-content:space-between; align-items:center; gap:3mm; margin-top:2.4mm;}
+.cm-l{display:flex; flex-direction:column; gap:0.7mm; min-width:0;}
+.cm-l .dt{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13pt; color:var(--u-ink); line-height:1.2; white-space:nowrap;}
+.cm-l .svc{font-size:11.4pt; font-weight:700; color:var(--u-accent); line-height:1.25; white-space:nowrap;}
+.cm-r{display:flex; flex-direction:column; align-items:flex-end; gap:0.4mm; min-width:0;}
+.cm-r .sr{display:flex; align-items:center; gap:1.5mm;}
+.cm-r .sermon-badge{background:var(--u-accent); color:var(--u-badge-ink); border-radius:1mm; font-size:8pt; font-weight:700; padding:0.5mm 1.6mm; letter-spacing:.06em; line-height:1.3; font-family:var(--u-fb);}
+.cm-r .sermon-title{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:17pt; color:var(--u-title); line-height:1.15; white-space:nowrap;}
+.cm-r .sermon-ref{font-size:8.6pt; color:var(--u-soft); white-space:nowrap;}
+.mission{
+  margin-top:2mm; background:var(--u-tint); border-left:0.9mm solid var(--u-accent); border-radius:0 1.6mm 1.6mm 0;
+  padding:1.5mm 2.6mm 1.7mm 2.8mm;
+}
+.mission .mission-label{font-size:7.9pt; font-weight:700; color:var(--u-accent); letter-spacing:.05em; line-height:1.3;}
+.mission .mission-text{margin:0.4mm 0 0; font-size:calc(9.7pt * var(--u-fs)); line-height:1.46; color:var(--u-ink);}
+.cover-bottom{display:flex; align-items:center; gap:3.4mm; margin-top:auto; padding-top:2.6mm;}
+.qr-wrap{display:flex; flex-direction:column; align-items:center; gap:0.7mm; flex:0 0 auto;}
+.qr-wrap .qr{width:29mm; height:29mm; display:block; border-radius:1.2mm; background:#fff; mix-blend-mode:multiply;}
+.qr-wrap .qr-cap{font-size:7.8pt; font-weight:700; color:var(--u-soft); letter-spacing:.02em; line-height:1.2; white-space:nowrap;}
+.addr-wrap{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:0.5mm;}
+.addr-wrap .addr{font-size:calc(9.8pt * var(--u-fs)); font-weight:700; color:var(--u-ink); line-height:1.3;}
+.addr-wrap .tel{font-size:calc(8.6pt * var(--u-fs)); color:var(--u-soft); line-height:1.3; white-space:nowrap;}
+.addr-wrap .slogan{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:9.4pt; color:var(--u-accent); letter-spacing:.01em; line-height:1.35; margin-top:0.3mm;}
+
+/* 예배 형태(연합 1회 / 평상 주일 1·2부) 전환 */
+body[data-mode="union"] .mode-two, body[data-mode="union"] .svc-two{display:none !important;}
+body[data-mode="two"] .mode-union, body[data-mode="two"] .svc-union{display:none !important;}
+
+/* ── 카드 · 공통 글자 ─────────────────────────────────────────────── */
+.card{background:var(--u-bg); border:0.25mm solid var(--u-line); border-radius:2mm;}
+.subhead{position:relative; display:flex; align-items:center; gap:1.4mm; margin:0.35mm 0 0.05mm; line-height:1.2;}
+.subhead::before{content:""; width:1.5mm; height:1.5mm; border-radius:50%; background:var(--u-gold); flex:0 0 1.5mm;}
+.subhead .sub-t{font-size:9pt; font-weight:700; color:var(--u-title); letter-spacing:.02em;}
+
+/* ── 2면: 01 예배순서 ─────────────────────────────────────────────── */
+.ocard{padding:1mm 2.8mm 1.1mm; background:var(--u-tint); border:0; border-radius:2.4mm;}
+.orow{display:flex; align-items:baseline; gap:1.6mm; padding:0.16mm 0; border-bottom:0.2mm solid var(--u-line);}
+.orow:last-child{border-bottom:0;}
+.orow .olab{flex:0 0 19.2mm; position:relative; display:block; padding-left:3.3mm; font-weight:700; font-size:calc(12pt * var(--u-fs)); color:var(--u-ink); line-height:1.26; white-space:nowrap;}
+.orow .olab .st{position:absolute; left:0; top:0; width:2.9mm; font-style:normal; color:var(--u-accent); font-weight:700; text-align:left;}
+.orow .otxt{flex:1 1 auto; min-width:0; font-size:calc(12pt * var(--u-fs)); line-height:1.26; color:var(--u-ink);}
+.orow.sermon-row{background:var(--u-accent); border-radius:1.4mm; padding:1.05mm 2.2mm; margin:0.55mm 0; border-bottom:0; align-items:center;}
+.orow.sermon-row .olab{color:var(--u-badge-ink);}
+.orow.sermon-row .olab .st{color:var(--u-badge-ink);}
+.orow.sermon-row .otxt{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:14.8pt; color:var(--u-badge-ink); line-height:1.2;}
+.orow.sermon-row .otxt .sref{font-family:var(--u-fb); font-weight:500; font-size:calc(9pt * var(--u-fs)); color:var(--u-soft); margin-left:2.2mm;}
+.orow.sermon-row .otxt .stitle{font-family:var(--u-ft); font-weight:var(--u-ftw);}
+.ord-note-row{display:flex; align-items:center; margin-top:-0.85mm; line-height:1.15;}
+.ord-note{font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); padding-left:0.4mm; line-height:1.15; display:inline-block;}
+/* 1·2부 2열 순서표 */
+.orow.head2{border-bottom:0.3mm solid var(--u-accent); padding-bottom:0.7mm;}
+.orow.head2 .otxt{font-weight:700; color:var(--u-accent); font-size:calc(10.4pt * var(--u-fs));}
+.mode-two .ocard{padding-left:1.3mm; padding-right:1.3mm;}
+.orow.two{gap:0.6mm; padding:0.08mm 0;}
+.orow.two .olab, .orow.two .otxt{line-height:1.21;}
+.orow.two .olab{flex:0 0 18mm; padding-left:2.5mm;}
+.orow.two .otxt{letter-spacing:-0.03em;}
+.orow.two .otxt.c2{position:relative;}
+.orow.two .otxt.c2::before{content:""; position:absolute; left:-0.45mm; top:0.4mm; bottom:0.4mm; width:0.2mm; background:var(--u-line);}
+.orow.sermon2 .otxt{font-weight:700; color:var(--u-title);}
+.orow.two .otxt{flex:1 1 0; min-width:0;}
+
+.orow.two .otxt.sermon2txt{font-family:var(--u-ft); font-weight:var(--u-ftw); color:var(--u-title);}
+
+/* 2면 하단 2열: 02 | 03 */
+.p2-cols{display:flex; gap:3.4mm; align-items:stretch;}
+.p2-col{position:relative; display:flex; flex-direction:column; min-width:0;}
+.blk-02{flex:0 0 67.4mm;}
+.blk-03{flex:1 1 auto;}
+.svc-row{display:flex; align-items:baseline; gap:1.4mm; padding:0.2mm 0; line-height:1.25;}
+.svc-row .sv-n{flex:0 0 24.4mm; font-weight:700; font-size:calc(10.2pt * var(--u-fs)); color:var(--u-ink); white-space:nowrap;}
+.svc-row .sv-t{flex:1 1 auto; font-size:calc(10.2pt * var(--u-fs)); color:var(--u-ink); white-space:nowrap;}
+.svc-row .sv-p{flex:0 0 auto; font-size:calc(9.2pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap; text-align:right;}
+.grp-row{display:flex; justify-content:space-between; gap:1.4mm; padding:0.2mm 0; line-height:1.25;}
+.grp-row .gr-n{font-weight:700; font-size:calc(10.2pt * var(--u-fs));}
+.grp-row .gr-v{font-size:calc(10.2pt * var(--u-fs)); color:var(--u-soft);}
+.cal-row{display:flex; gap:1.6mm; padding:0.2mm 0; line-height:1.25;}
+.cal-row .cal-d{flex:0 0 14.4mm; font-weight:700; font-size:calc(9.6pt * var(--u-fs)); color:var(--u-accent); white-space:nowrap;}
+.cal-row .cal-t{flex:1 1 auto; font-size:calc(10.2pt * var(--u-fs));}
+/* 03 다음주 위원 */
+.nw-list{display:flex; flex-direction:column; gap:1.05mm; margin-top:0.2mm;}
+.nw{padding-left:0; line-height:1.25;}
+.nw .nw-h{display:flex; align-items:center; gap:1.5mm;}
+.nw .nw-b{background:var(--u-accent); color:var(--u-badge-ink); font-size:7.8pt; font-weight:700; padding:0.25mm 1.6mm 0.35mm; border-radius:0.8mm; line-height:1.3; white-space:nowrap;}
+.nw .nw-r{font-size:calc(8.9pt * var(--u-fs)); font-weight:700; color:var(--u-title); letter-spacing:.02em;}
+.nw .nw-n{font-size:calc(10.1pt * var(--u-fs)); color:var(--u-ink); line-height:1.3; margin-top:0.1mm;}
+.bible-card{margin-top:auto; background:var(--u-tint); border-radius:1.8mm; padding:1.4mm 2.4mm 1.5mm; border:0.25mm solid var(--u-line);}
+.bible-card .bc-l{font-size:calc(8pt * var(--u-fs)); font-weight:700; color:var(--u-accent); letter-spacing:.02em; line-height:1.3;}
+.bible-card .bc-row{display:flex; align-items:baseline; justify-content:space-between; gap:2mm; margin-top:0.5mm;}
+.bible-card .bc-t{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:14pt; color:var(--u-title); line-height:1.2; white-space:nowrap;}
+.bible-card .bc-s{font-size:calc(8.4pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap;}
+.bible-card .bc-g{font-size:calc(8.2pt * var(--u-fs)); color:var(--u-gold-ink); margin-top:0.4mm; letter-spacing:.02em; line-height:1.25;}
+
+/* ── 3면: 교회 소식 ───────────────────────────────────────────────── */
+.news-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.5mm 1.9mm;}
+.news-card{padding:1.45mm 2.4mm 1.6mm; border-radius:2.2mm; background:var(--u-bg); background:color-mix(in srgb, var(--u-accent) 5%, var(--u-bg)); border:0;}
+.news-card .nc-h{display:flex; align-items:baseline; gap:1.1mm; line-height:1.25;}
+.news-card .n{font-size:calc(9.4pt * var(--u-fs)); font-weight:700; color:var(--u-accent); flex:0 0 auto;}
+.news-card .t{font-size:calc(9.9pt * var(--u-fs)); font-weight:700; color:var(--u-ink); line-height:1.3;}
+.news-card .b{margin:0.35mm 0 0; font-size:calc(9.9pt * var(--u-fs)); line-height:1.42; color:var(--u-ink);}
+.news-card.feat{grid-column:1 / -1; background:var(--u-accent); border-color:var(--u-accent); color:var(--u-badge-ink); padding:1.5mm 2.4mm 1.7mm;}
+.news-card.feat .n{color:var(--u-gold);}
+.news-card.feat .t{color:var(--u-badge-ink);}
+.news-card.feat .b{color:var(--u-badge-ink); opacity:.96;}
+.news-card.key{border:0.3mm solid var(--u-gold); background:var(--u-tint);}
+.p3-mini{display:grid; grid-template-columns:1fr 1fr; gap:1.9mm;}
+.mini-card{background:var(--u-tint); border-radius:1.8mm; padding:1.2mm 2.2mm 1.4mm;}
+.mini-card .mc-t{font-size:calc(9.2pt * var(--u-fs)); font-weight:700; color:var(--u-title); line-height:1.3;}
+.mini-card .mc-b{margin-top:0.25mm; font-size:calc(9.5pt * var(--u-fs)); line-height:1.4;}
+.ng-card{display:flex; gap:2.4mm; border:0.3mm solid var(--u-gold); border-radius:2mm; padding:1.5mm 2.4mm 1.6mm; background:var(--u-bg);}
+.ng-left{flex:0 0 22mm; display:flex; flex-direction:column; justify-content:center; gap:0.3mm;}
+.ng-left .ng-en{font-size:6.3pt; letter-spacing:.14em; color:var(--u-gold-ink); font-weight:700; line-height:1.3;}
+.ng-left .ng-t{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:11.4pt; color:var(--u-title); line-height:1.2; white-space:nowrap;}
+.ng-body{flex:1 1 auto; min-width:0; display:flex; flex-direction:column;}
+.ng-body .ng-l{font-size:calc(7.8pt * var(--u-fs)); font-weight:700; color:var(--u-accent); letter-spacing:.04em; line-height:1.3;}
+.ng-body .ng-q-row{display:flex; align-items:baseline; gap:2mm;}
+.ng-body .ng-q{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:14.2pt; color:var(--u-title); line-height:1.25; white-space:nowrap;}
+.ng-body .ng-ref{font-size:calc(8.3pt * var(--u-fs)); color:var(--u-soft); white-space:nowrap;}
+.ng-body .ng-i{font-size:calc(8.3pt * var(--u-fs)); color:var(--u-ink); line-height:1.42; margin-top:0.3mm;}
+.p3-note{font-size:calc(8pt * var(--u-fs)); color:var(--u-soft); line-height:1.3;}
+.p3-sign{margin-top:auto; text-align:center; padding-top:0.5mm; border-top:0.25mm solid var(--u-line);}
+.p3-sign .ps-m{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13pt; color:var(--u-title); line-height:1.25;}
+.p3-sign .ps-v{font-size:8pt; color:var(--u-soft); margin-top:0.4mm; line-height:1.25;}
+
+/* ── 4면: 감사의 고백 · 헌금 명단 · 섬김 · 오시는 길 ─────────────── */
+.th-big{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:13.4pt; color:var(--u-title); line-height:1.15; white-space:nowrap;}
+.th-verse{margin:0.15mm 0 0; font-size:calc(8.5pt * var(--u-fs)); color:var(--u-soft); line-height:1.3;}
+.thanks-list{columns:2; column-gap:4.2mm; margin-top:1.3mm;}
+.th{break-inside:avoid; display:block; margin-bottom:0.45mm; line-height:1.3; font-size:calc(10pt * var(--u-fs));}
+.th .tn{font-weight:700; color:var(--u-title);}
+.th .tx{color:var(--u-ink);}
+.offer-list{display:flex; flex-wrap:wrap; align-items:baseline; gap:0.7mm 3.4mm; margin-top:0.25mm;}
+.of-item{display:flex; align-items:baseline; gap:1.3mm; max-width:100%; line-height:1.3;}
+.of-item .of-l{flex:0 0 14.6mm; font-weight:700; font-size:calc(9.3pt * var(--u-fs)); color:var(--u-title); white-space:nowrap;}
+.of-item .of-n{font-size:calc(9.4pt * var(--u-fs)); color:var(--u-ink); line-height:1.3;}
+.of-item .of-n .nm{margin-right:0.8mm;}
+.of-item.online .of-n{font-weight:700; color:var(--u-accent); white-space:nowrap; font-size:calc(9pt * var(--u-fs));}
+.mask-note{font-size:calc(7.2pt * var(--u-fs)); color:var(--u-soft); line-height:1.2; white-space:nowrap;}
+.sub-tools{margin-left:auto; display:inline-flex; align-items:center; gap:1.1mm;}
+.sub-tools .mask-note{margin-left:0;}
+.sub-tools .addchip{margin-left:0;}
+body[data-mask="0"] .mask-note{display:none;}
+.p4-band{display:flex; gap:4mm; margin-top:0.1mm;}
+.p4-col{position:relative; display:flex; flex-direction:column; min-width:0;}
+.blk-07{flex:0 0 60mm;}
+.blk-08{flex:1 1 auto;}
+.sv-list{display:flex; flex-direction:column; gap:0.5mm; margin-top:0.8mm;}
+.sv{display:block; line-height:1.34; font-size:calc(9.4pt * var(--u-fs));}
+.sv .svl{display:inline; font-weight:700; font-size:calc(9.1pt * var(--u-fs)); color:var(--u-title); margin-right:1.1mm;}
+.sv .svt{display:inline; color:var(--u-ink);}
+.map-row{display:flex; gap:1.8mm; margin-top:0.9mm; align-items:flex-start;}
+.map-row .map{flex:0 0 40mm; margin:0;}
+.map-row .map svg{display:block; width:40mm; height:28mm; border-radius:1.4mm;}
+.lm-text{flex:1 1 auto; min-width:0; font-size:calc(8pt * var(--u-fs)); line-height:1.4; color:var(--u-ink); word-break:keep-all;}
+.addr-block{margin-top:0.9mm; display:flex; flex-direction:column; gap:0.15mm;}
+.addr-block .addr{font-size:calc(8.9pt * var(--u-fs)); font-weight:700; line-height:1.32;}
+.addr-block .tel{font-size:calc(8.2pt * var(--u-fs)); color:var(--u-ink); line-height:1.32; white-space:nowrap;}
+.addr-block .denom2{font-size:calc(7.8pt * var(--u-fs)); color:var(--u-soft); line-height:1.32;}
+.addr-block .mapnote{font-size:calc(7.2pt * var(--u-fs)); color:var(--u-soft); line-height:1.3;}
+
+/* ── 5면 별지 ─────────────────────────────────────────────────────── */
+.p5 .pbody{gap:1.4mm;}
+.staff-sub{display:flex; justify-content:space-between; font-size:8.6pt; color:var(--u-soft); margin-top:-0.5mm;}
+.staff-grid{display:flex; flex-direction:column; margin-top:0.6mm;}
+.st{display:flex; gap:2mm; padding:0.85mm 0 0.9mm; border-bottom:0.2mm solid var(--u-line); line-height:1.36; align-items:baseline;}
+.st .st-no{flex:0 0 5.4mm; font-family:var(--u-ft); font-weight:700; font-size:10pt; color:var(--u-accent);}
+.st .st-l{flex:0 0 28mm; font-weight:700; font-size:calc(10pt * var(--u-fs)); color:var(--u-title);}
+.st .st-n{flex:1 1 auto; font-size:calc(10.2pt * var(--u-fs)); color:var(--u-ink);}
+.p5-note{background:var(--u-tint); border-radius:1.8mm; padding:1.5mm 2.4mm; font-size:calc(8.6pt * var(--u-fs)); color:var(--u-ink); line-height:1.4;}
+.p5-motto{margin-top:auto; text-align:center; padding-top:3mm;}
+.p5-motto .m{font-family:var(--u-ft); font-weight:var(--u-ftw); font-size:16pt; color:var(--u-title); line-height:1.3;}
+.p5-motto .v{font-size:8.6pt; color:var(--u-soft); margin-top:1mm;}
+
+/* 넘침 경고 (화면 전용) */
+.page.is-over::after{
+  content:"이 면의 내용이 한 면을 넘었습니다 — 글자를 줄이거나 항목을 지워 주세요";
+  position:absolute; left:0; right:0; bottom:0; background:#B3261E; color:#fff; font-size:7.6pt;
+  padding:1mm 2mm; text-align:center; z-index:20; font-weight:700;
+}
+
+/* 토스트 */
+#toast{
+  position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none;
+  background:#22201B; color:#FBF6E8; border-radius:12px; padding:9px 16px; font-size:12.5px; z-index:99;
+  transition:opacity .2s, transform .2s; display:flex; align-items:center; gap:10px; max-width:92vw; box-shadow:0 6px 24px rgba(0,0,0,.3);
+}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto;}
+#toast button{border:0; background:#F0D68C; color:#2A2315; border-radius:8px; padding:4px 10px; font-weight:700; font-size:12px; cursor:pointer;}
+
+/* ── 인쇄 ─────────────────────────────────────────────────────────── */
+@media print{
+  @page{size:297mm 210mm; margin:0;}
+  html,body{width:297mm; background:#fff !important;}
+  #topbar,#tabs,#toast,.addchip,.del,.no-print{display:none !important;}
+  #stage{display:block; padding:0; margin:0; background:#fff; gap:0;}
+  .sheet-scaler{width:297mm !important; height:210mm !important; margin:0 !important; padding:0 !important; overflow:visible !important;}
+  .sheet{
+    position:relative !important; left:auto !important; top:auto !important; transform:none !important;
+    width:297mm !important; height:210mm !important; box-shadow:none !important; margin:0 !important;
+    display:flex !important; break-after:page; page-break-after:always; break-inside:avoid;
+  }
+  .sheet:last-child{break-after:auto; page-break-after:auto;}
+  body[data-view="edit"] .sheet{width:297mm !important; display:flex !important;}
+  body[data-view="edit"] .page{display:flex !important;}
+  body[data-view="edit"] .blank-half{display:block !important;}
+  body[data-insert="0"] .sheet-c, body[data-insert="0"] .scaler-c{display:none !important;}
+  .page{box-shadow:none !important;}
+  .blank-half{background:#fff !important;}
+  .blank-half span{display:none !important;}
+  .page.is-over::after{display:none !important;}
+  .ed:focus{outline:none !important; background:transparent !important;}
+  .ed:hover{background:transparent !important;}
+}
+
+/* 작은 화면 */
+@media (max-width:720px){
+  #topbar{padding:6px 8px; gap:5px 8px; font-size:12px;}
+  .tb-brand .brand-txt span{display:none;}
+  #stage{padding:8px 4px 50px; gap:14px;}
+}
+
+/* 한국어 어절 단위 줄바꿈(글자 중간에서 끊기지 않게) */
+.th .tx,.news-card .b,.news-card .t,.mc-b,.sv,.ng-i,.mission-text,.p5-note,.p3-note,.lm-text,.addr,.of-item .of-n,.bc-l,.grp-row,.p5-motto .ps-v,.ps-v{word-break:keep-all;}
+.p3 .pbody{gap:1.3mm;}
+
+</style>
+</head>
+<body class="ui-on" data-mode="union" data-mask="0" data-insert="1" data-view="edit" data-page="1">
+<header id="topbar" class="no-print">
+  <div class="tb-brand"><span class="brand-dot"></span><div class="brand-txt"><strong>따뜻한교회 주보 스튜디오</strong><span>B+C 컬러 마스터 웹 주보 편집기 · 2027-01-03 신년 감사 주일</span></div></div>
+  <span class="tb-hint" title="주보 위 아무 글자나 클릭해 바로 고쳐 쓰세요. 고친 내용은 이 브라우저에 자동 저장됩니다.">✎ 클릭해 바로 수정 · 자동 저장</span>
+  <div class="tb-group"><span class="tb-lab">절기 테마</span><div class="seg" id="themeSeg"><button type="button" data-theme="newyear" aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#1F3D34 0 58%,#C5A059 58% 100%)"></span>신년</button><button type="button" data-theme="warm" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#B4583B 0 58%,#C2913A 58% 100%)"></span>따뜻한 평상</button><button type="button" data-theme="clean" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#1B2A4A 0 58%,#7FA6C9 58% 100%)"></span>깔끔한 평상</button><button type="button" data-theme="festive" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#7A2438 0 58%,#C09A4F 58% 100%)"></span>성탄·부활</button></div></div>
+  <div class="tb-group"><span class="tb-lab">예배 형태</span><div class="seg" id="modeSeg"><button type="button" data-mode="union" aria-pressed="true">연합 예배 (1회)</button><button type="button" data-mode="two" aria-pressed="false">평상 주일 (1·2부)</button></div></div>
+  <div class="tb-group"><label class="switch" title="ON = 웹 공개용(가운데 글자 *), OFF = 실명 정상 표기"><input type="checkbox" id="maskChk"><span class="track"></span><span class="sw-lab">헌금 명단 <b>*</b> 마스킹<em id="maskState">OFF · 실명 정상 표기</em></span></label></div>
+  <div class="tb-group"><label class="switch"><input type="checkbox" id="insertChk" checked><span class="track"></span><span class="sw-lab">별지(5면) 인쇄 포함</span></label></div>
+  <div class="tb-group"><span class="tb-lab">보기</span><div class="seg" id="viewSeg"><button type="button" data-view="edit" aria-pressed="true">편집 1면씩</button><button type="button" data-view="spread" aria-pressed="false">A4 양면 펼침</button></div></div>
+  <div class="tb-group">
+    <button type="button" id="btnPrint" class="btn primary" title="A4 가로 양면(짧은 쪽 넘김)으로 인쇄하거나 PDF로 저장합니다">🖨 A4 양면 인쇄 / PDF 저장</button>
+    <button type="button" id="btnHwp" class="btn" title="글자·표 안 깨지는 한글 편집용 저장 (수채화 인쇄는 「A4 양면 인쇄/PDF」 추천)">📄 한글(.hwp) 호환 저장</button>
+    <button type="button" id="btnStyle" class="btn" aria-expanded="false" aria-controls="stylepanel">🎨 글꼴 · 색상</button>
+    <button type="button" id="btnSave" class="btn" title="지금 바로 이 브라우저에 저장 (Ctrl+S)">💾 저장</button>
+    <button type="button" id="btnReset" class="btn" title="처음 1/3 원본 상태로 되돌립니다">↺ 초기화</button>
+    <button type="button" id="btnExport" class="btn">⬇ JSON 내보내기</button>
+    <label class="btn file">⬆ JSON 불러오기<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+    <span class="sp-tip" id="saveState">자동 저장 준비</span>
+  </div>
+  <div id="stylepanel" hidden>
+    <div class="sp-row">
+      <div class="sp-title">글꼴</div>
+      <label class="sp-f"><span>제목 폰트</span><select id="selTitleFont">
+        <option value="hahmlet">함렛 (Hahmlet)</option>
+        <option value="gb">고운바탕 (Gowun Batang)</option>
+        <option value="nm">나눔명조 (Nanum Myeongjo)</option>
+        <option value="gd">고운돋움 (Gowun Dodum)</option>
+        <option value="noto">Noto Sans KR</option>
+        <option value="pretendard">Pretendard</option>
+      </select></label>
+      <label class="sp-f"><span>본문 폰트</span><select id="selBodyFont">
+        <option value="noto">Noto Sans KR</option>
+        <option value="pretendard">Pretendard</option>
+        <option value="gd">고운돋움 (Gowun Dodum)</option>
+        <option value="gb">고운바탕 (Gowun Batang)</option>
+        <option value="nm">나눔명조 (Nanum Myeongjo)</option>
+      </select></label>
+      <label class="sp-f"><span>본문 글자 크기 <b id="fsOut">100%</b></span><input type="range" id="rngFs" min="90" max="125" step="5" value="100"></label>
+      <button type="button" id="btnFontReset" class="btn small">테마 기본 글꼴로 복원</button>
+    </div>
+    <div class="sp-row">
+      <div class="sp-title">색상</div>
+      <label class="sp-c"><span>주보 바탕색</span><input type="color" id="colBg" value="#FDFBF5"></label>
+      <label class="sp-c"><span>포인트/섹션색</span><input type="color" id="colAccent" value="#1F3D34"></label>
+      <label class="sp-c"><span>강조·제목 글자색</span><input type="color" id="colTitle" value="#1F3D34"></label>
+      <label class="sp-c"><span>본문 글자색</span><input type="color" id="colInk" value="#1D2924"></label>
+      <span class="sp-presets"><span>바탕 프리셋</span><button type="button" data-bgpreset="#FFFFFF">순백</button><button type="button" data-bgpreset="#FBF6EF">아이보리</button><button type="button" data-bgpreset="#FDF6E3">연크림</button><button type="button" data-bgpreset="#F1F8F4">연민트</button><button type="button" data-bgpreset="#F0F6FB">연하늘</button></span>
+      <button type="button" id="btnColorReset" class="btn small">테마 기본색으로 복원</button>
+    </div>
+    <div class="sp-row">
+      <div class="sp-title">선택한 글자만</div>
+      <label class="sp-c"><span>글자색</span><input type="color" id="selFg" value="#B4583B"></label>
+      <button type="button" id="btnSelFg" class="btn small">선택 글자색 적용</button>
+      <label class="sp-c"><span>형광펜</span><input type="color" id="selBg" value="#FFE36B"></label>
+      <button type="button" id="btnSelBg" class="btn small">선택 형광펜</button>
+      <button type="button" id="btnSelClear" class="btn small">선택 서식 지우기</button>
+      <span class="sp-tip">주보에서 바꿀 글자를 드래그한 뒤 버튼을 누르세요.</span>
+    </div>
+  </div>
+</header>
+<nav id="tabs" class="no-print" aria-label="면 선택">
+  <button type="button" data-page="1" aria-pressed="true">1면 · 겉표지</button>
+  <button type="button" data-page="2" aria-pressed="false">2면 · 예배·일정</button>
+  <button type="button" data-page="3" aria-pressed="false">3면 · 교회소식</button>
+  <button type="button" data-page="4" aria-pressed="false">4면 · 감사·헌금</button>
+  <button type="button" data-page="5" aria-pressed="false">5면 · 별지(제직)</button>
+</nav>
+<main id="stage">
+  <div class="sheet-scaler" data-sheet="a"><div class="sheet sheet-a active">
+    <section class="page left p4" id="p4" data-pg="p4">
+  <div class="pbody">
+    <header class="sec-head thanks-head">
+      <span class="badge ed" contenteditable="true" spellcheck="false">06</span>
+      <div class="sh-main">
+        <div class="sh-top"><span class="sec-en ed" contenteditable="true" spellcheck="false">THANK OFFERING</span><span class="th-big ed" contenteditable="true" spellcheck="false">Thank God!</span></div>
+        <h2 class="sec-title ed" contenteditable="true" spellcheck="false">감사의 고백 · 따뜻한 예물</h2>
+      </div>
+      <button class="addchip" type="button" data-add="thanks" data-tpl="thanks" title="감사의 고백 항목 추가">＋ 고백 추가</button>
+    </header>
+    <p class="th-verse ed" contenteditable="true" spellcheck="false">“범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라” (살전 5:18)</p>
+    <div class="thanks-list" data-list="thanks">
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">정옥순(박신웅)</span> <span class="tx ed" contenteditable="true" spellcheck="false">2026년 마지막 주일 예배드리도록 도우신 하나님 아버지 범사에 감사드립니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">김복임</span> <span class="tx ed" contenteditable="true" spellcheck="false">모든 것이 하나님의 은혜임에 감사드립니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">모은희</span> <span class="tx ed" contenteditable="true" spellcheck="false">새해에도 하나님의 은혜와 축복이 가득 넘치길 기도합니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">인정환(이환희)</span> <span class="tx ed" contenteditable="true" spellcheck="false">새해에도 하나님 은혜로 건강하고 행복하게 사는 삶 되게 하실 줄 믿고 감사드립니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">김경숙</span> <span class="tx ed" contenteditable="true" spellcheck="false">2027년 주님과 함께, 하나님 앞에 감사하며 살겠습니다. 가족 건강하게 해주세요.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">김근수</span> <span class="tx ed" contenteditable="true" spellcheck="false">2026년을 잘 마무리하심에 감사합니다. 그리고 학교생활을 즐겁게 해 주셔서 고맙습니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">김미경</span> <span class="tx ed" contenteditable="true" spellcheck="false">2026년이 지나고 2027년에도 찬양팀으로 섬기게 해주셔서 감사합니다. 2027년이 오게 해주셔서 감사합니다. 2027년에는 더 나은 한 해가 될 수 있게 해 주세요.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">이나래</span> <span class="tx ed" contenteditable="true" spellcheck="false">이번 연도에도 찬양팀으로 섬길 수 있어 감사하고 자격증을 따게 해주셔서 감사합니다.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+    </div>
+    <div class="subhead"><span class="sub-t ed" contenteditable="true" spellcheck="false">헌금 명단</span><span class="sub-tools"><span class="mask-note ed" contenteditable="true" spellcheck="false">개인정보 보호를 위해 성함의 가운데 글자를 * 로 표기했습니다.</span><button class="addchip" type="button" data-add="offer" data-tpl="offer" title="헌금 항목 추가">＋ 항목</button></span></div>
+    <div class="offer-list" data-list="offer">
+      <div class="of-item item"><span class="of-l ed" contenteditable="true" spellcheck="false">십일조</span>
+          <span class="of-n">
+          <span class="nm ed" contenteditable="true" spellcheck="false">강철형(장지안)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">최근우(김숙희)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">인정환(이환희)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">박향숙</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김성희(김영운)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김준혁(신상주)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">이경진(차윤성)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">조은주(이경일)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김인란</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">최예현</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김주림</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">무명2</span>
+          </span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="of-item item"><span class="of-l ed" contenteditable="true" spellcheck="false">감사헌금</span>
+          <span class="of-n">
+          <span class="nm ed" contenteditable="true" spellcheck="false">정옥순(박신웅)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김성희(김영운)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">무명2</span>
+          </span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="of-item item"><span class="of-l ed" contenteditable="true" spellcheck="false">비전헌금</span>
+          <span class="of-n">
+          <span class="nm ed" contenteditable="true" spellcheck="false">이은성(이로운)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">차윤성(이경진)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김준혁(신상주)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">조은주(이경일)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">박향숙</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">이강원(채희정)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">최근우(김숙희)</span>
+          </span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="of-item item"><span class="of-l ed" contenteditable="true" spellcheck="false">선교헌금</span>
+          <span class="of-n">
+          <span class="nm ed" contenteditable="true" spellcheck="false">이경진(차윤성)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">박향숙</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김준혁(신상주)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">조은주(이경일)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">이강원(채희정)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">이은성(이로운)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">최근우(김숙희)</span>
+          </span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="of-item item"><span class="of-l ed" contenteditable="true" spellcheck="false">건축·후원</span>
+          <span class="of-n">
+          <span class="nm ed" contenteditable="true" spellcheck="false">이경진(차윤성)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">박향숙</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김준혁(신상주)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">조은주(이경일)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">이강원(채희정)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">이은성(이로운)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">최근우(김숙희)</span>
+          </span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="of-item item"><span class="of-l ed" contenteditable="true" spellcheck="false">성탄감사</span>
+          <span class="of-n">
+          <span class="nm ed" contenteditable="true" spellcheck="false">최근우(김하라)</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김인란</span>
+          <span class="nm ed" contenteditable="true" spellcheck="false">김하라</span>
+          </span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="of-item item"><span class="of-l ed" contenteditable="true" spellcheck="false">신년감사</span>
+          <span class="of-n">
+          <span class="nm ed" contenteditable="true" spellcheck="false">김형철 외 27명</span>
+          </span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="of-item online item"><span class="of-l ed" contenteditable="true" spellcheck="false">온라인 헌금</span><span class="of-n"><span class="on-t ed" contenteditable="true" spellcheck="false">농협 351-1042-9614-53 · 따뜻한교회</span></span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+    </div>
+    <div class="p4-band">
+      <section class="p4-col blk-07">
+        <header class="sec-head mini"><span class="badge ed" contenteditable="true" spellcheck="false">07</span><h2 class="sec-title ed" contenteditable="true" spellcheck="false">섬기는 사람들</h2><button class="addchip" type="button" data-add="servant" data-tpl="servant" title="섬김 항목 추가">＋</button></header>
+        <div class="sv-list" data-list="servant">
+      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">교역자</span><span class="svt ed" contenteditable="true" spellcheck="false">김형철 목사 · 김철형 목사(협동) · 최근우 목사(협동) · 박정현 전도사</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">원로·은퇴장로</span><span class="svt ed" contenteditable="true" spellcheck="false">인정환 김상철 모석봉</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">해외선교</span><span class="svt ed" contenteditable="true" spellcheck="false">이한식(미얀마) 남윤정(필리핀) 김영진(라오스)</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">국내선교</span><span class="svt ed" contenteditable="true" spellcheck="false">김종원 목사 성남노회 자립위원회 오산 영광교회 인앤아웃교회</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">반주</span><span class="svt ed" contenteditable="true" spellcheck="false">박향숙 최예지 최예현 김성영 김태환 차시우 김하라 김주림 이시후 이윤서 이은수</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+        </div>
+      </section>
+      <section class="p4-col blk-08">
+        <header class="sec-head mini"><span class="badge ed" contenteditable="true" spellcheck="false">08</span><h2 class="sec-title ed" contenteditable="true" spellcheck="false">오시는 길</h2></header>
+        <div class="map-row">
+          <figure class="map"><svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="따뜻한교회 약도">
+  <rect x="0" y="0" width="600" height="420" fill="var(--u-tint)"/>
+  <g fill="var(--u-tint2)">
+    <rect x="0" y="0" width="76" height="122" rx="3"/><rect x="118" y="0" width="150" height="122" rx="3"/>
+    <rect x="316" y="0" width="284" height="122" rx="3"/>
+    <rect x="0" y="162" width="76" height="88" rx="3"/><rect x="118" y="162" width="150" height="88" rx="3"/><rect x="392" y="162" width="208" height="88" rx="3"/>
+    <rect x="0" y="312" width="76" height="108" rx="3"/><rect x="118" y="312" width="150" height="108" rx="3"/><rect x="330" y="312" width="130" height="108" rx="3"/><rect x="482" y="312" width="118" height="108" rx="3"/>
+  </g>
+  <rect x="0" y="262" width="600" height="40" fill="#fff"/>
+  <line x1="0" y1="262" x2="600" y2="262" stroke="var(--u-line)" stroke-width="1.5"/>
+  <line x1="0" y1="302" x2="600" y2="302" stroke="var(--u-line)" stroke-width="1.5"/>
+  <rect x="288" y="0" width="30" height="420" fill="#fff"/>
+  <line x1="288" y1="0" x2="288" y2="420" stroke="var(--u-line)" stroke-width="1.5"/>
+  <line x1="318" y1="0" x2="318" y2="420" stroke="var(--u-line)" stroke-width="1.5"/>
+  <rect x="0" y="124" width="288" height="34" fill="#fff"/>
+  <rect x="318" y="124" width="282" height="34" fill="#fff"/>
+  <text x="146" y="289" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="6" fill="var(--u-soft)" font-family="Noto Sans KR, sans-serif">양벌로</text>
+  <g><circle cx="100" cy="78" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="100" y="85.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">1</text></g><g><circle cx="100" cy="216" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="100" y="223.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">2</text></g><g><circle cx="238" cy="204" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="238" y="211.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">3</text></g><g><circle cx="428" cy="196" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="428" y="203.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">6</text></g><g><circle cx="104" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="104" y="355.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">4</text></g><g><circle cx="248" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="248" y="355.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">5</text></g><g><circle cx="408" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="408" y="355.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">7</text></g><g><circle cx="506" cy="348" r="19" fill="#fff" stroke="var(--u-accent)" stroke-width="2.6"/><text x="506" y="355.5" text-anchor="middle" font-size="22" font-weight="700" fill="var(--u-accent)" font-family="Noto Sans KR, sans-serif">8</text></g>
+  <g>
+    <path d="M303,112 C282,112 268,128 268,147 C268,172 303,204 303,204 C303,204 338,172 338,147 C338,128 324,112 303,112 Z" fill="var(--u-accent)"/>
+    <line x1="303" y1="131" x2="303" y2="163" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <line x1="291" y1="144" x2="315" y2="144" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <text x="303" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="var(--u-title)" font-family="Noto Sans KR, sans-serif">따뜻한교회</text>
+  </g>
+  <g transform="translate(566,42)">
+    <path d="M0,26 L0,0 M0,0 L-7,9 M0,0 L7,9" stroke="var(--u-soft)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="42" text-anchor="middle" font-size="13" fill="var(--u-soft)" font-family="Noto Sans KR, sans-serif">N</text>
+  </g>
+</svg></figure>
+          <div class="lm-list"><div class="lm-text ed" contenteditable="true" spellcheck="false">1 e편한세상 광주 양벌아파트 / 2 양벌초등학교 / 3 프리버네스트 / 4 리치마트 / 5 농협 / 6 GS25 / 7 양벌약국 / 8 광주2차APT</div></div>
+        </div>
+        <div class="addr-block">
+          <div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 (양벌동 327-9)</div>
+          <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533 · FAX 031-761-1530</div>
+          <div class="denom2 ed" contenteditable="true" spellcheck="false">대한예수교장로회 합동 · 성남노회</div>
+          <div class="mapnote ed" contenteditable="true" spellcheck="false">①~⑧은 주변 지형지물이며, 약도는 실제 축척과 다릅니다.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno">4</span></footer>
+</section>
+    <section class="page right p1" id="p1" data-pg="p1">
+  <div class="pbody">
+    <div class="cover-top">
+      <img class="logo" src="assets/logo-color.webp" alt="따뜻한교회 로고">
+      <div class="denom ed" contenteditable="true" spellcheck="false">대한예수교장로회 합동 · 성남노회</div>
+    </div>
+    <div class="cover-occasion">
+      <span class="vision ed" contenteditable="true" spellcheck="false">2027 비전</span>
+      <span class="pill ed" contenteditable="true" spellcheck="false">신년 감사 연합 예배</span>
+    </div>
+    <h1 class="motto"><span class="m1 ed" contenteditable="true" spellcheck="false">그분을 알고,</span><span class="m2 ed" contenteditable="true" spellcheck="false">그분을 알리자</span></h1>
+    <p class="verse ed" contenteditable="true" spellcheck="false">“그러므로 우리가 여호와를 알자 힘써 여호와를 알자” (호 6:3)</p>
+    <figure class="art-card"><img class="art" alt="절기 수채화 일러스트"></figure>
+    <div class="cover-mid">
+      <div class="cm-l">
+        <div class="dt ed" contenteditable="true" spellcheck="false">2027년 1월 3일 · 제17권 1호</div>
+        <div class="svc svc-union ed" contenteditable="true" spellcheck="false">주일 연합예배 · 오전 11:30</div>
+        <div class="svc svc-two ed" contenteditable="true" spellcheck="false">1부 오전 9:30 · 2부 오전 11:30</div>
+      </div>
+      <div class="cm-r">
+        <div class="sr"><span class="sermon-badge ed" contenteditable="true" spellcheck="false">강론</span><span class="sermon-title ed" contenteditable="true" spellcheck="false">하늘이 열렸다</span></div>
+        <div class="sermon-ref ed" contenteditable="true" spellcheck="false">요한복음 1장 43절~51절</div>
+      </div>
+    </div>
+    <div class="mission">
+      <div class="mission-label ed" contenteditable="true" spellcheck="false">따뜻한교회 사명선언서</div>
+      <p class="mission-text ed" contenteditable="true" spellcheck="false">우리는 하나님의 부르심을 받아 말씀과 기도로 자라 예수님의 제자가 되고 복음으로 한 영혼을 살리는 예배 공동체 따뜻한 교회입니다.</p>
+    </div>
+    <div class="cover-bottom">
+      <div class="qr-wrap">
+        <img class="qr" src="assets/qr.png" alt="따뜻한 말씀한끼 QR 코드">
+        <div class="qr-cap ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼</div>
+      </div>
+      <div class="addr-wrap">
+        <div class="addr ed" contenteditable="true" spellcheck="false">경기도 광주시 양벌로 195-40 (양벌동 327-9)</div>
+        <div class="tel ed" contenteditable="true" spellcheck="false">TEL 031-761-1533 · FAX 031-761-1530</div>
+        <div class="slogan ed" contenteditable="true" spellcheck="false">내가 있는 이곳이 선교지입니다</div>
+      </div>
+    </div>
+  </div>
+</section>
+  </div></div>
+  <div class="sheet-scaler" data-sheet="b"><div class="sheet sheet-b">
+    <section class="page left p2" id="p2" data-pg="p2">
+  <div class="pbody">
+    <div class="ord-block mode-union">
+    <header class="sec-head">
+      <span class="badge ed" contenteditable="true" spellcheck="false">01</span>
+      <div class="sh-main">
+        <div class="sh-top"><span class="sec-en ed" contenteditable="true" spellcheck="false">ORDER OF WORSHIP</span><span class="sec-meta ed" contenteditable="true" spellcheck="false">오전 11:30 · 4층 본당 · 인도 김형철 목사</span></div>
+        <h2 class="sec-title ed" contenteditable="true" spellcheck="false">신년 감사 연합 예배 순서</h2>
+      </div>
+    </header>
+    <div class="card ocard olist" data-list="order-u">
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">예배찬양</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">연합 찬양단</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">기원</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">인도자</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">입례송</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">여호와의 유월절</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">참회기도</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">다같이</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">사도신경</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">다같이</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">대표기도</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">김정은 권사</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">헌금찬양</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">시온의 영광이 빛나는 아침 (찬 550)</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">헌금위원</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">권지혜</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">헌금기도</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">인도자</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">교회소식</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">사랑하고 축복합니다 — 그분을 알고 그분을 알리자 — 제직 및 봉사자 소개</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">성경봉독</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">요한복음 1장 43절~51절 (신 144)</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow sermon-row item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">강론</span></span><span class="otxt"><span class="stitle ed" contenteditable="true" spellcheck="false">하늘이 열렸다</span></span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">찬양</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">하나님의 사랑을 / 비 준비하시니</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">축도</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">설교자</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+    </div>
+    <div class="ord-note-row"><span class="ord-note ed" contenteditable="true" spellcheck="false">* 표시는 일어서서 드립니다.</span><button class="addchip" type="button" data-add="order-u" data-tpl="orow" title="예배순서 한 줄 추가">＋ 순서 추가</button></div>
+  </div>
+    <div class="ord-block mode-two">
+    <header class="sec-head">
+      <span class="badge ed" contenteditable="true" spellcheck="false">01</span>
+      <div class="sh-main">
+        <div class="sh-top"><span class="sec-en ed" contenteditable="true" spellcheck="false">ORDER OF WORSHIP · 1ST &amp; 2ND</span><span class="sec-meta ed" contenteditable="true" spellcheck="false">4층 본당 · 인도 김형철 목사</span></div>
+        <h2 class="sec-title ed" contenteditable="true" spellcheck="false">주일 예배 순서</h2>
+      </div>
+    </header>
+    <div class="card ocard olist" data-list="order-t">
+      <div class="orow two head2"><span class="olab"></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">1부 (오전 9:30)</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">2부 (오전 11:30)</span></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">예배찬양</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">1부 찬양팀</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">2부 찬양팀</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">기원</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">인도자</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">인도자</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">입례송</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">여호와의 유월절</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">여호와의 유월절</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">참회기도</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">다같이</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">다같이</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">사도신경</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">다같이</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">다같이</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">대표기도</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">최근우</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">김영운</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">헌금찬양</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">시온의 영광이 빛나는 아침 (찬 550)</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">시온의 영광이 빛나는 아침 (찬 550)</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">헌금위원</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">김숙희</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">장지안</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">헌금기도</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">인도자</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">인도자</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">교회소식</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">사랑하고 축복합니다</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">사랑하고 축복합니다</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">성경봉독</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">요한복음 1장 43절~51절 (신 144)</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">요한복음 1장 43절~51절 (신 144)</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item sermon2"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">강론</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">하늘이 열렸다</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">하늘이 열렸다</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">찬양</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">하나님의 사랑을 / 비 준비하시니</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">하나님의 사랑을 / 비 준비하시니</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false">*</i><span class="ed" contenteditable="true" spellcheck="false">축도</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">설교자</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">설교자</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+    </div>
+    <div class="ord-note-row"><span class="ord-note ed" contenteditable="true" spellcheck="false">* 표시는 일어서서 드립니다.</span><button class="addchip" type="button" data-add="order-t" data-tpl="orow2" title="예배순서 한 줄 추가">＋ 순서 추가</button></div>
+  </div>
+    <div class="p2-cols">
+      <section class="p2-col blk-02">
+        <header class="sec-head mini"><span class="badge ed" contenteditable="true" spellcheck="false">02</span><h2 class="sec-title ed" contenteditable="true" spellcheck="false">예배 · 목장 · 교회 일정</h2></header>
+        <div class="subhead"><span class="sub-t ed" contenteditable="true" spellcheck="false">정기 예배 및 기도회</span><button class="addchip" type="button" data-add="svc" data-tpl="svc" title="예배 추가">＋</button></div>
+        <div class="svc-list" data-list="svc">
+      <div class="svc-row item"><span class="sv-n ed" contenteditable="true" spellcheck="false">주일예배 1부</span><span class="sv-t ed" contenteditable="true" spellcheck="false">주일 오전 9:30</span><span class="sv-p ed" contenteditable="true" spellcheck="false">4층 본당</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="svc-row item"><span class="sv-n ed" contenteditable="true" spellcheck="false">주일예배 2부</span><span class="sv-t ed" contenteditable="true" spellcheck="false">주일 오전 11:30</span><span class="sv-p ed" contenteditable="true" spellcheck="false">4층 본당</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="svc-row item"><span class="sv-n ed" contenteditable="true" spellcheck="false">유초등부</span><span class="sv-t ed" contenteditable="true" spellcheck="false">주일 오전 11:30</span><span class="sv-p ed" contenteditable="true" spellcheck="false">3층 교육관</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="svc-row item"><span class="sv-n ed" contenteditable="true" spellcheck="false">청소년부</span><span class="sv-t ed" contenteditable="true" spellcheck="false">주일 오전 11:30</span><span class="sv-p ed" contenteditable="true" spellcheck="false">4층 본당</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="svc-row item"><span class="sv-n ed" contenteditable="true" spellcheck="false">청년부</span><span class="sv-t ed" contenteditable="true" spellcheck="false">주일 오전 11:30</span><span class="sv-p ed" contenteditable="true" spellcheck="false">4층 본당</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="svc-row item"><span class="sv-n ed" contenteditable="true" spellcheck="false">저녁기도회</span><span class="sv-t ed" contenteditable="true" spellcheck="false">월~목 오후 8:00</span><span class="sv-p ed" contenteditable="true" spellcheck="false">4층 본당</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="svc-row item"><span class="sv-n ed" contenteditable="true" spellcheck="false">금요찬양기도회</span><span class="sv-t ed" contenteditable="true" spellcheck="false">금요일 오후 9:00</span><span class="sv-p ed" contenteditable="true" spellcheck="false">4층 본당</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+        </div>
+        <div class="subhead"><span class="sub-t ed" contenteditable="true" spellcheck="false">목장(소그룹) 모임</span><button class="addchip" type="button" data-add="grp" data-tpl="grp" title="목장 모임 추가">＋</button></div>
+        <div class="grp-list" data-list="grp">
+      <div class="grp-row item"><span class="gr-n ed" contenteditable="true" spellcheck="false">리더 모임</span><span class="gr-v ed" contenteditable="true" spellcheck="false">추후 공지</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="grp-row item"><span class="gr-n ed" contenteditable="true" spellcheck="false">각 목장 모임</span><span class="gr-v ed" contenteditable="true" spellcheck="false">각 목장별로</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+        </div>
+        <div class="subhead"><span class="sub-t ed" contenteditable="true" spellcheck="false">1월 교회 일정</span><button class="addchip" type="button" data-add="cal" data-tpl="cal" title="일정 추가">＋</button></div>
+        <div class="cal-list" data-list="cal">
+      <div class="cal-row item"><span class="cal-d ed" contenteditable="true" spellcheck="false">3일</span><span class="cal-t ed" contenteditable="true" spellcheck="false">신년 감사 주일 연합 예배</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="cal-row item"><span class="cal-d ed" contenteditable="true" spellcheck="false">10일</span><span class="cal-t ed" contenteditable="true" spellcheck="false">운영위원회 · 제직 세미나 후</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="cal-row item"><span class="cal-d ed" contenteditable="true" spellcheck="false">10, 17일</span><span class="cal-t ed" contenteditable="true" spellcheck="false">제직 세미나 · 오후 1:30</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="cal-row item"><span class="cal-d ed" contenteditable="true" spellcheck="false">31일</span><span class="cal-t ed" contenteditable="true" spellcheck="false">목자 교육 · 오후 1:30</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+        </div>
+      </section>
+      <section class="p2-col blk-03">
+        <header class="sec-head mini"><span class="badge ed" contenteditable="true" spellcheck="false">03</span><h2 class="sec-title ed" contenteditable="true" spellcheck="false">다음 주 예배 위원 · 주간 통독</h2><button class="addchip" type="button" data-add="nw" data-tpl="nw" title="위원 추가">＋</button></header>
+        <div class="nw-list" data-list="nw">
+      <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">1부</span><span class="nw-r ed" contenteditable="true" spellcheck="false">찬양 · 안내</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">박정현 김미현 / 안수집사 및 권사</div><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">1부</span><span class="nw-r ed" contenteditable="true" spellcheck="false">기도 · 헌금</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">최근우 / 김숙희</div><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">2부</span><span class="nw-r ed" contenteditable="true" spellcheck="false">찬양 · 안내</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">고윤성 김성경 신기찬 김성준 이나래 김미경 이예나 / 김복임 김성희</div><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">2부</span><span class="nw-r ed" contenteditable="true" spellcheck="false">기도 · 헌금</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">김영운 장지안</div><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">금요</span><span class="nw-r ed" contenteditable="true" spellcheck="false">찬양 · 안내</span></div><div class="nw-n ed" contenteditable="true" spellcheck="false">박정현 김미현 김성경 신기찬 / 최근우</div><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+        </div>
+        <div class="bible-card">
+          <div class="bc-l ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼 · 이번 주 성경통독</div>
+          <div class="bc-row"><span class="bc-t ed" contenteditable="true" spellcheck="false">창세기 7~29장</span><span class="bc-s ed" contenteditable="true" spellcheck="false">매일 3~4장 · 주일~토</span></div>
+          <div class="bc-g ed" contenteditable="true" spellcheck="false">하루 한 끼, 말씀으로</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno">2</span></footer>
+</section>
+    <section class="page right p3" id="p3" data-pg="p3">
+  <div class="pbody">
+    <header class="sec-head">
+      <span class="badge ed" contenteditable="true" spellcheck="false">04</span>
+      <div class="sh-main">
+        <div class="sh-top"><span class="sec-en ed" contenteditable="true" spellcheck="false">CHURCH NEWS</span><span class="sec-meta ed" contenteditable="true" spellcheck="false">이번 주 우리 교회 이야기</span></div>
+        <h2 class="sec-title ed" contenteditable="true" spellcheck="false">교회 소식</h2>
+      </div>
+      <button class="addchip" type="button" data-add="news" data-tpl="news" title="교회 소식 카드 추가">＋ 소식 추가</button>
+    </header>
+    <div class="news-grid" data-list="news">
+      <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">①</span><span class="t ed" contenteditable="true" spellcheck="false">환영 · 예배 문화</span></div><p class="b ed" contenteditable="true" spellcheck="false">처음 오신 분들을 환영합니다. 예배 15분 전에 오셔서 기도로 예배를 준비합시다.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+      <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">②</span><span class="t ed" contenteditable="true" spellcheck="false">중보기도 · 영혼 사랑</span></div><p class="b ed" contenteditable="true" spellcheck="false">필경대의 중보기도 카드를 제출하시면 함께 기도합니다. 한 영혼을 위해 기도와 전도에 힘씁시다. 한국교회와 우리 나라를 위해 기도합시다.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+      <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">③</span><span class="t ed" contenteditable="true" spellcheck="false">청소 · 주방 봉사</span></div><p class="b ed" contenteditable="true" spellcheck="false">이번 주 교역자(청소) / 다음 주 1여전도회 (귀한 섬김에 감사드립니다.)</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+      <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">④</span><span class="t ed" contenteditable="true" spellcheck="false">행정 · 달력 배부</span></div><p class="b ed" contenteditable="true" spellcheck="false">1월호 큐티 책 받아가시고, 신년 심방 날짜를 신청해 주세요.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+      <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑤</span><span class="t ed" contenteditable="true" spellcheck="false">사역 지원 · 화단 정리</span></div><p class="b ed" contenteditable="true" spellcheck="false">지원서를 작성해 주시고, 마무리까지 진행되는 옥상 화단 정리에 동참해 주세요.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+      <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑥</span><span class="t ed" contenteditable="true" spellcheck="false">2027년 비전 건축 선교 헌금</span></div><p class="b ed" contenteditable="true" spellcheck="false">작정 해 주시기 바랍니다. 성경 통독표 필요하신 분 필경대에 있습니다.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+      <article class="news-card item feat"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑦</span><span class="t ed" contenteditable="true" spellcheck="false">따뜻한 말씀한끼 · 목장 출항</span></div><p class="b ed" contenteditable="true" spellcheck="false">2027년 성경통독 앱(따뜻한 말씀한끼)과 목장 모임이 시작됩니다. QR코드로 함께 동참해 주세요. 앞으로 시작될 목장 모임을 위해 기도로 준비합시다.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+      <article class="news-card item key"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑧</span><span class="t ed" contenteditable="true" spellcheck="false">운영위원회</span></div><p class="b ed" contenteditable="true" spellcheck="false">1월 10일 (목양실) — 결산 보고 및 예산 책정 / 교육부서 및 비전 결산해 주세요.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+      <article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑨</span><span class="t ed" contenteditable="true" spellcheck="false">기부금 영수증</span></div><p class="b ed" contenteditable="true" spellcheck="false">신청하시기 바랍니다.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article>
+    </div>
+    <div class="p3-mini">
+      <div class="mini-card"><div class="mc-t ed" contenteditable="true" spellcheck="false">새가족 환영</div><div class="mc-b ed" contenteditable="true" spellcheck="false">따뜻한교회를 찾아오신 모든 분을 진심으로 환영합니다.</div></div>
+      <div class="mini-card"><div class="mc-t ed" contenteditable="true" spellcheck="false">교우 동정</div><div class="mc-b ed" contenteditable="true" spellcheck="false">결혼 · 출산 · 입원 · 위로 소식을 교역자에게 알려 주세요.</div></div>
+    </div>
+    <div class="ng-card">
+      <div class="ng-left"><div class="ng-en ed" contenteditable="true" spellcheck="false">NEXT GENERATION</div><div class="ng-t ed" contenteditable="true" spellcheck="false">다음세대 소식</div></div>
+      <div class="ng-body">
+        <div class="ng-l ed" contenteditable="true" spellcheck="false">이번 주 한 줄 묵상</div>
+        <div class="ng-q-row"><span class="ng-q ed" contenteditable="true" spellcheck="false">“하늘이 열렸다”</span><span class="ng-ref ed" contenteditable="true" spellcheck="false">요한복음 1:43~51</span></div>
+        <div class="ng-i ed" contenteditable="true" spellcheck="false">청년부 · 중고등부 — 주일 오전 11:30, 4층 본당 (담당 강철형 목사)  |  유초등부 — 주일 오전 11:30, 3층 교육관 (담당 박정현 전도사)</div>
+      </div>
+    </div>
+    <div class="p3-note ed" contenteditable="true" spellcheck="false">2027년 제직 및 사역 섬김이 명단은 연 1회 별지 「2027 섬김이 안내」와 모바일 주보에 싣습니다.</div>
+    <div class="p3-sign">
+      <div class="ps-m ed" contenteditable="true" spellcheck="false">그분을 알고, 그분을 알리자</div>
+      <div class="ps-v ed" contenteditable="true" spellcheck="false">“그러므로 우리가 여호와를 알자 힘써 여호와를 알자” (호 6:3)</div>
+    </div>
+  </div>
+  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호</span><span class="pno">3</span></footer>
+</section>
+  </div></div>
+  <div class="sheet-scaler scaler-c" data-sheet="c"><div class="sheet sheet-c">
+    <section class="page left p5" id="p5" data-pg="p5">
+  <div class="pbody">
+    <header class="sec-head">
+      <span class="badge ed" contenteditable="true" spellcheck="false">05</span>
+      <div class="sh-main">
+        <div class="sh-top"><span class="sec-en ed" contenteditable="true" spellcheck="false">SERVANTS &amp; LEADERS</span><span class="sec-meta ed" contenteditable="true" spellcheck="false">2027년 1월 3일 · 별지</span></div>
+        <h2 class="sec-title ed" contenteditable="true" spellcheck="false">2027년 제직 및 사역 섬김이 명단</h2>
+      </div>
+      <button class="addchip" type="button" data-add="staff" data-tpl="staff" title="섬김이 항목 추가">＋ 항목 추가</button>
+    </header>
+    <div class="staff-sub"><span class="ssub-l ed" contenteditable="true" spellcheck="false">연 1회 별지 「2027 섬김이 안내」 · 신년호 수록</span><span class="ssub-r ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일</span></div>
+    <div class="staff-grid" data-list="staff">
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">1</span><span class="st-l ed" contenteditable="true" spellcheck="false">원로 및 은퇴장로</span><span class="st-n ed" contenteditable="true" spellcheck="false">김상철 모석봉 인정환</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">2</span><span class="st-l ed" contenteditable="true" spellcheck="false">명예 권사</span><span class="st-n ed" contenteditable="true" spellcheck="false">정옥순 이환희 김숙자 배지혜</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">3</span><span class="st-l ed" contenteditable="true" spellcheck="false">안수 집사</span><span class="st-n ed" contenteditable="true" spellcheck="false">김영운 이강원 이은성</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">4</span><span class="st-l ed" contenteditable="true" spellcheck="false">권사</span><span class="st-n ed" contenteditable="true" spellcheck="false">김복임 김성희 채희정 김정은</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">5</span><span class="st-l ed" contenteditable="true" spellcheck="false">남자 서리집사</span><span class="st-n ed" contenteditable="true" spellcheck="false">박신웅 권보혁 차윤성 정석현 김준혁 김병남 최두섭</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">6</span><span class="st-l ed" contenteditable="true" spellcheck="false">여자 서리집사</span><span class="st-n ed" contenteditable="true" spellcheck="false">채재선 김성경 마윤미 이경진 모은희 신상주 박명순 용은주 조은주 이로운 김인란 김경숙 고정희 박향숙 박향미 조민경</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">7</span><span class="st-l ed" contenteditable="true" spellcheck="false">신입 서리집사</span><span class="st-n ed" contenteditable="true" spellcheck="false">양진관 신기찬 김진순 박다영 임유진 최예지</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">8</span><span class="st-l ed" contenteditable="true" spellcheck="false">1부 예배</span><span class="st-n ed" contenteditable="true" spellcheck="false">싱어 박정현 김미현 · 신디 박향숙 김주림 · 드럼 김하라 · 베이스 김태환 · 방송 이은성 이로운</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">9</span><span class="st-l ed" contenteditable="true" spellcheck="false">2부 예배</span><span class="st-n ed" contenteditable="true" spellcheck="false">싱어 고윤성 김성경 신기찬 김성준 이나래 김미경 이예나 · 신디 최예지 · 드럼 차시우 김하라 · 베이스 이윤서 · 일렉 김성영 이은수 · 방송 이은수 이윤서 이다예</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">10</span><span class="st-l ed" contenteditable="true" spellcheck="false">유초등부</span><span class="st-n ed" contenteditable="true" spellcheck="false">담당 교역자 박정현 · 교사 김미현 김숙희 박향숙 김주림 김태준 김희망</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">11</span><span class="st-l ed" contenteditable="true" spellcheck="false">중고등부</span><span class="st-n ed" contenteditable="true" spellcheck="false">담당 교역자 강철형 · 교사 차윤성 이강원 조은주 장지안</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">12</span><span class="st-l ed" contenteditable="true" spellcheck="false">청년부</span><span class="st-n ed" contenteditable="true" spellcheck="false">담당 교역자 강철형</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">13</span><span class="st-l ed" contenteditable="true" spellcheck="false">차량 봉사</span><span class="st-n ed" contenteditable="true" spellcheck="false">이경진 이강원</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">14</span><span class="st-l ed" contenteditable="true" spellcheck="false">중보기도</span><span class="st-n ed" contenteditable="true" spellcheck="false">김복임 김상철 김숙자 김성희 채희정 이강원</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">15</span><span class="st-l ed" contenteditable="true" spellcheck="false">전도대</span><span class="st-n ed" contenteditable="true" spellcheck="false">김숙자 김복임 김미현 김형철</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+      <div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">16</span><span class="st-l ed" contenteditable="true" spellcheck="false">운영위원회</span><span class="st-n ed" contenteditable="true" spellcheck="false">김영운(비전) 이강원(교육 및 섬김) 이은성(예배 및 방송) 김복임(예전 및 기도)</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div>
+    </div>
+    <div class="p5-note ed" contenteditable="true" spellcheck="false">이 명단은 연 1회 신년호 별지와 모바일 주보에 싣습니다. 매주 주보 3면은 교회 소식과 다음세대 소식에 집중합니다.</div>
+    <div class="p5-motto">
+      <div class="m ed" contenteditable="true" spellcheck="false">그분을 알고, 그분을 알리자</div>
+      <div class="v ed" contenteditable="true" spellcheck="false">“그러므로 우리가 여호와를 알자 힘써 여호와를 알자” (호 6:3)</div>
+    </div>
+  </div>
+  <footer class="pfoot"><span class="foot-t ed" contenteditable="true" spellcheck="false">따뜻한교회 · 2027년 1월 3일 · 제17권 1호 · 별지</span><span class="pno">5</span></footer>
+</section>
+    <div class="blank-half"><span>별지 뒷면 · 여백</span></div>
+  </div></div>
+</main>
+<div id="tpls" hidden>
+<template id="tpl-orow"><div class="orow item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">새 순서</span></span><span class="otxt ed" contenteditable="true" spellcheck="false">내용을 입력하세요</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-orow2"><div class="orow two item"><span class="olab"><i class="st ed" contenteditable="true" spellcheck="false"></i><span class="ed" contenteditable="true" spellcheck="false">새 순서</span></span><span class="otxt c1 ed" contenteditable="true" spellcheck="false">1부 내용</span><span class="otxt c2 ed" contenteditable="true" spellcheck="false">2부 내용</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-svc"><div class="svc-row item"><span class="sv-n ed" contenteditable="true" spellcheck="false">예배 이름</span><span class="sv-t ed" contenteditable="true" spellcheck="false">주일 오전 00:00</span><span class="sv-p ed" contenteditable="true" spellcheck="false">4층 본당</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-grp"><div class="grp-row item"><span class="gr-n ed" contenteditable="true" spellcheck="false">모임 이름</span><span class="gr-v ed" contenteditable="true" spellcheck="false">시간 · 장소</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-cal"><div class="cal-row item"><span class="cal-d ed" contenteditable="true" spellcheck="false">00일</span><span class="cal-t ed" contenteditable="true" spellcheck="false">일정을 입력하세요</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-nw"><div class="nw item"><div class="nw-h"><span class="nw-b ed" contenteditable="true" spellcheck="false">1부</span><span class="nw-r ed" contenteditable="true" spellcheck="false">역할</span></div><span class="nw-n ed" contenteditable="true" spellcheck="false">이름</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-news"><article class="news-card item"><div class="nc-h"><span class="n ed" contenteditable="true" spellcheck="false">⑩</span><span class="t ed" contenteditable="true" spellcheck="false">새 소식 제목</span></div><p class="b ed" contenteditable="true" spellcheck="false">소식 내용을 입력하세요.</p><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></article></template>
+<template id="tpl-thanks"><div class="th item"><span class="tn ed" contenteditable="true" spellcheck="false">이름</span> <span class="tx ed" contenteditable="true" spellcheck="false">감사의 고백을 입력하세요.</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-offer"><div class="of-item item"><span class="of-l ed" contenteditable="true" spellcheck="false">헌금 항목</span><span class="of-n"><span class="nm ed" contenteditable="true" spellcheck="false">이름</span></span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-servant"><div class="sv item"><span class="svl ed" contenteditable="true" spellcheck="false">구분</span><span class="svt ed" contenteditable="true" spellcheck="false">내용</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+<template id="tpl-staff"><div class="st item"><span class="st-no ed" contenteditable="true" spellcheck="false">17</span><span class="st-l ed" contenteditable="true" spellcheck="false">구분</span><span class="st-n ed" contenteditable="true" spellcheck="false">이름</span><button class="del" type="button" title="항목 삭제" aria-label="삭제">×</button></div></template>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+'use strict';
+
+/* ══════════════════════════════════════════════════════════════════════
+   따뜻한교회 주보 스튜디오 — 편집 엔진
+   ══════════════════════════════════════════════════════════════════════ */
+var KEY = 'warmjubo-studio-v1';
+var ARTS = {
+  newyear: 'assets/theme-newyear.webp',
+  warm: 'assets/theme-warm.webp',
+  clean: 'assets/theme-clean.webp',
+  festive: 'assets/theme-festive.webp'
+};
+var TITLE_FONTS = {
+  hahmlet: { css: "'Hahmlet','Nanum Myeongjo','Noto Sans KR',serif", w: 700 },
+  gb: { css: "'Gowun Batang','Nanum Myeongjo','Noto Sans KR',serif", w: 700 },
+  nm: { css: "'Nanum Myeongjo','Gowun Batang','Noto Sans KR',serif", w: 700 },
+  gd: { css: "'Gowun Dodum','Noto Sans KR',sans-serif", w: 400 },
+  noto: { css: "'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif", w: 700 },
+  pretendard: { css: "'Pretendard','Pretendard Variable','Noto Sans KR',sans-serif", w: 700 }
+};
+var BODY_FONTS = {
+  noto: "'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+  pretendard: "'Pretendard','Pretendard Variable','Noto Sans KR',sans-serif",
+  gd: "'Gowun Dodum','Noto Sans KR',sans-serif",
+  gb: "'Gowun Batang','Noto Sans KR',serif",
+  nm: "'Nanum Myeongjo','Noto Sans KR',serif"
+};
+var THEME_FONTS = {
+  newyear: { t: 'hahmlet', b: 'noto' },
+  warm: { t: 'gd', b: 'noto' },
+  clean: { t: 'pretendard', b: 'noto' },
+  festive: { t: 'hahmlet', b: 'noto' }
+};
+var THEMES = ['newyear', 'warm', 'clean', 'festive'];
+var PAGES = ['p1', 'p2', 'p3', 'p4', 'p5'];
+
+var root = document.documentElement;
+var body = document.body;
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+var state = {
+  theme: 'newyear', mode: 'union', mask: false, insert: true, view: 'edit', page: 1,
+  custom: {}, font: { fs: 100 }
+};
+var ORIG = {};
+PAGES.forEach(function (id) { var el = document.getElementById(id); ORIG[id] = el ? el.innerHTML : ''; });
+
+var saveTimer = null, overflowTimer = null, toastTimer = null;
+var undoStack = [];
+var savedRange = null;
+var dirty = false;
+
+/* ── 공통 유틸 ─────────────────────────────────────────────────────── */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function clockStr(d) { d = d || new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+function toast(msg, opts) {
+  opts = opts || {};
+  var t = document.getElementById('toast');
+  t.innerHTML = '';
+  var span = document.createElement('span');
+  span.textContent = msg;
+  t.appendChild(span);
+  if (opts.undo) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = '되돌리기';
+    b.addEventListener('click', function () { undoLast(); hideToast(); });
+    t.appendChild(b);
+  }
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, opts.ms || (opts.undo ? 7000 : 2400));
+}
+function hideToast() { document.getElementById('toast').classList.remove('show'); }
+
+/* ── 색 계산 ───────────────────────────────────────────────────────── */
+function hexToRgb(h) {
+  h = String(h || '').replace('#', '').trim();
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  if (h.length !== 6) return [0, 0, 0];
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? '0' : '') + v.toString(16); }).join('');
+}
+function mix(a, b, t) { var A = hexToRgb(a), B = hexToRgb(b); return rgbToHex(A[0] * (1 - t) + B[0] * t, A[1] * (1 - t) + B[1] * t, A[2] * (1 - t) + B[2] * t); }
+function lum(h) { var c = hexToRgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+function contrastInk(h) { return lum(h) > 0.42 ? '#18170F' : '#FFFFFF'; }
+function themeVar(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
+
+/* ── 마스킹 ────────────────────────────────────────────────────────── */
+var HANGUL_RUN = /[가-힣]+/g;
+function maskText(s) {
+  return String(s).replace(HANGUL_RUN, function (m) {
+    if (m.length < 3) return m;                    // '무명2'의 '무명' 등은 그대로
+    return m[0] + new Array(m.length - 1).join('*') + m[m.length - 1];
+  });
+}
+function allTokens() { return $$('#stage .nm'); }
+function applyMask(on) {
+  allTokens().forEach(function (el) {
+    if (on) {
+      if (el._real === undefined) el._real = el.textContent;
+      el.textContent = maskText(el._real);
+      el.setAttribute('contenteditable', 'false');
+      el.classList.add('is-masked');
+    } else {
+      if (el._real !== undefined) el.textContent = el._real;
+      el.setAttribute('contenteditable', 'true');
+      el.classList.remove('is-masked');
+    }
+  });
+  body.dataset.mask = on ? '1' : '0';
+  var chk = document.getElementById('maskChk');
+  if (chk) chk.checked = !!on;
+  var st = document.getElementById('maskState');
+  if (st) st.textContent = on ? 'ON · 웹 공개용 (가운데 글자 *)' : 'OFF · 실명 정상 표기';
+  state.mask = !!on;
+}
+function countMaskStars() {
+  var n = 0;
+  allTokens().forEach(function (el) { n += (el.textContent.match(/\*/g) || []).length; });
+  return n;
+}
+
+/* ── 테마 ──────────────────────────────────────────────────────────── */
+function applyTheme(t, keepCustom) {
+  if (THEMES.indexOf(t) < 0) t = 'newyear';
+  state.theme = t;
+  root.dataset.theme = t;
+  $$('#themeSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.theme === t ? 'true' : 'false'); });
+  $$('#stage .art-card img').forEach(function (img) { img.src = ARTS[t]; });
+  if (!keepCustom) { state.custom = {}; state.font = { fs: (state.font && state.font.fs) || 100 }; }
+  applyColors();
+  applyFonts();
+  syncColorInputs();
+  scheduleOverflow();
+}
+
+/* ── 색상(사용자 지정) ─────────────────────────────────────────────── */
+function applyColors() {
+  var c = state.custom || {};
+  var st = root.style;
+  ['--u-bg', '--u-ink', '--u-soft', '--u-title', '--u-accent', '--u-tint', '--u-tint2', '--u-line', '--u-badge-ink'].forEach(function (p) { st.removeProperty(p); });
+  var any = c.bg || c.accent || c.title || c.ink;
+  if (!any) return;
+  var tBg = themeVar('--bg'), tInk = themeVar('--ink'), tAcc = themeVar('--accent');
+  var bg = c.bg || tBg, ink = c.ink || tInk, acc = c.accent || tAcc;
+  if (c.bg) st.setProperty('--u-bg', bg);
+  if (c.ink) { st.setProperty('--u-ink', ink); st.setProperty('--u-soft', mix(ink, bg, 0.62)); }
+  else if (c.bg) { st.setProperty('--u-soft', mix(tInk, bg, 0.62)); }
+  if (c.accent) {
+    st.setProperty('--u-accent', acc);
+    st.setProperty('--u-tint', mix(acc, bg, 0.07));
+    st.setProperty('--u-tint2', mix(acc, bg, 0.16));
+    st.setProperty('--u-line', mix(acc, bg, 0.24));
+    st.setProperty('--u-badge-ink', contrastInk(acc));
+    if (!c.title) st.setProperty('--u-title', mix(acc, '#141210', 0.18));
+  } else if (c.bg) {
+    st.setProperty('--u-tint', mix(tAcc, bg, 0.07));
+    st.setProperty('--u-tint2', mix(tAcc, bg, 0.16));
+    st.setProperty('--u-line', mix(tAcc, bg, 0.24));
+  }
+  if (c.title) st.setProperty('--u-title', c.title);
+}
+function syncColorInputs() {
+  var bg = state.custom.bg || themeVar('--bg');
+  var acc = state.custom.accent || themeVar('--accent');
+  var tit = state.custom.title || themeVar('--title');
+  var ink = state.custom.ink || themeVar('--ink');
+  var map = { colBg: bg, colAccent: acc, colTitle: tit, colInk: ink };
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el && /^#[0-9a-fA-F]{6}$/.test(map[id])) el.value = map[id]; });
+}
+
+/* ── 글꼴 ──────────────────────────────────────────────────────────── */
+function applyFonts() {
+  var f = state.font || {};
+  var st = root.style;
+  st.removeProperty('--u-ft'); st.removeProperty('--u-ftw'); st.removeProperty('--u-fb'); st.removeProperty('--u-fs');
+  if (f.t && TITLE_FONTS[f.t]) { st.setProperty('--u-ft', TITLE_FONTS[f.t].css); st.setProperty('--u-ftw', String(TITLE_FONTS[f.t].w)); }
+  if (f.b && BODY_FONTS[f.b]) { st.setProperty('--u-fb', BODY_FONTS[f.b]); }
+  var fs = f.fs || 100;
+  if (fs !== 100) st.setProperty('--u-fs', String(fs / 100));
+  var stf = document.getElementById('selTitleFont'), sbf = document.getElementById('selBodyFont');
+  var def = THEME_FONTS[state.theme] || THEME_FONTS.newyear;
+  if (stf) stf.value = f.t || def.t;
+  if (sbf) sbf.value = f.b || def.b;
+  var out = document.getElementById('fsOut'), rng = document.getElementById('rngFs');
+  if (out) out.textContent = fs + '%';
+  if (rng) rng.value = String(fs);
+}
+
+/* ── 보기 모드 / 면 선택 / 크기 맞춤 ──────────────────────────────── */
+function applyView(v, skipFit) {
+  state.view = v === 'spread' ? 'spread' : 'edit';
+  body.dataset.view = state.view;
+  $$('#viewSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === state.view ? 'true' : 'false'); });
+  setActivePage(state.page, true);
+  if (!skipFit) fitScale();
+}
+function setActivePage(n, skipFit) {
+  n = parseInt(n, 10) || 1;
+  if (n < 1) n = 1; if (n > 5) n = 5;
+  state.page = n;
+  body.dataset.page = String(n);
+  var target = document.getElementById('p' + n);
+  PAGES.forEach(function (id) { var p = document.getElementById(id); if (p) p.classList.toggle('active', id === 'p' + n); });
+  $$('.sheet').forEach(function (sh) { sh.classList.toggle('active', sh.contains(target)); });
+  $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.page === String(n) ? 'true' : 'false'); });
+  if (!skipFit) fitScale();
+}
+function fitScale() {
+  var vw = Math.max(document.documentElement.clientWidth || 360, 320);
+  var gap = vw < 700 ? 8 : 30;
+  var maxS = state.view === 'edit' ? 1.65 : 1.3;
+  $$('.sheet-scaler').forEach(function (sc) {
+    var sh = sc.querySelector('.sheet');
+    if (!sh) return;
+    if (getComputedStyle(sh).display === 'none') { sc.style.height = '0px'; return; }
+    var w = sh.offsetWidth, h = sh.offsetHeight;
+    if (!w || !h) return;
+    var s = Math.min((vw - gap * 2) / w, maxS);
+    if (s < 0.2) s = 0.2;
+    sh.style.transform = 'translateX(-50%) scale(' + s + ')';
+    sc.style.height = Math.ceil(h * s) + 'px';
+  });
+}
+
+/* ── 넘침 검사 ─────────────────────────────────────────────────────── */
+function checkOverflow() {
+  var res = {};
+  PAGES.forEach(function (id) {
+    var pg = document.getElementById(id);
+    if (!pg) return;
+    var pb = pg.querySelector('.pbody');
+    var over = !!pb && (pb.scrollHeight > pb.clientHeight + 2 || pb.scrollWidth > pb.clientWidth + 2);
+    pg.classList.toggle('is-over', over);
+    res[id] = over;
+    var tab = document.querySelector('#tabs button[data-page="' + id.slice(1) + '"]');
+    if (tab) tab.classList.toggle('over', over);
+  });
+  return res;
+}
+function scheduleOverflow() { clearTimeout(overflowTimer); overflowTimer = setTimeout(checkOverflow, 120); }
+
+/* ── 저장 / 불러오기 ───────────────────────────────────────────────── */
+function snapshotPages() {
+  var out = {};
+  PAGES.forEach(function (id) {
+    var pg = document.getElementById(id);
+    var clone = pg.cloneNode(true);
+    var live = $$('.nm', pg), cl = $$('.nm', clone);
+    live.forEach(function (el, i) {
+      if (el._real !== undefined && cl[i]) cl[i].textContent = el._real;
+    });
+    out[id] = clone.innerHTML;
+  });
+  return out;
+}
+function snapshot() {
+  return {
+    v: 1, savedAt: new Date().toISOString(),
+    theme: state.theme, mode: state.mode, mask: !!state.mask, insert: !!state.insert,
+    custom: state.custom || {}, font: state.font || { fs: 100 },
+    pages: snapshotPages()
+  };
+}
+function save(silent) {
+  try {
+    var snap = snapshot();
+    localStorage.setItem(KEY, JSON.stringify(snap));
+    dirty = false;
+    var el = document.getElementById('saveState');
+    if (el) el.textContent = '저장됨 ' + clockStr();
+    if (!silent) toast('저장했습니다 · ' + clockStr());
+    return true;
+  } catch (e) {
+    toast('저장 공간이 부족해 저장하지 못했습니다');
+    return false;
+  }
+}
+function scheduleSave() {
+  dirty = true;
+  var el = document.getElementById('saveState');
+  if (el) el.textContent = '저장 중…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () { save(true); }, 450);
+}
+function applyAll() {
+  body.dataset.mode = state.mode;
+  $$('#modeSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === state.mode ? 'true' : 'false'); });
+  body.dataset.insert = state.insert ? '1' : '0';
+  var ic = document.getElementById('insertChk'); if (ic) ic.checked = !!state.insert;
+  applyTheme(state.theme, true);
+  applyMask(!!state.mask);
+  applyView(state.view, true);
+  fitScale();
+  checkOverflow();
+}
+function restoreFrom(obj) {
+  if (!obj || typeof obj !== 'object') return false;
+  if (obj.theme && THEMES.indexOf(obj.theme) >= 0) state.theme = obj.theme;
+  if (obj.mode === 'two' || obj.mode === 'union') state.mode = obj.mode;
+  state.mask = !!obj.mask;
+  state.insert = obj.insert !== false;
+  state.custom = obj.custom && typeof obj.custom === 'object' ? obj.custom : {};
+  state.font = obj.font && typeof obj.font === 'object' ? obj.font : { fs: 100 };
+  if (!state.font.fs) state.font.fs = 100;
+  if (obj.pages) {
+    PAGES.forEach(function (id) {
+      if (typeof obj.pages[id] === 'string' && obj.pages[id].length > 20) document.getElementById(id).innerHTML = obj.pages[id];
+    });
+  }
+  // 마스킹된 이름이 저장돼 있어도 안전하게: _real 초기화
+  allTokens().forEach(function (el) { delete el._real; });
+  applyAll();
+  return true;
+}
+function load() {
+  var raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+  if (!raw) { applyAll(); return; }
+  var obj = null;
+  try { obj = JSON.parse(raw); } catch (e) { obj = null; }
+  if (!obj) { applyAll(); return; }
+  restoreFrom(obj);
+  var el = document.getElementById('saveState');
+  if (el) el.textContent = '이전에 저장한 편집본을 불러왔습니다';
+}
+function resetAll() {
+  var ok = window.confirm('처음 1/3 원본 주보 상태로 되돌립니다.\n지금까지 편집한 내용(글·색·글꼴)은 사라집니다. 계속할까요?');
+  if (!ok) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  PAGES.forEach(function (id) { document.getElementById(id).innerHTML = ORIG[id]; });
+  allTokens().forEach(function (el) { delete el._real; });
+  state = { theme: 'newyear', mode: 'union', mask: false, insert: true, view: state.view, page: state.page, custom: {}, font: { fs: 100 } };
+  applyAll();
+  toast('처음 원본 상태로 되돌렸습니다');
+  var el = document.getElementById('saveState'); if (el) el.textContent = '초기화됨';
+}
+
+/* ── 항목 추가 / 삭제 ──────────────────────────────────────────────── */
+function placeCaretEnd(el) {
+  try {
+    var r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  } catch (e) {}
+}
+function addItem(listName, tplId) {
+  var list = document.querySelector('[data-list="' + listName + '"]');
+  var tpl = document.getElementById('tpl-' + tplId);
+  if (!list || !tpl) return;
+  var node = tpl.content.firstElementChild.cloneNode(true);
+  list.appendChild(node);
+  if (state.mask) applyMask(true);
+  scheduleSave(); scheduleOverflow();
+  var first = node.querySelector('.ed:not(.is-masked)') || node.querySelector('.ed');
+  if (first && first.isContentEditable) { first.focus(); placeCaretEnd(first); }
+  if (node.scrollIntoView) { try { node.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+  toast('항목을 추가했습니다 — 글자를 눌러 고쳐 쓰세요');
+}
+function undoLast() {
+  var u = undoStack.pop();
+  if (!u) return;
+  if (u.next && u.next.parentNode === u.parent) u.parent.insertBefore(u.node, u.next);
+  else u.parent.appendChild(u.node);
+  scheduleSave(); scheduleOverflow();
+  toast('삭제를 되돌렸습니다');
+}
+
+/* ── JSON 내보내기 / 불러오기 ──────────────────────────────────────── */
+function downloadBlob(content, filename, mime) {
+  var blob = new Blob([content], { type: mime || 'application/octet-stream' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+function exportJSON() {
+  var snap = snapshot();
+  downloadBlob(JSON.stringify(snap, null, 1), '따뜻한교회-주보-2027-01-03-편집저장.json', 'application/json;charset=utf-8');
+  toast('편집본을 JSON 파일로 내려받았습니다');
+}
+function importJSON(file) {
+  var rd = new FileReader();
+  rd.onload = function () {
+    try {
+      var obj = JSON.parse(String(rd.result));
+      if (restoreFrom(obj) && obj.pages) { save(true); toast('불러왔습니다 — ' + (obj.savedAt ? obj.savedAt.slice(0, 16).replace('T', ' ') : '편집본')); }
+      else toast('이 파일은 주보 편집 저장 파일이 아닙니다');
+    } catch (e) { toast('JSON 파일을 읽지 못했습니다'); }
+  };
+  rd.readAsText(file, 'utf-8');
+}
+
+/* ── 한글(.hwp) 호환 저장 ─────────────────────────────────────────── */
+function T(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function tr(cells, key) {
+  var out = '<tr>';
+  cells.forEach(function (c, i) {
+    if (key && i === 0) out += '<td class="k">' + esc(c) + '</td>';
+    else out += '<td>' + esc(c) + '</td>';
+  });
+  return out + '</tr>';
+}
+function table(head, rows) {
+  var h = '<table>';
+  if (head) h += '<tr>' + head.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
+  rows.forEach(function (r) { h += '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; });
+  return h + '</table>';
+}
+function hangulHTML() {
+  var p1 = document.getElementById('p1'), p2 = document.getElementById('p2'), p3 = document.getElementById('p3'), p4 = document.getElementById('p4'), p5 = document.getElementById('p5');
+  var two = state.mode === 'two';
+  var dateLine = T($('.dt', p1));
+  var H = [];
+  var masked = !!state.mask;
+  var stars = masked ? countMaskStars() : 0;
+
+  H.push('<!DOCTYPE html>');
+  H.push('<html lang="ko"><head><meta charset="utf-8"><title>따뜻한교회 주보 — ' + esc(dateLine) + ' — 한글 편집용</title>');
+  H.push('<style>');
+  H.push("body{font-family:'맑은 고딕','Malgun Gothic','Noto Sans KR',sans-serif; font-size:10.5pt; line-height:1.6; color:#111; margin:14pt;}");
+  H.push('h1{font-size:19pt; margin:0 0 3pt; letter-spacing:-0.5pt;}');
+  H.push('h2{font-size:15pt; margin:20pt 0 6pt; padding-bottom:3pt; border-bottom:1.5pt solid #1F3D34;}');
+  H.push('h3{font-size:12pt; margin:12pt 0 3pt; color:#1F3D34;}');
+  H.push('p{margin:3pt 0;} .small{font-size:9.5pt; color:#555;} .big{font-size:13pt; font-weight:bold;}');
+  H.push('table{border-collapse:collapse; width:100%; margin:3pt 0 8pt;}');
+  H.push('th,td{border:0.75pt solid #8a8a8a; padding:4pt 6pt; vertical-align:top; text-align:left; font-size:10.5pt;}');
+  H.push('th{background:#EFEBE0; font-weight:bold;} td.k{width:22%; font-weight:bold; background:#F7F4EC;}');
+  H.push('</style></head><body>');
+
+  H.push('<h1>따뜻한교회 주보 — ' + esc(dateLine) + '</h1>');
+  H.push('<p class="small">한글(HWP) 편집용 저장 · 예배 형태: ' + (two ? '평상 주일 (1·2부)' : '연합 예배 (1회)') +
+    ' · 헌금 명단: ' + (masked ? '가운데 글자 * 마스킹 (' + stars + '곳)' : '실명 표기') +
+    ' · 저장 시각: ' + esc(clockStr()) + '</p>');
+  H.push('<p class="small">이 파일은 한글의 [파일 → 불러오기]로 열어 글자와 표를 그대로 편집하는 용도입니다. 수채화 일러스트·QR이 들어간 인쇄물은 주보 스튜디오의 [A4 양면 인쇄 / PDF 저장]을 이용하세요.</p>');
+
+  /* 1면 */
+  H.push('<h2>1면 · 겉표지</h2>');
+  H.push(table(null, [
+    ['교단', T($('.denom', p1))],
+    ['비전 · 절기', T($('.vision', p1)) + ' · ' + T($('.pill', p1))],
+    ['표어', T($('.motto .m1', p1)) + ' ' + T($('.motto .m2', p1))],
+    ['성구', T($('.verse', p1))],
+    ['예배', dateLine + ' / ' + T(two ? $('.svc-two', p1) : $('.svc-union', p1))],
+    ['강론', T($('.sermon-title', p1)) + ' — ' + T($('.sermon-ref', p1))],
+    ['사명선언서', T($('.mission-text', p1))],
+    ['따뜻한 말씀한끼 QR', T($('.qr-cap', p1)) + ' (주보 스튜디오에서 QR 인쇄)'],
+    ['주소', T($('.addr', p1))],
+    ['전화·팩스', T($('.tel', p1))],
+    ['한 줄 표어', T($('.slogan', p1))]
+  ]));
+  H.push('<p class="big">' + esc(T($('.slogan', p1))) + '</p>');
+
+  /* 2면 */
+  H.push('<h2>2면 · 예배 순서와 일정</h2>');
+  var ord = two ? $('.mode-two', p2) : $('.mode-union', p2);
+  H.push('<h3>' + esc(T($('.badge', ord)) + ' ' + T($('.sec-title', ord))) + '</h3>');
+  H.push('<p class="small">' + esc(T($('.sec-meta', ord))) + '</p>');
+  if (two) {
+    var h2 = $('.head2', ord);
+    var rows2 = [[T($('.olab', ord)), '']];
+    rows2 = [];
+    $$('.orow.two', ord).forEach(function (row) {
+      if (row.classList.contains('head2')) return;
+      rows2.push([T($('.olab', row)).replace(/^\*/, '* '), T($('.c1', row)), T($('.c2', row))]);
+    });
+    H.push(table([T($('.c1', h2)), T($('.c2', h2)), ''].length ? ['순서', T($('.c1', h2)), T($('.c2', h2))] : null, rows2));
+  } else {
+    var rows1 = [];
+    $$('.orow', ord).forEach(function (row) { rows1.push([T($('.olab', row)).replace(/^\*/, '* '), T($('.otxt', row))]); });
+    H.push(table(['순서', '내용'], rows1));
+  }
+  H.push('<p class="small">' + esc(T($('.ord-note', ord))) + '</p>');
+
+  H.push('<h3>02 예배 · 목장 · 교회 일정</h3>');
+  H.push('<p><b>' + esc(T($('.blk-02 .subhead:nth-of-type(1) .sub-t', p2))) + '</b></p>');
+  var subs = $$('.blk-02 .sub-t', p2).map(function (e) { return T(e); });
+  var svcRows = $$('.svc-row', p2).map(function (r) { return [T($('.sv-n', r)), T($('.sv-t', r)), T($('.sv-p', r))]; });
+  var grpRows = $$('.grp-row', p2).map(function (r) { return [T($('.gr-n', r)), T($('.gr-v', r))]; });
+  var calRows = $$('.cal-row', p2).map(function (r) { return [T($('.cal-d', r)), T($('.cal-t', r))]; });
+  H.push('<p><b>' + esc(subs[0] || '정기 예배 및 기도회') + '</b></p>');
+  H.push(table(['예배', '시간', '장소'], svcRows));
+  H.push('<p><b>' + esc(subs[1] || '목장(소그룹) 모임') + '</b></p>');
+  H.push(table(['모임', '시간 · 장소'], grpRows));
+  H.push('<p><b>' + esc(subs[2] || '1월 교회 일정') + '</b></p>');
+  H.push(table(['날짜', '일정'], calRows));
+
+  H.push('<h3>03 다음 주 예배 위원 · 주간 통독</h3>');
+  var nwRows = $$('.nw', p2).map(function (x) { return [T($('.nw-b', x)), T($('.nw-r', x)), T($('.nw-n', x))]; });
+  H.push(table(['구분', '역할', '위원'], nwRows));
+  H.push(table(null, [
+    [T($('.bc-l', p2)), T($('.bc-t', p2)) + ' (' + T($('.bc-s', p2)) + ') — ' + T($('.bc-g', p2))]
+  ]));
+
+  /* 3면 */
+  H.push('<h2>3면 · 교회 소식</h2>');
+  var newsRows = $$('.news-card', p3).map(function (c) { return [T($('.n', c)), T($('.t', c)), T($('.b', c))]; });
+  H.push(table(['번호', '제목', '내용'], newsRows));
+  $$('.mini-card', p3).forEach(function (c) { H.push('<p><b>' + esc(T($('.mc-t', c))) + '</b> ' + esc(T($('.mc-b', c))) + '</p>'); });
+  H.push('<h3>' + esc(T($('.ng-t', p3)) + ' — ' + T($('.ng-l', p3))) + '</h3>');
+  H.push('<p class="big">' + esc(T($('.ng-q', p3))) + ' <span class="small">' + esc(T($('.ng-ref', p3))) + '</span></p>');
+  H.push('<p>' + esc(T($('.ng-i', p3))) + '</p>');
+  H.push('<p class="small">' + esc(T($('.p3-note', p3))) + '</p>');
+
+  /* 4면 */
+  H.push('<h2>4면 · 감사의 고백 · 헌금 명단 · 섬기는 사람들 · 오시는 길</h2>');
+  H.push('<h3>' + esc(T($('.badge', p4)) + ' ' + T($('.sec-title', p4)) + ' — ' + T($('.th-big', p4))) + '</h3>');
+  H.push('<p class="small">' + esc(T($('.th-verse', p4))) + '</p>');
+  var thRows = $$('.th', p4).map(function (x) { return [T($('.tn', x)), T($('.tx', x))]; });
+  H.push(table(['성명', '감사의 고백'], thRows));
+  H.push('<h3>헌금 명단' + (masked ? ' (가운데 글자 * 마스킹)' : ' (실명)') + '</h3>');
+  var ofRows = $$('.of-item', p4).map(function (x) { return [T($('.of-l', x)), T($('.of-n', x))]; });
+  H.push(table(['항목', '명단'], ofRows));
+  if (masked) H.push('<p class="small">' + esc(T($('.mask-note', p4))) + '</p>');
+  H.push('<h3>' + esc(T($('.blk-07 .badge', p4)) + ' ' + T($('.blk-07 .sec-title', p4))) + '</h3>');
+  var svRows = $$('.sv', p4).map(function (x) { return [T($('.svl', x)), T($('.svt', x))]; });
+  H.push(table(['구분', '섬기는 분'], svRows));
+  H.push('<h3>' + esc(T($('.blk-08 .badge', p4)) + ' ' + T($('.blk-08 .sec-title', p4))) + '</h3>');
+  H.push(table(null, [
+    ['주소', T($('.addr-block .addr', p4))],
+    ['전화·팩스', T($('.addr-block .tel', p4))],
+    ['교단', T($('.addr-block .denom2', p4))],
+    ['주변 지형지물', T($('.lm-text', p4))],
+    ['안내', T($('.addr-block .mapnote', p4))]
+  ]));
+
+  /* 5면 */
+  H.push('<h2>5면 별지 · ' + esc(T($('.p5 .sec-title', p5))) + '</h2>');
+  H.push('<p class="small">' + esc(T($('.staff-sub .ssub-l', p5)) + ' · ' + T($('.staff-sub .ssub-r', p5))) + '</p>');
+  var stRows = $$('.st', p5).map(function (x) { return [T($('.st-no', x)), T($('.st-l', x)), T($('.st-n', x))]; });
+  H.push(table(['번호', '직분 · 부서', '섬김이'], stRows));
+  H.push('<p class="small">' + esc(T($('.p5-note', p5))) + '</p>');
+  H.push('<p style="text-align:center; font-size:13pt; margin-top:18pt;">' + esc(T($('.p5-motto .m', p5))) + '</p>');
+  H.push('<p style="text-align:center;" class="small">' + esc(T($('.p5-motto .v', p5))) + '</p>');
+
+  H.push('</body></html>');
+  return '\uFEFF' + H.join('\n');
+}
+function hangulFilename() {
+  var p1 = document.getElementById('p1');
+  var dt = T($('.dt', p1));
+  var m = dt.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  var d = m ? (m[1] + '-' + pad2(+m[2]) + '-' + pad2(+m[3])) : '2027-01-03';
+  return '따뜻한교회-주보-' + d + '-한글편집용.html';
+}
+function exportHangul() {
+  var html = hangulHTML();
+  downloadBlob(html, hangulFilename(), 'text/html;charset=utf-8');
+  toast('한글 편집용 파일을 내려받았습니다 · 한글에서 [파일 → 불러오기]로 여세요', { ms: 3800 });
+  return { filename: hangulFilename(), html: html };
+}
+
+/* ── 선택한 글자만 색칠 ────────────────────────────────────────────── */
+document.addEventListener('selectionchange', function () {
+  var sel = window.getSelection();
+  if (sel && sel.rangeCount) {
+    var r = sel.getRangeAt(0);
+    var n = r.commonAncestorContainer;
+    var el = n.nodeType === 1 ? n : n.parentNode;
+    if (el && el.closest && el.closest('#stage [contenteditable="true"]')) savedRange = r.cloneRange();
+  }
+});
+function restoreSel() {
+  if (!savedRange) return false;
+  try { var s = window.getSelection(); s.removeAllRanges(); s.addRange(savedRange); return true; } catch (e) { return false; }
+}
+function execOnSel(cmd, val) {
+  if (!restoreSel()) { toast('먼저 주보에서 바꿀 글자를 드래그해 주세요'); return false; }
+  try {
+    document.execCommand('styleWithCSS', false, true);
+    var ok = document.execCommand(cmd, false, val);
+    var sel = window.getSelection();
+    if (sel && sel.rangeCount) savedRange = sel.getRangeAt(0).cloneRange();
+    scheduleSave();
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* ── 이벤트 연결 ───────────────────────────────────────────────────── */
+function wire() {
+  // 테마
+  $$('#themeSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(b.dataset.theme, false);
+      scheduleSave(); fitScale();
+      toast('절기 테마: ' + b.textContent.trim());
+    });
+  });
+  // 예배 형태
+  $$('#modeSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.mode = b.dataset.mode === 'two' ? 'two' : 'union';
+      body.dataset.mode = state.mode;
+      $$('#modeSeg button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === state.mode ? 'true' : 'false'); });
+      scheduleSave(); scheduleOverflow(); fitScale();
+      toast(state.mode === 'two' ? '평상 주일 (1·2부) 2열 예배순서로 전환했습니다' : '연합 예배 (1회) 단일 예배순서로 전환했습니다');
+    });
+  });
+  // 마스킹
+  document.getElementById('maskChk').addEventListener('change', function (e) {
+    applyMask(e.target.checked); scheduleSave();
+    toast(e.target.checked ? '헌금 명단을 * 마스킹했습니다 (웹 공개용)' : '실명 정상 표기로 되돌렸습니다');
+  });
+  // 별지
+  document.getElementById('insertChk').addEventListener('change', function (e) {
+    state.insert = e.target.checked;
+    body.dataset.insert = state.insert ? '1' : '0';
+    if (!state.insert && state.page === 5) setActivePage(1);
+    scheduleSave(); fitScale();
+  });
+  // 보기
+  $$('#viewSeg button').forEach(function (b) {
+    b.addEventListener('click', function () { applyView(b.dataset.view); });
+  });
+  // 면 탭
+  $$('#tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { setActivePage(parseInt(b.dataset.page, 10)); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  });
+  // 글꼴·색상 패널
+  document.getElementById('btnStyle').addEventListener('click', function () {
+    var p = document.getElementById('stylepanel');
+    var open = p.hasAttribute('hidden');
+    if (open) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    this.classList.toggle('on', open);
+    fitScale();
+  });
+  document.getElementById('selTitleFont').addEventListener('change', function (e) {
+    state.font.t = e.target.value; applyFonts(); scheduleSave(); scheduleOverflow();
+  });
+  document.getElementById('selBodyFont').addEventListener('change', function (e) {
+    state.font.b = e.target.value; applyFonts(); scheduleSave(); scheduleOverflow();
+  });
+  document.getElementById('rngFs').addEventListener('input', function (e) {
+    state.font.fs = parseInt(e.target.value, 10) || 100; applyFonts(); scheduleOverflow(); scheduleSave();
+  });
+  document.getElementById('btnFontReset').addEventListener('click', function () {
+    var fs = (state.font && state.font.fs) || 100;
+    state.font = { fs: fs }; applyFonts(); scheduleSave(); scheduleOverflow();
+    toast('테마 기본 글꼴로 복원했습니다');
+  });
+  ['colBg', 'colAccent', 'colTitle', 'colInk'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function (e) {
+      var key = { colBg: 'bg', colAccent: 'accent', colTitle: 'title', colInk: 'ink' }[id];
+      state.custom[key] = e.target.value;
+      applyColors(); scheduleSave(); scheduleOverflow();
+    });
+  });
+  $$('[data-bgpreset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.custom.bg = b.dataset.bgpreset;
+      applyColors(); syncColorInputs(); scheduleSave(); scheduleOverflow();
+      toast('바탕색: ' + b.textContent);
+    });
+  });
+  document.getElementById('btnColorReset').addEventListener('click', function () {
+    state.custom = {}; applyColors(); syncColorInputs(); scheduleSave(); scheduleOverflow();
+    toast('테마 기본색으로 복원했습니다');
+  });
+  // 선택한 글자만
+  ['btnSelFg', 'btnSelBg', 'btnSelClear'].forEach(function (id) {
+    var b = document.getElementById(id);
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () {
+      if (id === 'btnSelFg') { if (execOnSel('foreColor', document.getElementById('selFg').value)) toast('선택한 글자색을 바꿨습니다'); }
+      else if (id === 'btnSelBg') { if (execOnSel('hiliteColor', document.getElementById('selBg').value)) toast('선택한 글자에 형광펜을 칠했습니다'); }
+      else { if (execOnSel('removeFormat', null)) toast('선택한 글자의 서식을 지웠습니다'); }
+    });
+  });
+  // 저장/초기화/JSON
+  document.getElementById('btnSave').addEventListener('click', function () { save(false); });
+  document.getElementById('btnReset').addEventListener('click', resetAll);
+  document.getElementById('btnExport').addEventListener('click', exportJSON);
+  document.getElementById('fileImport').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (f) importJSON(f);
+    e.target.value = '';
+  });
+  // 인쇄 / 한글
+  document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
+  document.getElementById('btnHwp').addEventListener('click', exportHangul);
+
+  // 편집 이벤트(위임)
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest('#stage')) return;
+    if (!state.mask && t.classList && t.classList.contains('nm')) t._real = t.textContent;
+    scheduleSave(); scheduleOverflow();
+  });
+  document.addEventListener('click', function (e) {
+    var del = e.target.closest && e.target.closest('.item > .del');
+    if (del) {
+      e.preventDefault();
+      var item = del.parentElement;
+      var parent = item.parentNode, next = item.nextSibling;
+      undoStack.push({ node: item, parent: parent, next: next });
+      if (state.mask) { /* 토큰 _real은 노드에 보관되어 있음 */ }
+      item.remove();
+      scheduleSave(); scheduleOverflow();
+      toast('항목을 삭제했습니다', { undo: true });
+      return;
+    }
+    var add = e.target.closest && e.target.closest('.addchip');
+    if (add) { e.preventDefault(); addItem(add.dataset.add, add.dataset.tpl); return; }
+  });
+  // 줄바꿈 금지 + 붙여넣기 평문
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.closest && e.target.closest('#stage [contenteditable="true"]')) { e.preventDefault(); }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); save(false); }
+  });
+  document.addEventListener('paste', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest('#stage [contenteditable="true"]')) return;
+    e.preventDefault();
+    var txt = (e.clipboardData || window.clipboardData).getData('text/plain');
+    txt = txt.replace(/\s*\n\s*/g, ' ');
+    try { document.execCommand('insertText', false, txt); } catch (err) {}
+  });
+  window.addEventListener('resize', function () { fitScale(); });
+  window.addEventListener('beforeunload', function () { if (dirty) { try { save(true); } catch (e) {} } });
+  window.addEventListener('load', function () { fitScale(); scheduleOverflow(); });
+}
+
+/* ── 시작 ──────────────────────────────────────────────────────────── */
+function init() {
+  wire();
+  load();
+  fitScale();
+  scheduleOverflow();
+  // 폰트 로딩 후 레이아웃 재검사
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { scheduleOverflow(); fitScale(); });
+  // 테스트/검증용 핸들
+  window.JuboStudio = {
+    state: state, save: save, snapshot: snapshot, restoreFrom: restoreFrom, applyTheme: applyTheme,
+    setMode: function (m) { state.mode = m; body.dataset.mode = m; $$('#modeSeg button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === m ? 'true' : 'false'); }); scheduleOverflow(); fitScale(); },
+    applyMask: applyMask, countMaskStars: countMaskStars, checkOverflow: checkOverflow, hangulHTML: hangulHTML,
+    hangulFilename: hangulFilename, exportHangul: exportHangul, resetAll: resetAll, applyView: applyView, setActivePage: setActivePage,
+    fitScale: fitScale, applyColors: applyColors, applyFonts: applyFonts, snapshotPages: snapshotPages, ORIG: ORIG
+  };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+
+</script>
+</body>
+</html>
